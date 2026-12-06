@@ -49,17 +49,8 @@
 
 Moka、北森、飞书招聘、蔚来、科大讯飞及文档中出现的其他产品和公司名称归各自权利人所有，仅用于描述兼容性测试。ApplyGo 与这些公司或产品没有隶属、授权或背书关系。
 
-## 项目来源与致谢
-
-ApplyGo 是在 [ApplyKit](https://github.com/DeepestWind/ApplyKit) 开源基础上持续开发的求职辅助产品，已围绕简历导入、资料确认、履历管理、表单填写与问题处理进行大量功能扩展和交互改进。
-
-感谢 **DeepestWind 与 ApplyKit contributors** 提供最初的 Chrome 扩展框架、履历与投递记录管理、字段扫描与填写计划、控件操作及回读校验流程，以及 Moka、北森、飞书招聘系统的适配基础。这些工作构成了 ApplyGo 的重要技术起点。
-
-ApplyGo 后续开发增加或扩展了 PDF/DOCX/图片导入与本机 OCR、可选自配 AI、草稿与资料核对、本地资料保护，并持续改进工作台、填写结果与恢复流程、经历归属、复杂控件及组件代际识别；通过定向回归与范围明确的实站记录验证具体改动。当前能力与限制以本项目文档为准，不将后续开发或验收结果归为上游已有能力，也不将上游基础表述为从零原创。
-
-上游 MIT 版权与许可声明保留于 [LICENSE](LICENSE)，来源及依赖说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。历史技术文档中的旧名称描述当时版本。
-
-
 ## 项目文档
 
 [当前进度](docs/applygo/PROGRESS.md) · [产品方案](docs/applygo/CONSUMER-PRODUCT-PLAN.md) · [技术架构](docs/applygo/TECHNICAL-ARCHITECTURE.md) · [交互细则](docs/applygo/INTERACTION-SPEC.md) · [任务与进度管理](docs/applygo/PROJECT-MANAGEMENT.md) · [全部文档目录](docs/applygo/DOCUMENT-CATALOG.md)。历史报告仅说明原版本/原样本，不自动重开已闭环验收。
+
+部分基础代码源自 [ApplyKit](https://github.com/DeepestWind/ApplyKit)，感谢原作者的开源贡献；版权、许可与来源说明见 [LICENSE](LICENSE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。
