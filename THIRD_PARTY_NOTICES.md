@@ -7,7 +7,18 @@ The built ApplyGo extension includes the following third-party software.
 ApplyGo is derived from ApplyKit: <https://github.com/DeepestWind/ApplyKit>.
 Copyright (c) 2026 ApplyKit contributors. Licensed under the MIT License;
 the complete upstream license is retained in LICENSE.
-ApplyGo branding and subsequent modifications are part of this derivative build.
+ApplyKit supplied the initial Chrome extension framework, profile and application
+record management, field scanning/planning/execution/readback pipeline, and the
+initial Moka, Beisen and Feishu adapters. We thank DeepestWind and the ApplyKit
+contributors for this foundation.
+
+ApplyGo continues development of this foundation with substantial feature and
+interaction changes, including resume document import and local OCR, optional
+user-configured AI, draft and fact-review workflows, local data protection, and
+further workbench, control-handling and verification improvements. These later
+changes are maintained in ApplyGo; current capabilities and validation limits
+are documented by this project. Upstream authorship and license notices remain
+preserved.
 
 ## Zod 4.6.7
 
