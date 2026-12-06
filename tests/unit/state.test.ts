@@ -1,3 +1,4 @@
+import { profileFileImportSchema } from '../../src/shared/schemas';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { normalizeLabel } from '../../src/shared/normalize';
 import type { AppState, ApplicationRecord, FieldDescriptor, ProfileFile } from '../../src/shared/types';
 
 const root = path.resolve(__dirname, '../..');
-const demoProfile = JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8')) as ProfileFile;
+const demoProfile = profileFileImportSchema.parse(JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8'))) as ProfileFile;
 const NOW = '2026-09-03T12:00:00.000Z';
 
 function stateWithProfile(): AppState {

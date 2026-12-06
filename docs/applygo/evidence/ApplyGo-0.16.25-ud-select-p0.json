@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-11-22",
+  "version": "0.16.25",
+  "scope": "xiaopeng-ud-select-short-enum-p0",
+  "liveEvidence": [
+    "outputs/live-xiaopeng-components.json",
+    "outputs/live-click-male-experiment.json",
+    "outputs/live-gender-hits.json"
+  ],
+  "verified": {
+    "shell": ".ud__select > .ud__select__selector",
+    "input": ".ud__select__selector__search__input[readonly] role=combobox, no aria-controls",
+    "dropdown": ".ud__select__dropdown (closed: -hidden; leaving: ud-slide-*-leave)",
+    "option": ".ud__select__list__item",
+    "display": ".ud__select__selector__selectItem",
+    "clickMale": "mousedown+click list__item -> selectItem=男, input.value remains empty"
+  },
+  "fix": {
+    "displayedSelectValue": "read .ud__select__selector__selectItem",
+    "getSelectPopup": "open UD dropdown excluding -hidden/leave; nearest to current .ud__select when multiple",
+    "custom-select": "open via .ud__select__selector; match .ud__select__list__item",
+    "adapterVersion": 11
+  },
+  "outOfScope": [
+    "throne-biz-date-range-picker open panel",
+    "school/nationality filter-then-click"
+  ],
+  "e2e": "11-feishu-adapter 3/3 (atsx path regression)"
+}

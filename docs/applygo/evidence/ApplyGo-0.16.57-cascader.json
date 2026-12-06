@@ -1,0 +1,49 @@
+{
+  "version": "0.16.57",
+  "contentMarker": "applygo-semantic-v14",
+  "featureDefault": false,
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 5,
+    "files": [
+      "element-cascader.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 18,
+    "files": [
+      "58-element-cascader.spec.ts",
+      "57-element-capabilities.spec.ts"
+    ],
+    "fullSuite": false,
+    "note": "Final cascader code:10 tests. Existing date/multi:8 passed before the cascader-only expanded-draft readback guard; unchanged date/multi code."
+  },
+  "liveEvidence": {
+    "site": "join.qq.com",
+    "method": "native browser and exported actual DOM",
+    "root": "el-cascader",
+    "popup": "el-cascader__dropdown",
+    "searchCandidate": "中国大陆 / 浙江省 / 杭州市",
+    "manualSearchAndClick": true,
+    "afterBlurRetained": true,
+    "fictionalProfileOnly": true,
+    "applicationSubmitted": false
+  },
+  "realSiteExtensionAutofillAfterFix": false,
+  "rollbackArchive": "work/rollback/0.16.56-fa102c69-a439-4ec8-8efd-c04b6eb6c000",
+  "rollbackPreflight": {
+    "version": "0.16.56",
+    "files": 218
+  },
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "limitations": [
+    "Only editable single searchable Element UI cascaders with full breadcrumb display",
+    "Readonly, multiple, non-searchable and unknown-generation cascaders not covered",
+    "Different committed existing values require manual handling",
+    "New extension automatic real-site verification pending; manual control validation is not full-table acceptance"
+  ],
+  "evidence": "ApplyGo-0.16.57-cascader.json"
+}

@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.68",
+  "contentMarker": "applygo-semantic-v24",
+  "method": "Google Chrome AppleScript read-only DOM + workbench review UI",
+  "sohu": {
+    "url": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+    "schoolMajorDisplay": [
+      {
+        "title": "学校名称",
+        "display": "示例海外理工大学（虚构）"
+      },
+      {
+        "title": "专业名称",
+        "display": "信息系统"
+      },
+      {
+        "title": "学校名称",
+        "display": "示例工程学院（虚构）"
+      },
+      {
+        "title": "专业名称",
+        "display": "软件工程"
+      }
+    ],
+    "latestRun": "run-1909d62e-4dd0-45de-ab17-c00843d4a5b4",
+    "pending16": {
+      "chooseSource": [
+        "空项目卡片起止/名称/职责等 9 项（第三空槽，资料源不可用）"
+      ],
+      "pageOrConfirm": [
+        "姓名/手机/邮箱禁用",
+        "证件号码",
+        "当前薪资",
+        "期望薪资"
+      ]
+    },
+    "fillableCore": "school/major previously verified; projects 1-2 have values in DOM"
+  },
+  "xiaopeng": {
+    "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+    "method": "user toolbar fill + AppleScript DOM readback",
+    "present": {
+      "姓名": "林全测（虚构）",
+      "邮箱": "full-test@example.test",
+      "年龄": "24",
+      "性别": "男",
+      "国籍": "中国",
+      "所在地点": "杭州",
+      "婚姻状况": "未婚",
+      "preferredCities": [
+        "北京",
+        "上海",
+        "杭州"
+      ],
+      "学历": "硕士",
+      "学历类型": "海外及港澳台",
+      "专业": "信息系统",
+      "教育起止": "2025-09 ~ 2027-06",
+      "获奖名称": "产品创新奖1（虚构）",
+      "awardYear": "2023",
+      "语言": "英语"
+    },
+    "remainingEmptyOrPending": [
+      {
+        "field": "学校名称",
+        "reason": "虚构校名不在词库；必填错误态保留"
+      },
+      {
+        "field": "是否有驾驶证",
+        "reason": "履历无可靠来源"
+      },
+      {
+        "field": "精通程度",
+        "reason": "选项入门/日常会话/商务会话/无障碍沟通/母语，来源「熟练」不猜换算"
+      }
+    ],
+    "notes": "user-filled; not claimed as full Feishu acceptance; no submit"
+  },
+  "beisen": {
+    "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+    "keUrl": "https://campus.ke.com/form?fromPage=editMyResume",
+    "method": "user toolbar fill + AppleScript DOM readback",
+    "filledVerified": {
+      "姓名": "林全测（虚构）",
+      "姓名网页提示": "不支持输入特殊字符",
+      "出生日期": "2002-03-12",
+      "邮箱": "full-test@example.test",
+      "手机号码": "[账号手机·已脱敏]",
+      "工作年限": "1年",
+      "期望工作城市": [
+        "杭州市",
+        "上海市",
+        "北京市"
+      ],
+      "教育1": {
+        "专业": "信息系统",
+        "学历": "硕士研究生",
+        "学位": "硕士",
+        "起止": "2025-09~2027-06",
+        "学校": ""
+      },
+      "教育2": {
+        "专业": "软件工程",
+        "学历": "本科",
+        "学位": "学士",
+        "起止": "2020-09~2024-06",
+        "学校": ""
+      },
+      "工作1": {
+        "公司": "示例产品科技1（虚构）",
+        "职位": "产品经理",
+        "起止": "2024-07~2025-08",
+        "职责": "filled"
+      },
+      "语言": {
+        "类型": "英语",
+        "掌握程度": "熟练",
+        "听说": "熟练",
+        "读写": "熟练"
+      },
+      "性别": "男"
+    },
+    "remainingEmptyOrPending": [
+      {
+        "field": "学校名称×2",
+        "class": "by_design",
+        "reason": "虚构校名；页上必填"
+      },
+      {
+        "field": "证件照/简历附件/作品集",
+        "class": "manual_upload"
+      },
+      {
+        "field": "现从事行业/职业/城市/月薪",
+        "class": "no_source"
+      },
+      {
+        "field": "期望从事行业/职业/月薪/到岗时间",
+        "class": "no_source"
+      },
+      {
+        "field": "第二段工作空槽",
+        "class": "empty_slot"
+      }
+    ],
+    "keCampus": {
+      "url": "https://campus.ke.com/form?fromPage=editMyResume",
+      "method": "user toolbar fill + AppleScript DOM readback",
+      "filledVerified": {
+        "姓名": "林全测（虚构）",
+        "性别": "男",
+        "出生日期": "2002-03-12",
+        "证件号码": "证件号码 身份证",
+        "邮箱": "full-test@example.test",
+        "手机号": "00000000000",
+        "学校名称": "示例工程学院（虚构）",
+        "学历": "本科",
+        "开始时间": "2020-09",
+        "结束时间": "2024-06",
+        "专业名称": "软件工程"
+      },
+      "remainingEmptyOrPending": [
+        {
+          "field": "简历附件",
+          "text": "简历附件 上传文件",
+          "err": ""
+        }
+      ],
+      "evidence": "live-0.16.68-2026-12-01/ke-after-user-fill.json",
+      "notes": "user-filled after reload; adapter expected beisen-zhiye-phoenix; no submit"
+    },
+    "notes": "user-filled zhiye tab; name validation tip expected for 虚构; schools empty by design; not full AG-007 pass claim",
+    "schoolFreeText": {
+      "verifiedAt": "2026-12-01",
+      "version": "0.16.68",
+      "values": [
+        "示例海外理工大学（虚构）",
+        "示例工程学院（虚构）"
+      ],
+      "pageHint": "没有搜索到该学校，将使用你输入的学校",
+      "必填": false,
+      "evidence": "live-0.16.68-2026-12-01/beisen-school-free-text-readback.json"
+    }
+  },
+  "automationBlocker": {
+    "optionalHostPermissions": "https://*/* requires trusted user gesture via permissions.request",
+    "popupAsTab": "without host permission, tabs.query URLs empty; toolbar activeTab still works",
+    "fixIn067": [
+      "GET_TARGET_TAB skip extension pages",
+      "popup grant-site-access button"
+    ],
+    "note": "2026-12-01 evening: System Events click-at on grant button did not flip hostGranted; toolbar activeTab path still required"
+  },
+  "submitted": false,
+  "keCampus": {
+    "url": "https://campus.ke.com/form?fromPage=editMyResume",
+    "method": "user toolbar fill + AppleScript DOM readback",
+    "filledVerified": {
+      "姓名": "林全测（虚构）",
+      "性别": "男",
+      "出生日期": "2002-03-12",
+      "证件号码": "证件号码 身份证",
+      "邮箱": "full-test@example.test",
+      "手机号": "00000000000",
+      "学校名称": "示例工程学院（虚构）",
+      "学历": "本科",
+      "开始时间": "2020-09",
+      "结束时间": "2024-06",
+      "专业名称": "软件工程"
+    },
+    "remainingEmptyOrPending": [
+      {
+        "field": "简历附件",
+        "text": "简历附件 上传文件",
+        "err": ""
+      }
+    ],
+    "evidence": "live-0.16.68-2026-12-01/ke-after-user-fill.json",
+    "notes": "user-filled after reload; adapter expected beisen-zhiye-phoenix; no submit"
+  }
+}

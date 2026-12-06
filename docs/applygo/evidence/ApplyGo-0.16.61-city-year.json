@@ -1,0 +1,56 @@
+{
+  "version": "0.16.61",
+  "contentMarker": "applygo-semantic-v18",
+  "typecheck": "passed",
+  "build": "passed",
+  "browserTests": {
+    "passed": 15,
+    "files": [
+      "53-feishu-ud-tree.spec.ts",
+      "62-feishu-ud-year.spec.ts",
+      "11-feishu-adapter.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "preFixReproduction": {
+    "failedAsExpected": 3,
+    "cases": [
+      "subset preserved",
+      "municipality ambiguous",
+      "UD year timeout"
+    ]
+  },
+  "liveAcceptance": {
+    "scope": "Two targeted RETRY_FIELD calls on Xiaopeng; not full-page or three-site acceptance",
+    "passed": 2,
+    "cities": [
+      "北京",
+      "上海",
+      "杭州"
+    ],
+    "awardYear": "2023",
+    "cityElapsedMs": 704,
+    "yearElapsedMs": 306,
+    "runId": "run-6e4be4d1-6ca6-4e32-942a-3f366691d00a",
+    "evidence": "live-0.16.61-2026-12-01/city-year-live.json",
+    "subsetContinuation": "local browser test only",
+    "submitted": false
+  },
+  "storageSchemaChanged": false,
+  "permissionsChanged": false,
+  "modelCalls": 0,
+  "rollbackArchive": "work/rollback/0.16.60-7a219b16-f6e9-4cb4-98f7-5a6b93cdc1ea",
+  "rollbackPreflight": {
+    "version": "0.16.60",
+    "files": 218
+  },
+  "dataCompatibleWithRollbackVersion": true,
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "remaining": [
+    "Moka birth display versus report mismatch requires initial-action evidence",
+    "Language 熟练 is not uniquely equivalent to site conversational levels",
+    "Fictional schools missing from site catalog are not to be replaced with real schools",
+    "Complete three-site acceptance remains open"
+  ]
+}

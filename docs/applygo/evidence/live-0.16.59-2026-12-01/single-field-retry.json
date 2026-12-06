@@ -1,0 +1,48 @@
+{
+  "before": {
+    "errors": [
+      "不支持输入特殊字符"
+    ],
+    "value": "林全测（虚构）"
+  },
+  "retry": {
+    "ok": true,
+    "requestId": "0a10d4da-e4a9-4f37-87e4-964bd2dc935c",
+    "data": {
+      "outcome": {
+        "fieldId": "field-0",
+        "outcome": "failed",
+        "reasonCode": "TIMEOUT",
+        "message": "重试超时",
+        "elapsedMs": 0
+      },
+      "verified": false,
+      "descriptor": {
+        "label": "姓名",
+        "section": "personal",
+        "controlKind": "text",
+        "fingerprint": "f1:dfa7be92"
+      },
+      "mappingSaved": false
+    }
+  },
+  "after": {
+    "errors": [
+      "不支持输入特殊字符"
+    ],
+    "value": "林全测（虚构）"
+  },
+  "field": {
+    "fieldId": "field-0",
+    "section": "personal",
+    "source": {
+      "section": "personal",
+      "field": "fullName"
+    },
+    "outcome": "pending",
+    "reasonCode": "TIMEOUT",
+    "label": "姓名",
+    "elapsedMs": 0,
+    "stage": "execute"
+  }
+}

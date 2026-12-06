@@ -11,3 +11,18 @@ private-data/
 backups/
 *.local.json
 .DS_Store
+# Local live dumps may contain account phone/name — keep out of VCS
+outputs/validation/
+work/live-probe/
+outputs/live-recognition*.json
+
+# Generated storage-heavy artifacts: keep on disk, do not add to project snapshots.
+work/rollback/
+outputs/ApplyGo-extension/
+outputs/*.zip
+outputs/ApplyGo-GPT-reading-pack/
+
+# GitHub source management: local diagnostics, exports and temporary experiments.
+/outputs/
+/work/
+/.vitest/

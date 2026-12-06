@@ -1,0 +1,197 @@
+{
+  "version": "0.16.62",
+  "runId": "run-d4f47dce-ca93-48ca-8cb3-f4cb19cd8b5f",
+  "results": [
+    {
+      "label": "工作经验",
+      "source": {
+        "section": "personal",
+        "field": "workExperience"
+      },
+      "reply": {
+        "ok": true,
+        "requestId": "e1c1867b-f415-4855-ae47-c62784000141",
+        "data": {
+          "outcome": {
+            "fieldId": "field-4",
+            "outcome": "filled",
+            "reasonCode": "FILLED_VERIFIED",
+            "message": "",
+            "elapsedMs": 329
+          },
+          "verified": true,
+          "descriptor": {
+            "label": "工作经验",
+            "section": "personal",
+            "controlKind": "combobox",
+            "fingerprint": "f1:671733d0"
+          },
+          "mappingSaved": false
+        }
+      }
+    },
+    {
+      "label": "出生日期 (年龄)",
+      "source": {
+        "section": "personal",
+        "field": "birthDate"
+      },
+      "reply": {
+        "ok": true,
+        "requestId": "ba59b44b-803f-4df8-84f4-443f04c0bb70",
+        "data": {
+          "outcome": {
+            "fieldId": "field-10",
+            "outcome": "filled",
+            "reasonCode": "FILLED_VERIFIED",
+            "message": "",
+            "elapsedMs": 262
+          },
+          "verified": true,
+          "descriptor": {
+            "label": "出生日期 (年龄)",
+            "section": "personal",
+            "controlKind": "date-picker",
+            "fingerprint": "f1:5d9e49b4"
+          },
+          "mappingSaved": false
+        }
+      }
+    },
+    {
+      "label": "学校名称",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "reply": {
+        "ok": true,
+        "requestId": "e0f22292-f345-4dd7-9ba5-a77c162c64c1",
+        "data": {
+          "outcome": {
+            "fieldId": "field-26",
+            "outcome": "failed",
+            "reasonCode": "TIMEOUT",
+            "message": "重试超时",
+            "elapsedMs": 0
+          },
+          "verified": false,
+          "descriptor": {
+            "label": "学校名称",
+            "section": "education",
+            "controlKind": "combobox",
+            "fingerprint": "f1:83cf62ba"
+          },
+          "mappingSaved": false
+        }
+      }
+    }
+  ],
+  "cancel": {
+    "ok": true,
+    "requestId": "8f51acf2-2af1-4f11-8c1d-8c85be9cba5d",
+    "data": {
+      "cancelled": true
+    }
+  },
+  "fields": [
+    {
+      "fieldId": "field-4",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "workExperience"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "label": "工作经验",
+      "elapsedMs": 329,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-10",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "birthDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "label": "出生日期 (年龄)",
+      "elapsedMs": 262,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-26",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "label": "学校名称",
+      "elapsedMs": 3459,
+      "stage": "execute"
+    },
+    {
+      "fieldId": "field-27",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "outcome": "ready",
+      "reasonCode": "READY_TO_FILL",
+      "stage": "plan",
+      "label": "专业名称",
+      "elapsedMs": 0
+    },
+    {
+      "fieldId": "field-33",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "school"
+      },
+      "outcome": "ready",
+      "reasonCode": "READY_TO_FILL",
+      "stage": "plan",
+      "label": "学校名称",
+      "elapsedMs": 0
+    }
+  ],
+  "readback": {
+    "birth": [
+      "2002-03 (24岁)"
+    ],
+    "custom": [],
+    "majors": [
+      {
+        "display": "",
+        "value": ""
+      },
+      {
+        "display": "",
+        "value": ""
+      }
+    ],
+    "marker": "applygo-semantic-v19",
+    "schools": [
+      {
+        "display": "",
+        "html": "<label class=\"sd-Input-container-2S_vM sd-Select-container-1Eq4x sd-Input-lg-3X8ma sd-Input-focus-XwQhQ\" style=\"width: 100%;\"><span class=\"sd-Input-display-value-RwqDy sd-Input-display-value-spacing-2BKCS\"></span><input type=\"text\" class=\"sd-Input-input-10L0t sd-Input-common-input-1XimE sd-Input-has-addon-3djHe\" placeholder=\"请输入就读学校\" autocomplete=\"nope\" maxlength=\"-1\" value=\"\"><span class=\"sd-Input-addon-1Dv-z sd-Select-addon-26oV3\"><div class=\"sd-Input-shadow-2mn0F\"></div><span class=\"sd-Icon-container-1EGHG sd-Icon-iconcaretDown-juEqC sd-Input-icon--R4ZV sd-Select-icon-Bs6XN\" style=\"font-size: 16px;\"></span></span></label>",
+        "value": ""
+      },
+      {
+        "display": "",
+        "html": "<label class=\"sd-Input-container-2S_vM sd-Select-container-1Eq4x sd-Input-lg-3X8ma\" style=\"width: 100%;\"><span class=\"sd-Input-display-value-RwqDy sd-Input-display-value-spacing-2BKCS\"></span><input type=\"text\" class=\"sd-Input-input-10L0t sd-Input-common-input-1XimE sd-Input-has-addon-3djHe\" placeholder=\"请输入就读学校\" autocomplete=\"nope\" maxlength=\"-1\" value=\"\"><span class=\"sd-Input-addon-1Dv-z sd-Select-addon-26oV3\"><div class=\"sd-Input-shadow-2mn0F\"></div><span class=\"sd-Icon-container-1EGHG sd-Icon-iconcaretDown-juEqC sd-Input-icon--R4ZV sd-Select-icon-Bs6XN\" style=\"font-size: 16px;\"></span></span></label>",
+        "value": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "profileVersionId": "profile-full-test-live-sites-v8",
+  "profileName": "全量验证 · 正式网站测试 · 虚构勿投递",
+  "source": "Pre-run fictional profile only; expected source-to-field decisions will be made independently of matcher results.",
+  "data": {
+    "personal": {
+      "fullName": "林全测",
+      "email": "full-test@example.test",
+      "phone": null,
+      "birthDate": {
+        "year": 2002,
+        "month": 3,
+        "day": 12
+      },
+      "gender": "male",
+      "nationality": "中国",
+      "currentCity": "杭州",
+      "maritalStatus": "未婚"
+    },
+    "preferences": {
+      "targetRoles": [
+        "产品经理",
+        "用户增长产品经理"
+      ],
+      "preferredCities": [
+        "杭州",
+        "上海",
+        "北京"
+      ],
+      "availabilityText": "一个月内",
+      "internshipMonths": 6,
+      "daysPerWeek": 5,
+      "acceptsRelocation": false,
+      "primaryPreferredCity": "杭州",
+      "currentSalary": "18k",
+      "expectedSalary": "22-30k",
+      "developmentLanguages": [
+        "Python",
+        "SQL"
+      ],
+      "expectedAnnualSalary": "30-50万",
+      "currentSalaryMonths": 16,
+      "expectedSalaryMonths": 16,
+      "interviewCity": "杭州",
+      "acceptsTransfer": false,
+      "acceptsDepartmentTransfer": false
+    },
+    "education": [
+      {
+        "id": "edu-demo-master",
+        "primary": true,
+        "school": "示例海外理工大学（虚构）",
+        "department": "信息系统学院（虚构）",
+        "degreeLevel": "master",
+        "academicDegree": "硕士",
+        "enrollmentStatus": "enrolled",
+        "major": "信息系统",
+        "startDate": {
+          "year": 2025,
+          "month": 9,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2027,
+          "month": 6,
+          "day": 30
+        },
+        "gpa": null,
+        "gpaScale": null,
+        "description": "虚构硕士教育经历，用于验证学历分组、日期精度和字段对应关系。",
+        "educationType": "fullTime",
+        "majorRanking": "10/100",
+        "lab": "虚构产品研究实验室",
+        "researchDirection": "用户增长与产品分析",
+        "advisor": "测试导师甲（虚构）",
+        "advisorResearchDirection": "人机交互与产品分析",
+        "studentNumber": "TEST-STUDENT-M",
+        "city": "悉尼",
+        "schoolingYears": 2,
+        "schoolCategory": "其他",
+        "majorCohortSize": "100",
+        "overseasEducation": true,
+        "diplomaNumber": null,
+        "scoreType": "wam",
+        "score": "82.5",
+        "scoreScale": "100"
+      },
+      {
+        "id": "edu-demo-bachelor",
+        "primary": false,
+        "school": "示例工程学院（虚构）",
+        "department": "计算机学院（虚构）",
+        "degreeLevel": "bachelor",
+        "academicDegree": "学士",
+        "enrollmentStatus": "graduated",
+        "major": "软件工程",
+        "startDate": {
+          "year": 2020,
+          "month": 9,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2024,
+          "month": 6,
+          "day": 30
+        },
+        "gpa": "3.60",
+        "gpaScale": "4.00",
+        "description": "虚构本科教育经历，不能与硕士经历的学校、专业或日期混填。",
+        "educationType": "fullTimeUnified",
+        "majorRanking": "8/120",
+        "lab": "实验室（虚构2）",
+        "researchDirection": "研究方向（虚构2）",
+        "advisor": "导师（虚构2）",
+        "advisorResearchDirection": "导师研究方向（虚构2）",
+        "studentNumber": "TEST-STUDENT-B",
+        "city": "杭州",
+        "schoolingYears": 4,
+        "schoolCategory": "普通本科",
+        "majorCohortSize": "120",
+        "overseasEducation": false,
+        "diplomaNumber": "TEST-DIPLOMA-B-NOT-VALID",
+        "scoreType": "gpa",
+        "score": "3.60",
+        "scoreScale": "4.00"
+      }
+    ],
+    "workExperiences": [
+      {
+        "id": "work-demo-001",
+        "primary": true,
+        "company": "示例产品科技1（虚构）",
+        "department": "产品部",
+        "title": "产品经理",
+        "city": "杭州",
+        "startDate": {
+          "year": 2024,
+          "month": 7,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2025,
+          "month": 8,
+          "day": 31
+        },
+        "description": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+        "industry": "互联网／软件",
+        "achievements": "【虚构测试】完成2次产品迭代；数字仅供长文本与回读验证。",
+        "refereeName": "测试证明人甲（虚构）",
+        "refereeTitle": "产品负责人（虚构）",
+        "refereeContact": "00000000002",
+        "leaveReason": "个人发展"
+      }
+    ],
+    "internships": [
+      {
+        "id": "intern-demo-001",
+        "primary": true,
+        "company": "示例实习科技（虚构）",
+        "department": "增长产品部",
+        "title": "产品经理实习生",
+        "city": "上海",
+        "startDate": {
+          "year": 2023,
+          "month": 6,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2023,
+          "month": 9,
+          "day": 1
+        },
+        "description": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+        "industry": "互联网／软件",
+        "achievements": "【虚构测试】整理20项需求，完成1轮验收。",
+        "refereeName": "测试证明人乙（虚构）",
+        "refereeTitle": "产品经理（虚构）",
+        "refereeContact": "00000000003"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project-demo-001",
+        "primary": true,
+        "name": "示例产品项目1（虚构）",
+        "role": "产品负责人",
+        "startDate": {
+          "year": 2022,
+          "month": 3,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2022,
+          "month": 6,
+          "day": 30
+        },
+        "url": "https://example.test/project/1",
+        "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+      },
+      {
+        "id": "project-demo-002",
+        "name": "示例产品项目2（虚构）",
+        "role": "需求与验收负责人",
+        "startDate": {
+          "year": 2023,
+          "month": 3,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2023,
+          "month": 6,
+          "day": 30
+        },
+        "url": "https://example.test/project/2",
+        "description": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+      }
+    ],
+    "languages": [
+      {
+        "id": "full-language-0",
+        "primary": false,
+        "language": "英语",
+        "certificate": "CET-4",
+        "score": "560",
+        "examDate": {
+          "year": 2024,
+          "month": 3,
+          "day": 15
+        },
+        "proficiency": "熟练",
+        "listeningSpeaking": "熟练",
+        "readingWriting": "熟练"
+      },
+      {
+        "id": "full-language-1",
+        "primary": false,
+        "language": "英语",
+        "certificate": "CET-6",
+        "score": "520",
+        "examDate": {
+          "year": 2024,
+          "month": 4,
+          "day": 15
+        },
+        "proficiency": "熟练",
+        "listeningSpeaking": "熟练",
+        "readingWriting": "熟练"
+      },
+      {
+        "id": "full-language-2",
+        "primary": true,
+        "language": "英语",
+        "certificate": "IELTS",
+        "score": "7.0",
+        "examDate": {
+          "year": 2024,
+          "month": 5,
+          "day": 15
+        },
+        "proficiency": "熟练",
+        "listeningSpeaking": "熟练",
+        "readingWriting": "熟练"
+      },
+      {
+        "id": "full-language-3",
+        "primary": false,
+        "language": "英语",
+        "certificate": "TOEFL",
+        "score": "100",
+        "examDate": {
+          "year": 2024,
+          "month": 6,
+          "day": 15
+        },
+        "proficiency": "熟练",
+        "listeningSpeaking": "熟练",
+        "readingWriting": "熟练"
+      }
+    ],
+    "awards": [
+      {
+        "id": "award-demo-001",
+        "primary": true,
+        "name": "产品创新奖1（虚构）",
+        "date": {
+          "year": 2023,
+          "month": 5,
+          "day": 20
+        },
+        "issuer": "示例理工大学",
+        "description": "仅用于本地测试，不是真实奖项、论文或资质。"
+      }
+    ],
+    "publications": [
+      {
+        "id": "publication-demo-001",
+        "primary": true,
+        "name": "产品体验研究论文1（虚构）",
+        "publishedAt": {
+          "year": 2023,
+          "month": 5,
+          "day": 20
+        },
+        "description": "仅用于本地测试，不是真实奖项、论文或资质。"
+      }
+    ],
+    "certificates": [
+      {
+        "id": "certificate-demo-001",
+        "primary": true,
+        "name": "产品分析证书1（虚构）",
+        "obtainedAt": {
+          "year": 2023,
+          "month": 5,
+          "day": 20
+        },
+        "description": "仅用于本地测试，不是真实奖项、论文或资质。"
+      }
+    ],
+    "selfIntroduction": "【独立虚构测试履历，禁止真实投递】产品经理测试画像，具有软件工程基础、社区与增长产品实践，用于验证结构化资料、多经历和长文本填写。",
+    "familyMembers": [],
+    "campusRoles": [
+      {
+        "id": "full-campus-1",
+        "organization": "示例学院学生会（虚构）",
+        "title": "产品实践部负责人",
+        "startDate": {
+          "year": 2021,
+          "month": 9,
+          "day": 1
+        },
+        "endDate": {
+          "year": 2022,
+          "month": 6,
+          "day": 30
+        },
+        "description": "【虚构测试】组织产品实践分享、收集需求和安排活动验收。"
+      }
+    ],
+    "customFields": []
+  }
+}

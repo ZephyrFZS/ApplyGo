@@ -1,6 +1,6 @@
 import { normalizeText } from '../shared/normalize';
 import type { DegreeLevel, SectionKind } from '../shared/types';
-import { isOwnElement, isVisible } from './dom-utils';
+import { fieldRowTitle, isOwnElement, isVisible } from './dom-utils';
 
 /** 分区与重复记录识别。只使用页面真实存在的标题与结构，不读取测试答案。 */
 
@@ -31,7 +31,9 @@ const SECTION_KEYWORDS: Array<{ section: SectionKind; patterns: RegExp }> = [
   { section: 'awards', patterns: /(获奖|荣誉|奖项)/ },
   { section: 'publications', patterns: /(论文|专著|科研成果|学术成果)/ },
   { section: 'certificates', patterns: /(证书|资质|资格认证)/ },
-  { section: 'preferences', patterns: /(求职意向|期望|意向岗位|应聘意向)/ },
+  { section: 'familyMembers', patterns: /^(?:家庭成员|家庭信息|家庭情况)$/ },
+  { section: 'campusRoles', patterns: /^(?:干部任职|校园任职|学生干部经历)$/ },
+  { section: 'preferences', patterns: /(求职意向|期望|意向岗位|应聘意向|意向信息)/ },
   { section: 'selfIntroduction', patterns: /(自我介绍|个人简介|自我评价|个人陈述|自我描述|个人描述)/ },
   { section: 'personal', patterns: /(基本信息|基础信息|个人信息|联系方式|申请人信息)/ },
 ];
@@ -46,6 +48,8 @@ const DEGREE_KEYWORDS: Array<{ level: DegreeLevel; patterns: RegExp }> = [
 export function sectionFromHeading(text: string): SectionKind | null {
   const value = normalizeText(text);
   if (!value) return null;
+  // 编程技能不是外语经历。混合标题保持未知，避免整段被绑定到外语记录。
+  if (/(开发语言|编程语言|程序设计语言)/.test(value)) return null;
   for (const entry of SECTION_KEYWORDS) {
     if (entry.patterns.test(value)) return entry.section;
   }
@@ -74,7 +78,12 @@ const HEADING_SELECTOR = [
 
 function headingTextOf(element: Element): string {
   const clone = element.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll('input, select, textarea, button').forEach((node) => node.remove());
+  // Awarded degrees are separate facts, not evidence of this record's education level.
+  for (const row of clone.querySelectorAll('.form-item, .atsx-form-item, .ud-formily-item, .am-list-item')) {
+    const label = normalizeText(row.querySelector('.form-item__text, .atsx-form-item-label, .ud-formily-item-label, .am-list-content')?.textContent ?? '').replace(/[＊*：:]$/u, '').trim();
+    if (/^(?:学位|所获学位|授予学位|学位名称|academic degree|degree awarded)$/i.test(label)) row.remove();
+  }
+  clone.querySelectorAll('input, select, textarea, button, .el-select-dropdown, [role="listbox"], [role="option"]').forEach((node) => node.remove());
   return normalizeText(clone.textContent ?? '');
 }
 
@@ -84,9 +93,10 @@ const NON_SECTION_ROOTS = new Set(['main', 'body', 'html', 'article', 'header', 
 const MAX_HEADING_LENGTH = 20;
 
 /** 无语义标签的短分区标题只接受完整词，不把“学校名称”等字段名升级成分区。 */
-const PLAIN_SECTION_TITLE = /^(?:基本信息|基础信息|个人信息|联系方式|教育(?:经历|背景|信息)|实习(?:经历|经验)|工作经历|项目(?:经历|经验)|获奖(?:情况|经历)|荣誉奖项|语言能力|语言技能|论文(?:发表|成果|信息)?|论文\/专著|证书(?:信息)?|资格证书|求职意向|自我评价|自我介绍|校园经历|在校经历|专利(?:成果|信息)?|技能(?:证书)?|其他信息|招聘信息来源|简历附件)$/;
+const PLAIN_SECTION_TITLE = /^(?:基本信息|基础信息|个人信息|联系方式|教育(?:经历|背景|信息)|实习(?:经历|经验)|工作经历|项目(?:经历|经验)|获奖(?:情况|经历)?|荣誉奖项|语言能力|语言技能|论文(?:发表|成果|信息)?|论文\/专著|证书(?:信息)?|资格证书|求职意向|意向信息|自我评价|自我介绍|家庭成员|家庭信息|家庭情况|干部任职|校园任职|学生干部经历|校园经历|在校经历|专利(?:成果|信息)?|技能(?:证书)?|作品|其他信息|招聘信息来源|简历附件)$/;
 
 function eligibleHeading(element: Element): boolean {
+  if (fieldRowTitle(element)) return false;
   if (isOwnElement(element) || !isVisible(element) || element.closest('nav, a, button, label, [role="tablist"], [role="dialog"]')) return false;
   if (element.querySelector('input, textarea, select, [role="combobox"], .am-list-item')) return false;
   const text = headingTextOf(element).replace(/[＊*：:]$/u, '').trim();
@@ -183,6 +193,8 @@ function findRecordContainers(root: Element, controls: Element[]): Element[] {
       node = children[0]!;
       continue;
     }
+    // Adjacent titled fields (including date pairs and optional details) belong to one record.
+    if (children.some(child => fieldRowTitle(child))) return [node];
     const rich = children.filter((child) => countControls(child, controls) >= 2);
     if (rich.length >= 2) return rich;
     break;
@@ -192,13 +204,29 @@ function findRecordContainers(root: Element, controls: Element[]): Element[] {
 
 const REPEATED_SECTIONS: SectionKind[] = [
   'education', 'workExperiences', 'internships', 'projects', 'languages', 'awards', 'publications', 'certificates',
+  'familyMembers', 'campusRoles',
 ];
 
 export function analyzeStructure(root: ParentNode, controls: Element[]): StructureAnalysis {
   const candidates: SectionCandidate[] = [];
   const allHeadings = [...root.querySelectorAll(`${HEADING_SELECTOR}, div, span, p, strong`)].filter(eligibleHeading);
+  // 重复分区里的 fieldset/legend 是记录边界，名称不应遮住外层分区。
+  // 只接受外层明确的分区标题；独立未知分区和明确的小分区仍保留，不能从测试标记或公司名猜语义。
+  const sectionHeadings = allHeadings.filter((heading) => {
+    if (heading.tagName.toLowerCase() !== 'legend') return true;
+    const text = headingTextOf(heading);
+    if (PLAIN_SECTION_TITLE.test(text)) return true;
+    const recordRoot = rootForHeading(heading);
+    return !recordRoot || !allHeadings.some((outer) => {
+      if (outer === heading || !PLAIN_SECTION_TITLE.test(headingTextOf(outer))) return false;
+      const kind = sectionFromHeading(headingTextOf(outer));
+      const outerRoot = rootForHeading(outer);
+      return kind !== null && REPEATED_SECTIONS.includes(kind) && outerRoot !== null &&
+        outerRoot !== recordRoot && outerRoot.contains(recordRoot);
+    });
+  });
   // 已有的语义/平台标题优先保留（其父级才是分区）；仅对纯文本包装取最内层。
-  const headings = allHeadings.filter((heading) => !allHeadings.some((other) =>
+  const headings = sectionHeadings.filter((heading) => !sectionHeadings.some((other) =>
     other !== heading && headingTextOf(other) === headingTextOf(heading) && (
       (other.contains(heading) && other.matches(HEADING_SELECTOR)) ||
       (heading.contains(other) && !heading.matches(HEADING_SELECTOR))

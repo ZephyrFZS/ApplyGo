@@ -1,0 +1,1766 @@
+{
+  "sohu": {
+    "url": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+    "title": "搜狐 -校园招聘",
+    "mode": "inputs",
+    "count": 92,
+    "rows": [
+      {
+        "label": "input0",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "姓名",
+        "val": "[账号姓名·已脱敏]",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "手机号码",
+        "val": "[账号手机·已脱敏]",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "邮箱",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "男",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "1 年",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "硕士",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "所在地",
+        "val": "杭州",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "最近公司",
+        "val": "示例产品科技1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "身份证",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "证件号码",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "input11",
+        "val": "2002-03 (24岁)",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "当前薪资",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "期望薪资",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "期望城市",
+        "val": "杭州",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2024",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "7",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2025",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "8",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "至今",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "公司名称",
+        "val": "示例产品科技1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "职位名称",
+        "val": "产品经理",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "内容",
+        "val": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。 （1）完成用户访谈与需求归类。 （2）设计关注流程并协同研发交付。 （3）测试指标：关注转化率10%→12%，样本1000。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2025",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "9",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2027",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "6",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "示例海外理工大学（虚构）",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "信息系统",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "硕士",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2020",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "9",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2024",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "6",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "示例工程学院（虚构）",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "软件工程",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "本科",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2023",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "6",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2023",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "9",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "至今",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "公司名称",
+        "val": "示例实习科技（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "职位名称",
+        "val": "产品经理实习生",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "内容",
+        "val": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2022",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "3",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2022",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "6",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "至今",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目名称",
+        "val": "示例产品项目1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "职责",
+        "val": "产品负责人",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "内容",
+        "val": "【虚构测试项目1】 背景：用户路径存在重复步骤。 行动：梳理需求、原型和验收规则。 结果：减少2个操作步骤；不代表真实成果。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目中职责",
+        "val": "产品负责人",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2023",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "3",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2023",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "6",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "至今",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目名称",
+        "val": "示例产品项目2（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "职责",
+        "val": "需求与验收负责人",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "内容",
+        "val": "【虚构测试项目2】 背景：用户路径存在重复步骤。 行动：梳理需求、原型和验收规则。 结果：减少2个操作步骤；不代表真实成果。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目中职责",
+        "val": "需求与验收负责人",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "年",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "月",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "年",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "月",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "至今",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目名称",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "职责",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "内容",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "项目中职责",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "语言类型",
+        "val": "英语",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "语言类型",
+        "val": "英语",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "语言类型",
+        "val": "英语",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "语言类型",
+        "val": "英语",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "熟练",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "简介",
+        "val": "【独立虚构测试履历，禁止真实投递】产品经理测试画像，具有软件工程基础、社区与增长产品实践，用于验证结构化资料、多经历和长文本填写。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "2023",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "5",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      },
+      {
+        "label": "奖项名称",
+        "val": "产品创新奖1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": ""
+      }
+    ],
+    "moka": [
+      {
+        "title": "姓名",
+        "text": "姓名"
+      },
+      {
+        "title": "手机号码",
+        "text": "手机号码"
+      },
+      {
+        "title": "邮箱",
+        "text": "邮箱"
+      },
+      {
+        "title": "最高学历",
+        "text": "最高学历"
+      },
+      {
+        "title": "出生日期 (年龄)",
+        "text": "出生日期 (年龄)"
+      },
+      {
+        "title": "学校名称",
+        "text": "学校名称"
+      },
+      {
+        "title": "专业名称",
+        "text": "专业名称"
+      },
+      {
+        "title": "学历",
+        "text": "学历"
+      },
+      {
+        "title": "学校名称",
+        "text": "学校名称"
+      },
+      {
+        "title": "专业名称",
+        "text": "专业名称"
+      },
+      {
+        "title": "学历",
+        "text": "学历"
+      }
+    ]
+  },
+  "xiaopeng": {
+    "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+    "title": "编辑简历 - 加入小鹏集团",
+    "mode": "ud",
+    "count": 48,
+    "rows": [
+      {
+        "label": "简历附件",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "将你的简历拖拽至此处 选择文件 支持格式：PDF、DOC、DOCX、PPT、PPTX、PNG、JPG、JPEG、HTML"
+      },
+      {
+        "label": "姓名*",
+        "val": "林全测（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "姓名*"
+      },
+      {
+        "label": "手机号码*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "手机号码* [账号手机·已脱敏]"
+      },
+      {
+        "label": "邮箱*",
+        "val": "full-test@example.test",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "邮箱*"
+      },
+      {
+        "label": "年龄*",
+        "val": "24",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "年龄*"
+      },
+      {
+        "label": "性别*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "男"
+        ],
+        "err": "",
+        "text": "性别* 男"
+      },
+      {
+        "label": "国籍（地区）*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "中国"
+        ],
+        "err": "",
+        "text": "国籍（地区）* 中国"
+      },
+      {
+        "label": "所在地点*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "杭州"
+        ],
+        "err": "",
+        "text": "所在地点* 杭州"
+      },
+      {
+        "label": "婚姻状况*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "未婚"
+        ],
+        "err": "",
+        "text": "婚姻状况* 未婚"
+      },
+      {
+        "label": "期望工作地点",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "期望工作地点 北京 上海 杭州"
+      },
+      {
+        "label": "是否有驾驶证*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "是否有驾驶证*"
+      },
+      {
+        "label": "学校名称*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "硕士",
+          "海外及港澳台"
+        ],
+        "err": "学校名称为必填",
+        "text": "学校名称* 学校名称为必填 学历* 硕士 学历类型* 海外及港澳台 专业* 起止时间* 无准确的毕业时间可填写预计毕业时间 添加"
+      },
+      {
+        "label": "学校名称*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "学校名称为必填",
+        "text": "学校名称* 学校名称为必填"
+      },
+      {
+        "label": "学历*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "硕士"
+        ],
+        "err": "",
+        "text": "学历* 硕士"
+      },
+      {
+        "label": "学历类型*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "海外及港澳台"
+        ],
+        "err": "",
+        "text": "学历类型* 海外及港澳台"
+      },
+      {
+        "label": "专业*",
+        "val": "信息系统",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "专业*"
+      },
+      {
+        "label": "起止时间*",
+        "val": "2025-09",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "起止时间* 无准确的毕业时间可填写预计毕业时间"
+      },
+      {
+        "label": "公司名称",
+        "val": "示例产品科技1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称 职位名称 起止时间 描述 添加"
+      },
+      {
+        "label": "公司名称",
+        "val": "示例产品科技1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称"
+      },
+      {
+        "label": "职位名称",
+        "val": "产品经理",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "职位名称"
+      },
+      {
+        "label": "起止时间",
+        "val": "2024-07",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "起止时间"
+      },
+      {
+        "label": "描述",
+        "val": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。 （1）完成用户访谈与需求归类。 （2）设计关注流程并协同研发交付。 （3）测试指标：关注转化率10%→12%，样本1000。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "描述"
+      },
+      {
+        "label": "公司名称*",
+        "val": "示例实习科技（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称* 职位名称* 起止时间* 描述* 添加"
+      },
+      {
+        "label": "公司名称*",
+        "val": "示例实习科技（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称*"
+      },
+      {
+        "label": "职位名称*",
+        "val": "产品经理实习生",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "职位名称*"
+      },
+      {
+        "label": "起止时间*",
+        "val": "2023-06",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "起止时间*"
+      },
+      {
+        "label": "描述*",
+        "val": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "描述*"
+      },
+      {
+        "label": "项目名称*",
+        "val": "示例产品项目1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "项目名称* 项目角色 起止时间* 项目链接 描述* 添加"
+      },
+      {
+        "label": "项目名称*",
+        "val": "示例产品项目1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "项目名称*"
+      },
+      {
+        "label": "项目角色",
+        "val": "产品负责人",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "项目角色"
+      },
+      {
+        "label": "起止时间*",
+        "val": "2022-03",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "起止时间*"
+      },
+      {
+        "label": "项目链接",
+        "val": "https://example.test/project/1",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "项目链接"
+      },
+      {
+        "label": "描述*",
+        "val": "【虚构测试项目1】 背景：用户路径存在重复步骤。 行动：梳理需求、原型和验收规则。 结果：减少2个操作步骤；不代表真实成果。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "描述*"
+      },
+      {
+        "label": "作品链接",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "作品链接 作品附件 将你的作品拖拽至此处 选择文件 请将文件控制在 300MB 以内 描述 添加"
+      },
+      {
+        "label": "作品链接",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "作品链接"
+      },
+      {
+        "label": "作品附件",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "作品附件 将你的作品拖拽至此处 选择文件 请将文件控制在 300MB 以内"
+      },
+      {
+        "label": "描述",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "描述"
+      },
+      {
+        "label": "获奖名称*",
+        "val": "产品创新奖1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "获奖名称* 获奖时间* 描述 添加"
+      },
+      {
+        "label": "获奖名称*",
+        "val": "产品创新奖1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "获奖名称*"
+      },
+      {
+        "label": "获奖时间*",
+        "val": "2023",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "获奖时间*"
+      },
+      {
+        "label": "描述",
+        "val": "仅用于本地测试，不是真实奖项、论文或资质。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "描述"
+      },
+      {
+        "label": "语言*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "英语",
+          "英语",
+          "英语"
+        ],
+        "err": "",
+        "text": "语言* 英语 精通程度* 语言* 英语 精通程度* 语言* 英语 精通程度* 添加"
+      },
+      {
+        "label": "语言*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "英语"
+        ],
+        "err": "",
+        "text": "语言* 英语"
+      },
+      {
+        "label": "精通程度*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "精通程度*"
+      },
+      {
+        "label": "语言*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "英语"
+        ],
+        "err": "",
+        "text": "语言* 英语"
+      },
+      {
+        "label": "精通程度*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "精通程度*"
+      },
+      {
+        "label": "语言*",
+        "val": "",
+        "checked": [],
+        "chips": [
+          "英语"
+        ],
+        "err": "",
+        "text": "语言* 英语"
+      },
+      {
+        "label": "精通程度*",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "精通程度*"
+      }
+    ],
+    "moka": []
+  },
+  "beisen": {
+    "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+    "title": "北森招聘",
+    "mode": "phoenix",
+    "count": 44,
+    "rows": [
+      {
+        "label": "姓名",
+        "val": "林全测（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "不支持输入特殊字符",
+        "text": "姓名 不支持输入特殊字符"
+      },
+      {
+        "label": "性别",
+        "val": "",
+        "checked": [
+          "男"
+        ],
+        "chips": [],
+        "err": "",
+        "text": "性别 男 女 保密"
+      },
+      {
+        "label": "出生日期",
+        "val": "2002-03-12",
+        "checked": [],
+        "chips": [
+          "2002-03-12"
+        ],
+        "err": "",
+        "text": "出生日期 2002-03-12 2002-03-12"
+      },
+      {
+        "label": "邮箱",
+        "val": "full-test@example.test",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "邮箱"
+      },
+      {
+        "label": "手机号码",
+        "val": "[账号手机·已脱敏]",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "手机号码 中国大陆"
+      },
+      {
+        "label": "工作年限",
+        "val": "1年",
+        "checked": [],
+        "chips": [
+          "1年"
+        ],
+        "err": "",
+        "text": "工作年限 1年 1年"
+      },
+      {
+        "label": "证件照",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "证件照 上传文件"
+      },
+      {
+        "label": "现从事行业",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "现从事行业 请选择"
+      },
+      {
+        "label": "现从事职业",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "现从事职业 请选择"
+      },
+      {
+        "label": "现工作城市",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "现工作城市 请选择"
+      },
+      {
+        "label": "现月薪(税前)",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "现月薪(税前) 请选择"
+      },
+      {
+        "label": "期望从事行业",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "期望从事行业 请选择"
+      },
+      {
+        "label": "期望从事职业",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "期望从事职业 请选择"
+      },
+      {
+        "label": "期望工作城市",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "期望工作城市 杭州市 上海市 北京市"
+      },
+      {
+        "label": "期望月薪(税前)",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "期望月薪(税前) 请选择"
+      },
+      {
+        "label": "到岗时间",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "到岗时间 请选择"
+      },
+      {
+        "label": "学校名称",
+        "val": "示例海外理工大学（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "学校名称 没有搜索到该学校，将使用你输入的学校"
+      },
+      {
+        "label": "开始时间",
+        "val": "2025-09",
+        "checked": [],
+        "chips": [
+          "2025-09"
+        ],
+        "err": "",
+        "text": "开始时间 2025-09 2025-09"
+      },
+      {
+        "label": "结束时间",
+        "val": "2027-06",
+        "checked": [],
+        "chips": [
+          "2027-06"
+        ],
+        "err": "",
+        "text": "结束时间 2027-06 2027-06"
+      },
+      {
+        "label": "专业名称",
+        "val": "信息系统",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "专业名称"
+      },
+      {
+        "label": "学历",
+        "val": "硕士研究生",
+        "checked": [],
+        "chips": [
+          "硕士研究生"
+        ],
+        "err": "",
+        "text": "学历 硕士研究生 硕士研究生"
+      },
+      {
+        "label": "学位",
+        "val": "硕士",
+        "checked": [],
+        "chips": [
+          "硕士"
+        ],
+        "err": "",
+        "text": "学位 硕士 硕士"
+      },
+      {
+        "label": "学校名称",
+        "val": "示例工程学院（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "学校名称 没有搜索到该学校，将使用你输入的学校"
+      },
+      {
+        "label": "开始时间",
+        "val": "2020-09",
+        "checked": [],
+        "chips": [
+          "2020-09"
+        ],
+        "err": "",
+        "text": "开始时间 2020-09 2020-09"
+      },
+      {
+        "label": "结束时间",
+        "val": "2024-06",
+        "checked": [],
+        "chips": [
+          "2024-06"
+        ],
+        "err": "",
+        "text": "结束时间 2024-06 2024-06"
+      },
+      {
+        "label": "专业名称",
+        "val": "软件工程",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "专业名称"
+      },
+      {
+        "label": "学历",
+        "val": "本科",
+        "checked": [],
+        "chips": [
+          "本科"
+        ],
+        "err": "",
+        "text": "学历 本科 本科"
+      },
+      {
+        "label": "学位",
+        "val": "学士",
+        "checked": [],
+        "chips": [
+          "学士"
+        ],
+        "err": "",
+        "text": "学位 学士 学士"
+      },
+      {
+        "label": "公司名称",
+        "val": "示例产品科技1（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称"
+      },
+      {
+        "label": "职位名称",
+        "val": "产品经理",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "职位名称"
+      },
+      {
+        "label": "开始时间",
+        "val": "2024-07",
+        "checked": [],
+        "chips": [
+          "2024-07"
+        ],
+        "err": "",
+        "text": "开始时间 2024-07 2024-07"
+      },
+      {
+        "label": "结束时间",
+        "val": "2025-08",
+        "checked": [],
+        "chips": [
+          "2025-08"
+        ],
+        "err": "",
+        "text": "结束时间 2025-08 2025-08"
+      },
+      {
+        "label": "工作职责",
+        "val": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。 （1）完成用户访谈与需求归类。 （2）设计关注流程并协同研发交付。 （3）测试指标：关注转化率10%→12%，样本1000。",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "工作职责 90/2000"
+      },
+      {
+        "label": "公司名称",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "公司名称"
+      },
+      {
+        "label": "职位名称",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "职位名称"
+      },
+      {
+        "label": "开始时间",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "开始时间 请选择"
+      },
+      {
+        "label": "结束时间",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "结束时间 请选择"
+      },
+      {
+        "label": "工作职责",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "工作职责 0/2000"
+      },
+      {
+        "label": "语言类型",
+        "val": "英语",
+        "checked": [],
+        "chips": [
+          "英语"
+        ],
+        "err": "",
+        "text": "语言类型 英语 英语"
+      },
+      {
+        "label": "掌握程度",
+        "val": "熟练",
+        "checked": [],
+        "chips": [
+          "熟练"
+        ],
+        "err": "",
+        "text": "掌握程度 熟练 熟练"
+      },
+      {
+        "label": "听说",
+        "val": "熟练",
+        "checked": [],
+        "chips": [
+          "熟练"
+        ],
+        "err": "",
+        "text": "听说 熟练 熟练"
+      },
+      {
+        "label": "读写",
+        "val": "熟练",
+        "checked": [],
+        "chips": [
+          "熟练"
+        ],
+        "err": "",
+        "text": "读写 熟练 熟练"
+      },
+      {
+        "label": "简历附件",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "简历附件 上传文件"
+      },
+      {
+        "label": "作品集",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "作品集 上传文件"
+      }
+    ],
+    "moka": []
+  },
+  "ke": {
+    "url": "https://campus.ke.com/form?fromPage=editMyResume",
+    "title": "贝壳_校招官网",
+    "mode": "phoenix",
+    "count": 17,
+    "rows": [
+      {
+        "label": "姓名",
+        "val": "林全测（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "不支持输入特殊字符",
+        "text": "姓名 不支持输入特殊字符"
+      },
+      {
+        "label": "性别",
+        "val": "",
+        "checked": [
+          "男"
+        ],
+        "chips": [],
+        "err": "",
+        "text": "性别 男 女 保密"
+      },
+      {
+        "label": "出生日期",
+        "val": "2002-03-12",
+        "checked": [],
+        "chips": [
+          "2002-03-12"
+        ],
+        "err": "",
+        "text": "出生日期 2002-03-12 2002-03-12"
+      },
+      {
+        "label": "证件号码",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "证件号码 身份证"
+      },
+      {
+        "label": "邮箱",
+        "val": "full-test@example.test",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "邮箱"
+      },
+      {
+        "label": "手机号",
+        "val": "00000000000",
+        "checked": [],
+        "chips": [],
+        "err": "请输入11位手机号",
+        "text": "手机号 中国大陆 请输入11位手机号"
+      },
+      {
+        "label": "学校名称",
+        "val": "示例海外理工大学（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "学校名称"
+      },
+      {
+        "label": "学历",
+        "val": "硕士研究生",
+        "checked": [],
+        "chips": [
+          "硕士研究生"
+        ],
+        "err": "",
+        "text": "学历 硕士研究生 硕士研究生"
+      },
+      {
+        "label": "开始时间",
+        "val": "2025-09",
+        "checked": [],
+        "chips": [
+          "2025-09"
+        ],
+        "err": "",
+        "text": "开始时间 2025-09 2025-09"
+      },
+      {
+        "label": "结束时间",
+        "val": "2027-06",
+        "checked": [],
+        "chips": [
+          "2027-06"
+        ],
+        "err": "",
+        "text": "结束时间 2027-06 2027-06"
+      },
+      {
+        "label": "专业名称",
+        "val": "信息系统",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "专业名称"
+      },
+      {
+        "label": "学校名称",
+        "val": "示例工程学院（虚构）",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "学校名称"
+      },
+      {
+        "label": "学历",
+        "val": "本科",
+        "checked": [],
+        "chips": [
+          "本科"
+        ],
+        "err": "",
+        "text": "学历 本科 本科"
+      },
+      {
+        "label": "开始时间",
+        "val": "2020-09",
+        "checked": [],
+        "chips": [
+          "2020-09"
+        ],
+        "err": "",
+        "text": "开始时间 2020-09 2020-09"
+      },
+      {
+        "label": "结束时间",
+        "val": "2024-06",
+        "checked": [],
+        "chips": [
+          "2024-06"
+        ],
+        "err": "",
+        "text": "结束时间 2024-06 2024-06"
+      },
+      {
+        "label": "专业名称",
+        "val": "软件工程",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "专业名称"
+      },
+      {
+        "label": "简历附件",
+        "val": "",
+        "checked": [],
+        "chips": [],
+        "err": "",
+        "text": "简历附件 上传文件"
+      }
+    ],
+    "moka": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "section": "education",
+  "beforeCards": 1,
+  "afterCards": 2,
+  "visibleAddButtons": 1,
+  "schoolInputCount": 2,
+  "schoolValuesMasked": true
+}

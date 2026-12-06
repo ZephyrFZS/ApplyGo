@@ -1,13 +1,15 @@
-import { appStateSchema, formatIssues } from '../shared/schemas';
+import { synchronizeStandardPolicies } from '../shared/profile-draft';
+import { appStateImportSchema, formatIssues } from '../shared/schemas';
 import type { AppState } from '../shared/types';
 
 /** 存储版本迁移。未知或损坏的数据进入只读恢复提示，绝不重置为空库。 */
 
-export const CURRENT_SCHEMA_VERSION = 1;
+export const CURRENT_SCHEMA_VERSION = 5;
 
 export function createEmptyState(timezone = 'Asia/Shanghai'): AppState {
   return {
-    schemaVersion: 1,
+    schemaVersion: 5, editorDrafts: [], applicationTrash: [],
+    versionNumbers: {}, versionCounters: {}, trash: [], selectionEpoch: 0,
     revision: 0,
     activeProfileVersionId: null,
     profiles: [],
@@ -45,8 +47,8 @@ export function migrateState(raw: unknown): MigrationResult {
     };
   }
 
-  // 版本 1 是当前版本；未来新增版本时在此逐级升级，并保留可导出的旧状态。
-  const parsed = appStateSchema.safeParse(raw);
+  // Structural migration only: initialization does not overwrite the original blob.
+  const parsed = appStateImportSchema.safeParse(raw);
   if (!parsed.success) {
     return {
       status: 'unreadable',
@@ -63,7 +65,9 @@ export function fillDefaults(state: AppState): AppState {
   return {
     ...state,
     settings: { timezone: state.settings?.timezone || 'Asia/Shanghai' },
-    profiles: state.profiles ?? [],
+    profiles: (state.profiles ?? []).map((profile) => {
+      const copy = structuredClone(profile); synchronizeStandardPolicies(copy.data); return copy;
+    }),
     applications: state.applications ?? [],
     mappings: state.mappings ?? [],
     recentRuns: state.recentRuns ?? [],

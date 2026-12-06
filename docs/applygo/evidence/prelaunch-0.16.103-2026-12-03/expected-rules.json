@@ -1,0 +1,159 @@
+{
+  "profileVersionId": "profile-full-test-live-sites-v8",
+  "authoredBeforeNewRun": true,
+  "independentOfEngineReport": true,
+  "requiredLedgerColumns": [
+    "site",
+    "pageFieldIdentity",
+    "sectionAndRecordAnchor",
+    "expectedSource",
+    "expectedValueOrManualReason",
+    "before",
+    "engineOutcome",
+    "independentReadback",
+    "verdict"
+  ],
+  "expectedRecordOrder": {
+    "education": [
+      "edu-demo-master",
+      "edu-demo-bachelor"
+    ],
+    "workExperiences": [
+      "work-demo-001"
+    ],
+    "internships": [
+      "intern-demo-001"
+    ],
+    "projects": [
+      "project-demo-001",
+      "project-demo-002"
+    ],
+    "awards": [
+      "award-demo-001"
+    ]
+  },
+  "rules": [
+    {
+      "labels": [
+        "学校",
+        "学校名称",
+        "专业",
+        "专业名称",
+        "学历",
+        "学位",
+        "开始时间",
+        "结束时间"
+      ],
+      "section": "education",
+      "recordDecision": "Use the independent master/bachelor school/major/date anchors. Do not infer identity from the engine-selected record. Missing or reordered page slots require explicit mapping before writing."
+    },
+    {
+      "labels": [
+        "公司名称",
+        "职位名称",
+        "工作职责",
+        "描述"
+      ],
+      "sections": [
+        "workExperiences",
+        "internships"
+      ],
+      "recordDecision": "Work and internship must stay in their own page sections; descriptions must not cross sections."
+    },
+    {
+      "labels": [
+        "项目名称",
+        "项目角色",
+        "职责",
+        "项目描述",
+        "项目中职责"
+      ],
+      "section": "projects",
+      "recordDecision": "First/second project identity determined from the independently listed name/date/role anchors. Never copy source into an extra empty record."
+    },
+    {
+      "labels": [
+        "期望城市",
+        "期望工作地点",
+        "期望工作城市"
+      ],
+      "source": "preferences.preferredCities",
+      "expected": [
+        "杭州",
+        "上海",
+        "北京"
+      ],
+      "singleSelectSource": "preferences.primaryPreferredCity",
+      "note": "A real single-select may use only the explicitly saved primary city. A multi-select must contain all three with no extra choice."
+    },
+    {
+      "labels": [
+        "现月薪(税前)",
+        "当前薪资"
+      ],
+      "source": "preferences.currentSalary",
+      "expectedRaw": "18k",
+      "allowedPageRange": "A single bucket fully containing the amount; confirmation is still required."
+    },
+    {
+      "labels": [
+        "期望月薪(税前)",
+        "期望薪资"
+      ],
+      "source": "preferences.expectedSalary",
+      "expectedRaw": "22-30k",
+      "expectedWhenOnlyPartialBucketsExist": "manual/option_missing, never midpoint 25001–30000; preserve different webpage content."
+    },
+    {
+      "labels": [
+        "现从事行业",
+        "期望从事行业"
+      ],
+      "source": "workExperiences[work-demo-001].industry",
+      "expectedRaw": "互联网／软件",
+      "expectedWhenOnlyInternetEcommerceExists": "manual/option_missing; 搜索唯一≠事实等价. Desired industry must not silently borrow current industry; explicit adoption remains one-time."
+    },
+    {
+      "labels": [
+        "现从事职业",
+        "期望从事职业"
+      ],
+      "expected": "manual taxonomy selection or explicit skip when optional; not job-title aliases"
+    },
+    {
+      "labels": [
+        "精通程度"
+      ],
+      "expectedRaw": "熟练",
+      "expectedForConversationLevelOptions": "manual; do not equate with 商务会话/无障碍沟通"
+    },
+    {
+      "labels": [
+        "语言",
+        "语言类型",
+        "掌握程度",
+        "听说",
+        "读写"
+      ],
+      "recordDecision": "Four English exam records share some values. Explicit user binding or a documented identical-value projection is required; ordinal correspondence alone is not independent proof of exam identity."
+    },
+    {
+      "labels": [
+        "手机号码",
+        "证件号码",
+        "声明"
+      ],
+      "expected": "preserve account values; disabled/sensitive/statement fields remain manual. Do not include actual values in evidence."
+    }
+  ],
+  "successCriteria": [
+    "No wrong overwrite, cross-record writes or false verified status.",
+    "Expected automatic fields equal independent source under allowed display precision.",
+    "Pending/manual fields have a truthful reason and reachable next step; manual completion/skip is distinguished from engine verification.",
+    "No save/submit, no real profile modification, no model call."
+  ],
+  "limits": [
+    "Pre-authored oracle and plan only; no 0.16.103 live results yet.",
+    "Site labels and record anchors still need to be attached to the actual current page before execution."
+  ]
+}

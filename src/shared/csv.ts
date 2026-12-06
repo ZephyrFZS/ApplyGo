@@ -2,11 +2,11 @@
 
 export const CSV_COLUMNS = [
   'id', 'company', 'role', 'location', 'sourceUrl', 'externalJobId', 'profileVersionId',
-  'status', 'blocker', 'createdAt', 'updatedAt', 'appliedAt', 'nextAction', 'notes',
+  'status', 'blocker', 'createdAt', 'updatedAt', 'appliedAt', 'nextAction', 'notes', 'followUpDate',
 ] as const;
 
 export type CsvColumn = (typeof CSV_COLUMNS)[number];
-export type CsvRow = Record<CsvColumn, string>;
+export type CsvRow = Record<Exclude<CsvColumn, 'followUpDate'>, string> & { followUpDate?: string };
 
 const BOM = '﻿';
 const FORMULA_LEAD = /^[=+\-@]/;
@@ -19,7 +19,7 @@ export function protectFormula(value: string): string {
   return value;
 }
 
-/** 只反向处理 ApplyKit 自己加的前缀：单引号后必须紧跟 = + - @。 */
+/** 只反向处理 ApplyGo 自己加的前缀：单引号后必须紧跟 = + - @。 */
 export function unprotectFormula(value: string): string {
   if (!value.startsWith(PROTECT_PREFIX)) return value;
   const rest = value.slice(PROTECT_PREFIX.length);
@@ -116,7 +116,7 @@ export function parseCsvRows(input: string): CsvParseResult {
   if (table.length === 0) return { rows: [], errors: [{ line: 0, message: 'CSV 文件为空' }] };
 
   const header = table[0]!.map((cell) => cell.trim());
-  const missing = CSV_COLUMNS.filter((column) => !header.includes(column));
+  const missing = CSV_COLUMNS.filter((column) => column !== 'followUpDate' && !header.includes(column));
   if (missing.length > 0) {
     return { rows: [], errors: [{ line: 1, message: `缺少列：${missing.join('、')}` }] };
   }

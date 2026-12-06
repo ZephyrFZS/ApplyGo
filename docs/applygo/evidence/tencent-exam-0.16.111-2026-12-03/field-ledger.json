@@ -1,0 +1,998 @@
+{
+  "executionRun": "run-58a4173d-7042-4321-a93a-8fa901d05642",
+  "executionContentMarker": "applygo-semantic-v48",
+  "finalScanRun": "run-c7e91ead-dddb-4e5e-9b22-f900ff8359c2",
+  "finalContentMarker": "applygo-semantic-v49",
+  "scope": "same111 delivery; final discovery filter removes navigation only; no full write rerun",
+  "counts": {
+    "pending": 26,
+    "filled": 29,
+    "unchanged": 2
+  },
+  "fields": [
+    {
+      "fieldId": "field-0",
+      "label": "内推串码",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "disabled",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-0",
+      "fieldIdInFinalScan": "field-0",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-1",
+      "label": "姓名*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 88,
+      "stage": "verify",
+      "fieldIdInExecution": "field-1",
+      "fieldIdInFinalScan": "field-1",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-2",
+      "label": "国家/地区*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "nationality"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 376,
+      "stage": "verify",
+      "fieldIdInExecution": "field-2",
+      "fieldIdInFinalScan": "field-2",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-3",
+      "label": "个人证件*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-3",
+      "fieldIdInFinalScan": "field-3",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-4",
+      "label": "手机国际区号",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-4",
+      "fieldIdInFinalScan": "field-4",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-5",
+      "label": "手机号码*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "phone"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify",
+      "fieldIdInExecution": "field-5",
+      "fieldIdInFinalScan": "field-5",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-6",
+      "label": "邮箱*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "email"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify",
+      "fieldIdInExecution": "field-6",
+      "fieldIdInFinalScan": "field-6",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-7",
+      "label": "当前所处地",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 1379,
+      "stage": "verify",
+      "fieldIdInExecution": "field-7",
+      "fieldIdInFinalScan": "field-7",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-8",
+      "label": "微信号*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "wechat"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-8",
+      "fieldIdInFinalScan": "field-8",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-9",
+      "label": "QQ号*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "qq"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify",
+      "fieldIdInExecution": "field-9",
+      "fieldIdInFinalScan": "field-9",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-10",
+      "label": "紧急联系人*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-10",
+      "fieldIdInFinalScan": "field-10",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-11",
+      "label": "紧急联系人电话*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-11",
+      "fieldIdInFinalScan": "field-11",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-12",
+      "label": "期望工作城市*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 848,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      },
+      "fieldIdInExecution": "field-12",
+      "fieldIdInFinalScan": "field-12",
+      "verifiedRemainingReason": {
+        "reason": "website option absent",
+        "expected": [
+          "杭州",
+          "上海",
+          "北京"
+        ],
+        "actualRetained": [
+          "上海",
+          "北京"
+        ],
+        "missing": [
+          "杭州"
+        ],
+        "options": [
+          "深圳总部",
+          "北京",
+          "上海",
+          "广州"
+        ]
+      }
+    },
+    {
+      "fieldId": "field-13",
+      "label": "感兴趣的事业群*",
+      "section": "preferences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-13",
+      "fieldIdInFinalScan": "field-13",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-14",
+      "label": "参加面试城市*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "interviewCity"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 226,
+      "stage": "execute",
+      "fieldIdInExecution": "field-14",
+      "fieldIdInFinalScan": "field-14",
+      "verifiedRemainingReason": {
+        "reason": "website option absent",
+        "expected": "杭州",
+        "actualRetained": "",
+        "options": [
+          "深圳",
+          "远程面试"
+        ]
+      }
+    },
+    {
+      "fieldId": "field-15",
+      "label": "学历*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 379,
+      "stage": "verify",
+      "fieldIdInExecution": "field-15",
+      "fieldIdInFinalScan": "field-15",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-16",
+      "label": "学校名称*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 79,
+      "stage": "verify",
+      "fieldIdInExecution": "field-16",
+      "fieldIdInFinalScan": "field-16",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-17",
+      "label": "目前就读地*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "city"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 2496,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      },
+      "fieldIdInExecution": "field-17",
+      "fieldIdInFinalScan": "field-17",
+      "verifiedRemainingReason": {
+        "reason": "website option absent",
+        "expected": "悉尼",
+        "actualRetained": "",
+        "evidence": "109 native search no matches +111 option_missing"
+      }
+    },
+    {
+      "fieldId": "field-18",
+      "label": "开始时间",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 204,
+      "stage": "verify",
+      "fieldIdInExecution": "field-18",
+      "fieldIdInFinalScan": "field-18",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-19",
+      "label": "结束时间",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-19",
+      "fieldIdInFinalScan": "field-19",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-20",
+      "label": "院系*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "department"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify",
+      "fieldIdInExecution": "field-20",
+      "fieldIdInFinalScan": "field-20",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-21",
+      "label": "专业*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 85,
+      "stage": "verify",
+      "fieldIdInExecution": "field-21",
+      "fieldIdInFinalScan": "field-21",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-22",
+      "label": "成绩排名",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "majorRanking"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 368,
+      "stage": "verify",
+      "fieldIdInExecution": "field-22",
+      "fieldIdInFinalScan": "field-22",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-23",
+      "label": "GPA-GPA",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpa"
+      },
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-23",
+      "fieldIdInFinalScan": "field-23",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-24",
+      "label": "GPA-BASE",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpaScale"
+      },
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-24",
+      "fieldIdInFinalScan": "field-24",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-25",
+      "label": "导师 *",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "advisor"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-25",
+      "fieldIdInFinalScan": "field-25",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-26",
+      "label": "实验室",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "lab"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 75,
+      "stage": "verify",
+      "fieldIdInExecution": "field-26",
+      "fieldIdInFinalScan": "field-26",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-27",
+      "label": "研究方向",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "researchDirection"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify",
+      "fieldIdInExecution": "field-27",
+      "fieldIdInFinalScan": "field-27",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-28",
+      "label": "论文",
+      "section": "education",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-28",
+      "fieldIdInFinalScan": "field-28",
+      "decision": "manual: public publication record has no explicit education ownership; no automatic flattening"
+    },
+    {
+      "fieldId": "field-29",
+      "label": "无实习经历",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-29",
+      "fieldIdInFinalScan": "field-29",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-30",
+      "label": "公司*",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "company"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 131,
+      "stage": "verify",
+      "fieldIdInExecution": "field-30",
+      "fieldIdInFinalScan": "field-30",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-31",
+      "label": "职位*",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "title"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 74,
+      "stage": "verify",
+      "fieldIdInExecution": "field-31",
+      "fieldIdInFinalScan": "field-31",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-32",
+      "label": "开始时间",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 228,
+      "stage": "verify",
+      "fieldIdInExecution": "field-32",
+      "fieldIdInFinalScan": "field-32",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-33",
+      "label": "结束时间",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-33",
+      "fieldIdInFinalScan": "field-33",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-34",
+      "label": "至今",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "elapsedMs": 1,
+      "stage": "verify",
+      "fieldIdInExecution": "field-34",
+      "fieldIdInFinalScan": "field-34",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-35",
+      "label": "描述",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "description"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify",
+      "fieldIdInExecution": "field-35",
+      "fieldIdInFinalScan": "field-35",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-36",
+      "label": "无项目经历",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-36",
+      "fieldIdInFinalScan": "field-36",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-37",
+      "label": "项目名称*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 79,
+      "stage": "verify",
+      "fieldIdInExecution": "field-37",
+      "fieldIdInFinalScan": "field-37",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-38",
+      "label": "在项目中担任的角色*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-38",
+      "fieldIdInFinalScan": "field-38",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-39",
+      "label": "开始时间",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 75,
+      "stage": "verify",
+      "fieldIdInExecution": "field-39",
+      "fieldIdInFinalScan": "field-39",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-40",
+      "label": "结束时间",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify",
+      "fieldIdInExecution": "field-40",
+      "fieldIdInFinalScan": "field-40",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-41",
+      "label": "至今",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "elapsedMs": 0,
+      "stage": "verify",
+      "fieldIdInExecution": "field-41",
+      "fieldIdInFinalScan": "field-41",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-42",
+      "label": "描述*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "description"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify",
+      "fieldIdInExecution": "field-42",
+      "fieldIdInFinalScan": "field-42",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-43",
+      "label": "无获奖信息",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-43",
+      "fieldIdInFinalScan": "field-43",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-44",
+      "label": "请列出你常用的 AI 工具&模型*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-44",
+      "fieldIdInFinalScan": "field-44",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-45",
+      "label": "请描述一个或多个你与AI协作完成的项目或任务*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-45",
+      "fieldIdInFinalScan": "field-45",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-46",
+      "label": "相关项目或作品链接",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-46",
+      "fieldIdInFinalScan": "field-46",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-47",
+      "label": "语言考试分数",
+      "section": "languages",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-47",
+      "fieldIdInFinalScan": "field-47",
+      "decision": "manual: avoid applying score to a different selected exam; automatic cross-field pairing not implemented"
+    },
+    {
+      "fieldId": "field-48",
+      "label": "开发语言*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "developmentLanguages"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 662,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      },
+      "fieldIdInExecution": "field-48",
+      "fieldIdInFinalScan": "field-48",
+      "verifiedRemainingReason": {
+        "reason": "website option absent",
+        "expected": [
+          "Python",
+          "SQL"
+        ],
+        "actualRetained": [
+          "Python"
+        ],
+        "missing": [
+          "SQL"
+        ],
+        "options": [
+          "C",
+          "C++",
+          "C#",
+          "Go",
+          "Groovy",
+          "Java",
+          "JavaScript",
+          "Kotlin",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Scala",
+          "Swift",
+          "TypeScript",
+          "其他"
+        ]
+      }
+    },
+    {
+      "fieldId": "field-49",
+      "label": "个人主页链接",
+      "section": "unknown",
+      "source": {
+        "section": "personal",
+        "field": "homepage"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify",
+      "fieldIdInExecution": "field-49",
+      "fieldIdInFinalScan": "field-49",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    },
+    {
+      "fieldId": "field-50",
+      "label": "以上资料证明人*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-50",
+      "fieldIdInFinalScan": "field-50",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-51",
+      "label": "证明人身份*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-51",
+      "fieldIdInFinalScan": "field-51",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-52",
+      "label": "联系电话*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_FIELD",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-52",
+      "fieldIdInFinalScan": "field-52",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-53",
+      "label": "补充信息*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-53",
+      "fieldIdInFinalScan": "field-53",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-54",
+      "label": "我已阅读并同意 《腾讯招聘隐私政策》 ，且认同腾讯公司正直诚信价值观，承诺所填简历真实可信，并对由于提供虚假信息而引发的结果承担相应的法律责任，如有虚假，责任自负。",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "fieldIdInExecution": "field-54",
+      "fieldIdInFinalScan": "field-54",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-56",
+      "label": "个人证件*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "fieldIdInExecution": "field-56",
+      "fieldIdInFinalScan": "field-55",
+      "decision": "manual/source/website boundary; preserve prior classification, not all defects"
+    },
+    {
+      "fieldId": "field-57",
+      "label": "语言证书",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "certificate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 544,
+      "stage": "verify",
+      "fieldIdInExecution": "field-57",
+      "fieldIdInFinalScan": "field-56",
+      "decision": "extension execution/readback passed for this field; no submission claim"
+    }
+  ]
+}

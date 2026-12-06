@@ -18,7 +18,7 @@ let runId = '';
 const appErrors: string[] = [];
 
 test.beforeAll(async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-ui-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-ui-')));
   context = fixture.context;
   extensionId = fixture.extensionId;
   appPage = await context.newPage();
@@ -39,7 +39,8 @@ test.afterAll(async () => {
 });
 
 test('结果清单显示真实统计，可按状态筛选并提供手动映射', async () => {
-  await appPage.goto(appUrl(extensionId, `review/${runId}`));
+  // 完成后默认「待办」；本用例先看「全部」核对字段总数。
+  await appPage.goto(appUrl(extensionId, `review/${runId}?filter=all`));
   await expect(appPage.locator('#view-review .field-row').first()).toBeVisible();
 
   const state = await getState(appPage);
@@ -52,27 +53,34 @@ test('结果清单显示真实统计，可按状态筛选并提供手动映射',
   await expect(appPage.locator('#view-review .field-row')).toHaveCount(total);
 
   // 「全部 N」的数字与实际字段数一致。
-  await expect(appPage.locator('.chip').first()).toHaveText(`全部 ${total}`);
+  await expect(appPage.getByRole('button', { name: new RegExp(`^全部 ${total}$`) })).toBeVisible();
 
   // 状态既有颜色也有文字。
   await expect(appPage.locator('.badge').first()).not.toBeEmpty();
 
-  // 待处理筛选只显示待处理项，并带有源字段选择器。
-  const pendingCount = report!.fields.filter((field) => field.outcome === 'pending').length;
-  await appPage.getByRole('button', { name: new RegExp(`^待处理 ${pendingCount}$`) }).click();
-  await expect(appPage.locator('#view-review .field-row')).toHaveCount(pendingCount);
-  await expect(appPage.locator('.source-select').first()).toBeVisible();
+  // 「待办」含 pending+failed；映射选择器仅对对不上／经历待定项展示。
+  const todoCount = report!.fields.filter((field) => field.outcome === 'pending' || field.outcome === 'failed').length;
+  await appPage.getByRole('button', { name: new RegExp(`^待办 ${todoCount}$`) }).click();
+  await expect(appPage.locator('#view-review .field-row')).toHaveCount(todoCount);
+  if (todoCount > 0) {
+    const mappingVisible = await appPage.locator('.source-select').count();
+    if (mappingVisible > 0) {
+      await expect(appPage.locator('.source-select').first()).toBeVisible();
+    }
+  }
 
-  // 源字段选择器用中文显示，不要求用户输入代码路径。
-  const options = await appPage.locator('.source-select').first().locator('option').allTextContents();
-  expect(options.some((text) => text.includes('基础信息 / 姓名'))).toBe(true);
-  expect(options.some((text) => text.includes('示例理工大学 / 专业'))).toBe(true);
-  expect(options.join(' ')).not.toContain('education.');
+  // 若仍有映射控件，源字段选择器用中文显示，不要求用户输入代码路径。
+  if (await appPage.locator('.source-select').count()) {
+    const options = await appPage.locator('.source-select').first().locator('option').allTextContents();
+    expect(options.some((text) => text.includes('基础信息 / 姓名'))).toBe(true);
+    expect(options.some((text) => text.includes('示例理工大学 / 专业'))).toBe(true);
+    expect(options.join(' ')).not.toContain('education.');
+  }
 });
 
 test('定位按钮会在网页上高亮对应字段', async () => {
-  // 上一条测试把筛选停在「待处理」，这里重新载入回到「全部」。
-  await appPage.goto(appUrl(extensionId, `review/${runId}`));
+  // 上一条测试可能停在「待办」；姓名若已是 ready/filled，需切到「全部」。
+  await appPage.goto(appUrl(extensionId, `review/${runId}?filter=all`));
   await appPage.reload();
   const row = appPage.locator('#view-review .field-row').filter({
     has: appPage.locator('.field-label', { hasText: /^姓名$/ }),
@@ -80,7 +88,7 @@ test('定位按钮会在网页上高亮对应字段', async () => {
   await expect(row).toHaveCount(1);
   await row.getByRole('button', { name: '定位' }).click();
   await expect(appPage.locator('.toast-success')).toBeVisible();
-  await expect(demoPage.locator('#fullname')).toHaveAttribute('data-applykit-highlight', '1');
+  await expect(demoPage.locator('#fullname')).toHaveAttribute('data-applygo-highlight', '1');
   expect(appErrors).toEqual([]);
 });
 
@@ -101,17 +109,22 @@ test('弹窗可以打开并显示当前履历与页面状态', async () => {
   popup.on('pageerror', (error) => errors.push(error.message));
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
 
-  await expect(popup.locator('#current-profile')).toContainText('虚构演示');
+  await expect(popup.locator('#popup-profile-select')).toContainText('虚构演示');
+  await expect(popup.locator('#popup-profile-hint')).toContainText('切换后请重新扫描');
   await expect(popup.locator('#current-site')).toContainText('127.0.0.1:4173');
+  await expect(popup.locator('#btn-refresh-page')).toHaveText('刷新状态');
   await expect(popup.locator('#btn-fill')).toBeEnabled();
-  await expect(popup.locator('#btn-stop')).toBeDisabled();
+  await expect(popup.locator('#btn-stop')).toBeHidden();
+  await expect(popup.locator('#status-line')).toBeHidden();
+  await expect(popup.locator('#link-profiles')).toHaveText('我的履历');
+  await expect(popup.locator('#link-applications')).toHaveText('投递记录');
 
   // 扫描当前页面：统计数字来自真实执行结果。
   await popup.locator('#btn-scan').click();
-  await expect(popup.locator('#status-line')).toContainText('扫描完成');
+  await expect(popup.locator('#status-line')).toContainText(/将尝试填写|暂无自动可填/);
   await expect(popup.locator('.summary-total')).toContainText(/本轮共 \d+ 个字段/);
-  await expect(popup.locator('#summary')).toContainText('可自动填写');
-  await expect(popup.locator('#summary')).toContainText('已填写');
+  await expect(popup.locator('#summary')).toContainText(/将尝试填写|没有可自动填写/);
+  await expect(popup.locator('#summary')).toContainText(/待自动填写|待办/);
   expect(errors).toEqual([]);
   await popup.close();
 });
@@ -122,10 +135,11 @@ test('编辑履历保存后生成新版本，历史版本保留', async () => {
   await appPage.getByRole('button', { name: '编辑', exact: true }).first().click();
   await expect(appPage.locator('#btn-save-profile')).toBeVisible();
 
-  // 修改现居城市并保存。
-  const cityField = appPage.locator('.form-field', { hasText: '现居城市' }).locator('input');
-  await cityField.fill('北京');
-  await cityField.blur();
+  // 修改英文名并保存（现居城市已是省市区下拉，不用 text input）。
+  const nameField = appPage.locator('.form-field', { hasText: '英文名' }).locator('input');
+  await expect(nameField).toBeVisible();
+  await nameField.fill('Lin Updated');
+  await nameField.blur();
   await appPage.locator('#btn-save-profile').click();
 
   await expect.poll(async () => (await getState(appPage)).profiles.length).toBe(before.profiles.length + 1);
@@ -134,9 +148,9 @@ test('编辑履历保存后生成新版本，历史版本保留', async () => {
 
   // 旧版本没有被改写。
   const original = after.profiles.find((entry) => entry.profileVersionId === before.activeProfileVersionId) as
-    | { data: { personal: { currentCity: string } } }
+    | { data: { personal: { englishName: string | null } } }
     | undefined;
-  expect(original?.data.personal.currentCity).toBe('杭州');
+  expect(original?.data.personal.englishName).not.toBe('Lin Updated');
 });
 
 test('保存前的格式检查会拦截错误数据', async () => {

@@ -1,0 +1,14 @@
+Alex Example
+alex.example@example.com
++1 415 555 0133
+
+Education
+Example University Bachelor of Engineering
+Sept 2018 - June 2022
+
+Employment
+Example Labs Inc Product Manager Jan 2023 - Present
+Built dashboards for campus operations.
+
+Projects
+Campus Portal Lead Mar 2022 - Expected

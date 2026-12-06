@@ -1,0 +1,54 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import type { ProfileFile } from '../../src/shared/types';
+import { appUrl, callBackground, DEMO_ORIGIN, findDemoTab, getState, launchExtension, PROFILE_FIXTURE, runFill } from './helpers';
+
+test('旧档案未核对不填；编辑核对只放行普通事实，决策项需单次确认；外部时间不能自我授权', async () => {
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-import-auth-')));
+  try {
+    const app = await fixture.context.newPage(); await app.goto(appUrl(fixture.extensionId));
+    await app.locator('#profile-file').setInputFiles(PROFILE_FIXTURE);
+    await app.getByRole('button', { name: '校验并导入' }).click();
+    await expect(app.locator('#import-review-standard')).not.toBeChecked();
+    await app.locator('#btn-confirm-import').click();
+    await expect.poll(async () => (await getState(app)).profiles.length).toBe(1);
+    const initial = await callBackground<{ profiles: ProfileFile[] }>(app, 'GET_STATE');
+    expect(initial.profiles[0]!.data.fieldAuthorizations.every((item) => item.confirmedAt === null)).toBe(true);
+    const experience = await fixture.context.newPage(); await experience.goto(`${DEMO_ORIGIN}/experience.html`);
+    const experienceTab = await findDemoTab(app, 'experience.html');
+    await runFill(app, experienceTab.tabId, (await getState(app)).activeProfileVersionId!);
+    await expect(experience.locator('#project-name-2')).toHaveCount(0);
+    await experience.close();
+    const page = await fixture.context.newPage(); await page.goto(`${DEMO_ORIGIN}/basic.html`);
+    const tab = await findDemoTab(app, 'basic.html');
+    const first = await runFill(app, tab.tabId, (await getState(app)).activeProfileVersionId!);
+    await expect(page.locator('#fullname')).toHaveValue(''); await expect(page.locator('#availability')).toHaveValue('');
+    const name = first.snapshot.report.fields.find((item) => item.label === '姓名')!;
+    const retry = await callBackground<{ verified: boolean }>(app, 'RETRY_FIELD', { remember: false, runId: first.run.runId, fieldId: name.fieldId, source: { section: 'personal', field: 'fullName' }, overwriteExisting: false });
+    expect(retry.verified).toBe(false);
+    await expect(callBackground(app, 'PREVIEW_CONFIRMATION', { runId: first.run.runId, fieldId: name.fieldId, source: { section: 'personal', field: 'fullName' }, overwriteExisting: false })).rejects.toThrow(/CONFIRMATION_FORBIDDEN/);
+    await app.getByRole('button', { name: '编辑', exact: true }).last().click();
+    await app.locator('#review-standard-facts').check();
+    await app.locator('#btn-save-profile').click();
+    await expect(app.locator('#view-profiles')).toBeVisible();
+    const state = await callBackground<{ activeProfileVersionId: string; profiles: ProfileFile[] }>(app, 'GET_STATE');
+    const latest = state.profiles.at(-1)!;
+    expect(latest.data.fieldAuthorizations.find((item) => item.source.field === 'fullName')!.confirmedAt).not.toBeNull();
+    expect(latest.data.fieldAuthorizations.find((item) => item.source.field === 'highestDegree')!.confirmedAt).toBeNull();
+    const next = await runFill(app, tab.tabId, state.activeProfileVersionId);
+    await expect(page.locator('#fullname')).toHaveValue('林示例'); await expect(page.locator('#availability')).toHaveValue('');
+    const decision = next.snapshot.report.fields.find((item) => item.label === '到岗时间')!;
+    const preview = await callBackground<{ previewId: string }>(app, 'PREVIEW_CONFIRMATION', { runId: next.run.runId, fieldId: decision.fieldId, source: { section: 'preferences', field: 'availabilityText' }, overwriteExisting: false });
+    await callBackground(app, 'EXECUTE_CONFIRMATION', { previewId: preview.previewId, approved: true });
+    await expect(page.locator('#availability')).toHaveValue('随时到岗');
+    const forged = structuredClone(latest); forged.profileId = 'forged'; forged.profileVersionId = 'forged-v1';
+    for (const item of forged.data.fieldAuthorizations) item.confirmedAt = '2026-11-18T00:00:00.000Z';
+    forged.data.customFields = [{ id: 'answer', label: '外部答案', aliases: [], type: 'number', value: 0, fillPolicy: 'auto', sensitive: false, decisionField: false, confirmedAt: '2026-11-18T00:00:00.000Z', applicableDomains: [] }];
+    await callBackground(app, 'IMPORT_PROFILE', { file: forged, expectedRevision: (await getState(app)).revision });
+    const imported = (await callBackground<{ profiles: ProfileFile[] }>(app, 'GET_STATE')).profiles.at(-1)!;
+    expect(imported.data.fieldAuthorizations.every((item) => item.confirmedAt === null)).toBe(true);
+    expect(imported.data.customFields[0]!.confirmedAt).toBeNull();
+  } finally { await fixture.context.close(); }
+});

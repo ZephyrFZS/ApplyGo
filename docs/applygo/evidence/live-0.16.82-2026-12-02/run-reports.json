@@ -1,0 +1,4880 @@
+[
+  {
+    "site": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+    "runId": "run-75a763a0-d8ef-4489-b655-00f9a9c9e72f",
+    "baselineReport": {
+      "id": "run-75a763a0-d8ef-4489-b655-00f9a9c9e72f",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://app.mokahr.com",
+      "routeKey": "/campus_apply/sohu/5682#/candidateHome/resume",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:39:34.965Z",
+      "finishedAt": "2026-12-02T02:39:49.607Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "姓名",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "手机号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "邮箱",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别",
+          "elapsedMs": 428,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "workExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作经验",
+          "elapsedMs": 1003,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "最高学历",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-6",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "currentCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "所在地",
+          "elapsedMs": 5,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "最近公司",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-8",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "证件号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "sensitive_target",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-9",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "证件号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "sensitive_target",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-10",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "birthDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "出生日期 (年龄)",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "currentSalary"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "当前薪资",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "expectedSalary"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "期望薪资",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "primaryPreferredCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望城市",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 993,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 1000,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 6761,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-34",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-35",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-36",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-37",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-38",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-39",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-43",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-44",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-45",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-46",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-47",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-48",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-49",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-50",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-51",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-52",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-53",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-54",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-55",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-56",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-57",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-58",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-59",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职责",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-60",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-61",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-62",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间（年）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-63",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间（月）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-64",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间（年）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-65",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间（月）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-66",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-67",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-68",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-69",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-70",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-71",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-72",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-73",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-74",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-75",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-76",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-77",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-78",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-79",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-80",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-81",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-82",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-83",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-84",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-85",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-86",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-87",
+          "section": "selfIntroduction",
+          "source": {
+            "section": "selfIntroduction",
+            "field": "text"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "自我描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-88",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-89",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-90",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "奖项名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        }
+      ],
+      "homePageKey": "d1321171a32c40b03186f3fade7cf54172b5461685b928031650e764faf723de"
+    },
+    "finalReport": {
+      "id": "run-75a763a0-d8ef-4489-b655-00f9a9c9e72f",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://app.mokahr.com",
+      "routeKey": "/campus_apply/sohu/5682#/candidateHome/resume",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:39:34.965Z",
+      "finishedAt": "2026-12-02T02:44:47.853Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "姓名",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "手机号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "邮箱",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别",
+          "elapsedMs": 428,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "workExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作经验",
+          "elapsedMs": 1003,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "最高学历",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-6",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "currentCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "所在地",
+          "elapsedMs": 5,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "最近公司",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "disabled",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-8",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "证件号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "sensitive_target",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-9",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "证件号码",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "sensitive_target",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-10",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "birthDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "出生日期 (年龄)",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "currentSalary"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "当前薪资",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "expectedSalary"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "期望薪资",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "primaryPreferredCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望城市",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 993,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 1000,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 6761,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-34",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-35",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-36",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-37",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-38",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-39",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-43",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-44",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-45",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-46",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-47",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-48",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-49",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "name"
+          },
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "label": "项目名称",
+          "elapsedMs": 287,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-50",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-51",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-52",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-53",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（年）",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-54",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-55",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（年）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-56",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间（月）",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-57",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-58",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-59",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职责",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-60",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-61",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-002",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-62",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间（年）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-63",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间（月）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-64",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间（年）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-65",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间（月）",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-66",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-67",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-68",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-69",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目描述",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-70",
+          "section": "projects",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "项目中职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-71",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-72",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-73",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-74",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-75",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-76",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-77",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-78",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-79",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-80",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-81",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-82",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-83",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-84",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-85",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-86",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-87",
+          "section": "selfIntroduction",
+          "source": {
+            "section": "selfIntroduction",
+            "field": "text"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "自我描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-88",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间（年）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-89",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间（月）",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-90",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "奖项名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        }
+      ],
+      "homePageKey": "d1321171a32c40b03186f3fade7cf54172b5461685b928031650e764faf723de"
+    },
+    "baselineSummary": {
+      "ready": 0,
+      "filled": 0,
+      "unchanged": 57,
+      "preserved": 0,
+      "pending": 34,
+      "failed": 0
+    },
+    "finalSummary": {
+      "ready": 0,
+      "filled": 1,
+      "unchanged": 56,
+      "preserved": 0,
+      "pending": 34,
+      "failed": 0
+    },
+    "diagnosticContext": {
+      "adapterId": "moka-campus-resume",
+      "adapterVersion": 3,
+      "truncated": false,
+      "truncationReason": null
+    },
+    "coverageNotices": [],
+    "excessEmptyRecordInstanceIds": [
+      "adapter-projects-record-2"
+    ]
+  },
+  {
+    "site": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+    "runId": "run-92d3540b-1e8e-4af7-afca-ebd1cefdc19d",
+    "baselineReport": {
+      "id": "run-92d3540b-1e8e-4af7-afca-ebd1cefdc19d",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://beisen.zhiye.com",
+      "routeKey": "/form",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:40:17.641Z",
+      "finishedAt": "2026-12-02T02:40:29.189Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "fullName"
+          },
+          "outcome": "failed",
+          "reasonCode": "VALIDATION_FAILED",
+          "label": "姓名",
+          "elapsedMs": 6,
+          "stage": "verify",
+          "detail": {
+            "code": "page_validation",
+            "stage": "verify"
+          }
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "birthDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "出生日期",
+          "elapsedMs": 814,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "email"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "邮箱",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "phone"
+          },
+          "outcome": "preserved",
+          "reasonCode": "EXISTING_VALUE",
+          "label": "手机号码",
+          "elapsedMs": 1,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "workExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作年限",
+          "elapsedMs": 994,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-6",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现从事行业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现从事职业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-8",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现工作城市",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-9",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现月薪(税前)",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-10",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望从事行业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望从事职业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "preferredCities"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望工作城市",
+          "elapsedMs": 992,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望月薪(税前)",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "availabilityText"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "到岗时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 996,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "academicDegree"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学位",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 997,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 594,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "academicDegree"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学位",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-34",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-35",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-36",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-37",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-38",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-39",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        }
+      ]
+    },
+    "finalReport": {
+      "id": "run-92d3540b-1e8e-4af7-afca-ebd1cefdc19d",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://beisen.zhiye.com",
+      "routeKey": "/form",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:40:17.641Z",
+      "finishedAt": "2026-12-02T02:44:49.431Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "fullName"
+          },
+          "outcome": "failed",
+          "reasonCode": "VALIDATION_FAILED",
+          "label": "姓名",
+          "elapsedMs": 6,
+          "stage": "verify",
+          "detail": {
+            "code": "page_validation",
+            "stage": "verify"
+          }
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "birthDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "出生日期",
+          "elapsedMs": 814,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "email"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "邮箱",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "phone"
+          },
+          "outcome": "preserved",
+          "reasonCode": "EXISTING_VALUE",
+          "label": "手机号码",
+          "elapsedMs": 1,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "workExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作年限",
+          "elapsedMs": 994,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-6",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现从事行业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现从事职业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-8",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现工作城市",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-9",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "现月薪(税前)",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-10",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望从事行业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望从事职业",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "preferredCities"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望工作城市",
+          "elapsedMs": 992,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "preferences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "期望月薪(税前)",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "preferences",
+          "source": {
+            "section": "preferences",
+            "field": "availabilityText"
+          },
+          "outcome": "pending",
+          "reasonCode": "REQUIRES_USER_ACTION",
+          "label": "到岗时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "authorizationReason": "CONFIRMATION_REQUIRED"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 1002,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "label": "专业名称",
+          "elapsedMs": 83,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 996,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "academicDegree"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学位",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "school"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学校名称",
+          "elapsedMs": 998,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 997,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 594,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-bachelor",
+            "field": "academicDegree"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学位",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-34",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-35",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "开始时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-36",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "结束时间",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-37",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "至今",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-38",
+          "section": "workExperiences",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "SOURCE_MISSING",
+          "label": "工作职责",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "source_unavailable",
+            "stage": "plan"
+          }
+        },
+        {
+          "fieldId": "field-39",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "语言类型",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "掌握程度",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "听说",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "languages",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_RECORD",
+          "label": "读写",
+          "elapsedMs": 0,
+          "stage": "plan"
+        }
+      ]
+    },
+    "baselineSummary": {
+      "ready": 0,
+      "filled": 0,
+      "unchanged": 23,
+      "preserved": 1,
+      "pending": 18,
+      "failed": 1
+    },
+    "finalSummary": {
+      "ready": 0,
+      "filled": 1,
+      "unchanged": 22,
+      "preserved": 1,
+      "pending": 18,
+      "failed": 1
+    },
+    "diagnosticContext": {
+      "adapterId": "beisen-zhiye-phoenix",
+      "adapterVersion": 2,
+      "truncated": false,
+      "truncationReason": null
+    },
+    "coverageNotices": [],
+    "excessEmptyRecordInstanceIds": [
+      "adapter-workExperiences-record-1"
+    ]
+  },
+  {
+    "site": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+    "runId": "run-013979f0-ce98-40fe-8c58-e016a3ac0ddd",
+    "baselineReport": {
+      "id": "run-013979f0-ce98-40fe-8c58-e016a3ac0ddd",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://xiaopeng.jobs.feishu.cn",
+      "routeKey": "/campus/resume/edit",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:40:46.480Z",
+      "finishedAt": "2026-12-02T02:41:01.887Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "fullName"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "姓名*",
+          "elapsedMs": 2,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "email"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "邮箱*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "age"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "年龄*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别*",
+          "elapsedMs": 988,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "nationality"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "国籍(地区)*",
+          "elapsedMs": 994,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "currentCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "所在地点*",
+          "elapsedMs": 1003,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-6",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "maritalStatus"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "婚姻状况*",
+          "elapsedMs": 997,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "personal",
+          "source": {
+            "section": "preferences",
+            "field": "preferredCities"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望工作地点",
+          "elapsedMs": 971,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-8",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "是否有驾驶证*",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-9",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "学校名称*",
+          "elapsedMs": 8557,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-10",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "educationType"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历类型*",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业*",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "workExperiences",
+          "source": {
+            "section": "personal",
+            "field": "noWorkExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "没有工作经历",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目名称*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目角色",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "url"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目链接",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "unknown",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "作品链接",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "unknown",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_FIELD",
+          "label": "描述",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-34",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖名称*",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-35",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-36",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-37",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-0",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-38",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-0",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 112,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-39",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-1",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-1",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 106,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-2",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-2",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 107,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-43",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "UNSUPPORTED_WIDGET",
+          "label": "手机号码*",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "unsupported_control",
+            "stage": "plan"
+          }
+        }
+      ],
+      "homePageKey": "d325b2ea7de1c6fe763276d8514b7c1ffd1bb56d747459a6a85bc3aa90ccab01"
+    },
+    "finalReport": {
+      "id": "run-013979f0-ce98-40fe-8c58-e016a3ac0ddd",
+      "profileVersionId": "profile-full-test-live-sites-v2",
+      "applicationId": null,
+      "origin": "https://xiaopeng.jobs.feishu.cn",
+      "routeKey": "/campus/resume/edit",
+      "phase": "completed",
+      "startedAt": "2026-12-02T02:40:46.480Z",
+      "finishedAt": "2026-12-02T02:44:51.428Z",
+      "modelCalls": 0,
+      "fields": [
+        {
+          "fieldId": "field-0",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "fullName"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "姓名*",
+          "elapsedMs": 2,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-1",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "email"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "邮箱*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-2",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "age"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "年龄*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-3",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "gender"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "性别*",
+          "elapsedMs": 988,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-4",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "nationality"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "国籍(地区)*",
+          "elapsedMs": 994,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-5",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "currentCity"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "所在地点*",
+          "elapsedMs": 1003,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-6",
+          "section": "personal",
+          "source": {
+            "section": "personal",
+            "field": "maritalStatus"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "婚姻状况*",
+          "elapsedMs": 997,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-7",
+          "section": "personal",
+          "source": {
+            "section": "preferences",
+            "field": "preferredCities"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "期望工作地点",
+          "elapsedMs": 971,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-8",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "是否有驾驶证*",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-9",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "school"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "学校名称*",
+          "elapsedMs": 8557,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-10",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "degreeLevel"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-11",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "educationType"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "学历类型*",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-12",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "major"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "专业*",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-13",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-14",
+          "section": "education",
+          "source": {
+            "section": "education",
+            "recordId": "edu-demo-master",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-15",
+          "section": "workExperiences",
+          "source": {
+            "section": "personal",
+            "field": "noWorkExperience"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "没有工作经历",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-16",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-17",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-18",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-19",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-20",
+          "section": "workExperiences",
+          "source": {
+            "section": "workExperiences",
+            "recordId": "work-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-21",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "company"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "公司名称*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-22",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "title"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "职位名称*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-23",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 41,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-24",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-25",
+          "section": "internships",
+          "source": {
+            "section": "internships",
+            "recordId": "intern-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-26",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "name"
+          },
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "label": "项目名称*",
+          "elapsedMs": 78,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-27",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "role"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目角色",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-28",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "startDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "开始时间",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-29",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "endDate"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "结束时间",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-30",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "url"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "项目链接",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-31",
+          "section": "projects",
+          "source": {
+            "section": "projects",
+            "recordId": "project-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述*",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-32",
+          "section": "unknown",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "NO_MATCH",
+          "label": "作品链接",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-33",
+          "section": "unknown",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_FIELD",
+          "label": "描述",
+          "elapsedMs": 0,
+          "stage": "plan"
+        },
+        {
+          "fieldId": "field-34",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "name"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖名称*",
+          "elapsedMs": 1,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-35",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "date"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "获奖时间*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-36",
+          "section": "awards",
+          "source": {
+            "section": "awards",
+            "recordId": "award-demo-001",
+            "field": "description"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "描述",
+          "elapsedMs": 0,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-37",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-0",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 43,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-38",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-0",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 112,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-39",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-1",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-40",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-1",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 106,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-41",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-2",
+            "field": "language"
+          },
+          "outcome": "unchanged",
+          "reasonCode": "VALUE_ALREADY_EQUAL",
+          "label": "语言*",
+          "elapsedMs": 42,
+          "stage": "verify"
+        },
+        {
+          "fieldId": "field-42",
+          "section": "languages",
+          "source": {
+            "section": "languages",
+            "recordId": "full-language-2",
+            "field": "proficiency"
+          },
+          "outcome": "pending",
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "label": "精通程度*",
+          "elapsedMs": 107,
+          "stage": "execute"
+        },
+        {
+          "fieldId": "field-43",
+          "section": "personal",
+          "source": null,
+          "outcome": "pending",
+          "reasonCode": "UNSUPPORTED_WIDGET",
+          "label": "手机号码*",
+          "elapsedMs": 0,
+          "stage": "plan",
+          "detail": {
+            "code": "unsupported_control",
+            "stage": "plan"
+          }
+        }
+      ],
+      "homePageKey": "d325b2ea7de1c6fe763276d8514b7c1ffd1bb56d747459a6a85bc3aa90ccab01"
+    },
+    "baselineSummary": {
+      "ready": 0,
+      "filled": 0,
+      "unchanged": 36,
+      "preserved": 0,
+      "pending": 8,
+      "failed": 0
+    },
+    "finalSummary": {
+      "ready": 0,
+      "filled": 1,
+      "unchanged": 35,
+      "preserved": 0,
+      "pending": 8,
+      "failed": 0
+    },
+    "diagnosticContext": {
+      "adapterId": "feishu-jobs-atsx",
+      "adapterVersion": 15,
+      "truncated": false,
+      "truncationReason": null
+    },
+    "coverageNotices": [],
+    "excessEmptyRecordInstanceIds": []
+  }
+]

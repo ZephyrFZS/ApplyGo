@@ -2,30 +2,32 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>投简助手 · 工作台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简投 ApplyGo · 工作台</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="app">
   <header class="app-head">
-    <h1>投简助手 · 工作台</h1>
-    <nav class="tabs" aria-label="工作台导航">
-      <button type="button" id="tab-profiles" class="tab">履历</button>
-      <button type="button" id="tab-editor" class="tab">编辑器</button>
-      <button type="button" id="tab-review" class="tab">填写结果</button>
-      <button type="button" id="tab-applications" class="tab">投递记录</button>
-      <button type="button" id="tab-rules" class="tab">对应规则</button>
-      <button type="button" id="tab-backup" class="tab">备份</button>
-    </nav>
+    <div class="brand"><img class="brand-mark" src="icons/icon-128.png" alt="" aria-hidden="true"><div><h1>简投</h1><span class="brand-caption">ApplyGo · 让投递更简单</span></div></div>
+    <p class="nav-caption">工作空间</p>
+    <nav class="tabs" aria-label="工作台导航"><button type="button" id="tab-profiles" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6"/></svg><span>我的履历</span></button>
+<button type="button" id="tab-results" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M8 9h8 M8 13h5"/></svg><span>填写结果</span><span id="badge-results" class="nav-badge" hidden></span></button>
+<button type="button" id="tab-applications" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v3h4v-3"/></svg><span>投递记录</span><span id="badge-applications" class="nav-badge" hidden></span></button>
+<button type="button" id="tab-settings" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16 M4 17h16 M8 4v6 M16 14v6"/></svg><span>设置</span></button></nav>
+    <div class="sidebar-bottom"><button type="button" id="btn-lock-vault" hidden>锁定资料</button><div class="sidebar-note"><span class="local-indicator"></span>本地工作空间</div><span class="sidebar-version" id="app-version"></span></div>
   </header>
+  <div class="app-topbar"><div><p class="workspace-crumb">个人工作空间 <span>/</span> <span id="workspace-crumb-view">履历</span></p><h2 id="workspace-title">履历空间</h2></div><button type="button" id="context-back" class="link" hidden>返回</button><span class="storage-pill" id="storage-mode">本地存储</span></div>
 
   <p id="data-warning" class="warn banner" hidden></p>
 
   <main class="app-main">
+    <section id="vault-gate" class="view" hidden></section>
     <section id="view-profiles" class="view"></section>
     <section id="view-editor" class="view" hidden></section>
     <section id="view-review" class="view" hidden></section>
     <section id="view-applications" class="view" hidden></section>
     <section id="view-rules" class="view" hidden></section>
+    <section id="view-settings" class="view" hidden></section>
     <section id="view-backup" class="view" hidden></section>
   </main>
 

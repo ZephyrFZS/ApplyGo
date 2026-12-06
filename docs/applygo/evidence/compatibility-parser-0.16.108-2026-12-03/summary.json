@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.108",
+  "contentMarker": "applygo-semantic-v46",
+  "entry": "docs/applygo/COMPATIBILITY-PARSER-0.16.108.md",
+  "status": "TARGETED_LOCAL_PASSED_TENCENT_LOGIN_REQUIRED_REAL_USERS_NOT_STARTED",
+  "checks": {
+    "unitPassed": 103,
+    "unitFiles": [
+      "reading-order-boundaries",
+      "reading-order",
+      "cross-page",
+      "resume-import",
+      "projection",
+      "projection-text"
+    ],
+    "newParserCases": 7,
+    "observedParserFailuresBeforeFix": 5,
+    "browserPassedUnique": 23,
+    "browserFiles": {
+      "70-native-multiple.spec.ts": 10,
+      "57-element-capabilities.spec.ts": 8,
+      "71-layout-pdf-import.spec.ts": 3,
+      "56-field-rows.spec.ts": 2
+    },
+    "nativeUnsupportedBeforeFix": "one positive case failed pending",
+    "stagedExtraSelectionNegative": "after new driver, delayed extra choice falsely filled; reproduced then fixed common complete-set verification",
+    "testFixtureCorrection": "scalar case under wrong section yielded NO_MATCH; corrected test-only heading and reran only that case",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "fullSuite": false,
+    "threeLiveSitesRepeated": false,
+    "modelCalls": 0
+  },
+  "capabilityBoundaries": {
+    "nativeMulti": "exact complete list; preserved unrelated existing values; disabled and missing/ambiguous protected",
+    "pdf": "clear horizontal gutters/full-width bands; stable two-column auxiliary sidebar plus bullet continuation only",
+    "crossPage": "explicit role/date/degree/major conflicts split, facts unmodified",
+    "unknownCustomTrees": "not claimed"
+  },
+  "pdfFixtures": [
+    {
+      "file": "tests/fixtures/documents/resume-en-promotion.pdf",
+      "sha256": "db14959b123b7a2d22e02076eb0df9f8fb2df42ef087f76cca44872b3eb28187",
+      "fictional": true
+    },
+    {
+      "file": "tests/fixtures/documents/resume-en-right-dates.pdf",
+      "sha256": "da01fa9f021ead3dd11fd7fb867e454064f5b85483c03085f130643c72c0c796",
+      "fictional": true
+    },
+    {
+      "file": "tests/fixtures/documents/resume-en-sidebar-cross-page.pdf",
+      "sha256": "a861fe96e40183c743dbd59baab13256806be9af67f8ac1271b6d390acb06e9a",
+      "fictional": true
+    }
+  ],
+  "tencent": {
+    "currentPage": "login",
+    "checkedReadOnly": true,
+    "liveScanThisRound": false,
+    "liveWriteThisRound": false,
+    "userLoginRequested": true,
+    "readyReplyReceived": false
+  },
+  "realUsers": {
+    "status": "NOT_STARTED",
+    "participants": 0,
+    "kit": "outputs/ApplyGo-usability-kit",
+    "recorderSmokePassed": true,
+    "simulatedRecordsCountAsReal": false
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.107-14004473-2975-40eb-bd1e-9ef3ee358248",
+    "files": 218,
+    "checked": true
+  },
+  "permissionsChanged": false,
+  "storageSchemaChanged": false,
+  "existingProfilesReparsed": false,
+  "userChromeLastObserved": "0.16.107",
+  "newVersionReloadConfirmed": false,
+  "remaining": [
+    "Tencent current live DOM/targeted write requires user login ready",
+    "Unseen virtual/read-only trees and ambiguous wrap layouts not generalized from synthetic cases",
+    "Actual anonymous participant sessions required; 0 started",
+    "Store publisher-controlled public URLs, account declarations and submission remain external"
+  ]
+}

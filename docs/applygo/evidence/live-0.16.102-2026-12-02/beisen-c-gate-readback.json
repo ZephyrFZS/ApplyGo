@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-12-02T22:21+08:00",
+  "version": "0.16.102",
+  "site": "beisen.zhiye.com/form",
+  "templateFamily": "beisen-phoenix",
+  "jobAdId": "[redacted]",
+  "profile": "全量验证 · 正式网站测试 · 虚构勿投递 · V8",
+  "privacy": "redacted",
+  "note": "User reloaded Beisen and re-ran fill; supersedes earlier 22:19 snapshot for C-gate.",
+  "runSummaryFromWorkbench": {
+    "time": "2026/12/02 22:21",
+    "headline": "已写入并验证 32 项，1 项原内容相同。还有 4 项需处理。",
+    "processed": 33,
+    "todo": 4,
+    "total": 37,
+    "todos": [
+      "手机号码 — 保留网页已有（不覆盖账号号）",
+      "现从事职业 — 去网页选择",
+      "期望从事行业 — 可采用现行业或手选",
+      "期望从事职业 — 去网页选择"
+    ]
+  },
+  "domReadbackSample": {
+    "姓名": "林全测",
+    "出生日期": "2002-03-12",
+    "邮箱": "full-test@example.test",
+    "手机": "[账号号·已脱敏·保留网页]",
+    "工作年限": "1年",
+    "现从事行业": "互联网/电子商务",
+    "现工作城市": "杭州市",
+    "现月薪": "15001～25000",
+    "期望月薪": "25001～30000",
+    "到岗时间": "一个月内",
+    "期望工作城市": ["杭州市", "上海市", "北京市"],
+    "现从事职业": "请选择（待办）",
+    "期望从事职业": "请选择（待办）",
+    "教育与工作": "双教育卡+虚构工作经历已回读",
+    "语言": "英语/熟练"
+  },
+  "cGateControls": {
+    "text": "passed",
+    "select_dropdown": "passed incl salary bands + arrival",
+    "multi_select": "passed 期望城市 杭沪京",
+    "date_or_month": "passed 出生与教育/工作起止",
+    "submit": "not_clicked"
+  }
+}

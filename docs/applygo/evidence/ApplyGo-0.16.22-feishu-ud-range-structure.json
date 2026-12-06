@@ -1,0 +1,21 @@
+{
+  "asOf": "2026-11-22",
+  "version": "0.16.22",
+  "scope": "xiaopeng-feishu-ud-range-structure",
+  "observation": {
+    "chromeLoadPath": ".../outputs/ApplyFlow-import-auth-extension",
+    "loadedVersionBefore": "0.16.21",
+    "latestRun": "起止时间*/起止时间 still UNSUPPORTED_WIDGET with source=null (not split to 开始/结束)",
+    "school": "AMBIGUOUS_OPTION or REQUIRES_USER_ACTION",
+    "projectRoleUrl": "SOURCE_MISSING"
+  },
+  "experiment": {
+    "fixture": "demo period() aligned to live: .ud__picker + transparent .ud__picker-input in inputWrapper + .ud__picker-seperator, no ud__picker-range/rangeInput",
+    "hypothesis": "narrow closest(rangeInput|range) skipped opacity:0 inputs → orphan 起止时间 only",
+    "result": "e2e 11-feishu-adapter 3/3 green after structure-based detection"
+  },
+  "fix": {
+    "helper": "src/content/adapters/feishu-ud-range.ts",
+    "adapterVersion": 8
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "rows": [
+    {
+      "display": [],
+      "errors": [
+        "不支持输入特殊字符"
+      ],
+      "label": "姓名",
+      "values": [
+        "林全测（虚构）"
+      ]
+    },
+    {
+      "display": [
+        "男"
+      ],
+      "errors": [],
+      "label": "性别",
+      "values": []
+    },
+    {
+      "display": [
+        "2002-03-12"
+      ],
+      "errors": [],
+      "label": "出生日期",
+      "values": [
+        "2002-03-12"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "邮箱",
+      "values": [
+        "full-test@example.test"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "手机号码",
+      "values": [
+        "[REDACTED_EXISTING]"
+      ]
+    },
+    {
+      "display": [
+        "1年"
+      ],
+      "errors": [],
+      "label": "工作年限",
+      "values": [
+        "1年"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "证件照",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "现从事行业",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "现从事职业",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "现工作城市",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "现月薪(税前)",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "期望从事行业",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "期望从事职业",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [
+        "杭州市",
+        "上海市",
+        "北京市"
+      ],
+      "errors": [],
+      "label": "期望工作城市",
+      "values": []
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "期望月薪(税前)",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "到岗时间",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [
+        "必填"
+      ],
+      "label": "学校名称",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [
+        "2025-09"
+      ],
+      "errors": [],
+      "label": "开始时间",
+      "values": [
+        "2025-09"
+      ]
+    },
+    {
+      "display": [
+        "2027-06"
+      ],
+      "errors": [],
+      "label": "结束时间",
+      "values": [
+        "2027-06"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "专业名称",
+      "values": [
+        "信息系统"
+      ]
+    },
+    {
+      "display": [
+        "硕士研究生"
+      ],
+      "errors": [],
+      "label": "学历",
+      "values": [
+        "硕士研究生"
+      ]
+    },
+    {
+      "display": [
+        "硕士"
+      ],
+      "errors": [],
+      "label": "学位",
+      "values": [
+        "硕士"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [
+        "必填"
+      ],
+      "label": "学校名称",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [
+        "2020-09"
+      ],
+      "errors": [],
+      "label": "开始时间",
+      "values": [
+        "2020-09"
+      ]
+    },
+    {
+      "display": [
+        "2024-06"
+      ],
+      "errors": [],
+      "label": "结束时间",
+      "values": [
+        "2024-06"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "专业名称",
+      "values": [
+        "软件工程"
+      ]
+    },
+    {
+      "display": [
+        "本科"
+      ],
+      "errors": [],
+      "label": "学历",
+      "values": [
+        "本科"
+      ]
+    },
+    {
+      "display": [
+        "学士"
+      ],
+      "errors": [],
+      "label": "学位",
+      "values": [
+        "学士"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "公司名称",
+      "values": [
+        "示例产品科技1（虚构）"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "职位名称",
+      "values": [
+        "产品经理"
+      ]
+    },
+    {
+      "display": [
+        "2024-07"
+      ],
+      "errors": [],
+      "label": "开始时间",
+      "values": [
+        "2024-07"
+      ]
+    },
+    {
+      "display": [
+        "2025-08"
+      ],
+      "errors": [],
+      "label": "结束时间",
+      "values": [
+        "2025-08"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "工作职责",
+      "values": [
+        "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+      ]
+    },
+    {
+      "display": [
+        "英语"
+      ],
+      "errors": [],
+      "label": "语言类型",
+      "values": [
+        "英语"
+      ]
+    },
+    {
+      "display": [
+        "熟练"
+      ],
+      "errors": [],
+      "label": "掌握程度",
+      "values": [
+        "熟练"
+      ]
+    },
+    {
+      "display": [
+        "熟练"
+      ],
+      "errors": [],
+      "label": "听说",
+      "values": [
+        "熟练"
+      ]
+    },
+    {
+      "display": [
+        "熟练"
+      ],
+      "errors": [],
+      "label": "读写",
+      "values": [
+        "熟练"
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "简历附件",
+      "values": [
+        ""
+      ]
+    },
+    {
+      "display": [],
+      "errors": [],
+      "label": "作品集",
+      "values": [
+        ""
+      ]
+    }
+  ],
+  "url": "https://beisen.zhiye.com/form",
+  "visibility": "hidden"
+}

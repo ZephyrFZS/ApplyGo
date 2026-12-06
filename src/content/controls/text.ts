@@ -1,11 +1,13 @@
-import { valuesEqual } from '../../shared/normalize';
+import { shouldPreserveExistingPhone, valuesEqual } from '../../shared/normalize';
 import { delay, dispatchInputEvents, nextFrames, setNativeValue } from '../dom-utils';
+import { formItemRootOf } from '../form-item';
 import type { ControlEntry } from '../scanner';
 import { failResult, okResult, readCurrentValue, verifyWrite, type ControlResult } from '../verify';
 
 /** input / textarea：使用原生 value setter，触发冒泡事件，等待渲染后回读。 */
 function editAtsxText(element: HTMLInputElement | HTMLTextAreaElement, value: string): boolean {
-  if (!element.closest('.atsx-form-item')) return false;
+  // 校招长表已切 Formily；仍优先走 insertText，rc-form / Formily 都更稳。
+  if (!formItemRootOf(element)) return false;
   try {
     // 飞书 ATSX 的 rc-form 对真实编辑命令产生的 beforeinput/input 链路最稳定。
     // 选择现有内容后一次替换，避免字符级延迟，也不会触碰控件之外的页面状态。
@@ -18,12 +20,25 @@ function editAtsxText(element: HTMLInputElement | HTMLTextAreaElement, value: st
   }
 }
 
+function phoneFieldLabel(entry: ControlEntry): string {
+  const parts = [entry.descriptor.normalizedLabel, entry.descriptor.nameHint ?? '', entry.descriptor.placeholderHint ?? ''];
+  const element = entry.primary as HTMLInputElement | HTMLTextAreaElement;
+  if ('type' in element && element.type === 'tel') parts.push('tel');
+  if ('name' in element && element.name) parts.push(element.name);
+  if ('autocomplete' in element && element.autocomplete) parts.push(element.autocomplete);
+  return parts.filter(Boolean).join(' ');
+}
+
 export async function fillText(entry: ControlEntry, value: string, overwrite: boolean): Promise<ControlResult> {
   const element = entry.primary as HTMLInputElement | HTMLTextAreaElement;
   const current = readCurrentValue(entry);
 
   if (current.trim().length > 0) {
     if (valuesEqual(current, value)) return okResult('VALUE_ALREADY_EQUAL', '网页上的内容与履历相同');
+    // 贝壳实站：账号预填 137… 被履历占位 000… 覆盖后页面拒收；即使用户批准覆盖也不写入占位号。
+    if (shouldPreserveExistingPhone(phoneFieldLabel(entry), current, value)) {
+      return failResult('EXISTING_VALUE', '网页已有手机号，履历中的占位电话不会覆盖');
+    }
     if (!overwrite) return failResult('EXISTING_VALUE', '网页已有不同内容，已保留原值');
   }
 

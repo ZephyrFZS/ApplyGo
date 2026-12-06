@@ -1,0 +1,43 @@
+{
+  "version": "0.16.106",
+  "previousRunId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+  "cancelledGrantRejected": "CONFIRMATION_EXPIRED",
+  "error": null,
+  "previousPersisted": true,
+  "runId": "run-d60a6bc0-3595-4142-91d8-cbd6322ce04d",
+  "markedPersisted": true,
+  "markedField": {
+    "stage": "plan",
+    "fieldId": "field-50",
+    "section": "selfIntroduction",
+    "source": {
+      "section": "selfIntroduction",
+      "field": "text"
+    },
+    "outcome": "pending",
+    "reasonCode": "REQUIRES_USER_ACTION",
+    "label": "自我描述",
+    "elapsedMs": 0,
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "userResolved": "page-done"
+  },
+  "uiExplicitlyUnverified": true,
+  "undoPersisted": true,
+  "afterUndo": {
+    "stage": "plan",
+    "fieldId": "field-50",
+    "section": "selfIntroduction",
+    "source": {
+      "section": "selfIntroduction",
+      "field": "text"
+    },
+    "outcome": "pending",
+    "reasonCode": "REQUIRES_USER_ACTION",
+    "label": "自我描述",
+    "elapsedMs": 0,
+    "authorizationReason": "CONFIRMATION_REQUIRED"
+  },
+  "previousMarkerCleared": true,
+  "sourceRestored": true,
+  "confirmPolicy": "confirm"
+}

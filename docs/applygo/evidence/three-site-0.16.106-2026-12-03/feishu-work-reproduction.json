@@ -1,0 +1,334 @@
+{
+  "version": "0.16.106",
+  "runId": "run-8d32f318-6535-4530-9e0f-4c969bc6ec61",
+  "fields": [
+    {
+      "fieldId": "field-21",
+      "section": "workExperiences",
+      "source": {
+        "section": "personal",
+        "field": "noWorkExperience"
+      },
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "label": "没有工作经历",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "authorizationReason": "UNCONFIRMED"
+    },
+    {
+      "fieldId": "field-22",
+      "section": "workExperiences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "label": "公司名称",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "source_unavailable",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-23",
+      "section": "workExperiences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "label": "职位名称",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "source_unavailable",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-24",
+      "section": "workExperiences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "label": "开始时间",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "source_unavailable",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-25",
+      "section": "workExperiences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "label": "结束时间",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "source_unavailable",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-26",
+      "section": "workExperiences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "label": "描述",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "source_unavailable",
+        "stage": "plan"
+      }
+    }
+  ],
+  "descriptors": [
+    {
+      "fieldId": "field-21",
+      "label": "没有工作经历",
+      "section": "workExperiences",
+      "controlKind": "checkbox",
+      "datePrecision": null,
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": null,
+        "formItemRoot": "none"
+      },
+      "matchEvidence": {
+        "kind": "matched",
+        "source": {
+          "section": "personal",
+          "field": "noWorkExperience"
+        },
+        "score": 95,
+        "reasons": [
+          "site-adapter"
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "workExperiences-rec-0"
+    },
+    {
+      "fieldId": "field-22",
+      "label": "公司名称",
+      "section": "workExperiences",
+      "controlKind": "text",
+      "datePrecision": null,
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": null,
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "rejected",
+        "reasonCode": "SOURCE_MISSING",
+        "message": "履历中没有更多可填的经历",
+        "candidates": [
+          {
+            "source": {
+              "section": "workExperiences",
+              "field": "company"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          }
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "adapter-workExperiences-record-0"
+    },
+    {
+      "fieldId": "field-23",
+      "label": "职位名称",
+      "section": "workExperiences",
+      "controlKind": "text",
+      "datePrecision": null,
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": null,
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "rejected",
+        "reasonCode": "SOURCE_MISSING",
+        "message": "履历中没有更多可填的经历",
+        "candidates": [
+          {
+            "source": {
+              "section": "workExperiences",
+              "field": "title"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          }
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "adapter-workExperiences-record-0"
+    },
+    {
+      "fieldId": "field-24",
+      "label": "开始时间",
+      "section": "workExperiences",
+      "controlKind": "date-picker",
+      "datePrecision": "month",
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "structural",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": "feishu-ud-range-month",
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "rejected",
+        "reasonCode": "SOURCE_MISSING",
+        "message": "履历中没有更多可填的经历",
+        "candidates": [
+          {
+            "source": {
+              "section": "workExperiences",
+              "field": "startDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          }
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "adapter-workExperiences-record-0"
+    },
+    {
+      "fieldId": "field-25",
+      "label": "结束时间",
+      "section": "workExperiences",
+      "controlKind": "date-picker",
+      "datePrecision": "month",
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "structural",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": "feishu-ud-range-month",
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "rejected",
+        "reasonCode": "SOURCE_MISSING",
+        "message": "履历中没有更多可填的经历",
+        "candidates": [
+          {
+            "source": {
+              "section": "workExperiences",
+              "field": "endDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          }
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "adapter-workExperiences-record-0"
+    },
+    {
+      "fieldId": "field-26",
+      "label": "描述",
+      "section": "workExperiences",
+      "controlKind": "textarea",
+      "datePrecision": null,
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "adapter",
+        "sectionHeading": null,
+        "componentId": null,
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "rejected",
+        "reasonCode": "SOURCE_MISSING",
+        "message": "履历中没有更多可填的经历",
+        "candidates": [
+          {
+            "source": {
+              "section": "workExperiences",
+              "field": "description"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          }
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": "adapter-workExperiences-record-0"
+    }
+  ],
+  "notes": [
+    "学校名称|text|dp=-|part=-|ro=0",
+    "学历|combobox|dp=-|part=-|ro=0",
+    "学历类型|combobox|dp=-|part=-|ro=0",
+    "开始时间|date-picker|dp=feishu-ud-range-month|part=start|ro=0",
+    "结束时间|date-picker|dp=feishu-ud-range-month|part=end|ro=0",
+    "工作经历：网页多出 1 条完全空白的记录，履历中没有对应经历；详情已按记录折叠，请在网页删除空记录或手动补充。"
+  ],
+  "diagnosticContext": {
+    "adapterId": "feishu-jobs-atsx",
+    "adapterVersion": 16,
+    "truncated": false,
+    "truncationReason": null
+  }
+}

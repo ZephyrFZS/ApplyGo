@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "purpose": "offline recorder UI/export check only; no real participant and no saved response session",
+  "realParticipants": 0,
+  "checks": [
+    "six untouched tasks",
+    "consent gate",
+    "manual timer",
+    "unrun tasks stay unrun",
+    "local JSON and CSV exports",
+    "CSV formula text escaped",
+    "no HTTP requests",
+    "responses.json remains empty"
+  ]
+}

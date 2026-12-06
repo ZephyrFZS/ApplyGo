@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.106",
+  "contentMarker": "applygo-semantic-v45",
+  "status": "TARGETED_LIVE_PASSED_WHOLE_JOURNEY_NOT_PASSED",
+  "entry": "docs/applygo/LIVE-TARGETED-0.16.106.md",
+  "fillRunId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+  "closureScanRunId": "run-d60a6bc0-3595-4142-91d8-cbd6322ce04d",
+  "targetProfileId": "profile-2e025267-eecc-4cc8-a8bf-6c94a848befa-v1",
+  "language": {
+    "initialCards": 1,
+    "initialState": "four ability fields blank",
+    "finalCards": 1,
+    "targetFilled": 4,
+    "targetFailed": 0,
+    "wholeRunSummary": {
+      "filled": 4,
+      "pending": 50,
+      "failed": 0
+    },
+    "allTargetsMatchedIndependentAX": true,
+    "originalFourCardPageUntouched": true,
+    "liveEmptyZeroCardAdd": "not tested; isolated browser only"
+  },
+  "cancel": {
+    "previewThenCancel": true,
+    "reuseRejected": "CONFIRMATION_EXPIRED",
+    "pageStillEmptyImmediatelyAfterCancel": true,
+    "longTermConfirmPolicyUnchanged": true,
+    "scope": "ordinary selfIntroduction confirm fact; not a salary-specific or sensitive-decision live case"
+  },
+  "manualClosure": {
+    "operatorManualInputObserved": true,
+    "actualUIButtonsUsed": true,
+    "markPersisted": true,
+    "userMarker": "page-done",
+    "engineOutcomeAfterMark": "pending",
+    "uiExplicitlyUnverified": true,
+    "undoPersisted": true,
+    "manualWebTextRetained": true,
+    "oldPreliminaryMarkerCleared": true,
+    "sourceRestored": true,
+    "sourceIndependentlyObserved": "V8"
+  },
+  "scriptCorrection": "First test script checked memory before storage/UI acknowledgement; immediate false snapshot was later proven persisted=true. Corrected transaction waited durable state and rendered UI. No product changes required.",
+  "permissionsChangedThisLiveTurn": false,
+  "schemaChangedThisLiveTurn": false,
+  "productCodeChangedThisLiveTurn": false,
+  "newTestsOrBuildThisLiveTurn": false,
+  "realProfileModified": false,
+  "modelCallsInitiated": 0,
+  "applicationSavedOrSubmitted": false,
+  "remaining": [
+    "106 targeted checks completed; fresh current-version three-site whole-form classification and independent readback still pending",
+    "Store release gate D still postponed"
+  ],
+  "salaryNegative": {
+    "version": "0.16.106",
+    "checks": [
+      {
+        "field": "currentSalary",
+        "label": "当前薪资",
+        "originalPolicy": "confirm",
+        "emptyAtPreview": true,
+        "result": "cancelled-grant-rejected"
+      },
+      {
+        "field": "expectedSalary",
+        "label": "期望薪资",
+        "originalPolicy": "confirm",
+        "emptyAtPreview": true,
+        "result": "cancelled-grant-rejected"
+      }
+    ],
+    "error": null,
+    "testProfileId": "profile-8e41dd4f-193b-4ef9-b0ee-623e4a948b1c-v1",
+    "runId": "run-f2cbb8bd-2408-46c1-ae72-f4ec5e5af10d",
+    "phase": "planned",
+    "summary": {
+      "ready": 0,
+      "filled": 0,
+      "unchanged": 0,
+      "preserved": 0,
+      "pending": 54,
+      "failed": 0
+    },
+    "sourceRestored": true,
+    "originalV8Unchanged": true,
+    "noFillRunStarted": true,
+    "independentReadback": {
+      "method": "Chrome native accessibility tree after transaction",
+      "currentSalaryEmpty": true,
+      "expectedSalaryEmpty": true,
+      "originalV8SelectedInWorkbench": true
+    },
+    "scope": "Production preview/cancel/reuse API on live Moka text salary fields; no new live cancel-button UI test, no salary dropdown equivalence claim."
+  }
+}

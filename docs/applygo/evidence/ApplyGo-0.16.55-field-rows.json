@@ -1,0 +1,240 @@
+{
+  "version": "0.16.55",
+  "asOf": "2026-11-24",
+  "liveBefore": {
+    "version": "0.16.54",
+    "adapter": {
+      "id": "generic",
+      "version": 1
+    },
+    "fieldCount": 56,
+    "reasons": {
+      "REQUIRES_USER_ACTION": 7,
+      "FILLED_VERIFIED": 10,
+      "NO_MATCH": 19,
+      "AMBIGUOUS_FIELD": 2,
+      "AMBIGUOUS_RECORD": 9,
+      "UNSUPPORTED_WIDGET": 6,
+      "AMBIGUOUS_OPTION": 1,
+      "VALUE_ALREADY_EQUAL": 2
+    },
+    "diagnosticSha256": "f70b020af2e97f815f6b09e4b96ee5c13b7bd504a51c4cd37ed61e3e58cd3995"
+  },
+  "actualDOMSha256": "711853afaa38b25eb51512b8add1d9f5222d3a661ca358dd3b40a93b92f66921",
+  "actualDOMReplay": {
+    "version": "0.16.55",
+    "source": "sanitized actual exported DOM replay",
+    "network": "blocked",
+    "styling": "minimal visibility styling; hidden select menus excluded",
+    "writes": false,
+    "fields": 64,
+    "educationFields": [
+      {
+        "label": "学历*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": "generic-element-ui-single-select-v1"
+      },
+      {
+        "label": "学校名称*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": "generic-name-search-text-v1"
+      },
+      {
+        "label": "目前就读地*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "起止时间*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "起止时间*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "院系*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "专业*",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": "generic-name-search-text-v1"
+      },
+      {
+        "label": "成绩排名",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": "generic-element-ui-single-select-v1"
+      },
+      {
+        "label": "GPA-GPA",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "GPA-BASE",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "导师 *",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "实验室",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "研究方向",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      },
+      {
+        "label": "论文",
+        "section": "education",
+        "record": "education-rec-0",
+        "driver": null
+      }
+    ],
+    "educationRecordCount": 1,
+    "mobileLabelRestored": true,
+    "emailLabelRestored": true
+  },
+  "browserTests": {
+    "passed": 13,
+    "fullSuite": false,
+    "files": [
+      "51-record-boundaries.spec.ts",
+      "52-feishu-log-regression.spec.ts",
+      "55-element-select.spec.ts",
+      "56-field-rows.spec.ts"
+    ]
+  },
+  "unitTests": {
+    "passed": 3,
+    "fullSuite": false
+  },
+  "realSiteWriteAfterFix": "confirmed for listed per-field results in actual user run",
+  "liveNewScan": {
+    "version": "0.16.55",
+    "readOnly": true,
+    "discoveredFields": 56,
+    "ready": 23,
+    "pending": 33,
+    "educationMapping": "degree, school, department, major, ranking and research fields mapped to current fictional master record"
+  },
+  "liveNewAttempt": {
+    "version": "0.16.55",
+    "userStopped": true,
+    "stopButtonDisabled": true,
+    "filledVerifiedDisplayed": 19,
+    "alreadyEqualDisplayed": 3,
+    "pendingDisplayed": 34,
+    "pendingCategories": {
+      "checkPage": 1,
+      "sourceOrMapping": 21,
+      "manual": 12
+    },
+    "educationFieldResultsIndividuallyVerified": true,
+    "observationIssue": "Native UI updates/operations unreliable during execution; later showed 19 filled after user stop. No confirmed root cause for apparent stall.",
+    "frameProbe": "Main-world document visible; requestAnimationFrame fired",
+    "nextEvidence": "Latest diagnostic supplied and audited"
+  },
+  "liveAfterDiagnostic": {
+    "extensionVersion": "0.16.55",
+    "phase": "completed",
+    "basis": "current-user-run",
+    "diagnosticSha256": "26aeeda8ffd05fca07f9fcd438c53587db42848f661eef4d9ee7712d15e3491d",
+    "reasons": {
+      "REQUIRES_USER_ACTION": 6,
+      "VALUE_ALREADY_EQUAL": 3,
+      "FILLED_VERIFIED": 19,
+      "NO_MATCH": 18,
+      "UNSUPPORTED_WIDGET": 6,
+      "AMBIGUOUS_OPTION": 1,
+      "SOURCE_MISSING": 2,
+      "AMBIGUOUS_FIELD": 1
+    },
+    "educationVerified": [
+      "学历*",
+      "学校名称*",
+      "院系*",
+      "专业*",
+      "导师 *",
+      "实验室",
+      "研究方向"
+    ],
+    "educationPending": [
+      {
+        "label": "目前就读地*",
+        "reason": "NO_MATCH",
+        "stage": "plan",
+        "source": null
+      },
+      {
+        "label": "起止时间*",
+        "reason": "UNSUPPORTED_WIDGET",
+        "stage": "plan",
+        "source": null
+      },
+      {
+        "label": "起止时间*",
+        "reason": "UNSUPPORTED_WIDGET",
+        "stage": "plan",
+        "source": null
+      },
+      {
+        "label": "成绩排名",
+        "reason": "AMBIGUOUS_OPTION",
+        "stage": "execute",
+        "source": {
+          "section": "education",
+          "field": "majorRanking"
+        }
+      },
+      {
+        "label": "GPA-GPA",
+        "reason": "SOURCE_MISSING",
+        "stage": "plan",
+        "source": {
+          "section": "education",
+          "field": "gpa"
+        }
+      },
+      {
+        "label": "GPA-BASE",
+        "reason": "SOURCE_MISSING",
+        "stage": "plan",
+        "source": {
+          "section": "education",
+          "field": "gpaScale"
+        }
+      },
+      {
+        "label": "论文",
+        "reason": "NO_MATCH",
+        "stage": "plan",
+        "source": null
+      }
+    ],
+    "timeouts": 0
+  }
+}

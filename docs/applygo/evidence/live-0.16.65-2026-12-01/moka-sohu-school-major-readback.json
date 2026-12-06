@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "versionTarget": "0.16.65",
+  "url": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+  "method": "Google Chrome AppleScript execute javascript read-only DOM",
+  "educationDisplayValues": [
+    {"title": "学校名称", "display": "示例海外理工大学（虚构）"},
+    {"title": "专业名称", "display": "信息系统"},
+    {"title": "学校名称", "display": "示例工程学院（虚构）"},
+    {"title": "专业名称", "display": "软件工程"}
+  ],
+  "notes": [
+    "Live field title class is title-IWWQ0Xa4L7 (not filed-title); current mokaFieldTitleNear returned empty on these rows",
+    "Fill succeeded on page; titleNear gap still needs hardening for idle 请选择 scan-time classification",
+    "No page save/submit performed"
+  ]
+}

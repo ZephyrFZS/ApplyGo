@@ -1,0 +1,1058 @@
+[
+  {
+    "family": "moka",
+    "fieldId": "field-0",
+    "label": "姓名",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": {
+      "code": "disabled",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-authorization-or-page-restriction",
+    "source": null,
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": false,
+      "disabled": true,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "基础信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-1",
+    "label": "手机号码",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": {
+      "code": "disabled",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-authorization-or-page-restriction",
+    "source": null,
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": false,
+      "disabled": true,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "基础信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-2",
+    "label": "邮箱",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": {
+      "code": "disabled",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-authorization-or-page-restriction",
+    "source": null,
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": true,
+      "disabled": true,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "基础信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-5",
+    "label": "最高学历",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "UNCONFIRMED",
+    "nextStep": "review-profile-fact",
+    "source": {
+      "section": "personal",
+      "field": "highestDegree"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": false,
+      "disabled": true,
+      "readOnly": true,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "个人信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-7",
+    "label": "最近公司",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "UNCONFIRMED",
+    "nextStep": "review-profile-fact",
+    "source": {
+      "section": "personal",
+      "field": "recentCompany"
+    },
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": false,
+      "disabled": true,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "个人信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-8",
+    "label": "证件号码",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": {
+      "code": "sensitive_target",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-authorization-or-page-restriction",
+    "source": null,
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": false,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "个人信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-9",
+    "label": "证件号码",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": {
+      "code": "sensitive_target",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-authorization-or-page-restriction",
+    "source": null,
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "个人信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-11",
+    "label": "当前薪资",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "CONFIRMATION_REQUIRED",
+    "nextStep": "confirm-this-use",
+    "source": {
+      "section": "preferences",
+      "field": "currentSalary"
+    },
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "求职意向"
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "preferences",
+            "field": "currentSalary"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias",
+            "placeholder-hint"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "moka",
+    "fieldId": "field-12",
+    "label": "期望薪资",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "CONFIRMATION_REQUIRED",
+    "nextStep": "confirm-this-use",
+    "source": {
+      "section": "preferences",
+      "field": "expectedSalary"
+    },
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "求职意向"
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "preferences",
+            "field": "expectedSalary"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias",
+            "placeholder-hint"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-4",
+    "label": "手机号码",
+    "section": "personal",
+    "outcome": "preserved",
+    "reason": "EXISTING_VALUE",
+    "detail": null,
+    "stage": "execute",
+    "authorization": null,
+    "nextStep": "see-result",
+    "source": {
+      "section": "personal",
+      "field": "phone"
+    },
+    "control": {
+      "kind": "text",
+      "required": true,
+      "empty": false,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "personal",
+            "field": "phone"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-6",
+    "label": "现从事行业",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "AMBIGUOUS_OPTION",
+    "detail": null,
+    "stage": "execute",
+    "authorization": null,
+    "nextStep": "see-result",
+    "source": {
+      "section": "workExperiences",
+      "field": "industry"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": "beisen-phoenix-constant",
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "workExperiences",
+            "field": "industry"
+          },
+          "score": 95,
+          "reasons": [
+            "site-adapter"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-7",
+    "label": "现从事职业",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "NO_MATCH",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": []
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-9",
+    "label": "现月薪(税前)",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "CONFIRMATION_REQUIRED",
+    "nextStep": "confirm-this-use",
+    "source": {
+      "section": "preferences",
+      "field": "currentSalary"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "preferences",
+            "field": "currentSalary"
+          },
+          "score": 95,
+          "reasons": [
+            "site-adapter"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-10",
+    "label": "期望从事行业",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "NO_MATCH",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": "beisen-phoenix-constant",
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": []
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-11",
+    "label": "期望从事职业",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "NO_MATCH",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": []
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-13",
+    "label": "期望月薪(税前)",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "CONFIRMATION_REQUIRED",
+    "nextStep": "confirm-this-use",
+    "source": {
+      "section": "preferences",
+      "field": "expectedSalary"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "preferences",
+            "field": "expectedSalary"
+          },
+          "score": 95,
+          "reasons": [
+            "site-adapter"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "beisen",
+    "fieldId": "field-14",
+    "label": "到岗时间",
+    "section": "preferences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "CONFIRMATION_REQUIRED",
+    "nextStep": "confirm-this-use",
+    "source": {
+      "section": "preferences",
+      "field": "availabilityText"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "form-item"
+    },
+    "evidence": {
+      "labelSource": "nearby",
+      "sectionSource": "adapter",
+      "componentId": null,
+      "formItemRoot": "form-item",
+      "sectionHeading": null
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "preferences",
+            "field": "availabilityText"
+          },
+          "score": 95,
+          "reasons": [
+            "site-adapter"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-8",
+    "label": "是否有驾驶证*",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "NO_MATCH",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "combobox",
+      "required": true,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "ud-formily-item"
+    },
+    "evidence": {
+      "labelSource": "site-adapter",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "ud-formily-item",
+      "sectionHeading": "基本信息"
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": []
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-15",
+    "label": "没有工作经历",
+    "section": "workExperiences",
+    "outcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "detail": null,
+    "stage": "plan",
+    "authorization": "UNCONFIRMED",
+    "nextStep": "review-profile-fact",
+    "source": {
+      "section": "personal",
+      "field": "noWorkExperience"
+    },
+    "control": {
+      "kind": "checkbox",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": true,
+      "unsupportedReason": null,
+      "formItemRoot": "none"
+    },
+    "evidence": {
+      "labelSource": "wrapping-label",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "none",
+      "sectionHeading": "工作经历"
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "personal",
+            "field": "noWorkExperience"
+          },
+          "score": 95,
+          "reasons": [
+            "site-adapter"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-32",
+    "label": "作品链接",
+    "section": "unknown",
+    "outcome": "pending",
+    "reason": "NO_MATCH",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "text",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "ud-formily-item"
+    },
+    "evidence": {
+      "labelSource": "site-adapter",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "ud-formily-item",
+      "sectionHeading": "作品"
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": []
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-33",
+    "label": "描述",
+    "section": "unknown",
+    "outcome": "pending",
+    "reason": "AMBIGUOUS_FIELD",
+    "detail": null,
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "review-field-mapping",
+    "source": null,
+    "control": {
+      "kind": "textarea",
+      "required": false,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": null,
+      "formItemRoot": "ud-formily-item"
+    },
+    "evidence": {
+      "labelSource": "site-adapter",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "ud-formily-item",
+      "sectionHeading": "作品"
+    },
+    "matching": {
+      "kind": "rejected",
+      "candidates": [
+        {
+          "source": {
+            "section": "internships",
+            "field": "description"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias"
+          ]
+        },
+        {
+          "source": {
+            "section": "projects",
+            "field": "description"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias"
+          ]
+        },
+        {
+          "source": {
+            "section": "awards",
+            "field": "description"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-38",
+    "label": "精通程度*",
+    "section": "languages",
+    "outcome": "pending",
+    "reason": "AMBIGUOUS_OPTION",
+    "detail": null,
+    "stage": "execute",
+    "authorization": null,
+    "nextStep": "see-result",
+    "source": {
+      "section": "languages",
+      "field": "proficiency"
+    },
+    "control": {
+      "kind": "combobox",
+      "required": true,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": true,
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "formItemRoot": "ud-formily-item"
+    },
+    "evidence": {
+      "labelSource": "site-adapter",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "ud-formily-item",
+      "sectionHeading": "语言能力"
+    },
+    "matching": {
+      "kind": "matched",
+      "candidates": [
+        {
+          "source": {
+            "section": "languages",
+            "field": "proficiency"
+          },
+          "score": 90,
+          "reasons": [
+            "section-alias"
+          ]
+        }
+      ]
+    },
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  },
+  {
+    "family": "feishu",
+    "fieldId": "field-39",
+    "label": "手机号码*",
+    "section": "personal",
+    "outcome": "pending",
+    "reason": "UNSUPPORTED_WIDGET",
+    "detail": {
+      "code": "unsupported_control",
+      "stage": "plan"
+    },
+    "stage": "plan",
+    "authorization": null,
+    "nextStep": "manual-or-supported-driver",
+    "source": null,
+    "control": {
+      "kind": "unsupported",
+      "required": true,
+      "empty": true,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "optionCount": 0,
+      "datePrecision": null,
+      "inRecordGroup": false,
+      "unsupportedReason": "这是页面自定义的控件，扩展无法安全操作",
+      "formItemRoot": "ud-formily-item"
+    },
+    "evidence": {
+      "labelSource": "structural",
+      "sectionSource": "heading",
+      "componentId": null,
+      "formItemRoot": "ud-formily-item",
+      "sectionHeading": "基本信息"
+    },
+    "matching": null,
+    "independentValueEvidence": "independent-ax-readback.json (record anchors and sampled values; not a per-field automatic join)",
+    "recordIdentityLimit": "Diagnostic source record IDs are intentionally removed; same section/field name alone does not prove which repeated record was used."
+  }
+]

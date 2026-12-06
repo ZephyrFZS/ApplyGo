@@ -1,3 +1,4 @@
+import type {FeedbackDetail} from '../shared/feedback-detail';
 import { normalizeText, valuesEqual } from '../shared/normalize';
 import type { ReasonCode } from '../shared/types';
 import { choiceOptionValue, displayedSelectValue, isChoiceChecked, isVisible, readValidationError } from './dom-utils';
@@ -6,6 +7,7 @@ import type { ControlEntry } from './scanner';
 /** 写入前后的校验。成功必须同时满足：值可读回、节点仍在目标记录内、没有新的错误提示。 */
 
 export interface ControlResult {
+  detail?: FeedbackDetail;
   ok: boolean;
   reasonCode: ReasonCode;
   message: string;
@@ -17,7 +19,8 @@ export const okResult = (reasonCode: ReasonCode = 'FILLED_VERIFIED', message = '
   message,
 });
 
-export const failResult = (reasonCode: ReasonCode, message: string): ControlResult => ({
+export const failResult = (reasonCode: ReasonCode, message: string, detail?: FeedbackDetail): ControlResult => ({
+  ...(detail?{detail}:{}),
   ok: false,
   reasonCode,
   message,
@@ -45,6 +48,15 @@ export function readCurrentValue(entry: ControlEntry): string {
         const value = normalizeText(labels[index]?.textContent ?? '').replace(/\s+/g, '');
         return /YYYY|MM/i.test(value) ? '' : value;
       }
+      if (entry.datePickerKind === 'feishu-ud-range-month') {
+        if (element instanceof HTMLInputElement) {
+          const raw = element.value.trim() || displayedSelectValue(element);
+          const text = normalizeText(raw).replace(/\s+/g, '');
+          if (!text || /YYYY|MM|开始|结束|请选择/i.test(text)) return '';
+          return text;
+        }
+        return '';
+      }
       if (element instanceof HTMLInputElement) {
         if (element.value.trim()) return element.value;
         return displayedSelectValue(element);
@@ -68,17 +80,28 @@ export function revalidateTarget(entry: ControlEntry): ControlResult {
     ? element.closest('label, .phoenix-checkbox')
     : null;
   const visibleDateRoot = entry.kind === 'date-picker'
-    ? element.closest('.atsx-date-picker')
+    ? element.closest(
+      '.throne-biz-date-range-picker-wrapper, .throne-biz-date-range-picker-input, .atsx-date-picker, .ud__picker, .ud__picker-rangeInput',
+    )
+    : null;
+  const visibleSelectRoot = entry.kind === 'combobox'
+    ? element.closest('.atsx-select, .ud__select')
     : null;
   if (!isVisible(element) && (!visibleChoiceLabel || !isVisible(visibleChoiceLabel)) &&
-      (!visibleDateRoot || !isVisible(visibleDateRoot))) {
+      (!visibleDateRoot || !isVisible(visibleDateRoot)) &&
+      (!visibleSelectRoot || !isVisible(visibleSelectRoot))) {
     return failResult('STALE_PAGE', '字段当前不可见');
   }
   const input = element as HTMLInputElement;
   if (input.disabled || element.getAttribute('aria-disabled') === 'true' || entry.component?.isDisabled?.(element)) {
-    return failResult('REQUIRES_USER_ACTION', '字段已被网页禁用');
+    return failResult('REQUIRES_USER_ACTION', '字段已被网页禁用',{code:'disabled',stage:'execute'});
   }
-  if (input.readOnly && entry.kind !== 'date-picker') return failResult('REQUIRES_USER_ACTION', '字段是只读的');
+  // UD／atsx 下拉真实 input 常是 readOnly；点开选项即可写，不能当锁定字段。
+  const selectShell = entry.kind === 'combobox' &&
+    Boolean(element.closest('.atsx-select, .ud__select'));
+  if (input.readOnly && entry.kind !== 'date-picker' && !entry.component?.readOnlyShell && !selectShell) {
+    return failResult('REQUIRES_USER_ACTION', '字段是只读的',{code:'readonly',stage:'execute'});
+  }
   return okResult();
 }
 
@@ -96,16 +119,16 @@ export function verifyWrite(entry: ControlEntry, options: VerifyOptions): Contro
   const current = readCurrentValue(entry);
   if (options.compare === 'checked') {
     const expected = options.expected === true ? 'true' : 'false';
-    if (current !== expected) return failResult('VALIDATION_FAILED', '勾选状态没有变化');
+    if (current !== expected) return failResult('VALIDATION_FAILED', '勾选状态没有变化',{code:'readback_mismatch',stage:'verify'});
   } else if (options.compare === 'value') {
-    if (current !== String(options.expected)) return failResult('VALIDATION_FAILED', '网页没有接受这个选项');
+    if (current !== String(options.expected)) return failResult('VALIDATION_FAILED', '网页没有接受这个选项',{code:'readback_mismatch',stage:'verify'});
   } else if (!valuesEqual(current, String(options.expected))) {
-    return failResult('VALIDATION_FAILED', '写入后读回的内容与目标不一致');
+    return failResult('VALIDATION_FAILED', '写入后读回的内容与目标不一致',{code:'readback_mismatch',stage:'verify'});
   }
 
   for (const element of entry.elements) {
     const error = readValidationError(element);
-    if (error) return failResult('VALIDATION_FAILED', `网页提示：${error}`);
+    if (error) return failResult('VALIDATION_FAILED', `网页提示：${error}`,{code:'page_validation',stage:'verify'});
   }
   return okResult();
 }

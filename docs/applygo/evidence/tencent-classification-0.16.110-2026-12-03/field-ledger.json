@@ -1,0 +1,647 @@
+{
+  "baselineVersion": "0.16.108",
+  "baselineSnapshot": "../tencent-foreground-0.16.109-2026-12-03/scan.json",
+  "liveFollowupVersion": "0.16.109",
+  "classificationVersion": "0.16.110",
+  "pendingCategoryCounts": {
+    "网站限制": 1,
+    "身份资料": 1,
+    "识别缺陷已修": 2,
+    "敏感资料": 2,
+    "企业问答": 5,
+    "来源缺失": 2,
+    "来源形状不唯一": 2,
+    "分区开关": 3,
+    "第三方资料": 3
+  },
+  "fields": [
+    {
+      "fieldId": "field-0",
+      "label109": "内推串码",
+      "scanOutcome": "pending",
+      "reason109": "REQUIRES_USER_ACTION",
+      "source": null,
+      "classification": "网站限制",
+      "decision": "内推串码禁用，保留网页状态"
+    },
+    {
+      "fieldId": "field-1",
+      "label109": "姓名*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-2",
+      "label109": "国家/地区*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "nationality"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-3",
+      "label109": "个人证件*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "身份资料",
+      "decision": "个人证件需本人选择/确认，不猜身份"
+    },
+    {
+      "fieldId": "field-4",
+      "label109": "如您是中国大陆籍，建议您使用+86的中国手机号码注册简历",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "识别缺陷已修",
+      "decision": "独立国际区号误读提示；现明确标记区号，保留+86，不用完整手机号填区号"
+    },
+    {
+      "fieldId": "field-5",
+      "label109": "手机号码*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "phone"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-6",
+      "label109": "邮箱*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "email"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-7",
+      "label109": "当前所处地",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "classification": "目标历史核验",
+      "decision": "108同来源前台对照杭州核验并保留；非110重新写入"
+    },
+    {
+      "fieldId": "field-8",
+      "label109": "微信号*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "wechat"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-9",
+      "label109": "QQ号*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "qq"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-10",
+      "label109": "紧急联系人*",
+      "scanOutcome": "pending",
+      "reason109": "REQUIRES_USER_ACTION",
+      "source": null,
+      "classification": "敏感资料",
+      "decision": "紧急联系人需本人核对及处理"
+    },
+    {
+      "fieldId": "field-11",
+      "label109": "紧急联系人电话*",
+      "scanOutcome": "pending",
+      "reason109": "REQUIRES_USER_ACTION",
+      "source": null,
+      "classification": "敏感资料",
+      "decision": "紧急联系人电话需本人核对及处理"
+    },
+    {
+      "fieldId": "field-12",
+      "label109": "期望工作城市*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-13",
+      "label109": "感兴趣的事业群*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "企业问答",
+      "decision": "事业群意向不能由通用求职城市或岗位推断"
+    },
+    {
+      "fieldId": "field-14",
+      "label109": "参加面试城市*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "preferences",
+        "field": "interviewCity"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-15",
+      "label109": "学历*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-16",
+      "label109": "学校名称*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-17",
+      "label109": "目前就读地*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "city"
+      },
+      "classification": "网站选项缺失",
+      "decision": "109自动前台执行生效；悉尼原生搜索无匹配，保持空白人工"
+    },
+    {
+      "fieldId": "field-18",
+      "label109": "开始时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-19",
+      "label109": "结束时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-20",
+      "label109": "院系*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "department"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-21",
+      "label109": "专业*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-22",
+      "label109": "成绩排名",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "majorRanking"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-23",
+      "label109": "GPA-GPA",
+      "scanOutcome": "pending",
+      "reason109": "SOURCE_MISSING",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpa"
+      },
+      "classification": "来源缺失",
+      "decision": "硕士资料为WAM，不换算GPA"
+    },
+    {
+      "fieldId": "field-24",
+      "label109": "GPA-BASE",
+      "scanOutcome": "pending",
+      "reason109": "SOURCE_MISSING",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpaScale"
+      },
+      "classification": "来源缺失",
+      "decision": "没有GPA满分，不用WAM满分替代"
+    },
+    {
+      "fieldId": "field-25",
+      "label109": "导师 *",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "advisor"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-26",
+      "label109": "实验室",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "lab"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-27",
+      "label109": "研究方向",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "researchDirection"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-28",
+      "label109": "论文",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "来源形状不唯一",
+      "decision": "教育论文文本没有唯一对应目录字段；不能自动拼接独立论文记录到当前教育"
+    },
+    {
+      "fieldId": "field-29",
+      "label109": "无实习经历",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "分区开关",
+      "decision": "有实习经历，不能自动勾选无实习；保留当前未勾"
+    },
+    {
+      "fieldId": "field-30",
+      "label109": "公司*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "company"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-31",
+      "label109": "职位*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "title"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-32",
+      "label109": "开始时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-33",
+      "label109": "结束时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-34",
+      "label109": "至今",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-35",
+      "label109": "描述",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "description"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-36",
+      "label109": "无项目经历",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "分区开关",
+      "decision": "有项目经历，不能自动勾选无项目；保留当前未勾"
+    },
+    {
+      "fieldId": "field-37",
+      "label109": "项目名称*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-38",
+      "label109": "在项目中担任的角色*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-39",
+      "label109": "开始时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-40",
+      "label109": "结束时间",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-41",
+      "label109": "至今",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-42",
+      "label109": "描述*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "description"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-43",
+      "label109": "无获奖信息",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "分区开关",
+      "decision": "网页无获奖已勾；资料有获奖不能擅自撤勾/增加记录，需本人决定"
+    },
+    {
+      "fieldId": "field-44",
+      "label109": "请列出你常用的 AI 工具&模型*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "企业问答",
+      "decision": "需要本人提供实际常用AI工具及模型"
+    },
+    {
+      "fieldId": "field-45",
+      "label109": "请描述一个或多个你与AI协作完成的项目或任务*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "企业问答",
+      "decision": "需要针对题意确认AI协作经历，不能编造或照搬无关项目"
+    },
+    {
+      "fieldId": "field-46",
+      "label109": "相关项目或作品链接",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "企业问答",
+      "decision": "相关作品链接需与该题项目对应，不能挪用个人主页"
+    },
+    {
+      "fieldId": "field-47",
+      "label109": "外语考试/等级*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "来源形状不唯一",
+      "decision": "外语考试/等级是复合字段，不能从多条考试中猜一项或拼接"
+    },
+    {
+      "fieldId": "field-48",
+      "label109": "开发语言*",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "preferences",
+        "field": "developmentLanguages"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-49",
+      "label109": "个人主页链接",
+      "scanOutcome": "ready",
+      "reason109": "READY_TO_FILL",
+      "source": {
+        "section": "personal",
+        "field": "homepage"
+      },
+      "classification": "可规划但未逐项执行",
+      "decision": "来源已匹配，不等于本轮写入通过"
+    },
+    {
+      "fieldId": "field-50",
+      "label109": "以上资料证明人*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "第三方资料",
+      "decision": "证明人不是申请人，且不明确属于哪段经历"
+    },
+    {
+      "fieldId": "field-51",
+      "label109": "证明人身份*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "第三方资料",
+      "decision": "证明人身份不能由申请人职位推断"
+    },
+    {
+      "fieldId": "field-52",
+      "label109": "联系电话*",
+      "scanOutcome": "pending",
+      "reason109": "AMBIGUOUS_FIELD",
+      "source": null,
+      "classification": "第三方资料",
+      "decision": "证明人联系电话不能误用申请人手机号；保持歧义保护"
+    },
+    {
+      "fieldId": "field-53",
+      "label109": "补充信息*",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "企业问答",
+      "decision": "必填补充信息应本人针对题意提供；不强塞自我介绍"
+    },
+    {
+      "fieldId": "field-54",
+      "label109": "产品 应届毕业生",
+      "scanOutcome": "pending",
+      "reason109": "NO_MATCH",
+      "source": null,
+      "classification": "识别缺陷已修",
+      "decision": "真实为隐私/真实性声明；空label外的相邻文字未读到，现按声明阻止自动操作"
+    }
+  ]
+}

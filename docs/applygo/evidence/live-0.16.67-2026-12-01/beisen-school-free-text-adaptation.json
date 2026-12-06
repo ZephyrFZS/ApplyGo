@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "fixIn": "0.16.68",
+  "liveControl": {
+    "url": "https://beisen.zhiye.com/form",
+    "structure": "form-item > phoenix-auto-complete-container > phoenix-input__input",
+    "placeholder": "请输入",
+    "readonly": false,
+    "userRule": "无选项时按填写原文保留"
+  },
+  "priorFailure": {
+    "version": "0.16.59",
+    "reason": "AMBIGUOUS_OPTION",
+    "controlKind": "combobox",
+    "optionCount": 0,
+    "path": "classifySelectLikeInput(auto-complete)->fillCustomSelect->restore on miss"
+  },
+  "change": "commitPhoenixAutoCompleteFreeText after option miss; demo blur commits free text; no similar-school guessing"
+}

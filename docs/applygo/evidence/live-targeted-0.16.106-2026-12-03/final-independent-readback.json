@@ -1,0 +1,15 @@
+{
+  "method": "Native Chrome accessibility tree after completed undo; separate from extension report",
+  "languageCards": 1,
+  "language": "英语",
+  "proficiency": "熟练",
+  "listeningSpeaking": "熟练",
+  "readingWriting": "熟练",
+  "manualSelfIntroductionAfterUndo": "【虚构验收】此段由测试操作者在网页手动填写，仅验证收尾，不代表真实经历。【虚构验收】测试操作者在网页手动填写，仅验证收尾，不代表真实经历。",
+  "note": "Two operator input attempts became concatenated on the test page; both explicitly fictional. This was operator manual input, not extension auto-fill. Undo metadata did not remove the text.",
+  "currentSourceInWorkbench": "V8",
+  "loadedWorkbenchVersion": "0.16.106",
+  "consoleClosed": true,
+  "finalView": "profile home",
+  "applicationSavedOrSubmitted": false
+}

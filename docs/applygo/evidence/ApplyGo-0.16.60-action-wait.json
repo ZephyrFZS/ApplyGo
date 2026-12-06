@@ -1,0 +1,48 @@
+{
+  "version": "0.16.60",
+  "contentMarker": "applygo-semantic-v17",
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 8,
+    "files": [
+      "action-wait.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 12,
+    "files": [
+      "61-action-wait.spec.ts",
+      "09-moka-adapter.spec.ts",
+      "10-beisen-adapter.spec.ts",
+      "11-feishu-adapter.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "frameFallbackMs": 250,
+  "maxActionMs": 15000,
+  "budgetSemantics": "minimum of per-action and remaining-run budget; shared across retries; cooperative cancellation, not detached Promise.race",
+  "sameValueVerification": "also validates unchanged values; no automatic reinsert if only previously observed equal",
+  "storageSchemaChanged": false,
+  "permissionsChanged": false,
+  "modelCalls": 0,
+  "realSiteExtensionAutofillAfterFix": true,
+  "liveStatus": "One targeted Moka run completed in 26804ms: 68 filled, 5 unchanged, 8 pending, 1 failed, zero TIMEOUT; whole acceptance remains incomplete",
+  "rootCauseLimit": "Unbounded frame wait reproduced under fault injection, not proven sole cause of actual141440ms Moka action",
+  "laterBatches": [
+    "Feishu multi-city partial-set continuation",
+    "Year-only picker",
+    "Language options"
+  ],
+  "rollbackArchive": "work/rollback/0.16.59-3aaaca4c-2b72-4f57-a94f-0adff173d693",
+  "rollbackPreflight": {
+    "version": "0.16.59",
+    "files": 218
+  },
+  "dataCompatibleWithRollbackVersion": true,
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "evidence": "ApplyGo-0.16.60-action-wait.json",
+  "liveEvidence": "ApplyGo-0.16.60-moka-live.json"
+}

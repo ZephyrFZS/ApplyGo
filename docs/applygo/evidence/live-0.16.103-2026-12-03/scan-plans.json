@@ -1,0 +1,5988 @@
+[
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scan": {
+      "report": {
+        "id": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+        "profileVersionId": "profile-full-test-live-sites-v8",
+        "applicationId": null,
+        "origin": "feishu",
+        "routeKey": "[test-route]",
+        "phase": "planned",
+        "startedAt": "2026-12-02T16:52:46.077Z",
+        "finishedAt": "2026-12-02T16:52:46.078Z",
+        "modelCalls": 0,
+        "fields": [
+          {
+            "fieldId": "field-0",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "fullName"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "姓名*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-1",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "email"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "邮箱*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-2",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "age"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "年龄*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-3",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "性别*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-4",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "nationality"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "国籍(地区)*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-5",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "currentCity"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "所在地点*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-6",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "maritalStatus"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "婚姻状况*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-7",
+            "section": "personal",
+            "source": {
+              "section": "preferences",
+              "field": "preferredCities"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "期望工作地点",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-8",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "NO_MATCH",
+            "label": "是否有驾驶证*",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-9",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学校名称*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-10",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学历*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-11",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "educationType"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学历类型*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-12",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "专业*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-13",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-14",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-15",
+            "section": "workExperiences",
+            "source": {
+              "section": "personal",
+              "field": "noWorkExperience"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "没有工作经历",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "UNCONFIRMED"
+          },
+          {
+            "fieldId": "field-16",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "公司名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-17",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职位名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-18",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-19",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-20",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "描述",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-21",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "company"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "公司名称*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-22",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "title"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职位名称*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-23",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-24",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-25",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "描述*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-26",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "name"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目名称*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-27",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目角色",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-28",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-29",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-30",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "url"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目链接",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-31",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "描述*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-32",
+            "section": "unknown",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "NO_MATCH",
+            "label": "作品链接",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-33",
+            "section": "unknown",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "AMBIGUOUS_FIELD",
+            "label": "描述",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-34",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "name"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "获奖名称*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-35",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "获奖时间*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-36",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "描述",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-37",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "语言*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-38",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "精通程度*",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-39",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "UNSUPPORTED_WIDGET",
+            "label": "手机号码*",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "unsupported_control",
+              "stage": "plan"
+            }
+          }
+        ],
+        "homePageKey": "d325b2ea7de1c6fe763276d8514b7c1ffd1bb56d747459a6a85bc3aa90ccab01"
+      },
+      "summary": {
+        "ready": 35,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 5,
+        "failed": 0
+      },
+      "coverageNotices": [],
+      "planned": 35,
+      "diagnosticContext": {
+        "adapterId": "feishu-jobs-atsx",
+        "adapterVersion": 15,
+        "truncated": false,
+        "truncationReason": null
+      },
+      "descriptors": [
+        {
+          "fieldId": "field-0",
+          "label": "姓名*",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "fullName"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-1",
+          "label": "邮箱*",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "email"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-2",
+          "label": "年龄*",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "age"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-3",
+          "label": "性别*",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-4",
+          "label": "国籍(地区)*",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "nationality"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-5",
+          "label": "所在地点*",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": "feishu-ud-tree-area",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "currentCity"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-6",
+          "label": "婚姻状况*",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "maritalStatus"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-7",
+          "label": "期望工作地点",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": "feishu-ud-tree-area-multi",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "preferredCities"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-8",
+          "label": "是否有驾驶证*",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "NO_MATCH",
+            "message": "没有找到对应的履历字段",
+            "candidates": []
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-9",
+          "label": "学校名称*",
+          "section": "education",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-10",
+          "label": "学历*",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-11",
+          "label": "学历类型*",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "educationType"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-12",
+          "label": "专业*",
+          "section": "education",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-13",
+          "label": "开始时间",
+          "section": "education",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-14",
+          "label": "结束时间",
+          "section": "education",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "教育经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-15",
+          "label": "没有工作经历",
+          "section": "workExperiences",
+          "controlKind": "checkbox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "wrapping-label",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "noWorkExperience"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-16",
+          "label": "公司名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-17",
+          "label": "职位名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-18",
+          "label": "开始时间",
+          "section": "workExperiences",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-19",
+          "label": "结束时间",
+          "section": "workExperiences",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-20",
+          "label": "描述",
+          "section": "workExperiences",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "工作经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-21",
+          "label": "公司名称*",
+          "section": "internships",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "实习经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "company"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-22",
+          "label": "职位名称*",
+          "section": "internships",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "实习经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "title"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-23",
+          "label": "开始时间",
+          "section": "internships",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "实习经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-24",
+          "label": "结束时间",
+          "section": "internships",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "实习经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-25",
+          "label": "描述*",
+          "section": "internships",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "实习经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "description"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-26",
+          "label": "项目名称*",
+          "section": "projects",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "name"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-27",
+          "label": "项目角色",
+          "section": "projects",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-28",
+          "label": "开始时间",
+          "section": "projects",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-29",
+          "label": "结束时间",
+          "section": "projects",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": "feishu-ud-range-month",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-30",
+          "label": "项目链接",
+          "section": "projects",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "url"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-31",
+          "label": "描述*",
+          "section": "projects",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "项目经历",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "description"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-32",
+          "label": "作品链接",
+          "section": "unknown",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "作品",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "NO_MATCH",
+            "message": "没有找到对应的履历字段",
+            "candidates": []
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-33",
+          "label": "描述",
+          "section": "unknown",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "作品",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "AMBIGUOUS_FIELD",
+            "message": "有两个同样有力的候选字段，需要人工确认",
+            "candidates": [
+              {
+                "source": {
+                  "section": "internships",
+                  "field": "description"
+                },
+                "score": 90,
+                "reasons": [
+                  "section-alias"
+                ]
+              },
+              {
+                "source": {
+                  "section": "projects",
+                  "field": "description"
+                },
+                "score": 90,
+                "reasons": [
+                  "section-alias"
+                ]
+              },
+              {
+                "source": {
+                  "section": "awards",
+                  "field": "description"
+                },
+                "score": 90,
+                "reasons": [
+                  "section-alias"
+                ]
+              }
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-34",
+          "label": "获奖名称*",
+          "section": "awards",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "获奖",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "name"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        },
+        {
+          "fieldId": "field-35",
+          "label": "获奖时间*",
+          "section": "awards",
+          "controlKind": "date-picker",
+          "datePrecision": "year",
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "获奖",
+            "componentId": "feishu-year",
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        },
+        {
+          "fieldId": "field-36",
+          "label": "描述",
+          "section": "awards",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "获奖",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        },
+        {
+          "fieldId": "field-37",
+          "label": "语言*",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-38",
+          "label": "精通程度*",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "site-adapter",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-39",
+          "label": "手机号码*",
+          "section": "personal",
+          "controlKind": "unsupported",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "structural",
+            "sectionSource": "heading",
+            "sectionHeading": "基本信息",
+            "componentId": null,
+            "formItemRoot": "ud-formily-item"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "这是页面自定义的控件，扩展无法安全操作",
+          "recordInstanceId": null
+        }
+      ],
+      "excessEmptyRecordInstanceIds": []
+    }
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scan": {
+      "report": {
+        "id": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+        "profileVersionId": "profile-full-test-live-sites-v8",
+        "applicationId": null,
+        "origin": "beisen",
+        "routeKey": "[test-route]",
+        "phase": "planned",
+        "startedAt": "2026-12-02T16:52:45.863Z",
+        "finishedAt": "2026-12-02T16:52:45.864Z",
+        "modelCalls": 0,
+        "fields": [
+          {
+            "fieldId": "field-0",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "fullName"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "姓名",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-1",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "性别",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-2",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "birthDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "出生日期",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-3",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "email"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "邮箱",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-4",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "phone"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "手机号码",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-5",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "workExperience"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "工作年限",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-6",
+            "section": "preferences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "industry"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "现从事行业",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-7",
+            "section": "preferences",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "NO_MATCH",
+            "label": "现从事职业",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-8",
+            "section": "preferences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "city"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "现工作城市",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-9",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "currentSalary"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "现月薪(税前)",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "CONFIRMATION_REQUIRED"
+          },
+          {
+            "fieldId": "field-10",
+            "section": "preferences",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "NO_MATCH",
+            "label": "期望从事行业",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-11",
+            "section": "preferences",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "NO_MATCH",
+            "label": "期望从事职业",
+            "elapsedMs": 0,
+            "stage": "plan"
+          },
+          {
+            "fieldId": "field-12",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "preferredCities"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "期望工作城市",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-13",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "expectedSalary"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "期望月薪(税前)",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "CONFIRMATION_REQUIRED"
+          },
+          {
+            "fieldId": "field-14",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "availabilityText"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "到岗时间",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "CONFIRMATION_REQUIRED"
+          },
+          {
+            "fieldId": "field-15",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学校名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-16",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-17",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-18",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "专业名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-19",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学历",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-20",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "academicDegree"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学位",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-21",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "公司名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-22",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职位名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-23",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-24",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-25",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "至今",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-26",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "工作职责",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-27",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "语言类型",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-28",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "掌握程度",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-29",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "listeningSpeaking"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "听说",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-30",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "readingWriting"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "读写",
+            "elapsedMs": 0
+          }
+        ]
+      },
+      "summary": {
+        "ready": 25,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 6,
+        "failed": 0
+      },
+      "coverageNotices": [],
+      "planned": 25,
+      "diagnosticContext": {
+        "adapterId": "beisen-zhiye-phoenix",
+        "adapterVersion": 2,
+        "truncated": false,
+        "truncationReason": null
+      },
+      "descriptors": [
+        {
+          "fieldId": "field-0",
+          "label": "姓名",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "fullName"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-1",
+          "label": "性别",
+          "section": "personal",
+          "controlKind": "radio",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 3,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-2",
+          "label": "出生日期",
+          "section": "personal",
+          "controlKind": "date-picker",
+          "datePrecision": "day",
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-day",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "birthDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-3",
+          "label": "邮箱",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "email"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-4",
+          "label": "手机号码",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "phone"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-5",
+          "label": "工作年限",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "workExperience"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-6",
+          "label": "现从事行业",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-constant",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "industry"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-7",
+          "label": "现从事职业",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "NO_MATCH",
+            "message": "没有找到对应的履历字段",
+            "candidates": []
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-8",
+          "label": "现工作城市",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-area",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "city"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-9",
+          "label": "现月薪(税前)",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "currentSalary"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-10",
+          "label": "期望从事行业",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-constant",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "NO_MATCH",
+            "message": "没有找到对应的履历字段",
+            "candidates": []
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-11",
+          "label": "期望从事职业",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "rejected",
+            "reasonCode": "NO_MATCH",
+            "message": "没有找到对应的履历字段",
+            "candidates": []
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-12",
+          "label": "期望工作城市",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-area-multi",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "preferredCities"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-13",
+          "label": "期望月薪(税前)",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "expectedSalary"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-14",
+          "label": "到岗时间",
+          "section": "preferences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "availabilityText"
+            },
+            "score": 95,
+            "reasons": [
+              "site-adapter"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-15",
+          "label": "学校名称",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-16",
+          "label": "开始时间",
+          "section": "education",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-month",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-17",
+          "label": "结束时间",
+          "section": "education",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-month",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-18",
+          "label": "专业名称",
+          "section": "education",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-19",
+          "label": "学历",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-20",
+          "label": "学位",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": true,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "academicDegree"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-education-record-0"
+        },
+        {
+          "fieldId": "field-21",
+          "label": "公司名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-22",
+          "label": "职位名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-23",
+          "label": "开始时间",
+          "section": "workExperiences",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-month",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-24",
+          "label": "结束时间",
+          "section": "workExperiences",
+          "controlKind": "date-picker",
+          "datePrecision": "month",
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": "beisen-phoenix-month",
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-25",
+          "label": "至今",
+          "section": "workExperiences",
+          "controlKind": "checkbox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-26",
+          "label": "工作职责",
+          "section": "workExperiences",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "adapter-workExperiences-record-0"
+        },
+        {
+          "fieldId": "field-27",
+          "label": "语言类型",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-28",
+          "label": "掌握程度",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-29",
+          "label": "听说",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "listeningSpeaking"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-30",
+          "label": "读写",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "语言能力",
+            "componentId": null,
+            "formItemRoot": "form-item"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "readingWriting"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        }
+      ],
+      "excessEmptyRecordInstanceIds": []
+    }
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scan": {
+      "report": {
+        "id": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+        "profileVersionId": "profile-full-test-live-sites-v8",
+        "applicationId": null,
+        "origin": "moka",
+        "routeKey": "[test-route]",
+        "phase": "planned",
+        "startedAt": "2026-12-02T16:52:10.003Z",
+        "finishedAt": "2026-12-02T16:52:10.003Z",
+        "modelCalls": 0,
+        "fields": [
+          {
+            "fieldId": "field-0",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "姓名",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "disabled",
+              "stage": "plan"
+            }
+          },
+          {
+            "fieldId": "field-1",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "手机号码",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "disabled",
+              "stage": "plan"
+            }
+          },
+          {
+            "fieldId": "field-2",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "邮箱",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "disabled",
+              "stage": "plan"
+            }
+          },
+          {
+            "fieldId": "field-3",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "性别",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-4",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "workExperience"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "工作经验",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-5",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "highestDegree"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "最高学历",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "UNCONFIRMED"
+          },
+          {
+            "fieldId": "field-6",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "currentCity"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "所在地",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-7",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "recentCompany"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "最近公司",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "UNCONFIRMED"
+          },
+          {
+            "fieldId": "field-8",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "证件号码",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "sensitive_target",
+              "stage": "plan"
+            }
+          },
+          {
+            "fieldId": "field-9",
+            "section": "personal",
+            "source": null,
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "证件号码",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "detail": {
+              "code": "sensitive_target",
+              "stage": "plan"
+            }
+          },
+          {
+            "fieldId": "field-10",
+            "section": "personal",
+            "source": {
+              "section": "personal",
+              "field": "birthDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "出生日期 (年龄)",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-11",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "currentSalary"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "当前薪资",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "CONFIRMATION_REQUIRED"
+          },
+          {
+            "fieldId": "field-12",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "expectedSalary"
+            },
+            "outcome": "pending",
+            "reasonCode": "REQUIRES_USER_ACTION",
+            "label": "期望薪资",
+            "elapsedMs": 0,
+            "stage": "plan",
+            "authorizationReason": "CONFIRMATION_REQUIRED"
+          },
+          {
+            "fieldId": "field-13",
+            "section": "preferences",
+            "source": {
+              "section": "preferences",
+              "field": "primaryPreferredCity"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "期望城市",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-14",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-15",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-16",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-17",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-18",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "至今",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-19",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "公司名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-20",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职位名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-21",
+            "section": "workExperiences",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "工作职责",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-22",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-23",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-24",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-25",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-26",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学校名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-27",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "专业名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-28",
+            "section": "education",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "学历",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-29",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-30",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-31",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-32",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-33",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "至今",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-34",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "company"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "公司名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-35",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "title"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职位名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-36",
+            "section": "internships",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "工作职责",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-37",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-38",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "开始时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-39",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-40",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "结束时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-41",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "至今",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-42",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "name"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目名称",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-43",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "职责",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-44",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "description"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目描述",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-45",
+            "section": "projects",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "项目中职责",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-46",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "语言类型",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-47",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "掌握程度",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-48",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "listeningSpeaking"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "听说",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-49",
+            "section": "languages",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "readingWriting"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "读写",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-50",
+            "section": "selfIntroduction",
+            "source": {
+              "section": "selfIntroduction",
+              "field": "text"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "自我描述",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-51",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "获奖时间（年）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-52",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "获奖时间（月）",
+            "elapsedMs": 0
+          },
+          {
+            "fieldId": "field-53",
+            "section": "awards",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "name"
+            },
+            "outcome": "ready",
+            "reasonCode": "READY_TO_FILL",
+            "stage": "plan",
+            "label": "奖项名称",
+            "elapsedMs": 0
+          }
+        ],
+        "homePageKey": "af8fc846233f2157c73ef3cadc29df82043f22483c6638861b0076247353e38f"
+      },
+      "summary": {
+        "ready": 45,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 9,
+        "failed": 0
+      },
+      "coverageNotices": [],
+      "planned": 45,
+      "diagnosticContext": {
+        "adapterId": "moka-campus-resume",
+        "adapterVersion": 3,
+        "truncated": false,
+        "truncationReason": null
+      },
+      "descriptors": [
+        {
+          "fieldId": "field-0",
+          "label": "姓名",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": true,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "基础信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-1",
+          "label": "手机号码",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": true,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "基础信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-2",
+          "label": "邮箱",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": true,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "基础信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-3",
+          "label": "性别",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "gender"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-4",
+          "label": "工作经验",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "workExperience"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-5",
+          "label": "最高学历",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "highestDegree"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-6",
+          "label": "所在地",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "currentCity"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-7",
+          "label": "最近公司",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "recentCompany"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-8",
+          "label": "证件号码",
+          "section": "personal",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": false,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-9",
+          "label": "证件号码",
+          "section": "personal",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": null,
+          "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-10",
+          "label": "出生日期 (年龄)",
+          "section": "personal",
+          "controlKind": "date-picker",
+          "datePrecision": "day",
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "个人信息",
+            "componentId": "moka-day",
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "personal",
+              "field": "birthDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-11",
+          "label": "当前薪资",
+          "section": "preferences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "求职意向",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "currentSalary"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-12",
+          "label": "期望薪资",
+          "section": "preferences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "求职意向",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "expectedSalary"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-13",
+          "label": "期望城市",
+          "section": "preferences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "求职意向",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "preferences",
+              "field": "primaryPreferredCity"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-14",
+          "label": "开始时间（年）",
+          "section": "workExperiences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-15",
+          "label": "开始时间（月）",
+          "section": "workExperiences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-16",
+          "label": "结束时间（年）",
+          "section": "workExperiences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-17",
+          "label": "结束时间（月）",
+          "section": "workExperiences",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-18",
+          "label": "至今",
+          "section": "workExperiences",
+          "controlKind": "checkbox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "wrapping-label",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-19",
+          "label": "公司名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "company"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-20",
+          "label": "职位名称",
+          "section": "workExperiences",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "title"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-21",
+          "label": "工作职责",
+          "section": "workExperiences",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "workExperiences",
+              "recordId": "work-demo-001",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "workExperiences-rec-0"
+        },
+        {
+          "fieldId": "field-22",
+          "label": "开始时间（年）",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-23",
+          "label": "开始时间（月）",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-24",
+          "label": "结束时间（年）",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-25",
+          "label": "结束时间（月）",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-26",
+          "label": "学校名称",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-27",
+          "label": "专业名称",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "major"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-28",
+          "label": "学历",
+          "section": "education",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "degreeLevel"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "education-rec-0"
+        },
+        {
+          "fieldId": "field-29",
+          "label": "开始时间（年）",
+          "section": "internships",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-30",
+          "label": "开始时间（月）",
+          "section": "internships",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-31",
+          "label": "结束时间（年）",
+          "section": "internships",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-32",
+          "label": "结束时间（月）",
+          "section": "internships",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-33",
+          "label": "至今",
+          "section": "internships",
+          "controlKind": "checkbox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "wrapping-label",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-34",
+          "label": "公司名称",
+          "section": "internships",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "company"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-35",
+          "label": "职位名称",
+          "section": "internships",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "title"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-36",
+          "label": "工作职责",
+          "section": "internships",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "internships",
+              "recordId": "intern-demo-001",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "internships-rec-0"
+        },
+        {
+          "fieldId": "field-37",
+          "label": "开始时间（年）",
+          "section": "projects",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-38",
+          "label": "开始时间（月）",
+          "section": "projects",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-39",
+          "label": "结束时间（年）",
+          "section": "projects",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-40",
+          "label": "结束时间（月）",
+          "section": "projects",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-41",
+          "label": "至今",
+          "section": "projects",
+          "controlKind": "checkbox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "wrapping-label",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-42",
+          "label": "项目名称",
+          "section": "projects",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "name"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-43",
+          "label": "职责",
+          "section": "projects",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-44",
+          "label": "项目描述",
+          "section": "projects",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-45",
+          "label": "项目中职责",
+          "section": "projects",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "projects",
+              "recordId": "project-demo-001",
+              "field": "role"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "projects-rec-0"
+        },
+        {
+          "fieldId": "field-46",
+          "label": "语言类型",
+          "section": "languages",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "language"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-47",
+          "label": "掌握程度",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "proficiency"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-48",
+          "label": "听说",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "listeningSpeaking"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-49",
+          "label": "读写",
+          "section": "languages",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "languages",
+              "recordId": "full-language-2",
+              "field": "readingWriting"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "languages-rec-0"
+        },
+        {
+          "fieldId": "field-50",
+          "label": "自我描述",
+          "section": "selfIntroduction",
+          "controlKind": "textarea",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "heading",
+            "sectionHeading": "自我描述",
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "selfIntroduction",
+              "field": "text"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": null
+        },
+        {
+          "fieldId": "field-51",
+          "label": "获奖时间（年）",
+          "section": "awards",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        },
+        {
+          "fieldId": "field-52",
+          "label": "获奖时间（月）",
+          "section": "awards",
+          "controlKind": "combobox",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "date-group",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "date"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        },
+        {
+          "fieldId": "field-53",
+          "label": "奖项名称",
+          "section": "awards",
+          "controlKind": "text",
+          "datePrecision": null,
+          "required": false,
+          "empty": true,
+          "options": 0,
+          "disabled": false,
+          "readOnly": false,
+          "visible": true,
+          "evidence": {
+            "labelSource": "nearby",
+            "sectionSource": "adapter",
+            "sectionHeading": null,
+            "componentId": null,
+            "formItemRoot": "none"
+          },
+          "matchEvidence": {
+            "kind": "matched",
+            "source": {
+              "section": "awards",
+              "recordId": "award-demo-001",
+              "field": "name"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias",
+              "placeholder-hint"
+            ]
+          },
+          "unsupportedReason": null,
+          "recordInstanceId": "awards-rec-0"
+        }
+      ],
+      "excessEmptyRecordInstanceIds": []
+    }
+  }
+]

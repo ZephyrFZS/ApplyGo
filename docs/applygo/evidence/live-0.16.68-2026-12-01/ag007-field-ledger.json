@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.68",
+  "method": "Live DOM AppleScript + prior fill evidence; extension in-app field reports not exported this pass (storage not read)",
+  "verdict": "AG-007 四站 DOM 续验可对照；0.16.69 占位手机已修（单元+e2e）；未宣称整表通过 / 无提交；腾讯与 AG-013 后置",
+  "closure01669": "docs/applygo/evidence/live-0.16.68-2026-12-01/ag007-steps-1-3-closure-0.16.69.md",
+  "sites": {
+    "sohu": {
+      "url": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+      "note": "账号锁字段姓名/手机仍为账号侧（[账号姓名·已脱敏] / 137…），与全量虚构履历其它站不一致属账号原值保护预期",
+      "coreOk": [
+        {
+          "field": "学校×2",
+          "dom": "示例海外理工大学（虚构） / 示例工程学院（虚构）"
+        },
+        {
+          "field": "专业×2",
+          "dom": "信息系统 / 软件工程"
+        },
+        {
+          "field": "出生",
+          "dom": "2002-03 (24岁)"
+        },
+        {
+          "field": "项目1-2",
+          "dom": "有值"
+        }
+      ],
+      "pendingByDesign": [
+        {
+          "field": "空项目槽",
+          "reason": "第三空槽无来源"
+        },
+        {
+          "field": "姓名/手机/邮箱禁用或账号预填",
+          "reason": "页面锁定/账号原值"
+        }
+      ]
+    },
+    "xiaopeng": {
+      "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+      "coreOk": [
+        {
+          "field": "姓名/邮箱/年龄/性别/国籍/杭州/未婚",
+          "dom": "已回显"
+        },
+        {
+          "field": "学历/学历类型/专业/起止",
+          "dom": "硕士 / 海外及港澳台 / 信息系统 / 2025-09"
+        },
+        {
+          "field": "工作/实习/项目/获奖年/英语",
+          "dom": "已回显"
+        }
+      ],
+      "pendingByDesign": [
+        {
+          "field": "学校名称",
+          "dom": "必填；虚构不在飞书词库"
+        },
+        {
+          "field": "驾驶证",
+          "reason": "无来源"
+        },
+        {
+          "field": "精通程度",
+          "reason": "选项不可唯一对应「熟练」"
+        }
+      ]
+    },
+    "beisen_zhiye": {
+      "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+      "coreOk": [
+        {
+          "field": "学校×2",
+          "dom": "虚构原文 + 提示将使用你输入的学校",
+          "fix": "0.16.68"
+        },
+        {
+          "field": "教育专业学历学位日期",
+          "dom": "已回显"
+        },
+        {
+          "field": "三城/工作/语言",
+          "dom": "已回显"
+        }
+      ],
+      "pageTips": [
+        {
+          "field": "姓名",
+          "tip": "不支持输入特殊字符（含「虚构」）"
+        }
+      ],
+      "pendingByDesign": [
+        {
+          "field": "意向行业职业月薪到岗",
+          "reason": "无履历来源"
+        },
+        {
+          "field": "上传项",
+          "reason": "人工"
+        },
+        {
+          "field": "第二工作空槽",
+          "reason": "空槽"
+        }
+      ]
+    },
+    "ke": {
+      "url": "https://campus.ke.com/form?fromPage=editMyResume",
+      "coreOk": [
+        {
+          "field": "性别/出生/邮箱",
+          "dom": "男 / 2002-03-12 / full-test@example.test"
+        },
+        {
+          "field": "教育两段",
+          "dom": "两校虚构原文 + 学历专业日期"
+        }
+      ],
+      "issues": [
+        {
+          "field": "姓名",
+          "dom": "林全测（虚构）",
+          "page": "不支持输入特殊字符",
+          "class": "profile_placeholder_vs_site_rule"
+        },
+        {
+          "field": "手机号",
+          "beforeFill": "[账号手机·已脱敏]（账号预填）",
+          "afterFill": "00000000000",
+          "page": "请输入11位手机号",
+          "class": "fictional_profile_phone_overwrite",
+          "doc": "FULL-TEST-PROFILES：电话为000…占位；业务站格式拒绝应单独记录，不是真号校验通过证据",
+          "fixStatus": "0.16.69 code+unit+e2e；贝壳实站一眼确认待用户重载后点填（本轮 Apple Events JS 无回执）"
+        }
+      ],
+      "pendingByDesign": [
+        {
+          "field": "简历附件",
+          "reason": "上传"
+        }
+      ]
+    }
+  },
+  "crossCutting": [
+    "扩展「填写结果」内存报告本轮未导出；对照以 DOM + 既有 evidence 为准",
+    "四站均未提交",
+    "不把边界待办当缺陷"
+  ]
+}

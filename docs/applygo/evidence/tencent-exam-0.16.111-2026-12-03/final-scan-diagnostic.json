@@ -1,0 +1,2599 @@
+{
+  "kind": "applygo-run-diagnostic",
+  "schemaVersion": 2,
+  "extensionVersion": "0.16.111",
+  "basis": "current-user-run",
+  "phase": "planned",
+  "modelCalls": 0,
+  "modelUsage": null,
+  "needsRescan": false,
+  "evidenceAvailable": true,
+  "evidenceSource": "live",
+  "adapter": {
+    "id": "generic",
+    "version": 1
+  },
+  "scan": {
+    "discoveredFields": 57,
+    "truncated": false
+  },
+  "reportedFields": 57,
+  "fields": [
+    {
+      "fieldId": "field-0",
+      "label": "内推串码",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "REQUIRES_USER_ACTION",
+      "detail": {
+        "code": "disabled",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-authorization-or-page-restriction",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": true,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-1",
+      "label": "姓名*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "fullName"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-2",
+      "label": "国家/地区*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "nationality"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "nationality"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-3",
+      "label": "个人证件*",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-4",
+      "label": "手机国际区号",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "UNSUPPORTED_WIDGET",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "manual-or-supported-driver",
+      "source": null,
+      "control": {
+        "kind": "unsupported",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "这是独立的手机国际区号；当前没有独立区号来源，请在网页核对，扩展保留已有值",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-5",
+      "label": "手机号码*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "phone"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "phone"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-6",
+      "label": "邮箱*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "email"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "email"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-7",
+      "label": "当前所处地",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-search-cascader-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "currentCity"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-8",
+      "label": "微信号*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "wechat"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "wechat"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-9",
+      "label": "QQ号*",
+      "section": "personal",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "qq"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "qq"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-10",
+      "label": "紧急联系人*",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "REQUIRES_USER_ACTION",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-authorization-or-page-restriction",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-11",
+      "label": "紧急联系人电话*",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "REQUIRES_USER_ACTION",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-authorization-or-page-restriction",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-12",
+      "label": "期望工作城市*",
+      "section": "preferences",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-multi-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "意向信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "preferences",
+              "field": "preferredCities"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-13",
+      "label": "感兴趣的事业群*",
+      "section": "preferences",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "意向信息"
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-14",
+      "label": "参加面试城市*",
+      "section": "preferences",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "preferences",
+        "field": "interviewCity"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "意向信息"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "preferences",
+              "field": "interviewCity"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-15",
+      "label": "学历*",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "degreeLevel"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "degreeLevel"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-16",
+      "label": "学校名称*",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "school"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-name-search-text-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "school"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-17",
+      "label": "目前就读地*",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "city"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-search-cascader-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "city"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-18",
+      "label": "开始时间",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "startDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-19",
+      "label": "结束时间",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "endDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-20",
+      "label": "院系*",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "department"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "department"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-21",
+      "label": "专业*",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "major"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-name-search-text-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "major"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-22",
+      "label": "成绩排名",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "majorRanking"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "majorRanking"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-23",
+      "label": "GPA-GPA",
+      "section": "education",
+      "outcome": "pending",
+      "reason": "SOURCE_MISSING",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": "SOURCE_MISSING",
+      "nextStep": "complete-profile",
+      "source": {
+        "section": "education",
+        "field": "gpa"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "gpa"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-24",
+      "label": "GPA-BASE",
+      "section": "education",
+      "outcome": "pending",
+      "reason": "SOURCE_MISSING",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": "SOURCE_MISSING",
+      "nextStep": "complete-profile",
+      "source": {
+        "section": "education",
+        "field": "gpaScale"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "gpaScale"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-25",
+      "label": "导师 *",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "advisor"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "advisor"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-26",
+      "label": "实验室",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "lab"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "lab"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-27",
+      "label": "研究方向",
+      "section": "education",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "education",
+        "field": "researchDirection"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "education",
+              "field": "researchDirection"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-28",
+      "label": "论文",
+      "section": "education",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "教育经历"
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-29",
+      "label": "无实习经历",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "checkbox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-30",
+      "label": "公司*",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "company"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-name-search-text-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "company"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-31",
+      "label": "职位*",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "title"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "title"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-32",
+      "label": "开始时间",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "startDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-33",
+      "label": "结束时间",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "endDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-34",
+      "label": "至今",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "endDate"
+      },
+      "control": {
+        "kind": "checkbox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-35",
+      "label": "描述",
+      "section": "internships",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "internships",
+        "field": "description"
+      },
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "实习经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "internships",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-36",
+      "label": "无项目经历",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "checkbox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-37",
+      "label": "项目名称*",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "name"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "name"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-38",
+      "label": "在项目中担任的角色*",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "role"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "role"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-39",
+      "label": "开始时间",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "startDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "startDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-40",
+      "label": "结束时间",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "endDate"
+      },
+      "control": {
+        "kind": "date-picker",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": "day",
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "component",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-date-input-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-41",
+      "label": "至今",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "endDate"
+      },
+      "control": {
+        "kind": "checkbox",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "endDate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-42",
+      "label": "描述*",
+      "section": "projects",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "projects",
+        "field": "description"
+      },
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "项目经历"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "projects",
+              "field": "description"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-43",
+      "label": "无获奖信息",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "checkbox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "wrapping-label",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-44",
+      "label": "请列出你常用的 AI 工具&模型*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-45",
+      "label": "请描述一个或多个你与AI协作完成的项目或任务*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-46",
+      "label": "相关项目或作品链接",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-47",
+      "label": "语言考试分数",
+      "section": "languages",
+      "outcome": "pending",
+      "reason": "UNSUPPORTED_WIDGET",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "manual-or-supported-driver",
+      "source": null,
+      "control": {
+        "kind": "unsupported",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": "请先核对考试类型与对应成绩；此复合控件的分数需在网页手动填写，避免串用其他考试分数",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": "语言能力"
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-48",
+      "label": "开发语言*",
+      "section": "preferences",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "preferences",
+        "field": "developmentLanguages"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "field-label",
+        "componentId": "generic-element-ui-multi-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "preferences",
+              "field": "developmentLanguages"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-49",
+      "label": "个人主页链接",
+      "section": "unknown",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "personal",
+        "field": "homepage"
+      },
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "personal",
+              "field": "homepage"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fieldId": "field-50",
+      "label": "以上资料证明人*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-51",
+      "label": "证明人身份*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-52",
+      "label": "联系电话*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "AMBIGUOUS_FIELD",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "text",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-53",
+      "label": "补充信息*",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "textarea",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-54",
+      "label": "我已阅读并同意 《腾讯招聘隐私政策》 ，且认同腾讯公司正直诚信价值观，承诺所填简历真实可信，并对由于提供虚假信息而引发的结果承担相应的法律责任，如有虚假，责任自负。",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "UNSUPPORTED_WIDGET",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "manual-or-supported-driver",
+      "source": null,
+      "control": {
+        "kind": "unsupported",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "声明与授权类勾选需要你自己确认",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-55",
+      "label": "个人证件*",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "NO_MATCH",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "review-field-mapping",
+      "source": null,
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-dropdown-button-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": {
+        "kind": "rejected",
+        "candidates": []
+      }
+    },
+    {
+      "fieldId": "field-56",
+      "label": "语言证书",
+      "section": "languages",
+      "outcome": "ready",
+      "reason": "READY_TO_FILL",
+      "detail": null,
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "see-result",
+      "source": {
+        "section": "languages",
+        "field": "certificate"
+      },
+      "control": {
+        "kind": "combobox",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": true,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-dropdown-button-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "语言能力"
+      },
+      "matching": {
+        "kind": "matched",
+        "candidates": [
+          {
+            "source": {
+              "section": "languages",
+              "field": "certificate"
+            },
+            "score": 90,
+            "reasons": [
+              "section-alias"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

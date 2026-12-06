@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简投 ApplyGo · 管理页信息架构草图 v3</title>
+  <style>
+    :root { --bg:#f6f4f1; --surface:#fff; --ink:#1c2428; --muted:#5c6670; --line:#d8d2c8; --accent:#2f5d50; --soft:#e4efe9; --warn:#8a5a2b; --warnbg:#f3e6d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.5 "PingFang SC","Helvetica Neue",sans-serif; color:var(--ink); background:var(--bg); }
+    header.page, .tabs, main { max-width:1120px; margin:0 auto; padding-left:32px; padding-right:32px; }
+    header.page { padding-top:28px; padding-bottom:8px; }
+    h1 { margin:0 0 6px; font-size:22px; letter-spacing:-0.02em; }
+    .lead { margin:0; color:var(--muted); max-width:72ch; }
+    .meta { margin:8px 0 0; font-size:12px; color:var(--muted); }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px auto; }
+    .tabs button { border:1px solid var(--line); background:var(--surface); padding:7px 12px; border-radius:999px; cursor:pointer; font:inherit; }
+    .tabs button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+    section.panel { display:none; padding-bottom:56px; }
+    section.panel.active { display:block; }
+    .callout { background:var(--warnbg); border-left:3px solid var(--warn); padding:12px 14px; margin:0 0 16px; }
+    .callout.info { background:var(--soft); border-left-color:var(--accent); }
+    h2 { font-size:17px; margin:22px 0 10px; }
+    h3 { font-size:14px; margin:0 0 8px; }
+    table { width:100%; border-collapse:collapse; background:var(--surface); margin:0 0 16px; font-size:13px; }
+    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#efeae3; }
+    .grid { display:grid; gap:14px; }
+    .grid.two { grid-template-columns:1fr 1fr; }
+    .grid.three { grid-template-columns:1fr 1fr 1fr; }
+    @media (max-width:900px){ .grid.two,.grid.three{grid-template-columns:1fr;} header.page,.tabs,main{padding-left:16px;padding-right:16px;} .wire{grid-template-columns:1fr!important;} .wire aside{flex-direction:row;flex-wrap:wrap;} }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .wire { display:grid; grid-template-columns:148px 1fr; min-height:340px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); }
+    .wire aside { background:#1f2c31; color:#d7dde3; padding:12px; display:flex; flex-direction:column; gap:6px; font-size:12px; }
+    .wire aside .brand { font-weight:600; color:#fff; margin-bottom:8px; }
+    .wire aside .nav { padding:6px 8px; border-radius:4px; }
+    .wire aside .nav.on { background:#2f5d50; color:#fff; }
+    .wire aside .badge { opacity:.85; font-size:10px; }
+    .wire .content { padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .box { border:1px solid var(--line); border-radius:6px; padding:10px; }
+    .box.accent { border-color:var(--accent); background:var(--soft); }
+    .box.dash { border-style:dashed; color:var(--muted); }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn { display:inline-block; padding:5px 10px; border-radius:4px; border:1px solid var(--line); background:#fff; font-size:12px; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn.ghost { background:transparent; }
+    .pill { display:inline-block; font-size:11px; padding:2px 7px; border-radius:999px; background:#e8e4dc; }
+    .pill.ok { background:#d7ebe2; color:var(--accent); }
+    .pill.warn { background:var(--warnbg); color:var(--warn); }
+    .note { color:var(--muted); font-size:12px; }
+    ul.tight { margin:0; padding-left:18px; }
+    ul.tight li { margin:4px 0; }
+    .popup {
+      width:min(390px,100%); margin:0 auto; background:var(--surface);
+      border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:10px;
+    }
+    .popup .foot { display:flex; gap:12px; border-top:1px solid var(--line); padding-top:8px; font-size:12px; }
+    .popup .foot .hot { color:var(--accent); font-weight:600; }
+    .editor-shell { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); }
+    .editor-shell .top { padding:12px; border-bottom:1px solid var(--line); }
+    .editor-shell .mid { padding:12px; min-height:100px; color:var(--muted); border-bottom:1px dashed var(--line); }
+    .editor-shell .bar { padding:12px; background:var(--soft); border-top:2px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <h1>管理页信息架构草图 v3</h1>
+    <p class="lead">秋招高频填表 + 社招多履历／跟进度。方案草图，未改产品代码。正文：WORKBENCH-IA.md · 任务 AG-016。</p>
+    <p class="meta">打开方式：用浏览器打开本文件。路径：docs/applygo/workbench-ia-sketch.html</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="overview">总览</button>
+    <button type="button" role="tab" data-tab="home">履历任务台</button>
+    <button type="button" role="tab" data-tab="cta">主卡双态</button>
+    <button type="button" role="tab" data-tab="place">落位</button>
+    <button type="button" role="tab" data-tab="popup">弹窗</button>
+    <button type="button" role="tab" data-tab="editor">编辑器</button>
+    <button type="button" role="tab" data-tab="result">填写结果</button>
+    <button type="button" role="tab" data-tab="ship">优先级</button>
+  </div>
+
+  <main>
+    <section class="panel active" id="tab-overview">
+      <div class="callout info"><strong>一句话：</strong>一套工作台；高频服务「能不能填」；投递与多履历按状态加重；次要钉顶栏／卡片更多／设置，<strong>不堆页底</strong>。</div>
+      <h2>侧栏</h2>
+      <table>
+        <tr><th>顺序</th><th>项</th><th>作用</th></tr>
+        <tr><td>1</td><td>我的履历</td><td>任务台：当前能不能填</td></tr>
+        <tr><td>2</td><td>填写结果</td><td>收束／待办（可角标未结待办）</td></tr>
+        <tr><td>3</td><td>投递记录</td><td>进度台账（进行中可角标）</td></tr>
+        <tr><td>4</td><td>设置</td><td>保护／AI／备份与交换／规则</td></tr>
+      </table>
+      <div class="grid two">
+        <div class="card"><h3>秋招加重</h3><ul class="tight"><li>草稿首屏、一键非敏感</li><li>今天的填写 ≤3</li><li>结果强于投递</li></ul></div>
+        <div class="card"><h3>社招增量</h3><ul class="tight"><li>敏感时主 CTA 让位</li><li>结果「记入投递」P0</li><li>多履历切换／复制；进行中投递并列</li></ul></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-home">
+      <div class="callout">履历页从上到下只留任务；页底不再当杂物抽屉。</div>
+      <div class="wire">
+        <aside>
+          <div class="brand">简投</div>
+          <div class="nav on">我的履历</div>
+          <div class="nav">填写结果 <span class="badge">3</span></div>
+          <div class="nav">投递记录</div>
+          <div class="nav">设置</div>
+        </aside>
+        <div class="content">
+          <div class="row" style="justify-content:space-between">
+            <span><span class="btn primary">导入简历</span> <span class="btn">新建</span></span>
+            <span class="note">更多▾＝回收站(N)／导入履历文件→设置／整库备份→设置</span>
+          </div>
+          <div class="box dash">
+            <strong>未完成草稿（2）</strong>
+            <div class="row" style="margin-top:6px"><span class="btn">继续「AI整理·今早」</span><span class="btn ghost">放弃</span></div>
+            <div class="note">有才显示；禁止藏进「更多」</div>
+          </div>
+          <div class="box accent">
+            <div class="row"><strong>林示例 · 求职主履历</strong><span class="pill ok">当前用于填写</span><span class="pill">V3</span></div>
+            <div class="note">还有 12 项需核对 · 其中 9 项非敏感可一键（见「主卡双态」页签）</div>
+            <div class="row" style="margin-top:8px">
+              <span class="btn primary">勾选非敏感并保存</span>
+              <span class="btn">打开编辑器核对</span>
+              <span class="btn">更多▾</span>
+            </div>
+            <div class="note">更多：复制为新履历 · 历史版本 · 导出 · 删除</div>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <strong>今天的填写</strong>
+              <div class="note">· 搜狐 · 还有 3 项待办 →</div>
+              <div class="note">· 贝壳 · 已收束 →</div>
+              <div class="note">· 蔚来 · 还有 1 项待办 →</div>
+            </div>
+            <div class="box">
+              <strong>进行中的投递</strong>（有则并列）
+              <div class="note">· 某司产品 · 面试 · 履历 V3 →</div>
+              <div class="note">· 另司研发 · 筛选 · 管理向履历 →</div>
+            </div>
+          </div>
+          <div class="box dash">
+            <strong>其他履历</strong>
+            <div class="note">管理向 · <span class="btn">用于填写</span> <span class="btn">编辑</span> <span class="btn">更多▾</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-cta">
+      <div class="callout info">主卡按缺口类型切换主按钮，避免社招用户只看到「一键非敏感」却解决不了薪资／离职原因。</div>
+      <div class="grid two">
+        <div class="card">
+          <h3>态 A · 仅非敏感缺口（秋招常见）</h3>
+          <div class="box accent">
+            <div class="note">还有 9 项非敏感可勾选</div>
+            <div class="row" style="margin-top:8px">
+              <span class="btn primary">勾选非敏感并保存</span>
+              <span class="btn">打开编辑器核对</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>态 B · 有敏感／决策缺口（社招常见）</h3>
+          <div class="box accent">
+            <div class="note"><span class="pill warn">敏感</span> 还有 N 项敏感／决策待处理</div>
+            <div class="row" style="margin-top:8px">
+              <span class="btn primary">打开编辑器处理敏感项</span>
+              <span class="btn">勾选非敏感并保存</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-place">
+      <div class="callout">「次要」≠ 扔到页底。必须固定可达。</div>
+      <div class="grid three">
+        <div class="card"><h3>历史版本</h3><p class="note">卡片「更多 → 历史版本」。不与保存并列。</p></div>
+        <div class="card"><h3>回收站</h3><p class="note">顶栏「更多 → 回收站（N）」。删后 toast 撤销仍保留。</p></div>
+        <div class="card"><h3>JSON／整库备份</h3><p class="note">设置 → 备份与交换。顶栏更多只跳转。首页只留「导入简历」。</p></div>
+      </div>
+      <table>
+        <tr><th>区域</th><th>放什么</th><th>不放</th></tr>
+        <tr><td>顶栏</td><td>导入简历、新建、更多（回收站／文件／备份）</td><td>草稿、长表单</td></tr>
+        <tr><td>草稿条</td><td>未完成草稿</td><td>塞进更多</td></tr>
+        <tr><td>主卡</td><td>双态 CTA</td><td>历史版本抢主位</td></tr>
+        <tr><td>回访 ≤3</td><td>今天的填写；进行中投递</td><td>埋在 details</td></tr>
+        <tr><td>设置·备份与交换</td><td>JSON、加密导入、整库备份</td><td>日常填写入口</td></tr>
+      </table>
+    </section>
+
+    <section class="panel" id="tab-popup">
+      <div class="callout info">弹窗是最高频现场入口；页脚按收束态加重「填写结果」。</div>
+      <div class="grid two">
+        <div>
+          <h3>收束有待办时</h3>
+          <div class="popup">
+            <div><strong>简投</strong><div class="note">本地填写，不会自动提交</div></div>
+            <div class="box">
+              <div class="note">当前履历：林示例 · V3</div>
+              <div class="note">≥2 份时强化「切换」</div>
+              <div class="note">当前网站：sohu.com</div>
+            </div>
+            <span class="btn primary" style="text-align:center">查看这 3 项待办</span>
+            <span class="btn" style="text-align:center">再填写本页（相同会跳过）</span>
+            <div class="foot">
+              <span>履历</span>
+              <span class="hot">填写结果</span>
+              <span>投递</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>深链</h3>
+          <table>
+            <tr><th>情境</th><th>深链</th></tr>
+            <tr><td>无履历</td><td>#profiles?import=1（须展开导入）</td></tr>
+            <tr><td>未核对</td><td>#editor?focus=save</td></tr>
+            <tr><td>收束待办</td><td>#review/{id}?filter=todo</td></tr>
+            <tr><td>无 id 结果</td><td>#review → 最近一轮</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-editor">
+      <div class="editor-shell">
+        <div class="top">
+          <div class="row"><strong>编辑履历</strong><span class="pill">草稿已自动保存</span><span class="pill warn">未正式保存则不能用于填写</span></div>
+        </div>
+        <div class="mid">基础信息／教育／经历…（可滚动）</div>
+        <div class="bar">
+          <strong>核对与保存（底栏固定）</strong>
+          <div class="note">□ 基础资料与经历 · 快捷：勾选非敏感</div>
+          <div class="row" style="margin-top:8px">
+            <span class="btn primary">保存并用于填写</span>
+            <span class="note">成功后提示：回申请页填写 · 次要「查看填写结果」</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-result">
+      <div class="wire">
+        <aside>
+          <div class="brand">简投</div>
+          <div class="nav">我的履历</div>
+          <div class="nav on">填写结果</div>
+          <div class="nav">投递记录</div>
+          <div class="nav">设置</div>
+        </aside>
+        <div class="content">
+          <div class="box">
+            <strong>sohu.com · /campus/apply · 本页已填完</strong>
+            <div class="note">已写入 18 · 待办 3：这次没写上 / 履历未就绪 / 请在网页完成</div>
+          </div>
+          <div class="row">
+            <span class="btn primary">查看这 3 项待办</span>
+            <span class="btn">再填写本页（相同会跳过）</span>
+            <span class="btn">记入投递／更新进度</span>
+          </div>
+          <div class="note">敏感／需本次确认 → 主操作「预览并确认一次」。缺资料 →「去补充／核对」。</div>
+          <div class="note">筛选：待办｜已完成｜全部 · 与弹窗收束同落点</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-ship">
+      <div class="grid two">
+        <div class="card">
+          <h3>P0</h3>
+          <ul class="tight">
+            <li>草稿首屏条；更多精简</li>
+            <li>主卡双态 CTA</li>
+            <li>侧栏 + 情境页脚「填写结果」</li>
+            <li>结果「记入投递」；敏感待办分清</li>
+            <li>import=1 落地；保存后回跳提示</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>P1 / 不做</h3>
+          <ul class="tight">
+            <li>P1：今天的填写≤3；进行中投递；多履历／复制；投递角标</li>
+            <li>不做：两套首页；JSON 回首屏；一键含薪资；弹窗塞设置</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:16px">
+        <strong>验收：</strong>秋招草稿→一键非敏感→回申请页→今天的填写进待办。社招切换履历→记投递→隔天找回；敏感「确认一次」。
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tabs button').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab.dataset.tab));
+      });
+    });
+  </script>
+</body>
+</html>

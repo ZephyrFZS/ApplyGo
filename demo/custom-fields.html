@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>自定义字段本地演示</title><link rel="stylesheet" href="styles.css">
+<body><h1>自定义字段（虚构资料演示）</h1><form id="form">
+<label for="name">姓名</label><input id="name">
+<label for="alias">备用称呼</label><input id="alias">
+<label for="count">执行次数</label><input id="count" type="number">
+<label for="bool">是否参加活动</label><select id="bool"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select>
+<label for="date">活动日期</label><input id="date" type="date">
+<label for="choice">活动类型</label><select id="choice"><option value="">请选择</option><option value="online">线上</option><option value="offline">线下</option></select>
+<label for="mapping">映射测试入口</label><input id="mapping">
+<label for="confirm">待确认答案</label><input id="confirm">
+<label for="sensitive">敏感答案</label><input id="sensitive">
+<label for="domain">异站答案</label><input id="domain">
+<label for="manual">仅手动答案</label><input id="manual">
+</form><script>
+const received = {}; document.querySelectorAll('input,select').forEach(el => ['input','change'].forEach(type => el.addEventListener(type, () => received[el.id] = el.value)));
+window.__customReceived = () => ({...received});
+</script></body></html>

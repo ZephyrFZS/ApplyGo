@@ -1,0 +1,41 @@
+{
+  "version": "0.16.64",
+  "contentMarker": "applygo-semantic-v21",
+  "typecheck": "passed",
+  "build": "passed",
+  "browserTests": {
+    "passed": 5,
+    "fullSuite": false,
+    "files": [
+      "63-moka-remaining.spec.ts (nested-custom, label-only, scroll-footer)",
+      "09-moka-adapter.spec.ts"
+    ],
+    "schoolAndMajorEntryClicks": 1,
+    "schoolAndMajorCustomInputsCreated": 1
+  },
+  "unitTests": "not rerun; this change covered by targeted browser scenarios",
+  "fixtureCorrection": {
+    "oldFalseFailure": "button bottom clipped by0.171875px but center visible; strict full-rectangle guard rejected click",
+    "correctCondition": "click center inside scroll viewport; offscreen entry still rejected",
+    "unscrolledCase": "initial old implementation failed, scroll still required"
+  },
+  "realSiteAcceptance": {
+    "status": "not retested",
+    "lastConfirmedBrowserVersion": "0.16.62",
+    "lastConfirmedBrowserMarker": "applygo-semantic-v19",
+    "oldSchoolFailureRetained": true,
+    "wholeThreeSiteAcceptance": false
+  },
+  "modelCalls": 0,
+  "storageSchemaChanged": false,
+  "permissionsChanged": false,
+  "rollbackArchive": "work/rollback/0.16.63-4b9bea9f-403d-4acc-a84e-5745168a7f45",
+  "rollbackPreflight": {
+    "version": "0.16.63",
+    "files": 218
+  },
+  "dataCompatibleWithRollbackVersion": true,
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "evidence": "MOKA-FULL-NAME-FLOW.md"
+}

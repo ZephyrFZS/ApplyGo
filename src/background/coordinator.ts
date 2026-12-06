@@ -1,12 +1,21 @@
+import { cachedPlanRun, structureSignature } from './semantic-cache';
+import { saveRunEvidence, loadRunEvidence } from './run-evidence';
+import { emptyFillMessage } from '../shared/run-feedback';
+import { findApplication } from '../shared/application-metadata';
+import type { AppState } from '../shared/types';
+import { z } from 'zod';
+import { ConfirmationGrants, type ConfirmationContext } from './confirmations';
+import { readFieldValue, describeFieldRef } from '../shared/field-catalog';
+import { buildRouteKey, buildCanonicalUrl, extractJobId } from '../shared/urls';
 import {
-  makeEnvelope, scanResultSchema, type ExecutionOutcome, type Reply, type ScanResult,
+  makeEnvelope, scanResultSchema, fieldDescriptorSchema, type ExecutionOutcome, type Reply, type ScanResult,
 } from '../shared/protocol';
 import { isInjectablePage } from '../shared/urls';
 import type { FieldRef, FieldResult, FillAction, KnownSection, RunPhase, RunReport } from '../shared/types';
 import { applicableRules, type RuleScope } from './rules';
-import { planRun, recordSummaries, type PlanResult } from './planner';
-import { isDemoProfile, isLoopbackOrigin } from './profiles';
-import { getState, mutate, removeActiveRun, upsertActiveRun, getActiveRuns } from './storage';
+import { planFieldRetry, planRun, recordSummaries, type PlanResult } from './planner';
+import { findProfile, isDemoProfile, isLoopbackOrigin } from './profiles';
+import { getState, getUnreadable, mutate, removeActiveRun, upsertActiveRun, getActiveRuns, setActiveRuns, vaultSessionId, assertVaultSession } from './storage';
 
 /** 运行协调：绑定 tab/document/run，分派扫描与执行，汇总报告。 */
 
@@ -18,7 +27,11 @@ export class RunError extends Error {
 }
 
 interface RunContext {
+  questionScopeKey?: string;
+  questionPageUrl?: string;
+  needsRescan?: boolean;
   runId: string;
+  vaultSession: string;
   /** 用户为整组网页经历指定的履历记录：recordInstanceId -> recordId。 */
   userRecordBindings: Map<string, string>;
   nonce: string;
@@ -51,13 +64,88 @@ const PROGRESS_PERSIST_MS = 500;
 const MAX_EXECUTION_PASSES = 3;
 const lastPersist = new Map<string, number>();
 
+const applicationDeletionLocks = new Set<string>();
+const preparingApplications = new Map<string, number>();
+function assertWritableRun(context: RunContext, state?: AppState): void {
+  if (context.needsRescan) throw new RunError('RESCAN_REQUIRED', '资料正在补充或已变化，请重新扫描后再填写。');
+  if (context.applicationId && (applicationDeletionLocks.has(context.applicationId) || (state && !findApplication(state, context.applicationId)))) throw new RunError('APPLICATION_DELETED', '关联投递记录已删除，请恢复或重新扫描。');
+}
+export async function guardApplicationDeletion<T>(id: string, work: () => Promise<T>): Promise<T> {
+  if (applicationDeletionLocks.has(id)) throw new RunError('APPLICATION_BUSY', '正在处理此记录。');
+  applicationDeletionLocks.add(id);
+  try {
+    if (preparingApplications.has(id) || [...runs.values()].some((run) => run.applicationId === id && !run.finished && run.report.phase !== 'planned')) throw new RunError('RUN_ACTIVE', '此记录正在扫描或填写，请在结果页停止任务并等待结束后再删除。');
+    return await work();
+  } finally { applicationDeletionLocks.delete(id); }
+}
+export function invalidateApplicationPlans(id: string): void {
+  for (const run of runs.values()) if (run.applicationId === id) { run.needsRescan = true; run.planRevision++; }
+  for (const [key, preview] of confirmationPreviews) if (runs.get(preview.context.runId)?.applicationId === id) confirmationPreviews.delete(key);
+}
+export function invalidateRun(runId: string): void {
+  const run = runs.get(runId); if (!run) return;
+  assertVaultSession(run.vaultSession);
+  if (preparingVersions.has(run.profileVersionId) || (!run.finished && run.report.phase !== 'planned')) throw new RunError('RUN_ACTIVE', '请先停止填写并等待结束，再补充资料。');
+  run.needsRescan = true; run.planRevision++;
+  for (const [key, preview] of confirmationPreviews) if (preview.context.runId === runId) confirmationPreviews.delete(key);
+}
+export async function rescanRun(runId: string, versionId: string) {
+  const run = runs.get(runId); if (!run) throw new RunError('RUN_NOT_FOUND', '当前页连接已失效，请回到申请页面从插件重新扫描。');
+  assertVaultSession(run.vaultSession);
+  const state = await getState(), profile = findProfile(state, versionId), original = state.profiles.find((profile) => profile.profileVersionId === run.profileVersionId);
+  if (!profile || !original || profile.profileId !== original.profileId) throw new RunError('PROFILE_NOT_FOUND', '请选择本轮对应履历的有效版本。');
+  const tab = await chrome.tabs.get(run.tabId);
+  if (!tab.url || new URL(tab.url).origin !== run.origin || buildRouteKey(tab.url) !== run.routeKey) throw new RunError('STALE_PAGE', '申请页面或岗位已变化，请从插件重新扫描。');
+  invalidateRun(runId);
+  return prepareRun({ targetTabId: run.tabId, profileVersionId: versionId, applicationId: run.applicationId, mode: 'scan' });
+}
+
+/** Result-page CTA: write using the same application tab as an existing run (rescans then fills). */
+export async function fillFromRun(runId: string) {
+  const run = runs.get(runId); if (!run) throw new RunError('RUN_NOT_FOUND', '当前页连接已失效，请回到申请页面从插件填写。');
+  if (run.needsRescan) throw new RunError('STALE_PAGE', '请先重新扫描后再填写。');
+  assertVaultSession(run.vaultSession);
+  const state = await getState();
+  if (state.activeProfileVersionId && state.activeProfileVersionId !== run.profileVersionId) {
+    throw new RunError('STALE_PROFILE', '履历已切换，请重新扫描后再填写。');
+  }
+  const tab = await chrome.tabs.get(run.tabId);
+  if (!tab.url || new URL(tab.url).origin !== run.origin || buildRouteKey(tab.url) !== run.routeKey) {
+    throw new RunError('STALE_PAGE', '申请页面或岗位已变化，请回到申请页打开插件填写。');
+  }
+  return prepareRun({
+    targetTabId: run.tabId,
+    profileVersionId: run.profileVersionId,
+    applicationId: run.applicationId,
+    mode: 'fill',
+  });
+}
+
 const documentKey = (tabId: number, documentId: string | null) => `${tabId}::${documentId ?? 'main'}`;
 
+async function questionKeysForRun(context: RunContext): Promise<string[]> {
+  if(!context.questionScopeKey || !context.questionPageUrl) return [];
+  const tab=await chrome.tabs.get(context.tabId);
+  return tab.url===context.questionPageUrl ? [context.runId,context.questionScopeKey] : [];
+}
 async function sendToContent<T>(tabId: number, type: string, payload: unknown): Promise<T> {
+  if (type !== 'CANCEL_EXECUTION') vaultSessionId();
+  const runId = (payload as { runId?: string }).runId;
+  const context = runId ? runs.get(runId) : undefined;
+  if (type === 'EXECUTE_PLAN' || type === 'ADD_RECORDS') {
+    if (getUnreadable()) throw new RunError('STATE_UNREADABLE', '本地资料处于只读恢复保护，不能继续填写。');
+    if (!context || context.nonce !== (payload as { nonce?: string }).nonce) throw new RunError('RUN_NOT_FOUND', '运行已失效，请重新扫描');
+    assertVaultSession(context.vaultSession);
+    const current = await getState(); assertWritableRun(context, current);
+    const customActions=(payload as {actions?:FillAction[]}).actions?.filter(action=>action.source.section==='customFields') ?? [];
+    const scopedActions=customActions.some(action=>findProfile(current,context.profileVersionId)?.data.customFields.some(field=>field.id===action.source.recordId&&field.scope));
+    if(scopedActions && !(await questionKeysForRun(context)).length) throw new RunError('STALE_PAGE','限定答案的原页面已变化，请重新扫描并指定适用页面');
+    if (profileDeletionLocks.has(context.profileVersionId) || !findProfile(current, context.profileVersionId)) throw new RunError('PROFILE_NOT_FOUND', '该履历已删除，请选择履历并重新扫描。');
+  }
   const envelope = makeEnvelope(type, payload);
   let reply: Reply<T> | undefined;
   try {
-    reply = (await chrome.tabs.sendMessage(tabId, envelope, { frameId: 0 })) as Reply<T>;
+    reply = (await chrome.tabs.sendMessage(tabId, envelope, (context?.documentId ? { documentId: context.documentId } : { frameId: 0 }))) as Reply<T>;
   } catch (error) {
     throw new RunError('CONTENT_UNREACHABLE', `无法与网页通信：${(error as Error).message}`);
   }
@@ -66,11 +154,15 @@ async function sendToContent<T>(tabId: number, type: string, payload: unknown): 
   return reply.data;
 }
 
-async function injectContentScript(tabId: number): Promise<void> {
-  await chrome.scripting.executeScript({
+async function injectContentScript(tabId: number): Promise<string> {
+  vaultSessionId();
+  const results = await chrome.scripting.executeScript({
     target: { tabId, frameIds: [0] },
     files: ['content.js'],
   });
+  const id = results[0]?.documentId;
+  if (!id) throw new RunError('NO_DOCUMENT', '无法确认网页身份');
+  return id;
 }
 
 function newRunReport(input: {
@@ -96,16 +188,20 @@ function newRunReport(input: {
 }
 
 async function persistReport(report: RunReport): Promise<void> {
+  try { vaultSessionId(); } catch { return; }
+  if (runs.has(report.id)) await saveRunEvidence(report.id, await getRun(report.id));
   await mutate(
     {
       requestId: `run-${report.id}-${report.phase}-${report.fields.length}-${Date.now()}`,
       bumpRevision: false,
     },
     ({ state }) => {
+      const stored = state.recentRuns.find(entry => entry.id === report.id);
+      if (stored?.homeDismissed !== undefined) report.homeDismissed = stored.homeDismissed;
       const others = state.recentRuns.filter((entry) => entry.id !== report.id);
       return { state: { ...state, recentRuns: [...others, report] }, data: null };
     },
-  );
+  ).catch((error) => { try { vaultSessionId(); } catch { return; } throw error; });
 }
 
 /**
@@ -130,6 +226,7 @@ function reportFieldsForPlan(scan: ScanResult, plan: PlanResult): FieldResult[] 
       source: action.source,
       outcome: 'ready',
       reasonCode: 'READY_TO_FILL',
+      stage:'plan',
       label: descriptor.label,
       elapsedMs: 0,
     });
@@ -163,9 +260,42 @@ export interface PrepareRunOutput {
   notes: string[];
 }
 
+const profileDeletionLocks = new Set<string>();
+const preparingVersions = new Map<string, number>();
+export function profileRunStatus(ids: string[]) {
+  return { preparing: ids.some((id) => preparingVersions.has(id)), activeRunIds: [...runs.values()].filter((run) => ids.includes(run.profileVersionId) && !run.finished && run.report.phase !== 'planned').map((run) => run.runId) };
+}
+export async function guardProfileDeletion<T>(ids: string[], work: () => Promise<T>): Promise<T> {
+  if (ids.some((id) => profileDeletionLocks.has(id))) throw new RunError('PROFILE_BUSY', '正在处理这些资料，请稍后重试。');
+  ids.forEach((id) => profileDeletionLocks.add(id));
+  try {
+    const status = profileRunStatus(ids);
+    if (status.preparing || status.activeRunIds.length) throw new RunError('RUN_ACTIVE', '仍有扫描或填写使用这些版本，请先停止并等待当前动作结束。');
+    return await work();
+  } finally { ids.forEach((id) => profileDeletionLocks.delete(id)); }
+}
+export function invalidateProfilePlans(ids: string[]): void {
+  for (const [id, context] of runs) if (ids.includes(context.profileVersionId)) {
+    runs.delete(id); for (const [key, run] of runsByDocument) if (run === id) runsByDocument.delete(key);
+    const timer = watchdogs.get(id); if (timer) clearTimeout(timer); watchdogs.delete(id); lastPersist.delete(id);
+  }
+  for (const [id, preview] of confirmationPreviews) if (ids.includes(preview.context.profileVersionId)) confirmationPreviews.delete(id);
+}
+export function targetRun(tabId: number): string | null { return [...runs.values()].filter((run) => run.tabId === tabId).at(-1)?.runId ?? null; }
+export function hasTaskSince(at: string): boolean { return [...runs.values()].some((run) => Date.parse(run.report.startedAt) >= Date.parse(at)); }
 export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutput> {
+  if (profileDeletionLocks.has(input.profileVersionId)) throw new RunError('PROFILE_BUSY', '正在处理这份履历，请稍后重新扫描。');
+  preparingVersions.set(input.profileVersionId, (preparingVersions.get(input.profileVersionId) ?? 0) + 1);
+  if (input.applicationId && applicationDeletionLocks.has(input.applicationId)) { preparingVersions.set(input.profileVersionId, preparingVersions.get(input.profileVersionId)! - 1); if (!preparingVersions.get(input.profileVersionId)) preparingVersions.delete(input.profileVersionId); throw new RunError('APPLICATION_DELETED', '正在删除关联记录。'); }
+  if (input.applicationId) preparingApplications.set(input.applicationId, (preparingApplications.get(input.applicationId) ?? 0) + 1);
+  try { return await prepareRunImpl(input); }
+  finally { if (input.applicationId) { const count = preparingApplications.get(input.applicationId)! - 1; if (count) preparingApplications.set(input.applicationId, count); else preparingApplications.delete(input.applicationId); } const count = preparingVersions.get(input.profileVersionId)! - 1; if (count) preparingVersions.set(input.profileVersionId, count); else preparingVersions.delete(input.profileVersionId); }
+}
+async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput> {
+  const session = vaultSessionId();
   const state = await getState();
-  const profile = state.profiles.find((entry) => entry.profileVersionId === input.profileVersionId);
+  if (input.applicationId && !findApplication(state, input.applicationId)) throw new RunError('APPLICATION_NOT_FOUND', '关联投递记录不存在或在回收站。');
+  const profile = findProfile(state, input.profileVersionId);
   if (!profile) throw new RunError('PROFILE_NOT_FOUND', '找不到选定的履历版本');
 
   const tab = await chrome.tabs.get(input.targetTabId);
@@ -196,7 +326,8 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
     };
   }
 
-  await injectContentScript(input.targetTabId);
+  const documentId = await injectContentScript(input.targetTabId);
+  assertVaultSession(session);
 
   const runId = `run-${crypto.randomUUID()}`;
   const nonce = crypto.randomUUID();
@@ -204,13 +335,24 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
   const parsedScan = scanResultSchema.safeParse(rawScan);
   if (!parsedScan.success) throw new RunError('BAD_SCAN', '网页扫描结果格式不正确');
   let scan = parsedScan.data;
+  assertVaultSession(session);
 
   const notes: string[] = [...(scan.diagnostics ?? [])];
   if (scan.truncated && scan.truncationReason) notes.push(scan.truncationReason);
 
+  let applicationKey: string | undefined;
+  // 首页身份只保存哈希。未知查询参数可能携带不同岗位身份，不据截断路径合并。
+  const pageUrl = new URL(tab.url);
+  if (extractJobId(tab.url) || (!pageUrl.search && !pageUrl.hash.includes('?'))) {
+    const identity = buildCanonicalUrl(tab.url);
+    if (identity) applicationKey = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(identity)))].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  }
+  // Exact URL + browser document identity: a shared ATS host or normalized route is not an application identity.
+  const questionScopeKey=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${documentId}\n${tab.url}`)))].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  const scopeKeys = [runId,questionScopeKey];
   const scope: RuleScope = { origin: scan.origin, routeKey: scan.routeKey, formFingerprint: scan.formFingerprint };
   let rules = applicableRules(state, scope, scan.descriptors);
-  let plan = planRun({ scan, profile, rules });
+  let plan = await cachedPlanRun({ scan, profile, rules, scopeKeys });
 
   const report = newRunReport({
     runId,
@@ -220,13 +362,18 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
     routeKey: scan.routeKey,
     phase: input.mode === 'scan' ? 'planned' : 'filling',
   });
+  if (applicationKey) report.homePageKey = applicationKey;
+
+
 
   const context: RunContext = {
+    questionScopeKey, questionPageUrl:tab.url,
     runId,
+    vaultSession: session,
     userRecordBindings: new Map(),
     nonce,
     tabId: input.targetTabId,
-    documentId: null,
+    documentId,
     origin: scan.origin,
     routeKey: scan.routeKey,
     profileVersionId: profile.profileVersionId,
@@ -243,6 +390,7 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
   };
 
   if (input.mode === 'scan') {
+    assertVaultSession(session);
     report.fields = reportFieldsForPlan(scan, plan);
     report.phase = 'planned';
     report.finishedAt = new Date().toISOString();
@@ -261,13 +409,28 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
     };
   }
 
+  if (plan.actions.length || plan.addRequests.length) {
+    await activateExecutionTab(input.targetTabId);
+    assertVaultSession(session);
+  }
+  // Register the run BEFORE any webpage mutation, including dynamic record creation.
+  runs.set(runId, context);
+  runsByDocument.set(documentKey(input.targetTabId, null), runId);
+
   // 需要新增经历时先新增、重新扫描并重新绑定，再生成最终动作。
-  if (plan.addRequests.length > 0) {
+  for (let addPass = 0; addPass < 2 && plan.addRequests.length > 0; addPass += 1) {
+    // Only an initially empty language section gets a discovery pass. After one
+    // slot exposes its fields, refine once; never repeat a failed Add operation.
+    const languageProbe = plan.languageProbe === true;
+    const languageCount = scan.recordInstances.filter(i => i.section === 'languages').length;
+    const requests = addPass === 0 ? plan.addRequests : plan.addRequests
+      .filter(r => r.section === 'languages').map(r => ({ ...r, count: Math.min(r.count, 4) }));
+    if (!requests.length) break;
     try {
       const added = await sendToContent<{ scan: unknown; notes: string[] }>(
         input.targetTabId,
         'ADD_RECORDS',
-        { runId, nonce, requests: plan.addRequests },
+        { runId, nonce, requests },
       );
       notes.push(...added.notes);
       const rescanned = scanResultSchema.safeParse(added.scan);
@@ -279,19 +442,33 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
           formFingerprint: scan.formFingerprint,
         };
         rules = applicableRules(state, newScope, scan.descriptors);
-        plan = planRun({ scan, profile, rules });
+        plan = await cachedPlanRun({ scan, profile, rules, scopeKeys });
         context.scan = scan;
         context.plan = plan;
         context.planRevision += 1;
       }
+      if (!languageProbe ||
+          scan.recordInstances.filter(i => i.section === 'languages').length <= languageCount ||
+          !scan.descriptors.some(d => d.section === 'languages')) break;
     } catch (error) {
       notes.push(`新增经历失败：${(error as Error).message}`);
+      break;
     }
   }
 
+  assertVaultSession(session);
   report.fields = reportFieldsForPlan(scan, plan);
   runs.set(runId, context);
   runsByDocument.set(documentKey(input.targetTabId, null), runId);
+  if (plan.actions.length === 0) {
+    const message = emptyFillMessage(report.fields);
+    plan.recordBindingNotes.push(message);
+    report.phase = 'completed';
+    report.finishedAt = new Date().toISOString();
+    context.finished = true;
+    await persistReport(report);
+    return { runId, phase: 'completed', scan: summarizeScan(scan), planned: 0, pending: plan.results.length, reused: false, notes: [...notes, message] };
+  }
   await persistReport(report);
   await upsertActiveRun({
     runId,
@@ -309,7 +486,7 @@ export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutp
     planRevision: context.planRevision,
     actions: plan.actions,
     addRecordActions: [],
-    budgetMs: 45_000,
+    budgetMs: 90_000,
   });
   scheduleWatchdog(context);
 
@@ -343,7 +520,7 @@ function summarizeScan(scan: ScanResult): PrepareRunOutput['scan'] {
 
 async function markApplicationFilling(applicationId: string): Promise<void> {
   await mutate({ requestId: `filling-${applicationId}-${Date.now()}` }, ({ state }) => {
-    const record = state.applications.find((entry) => entry.id === applicationId);
+    const record = findApplication(state, applicationId);
     if (!record || record.status !== 'planned') return { state, data: null };
     const now = new Date().toISOString();
     const updated = {
@@ -370,6 +547,8 @@ function mergeOutcome(report: RunReport, scan: ScanResult, outcome: ExecutionOut
     reasonCode: outcome.reasonCode,
     label: descriptor?.label ?? report.fields[index]?.label ?? outcome.fieldId,
     elapsedMs: outcome.elapsedMs,
+    stage:outcome.stage??outcome.detail?.stage??'execute',
+    ...(outcome.detail?{detail:outcome.detail}:{}),
   };
   if (index >= 0) report.fields[index] = merged;
   else report.fields.push(merged);
@@ -434,8 +613,8 @@ const AUTOMATIC_RETRY_REASONS = new Set<FieldResult['reasonCode']>([
 async function continueWithRevealedFields(context: RunContext): Promise<boolean> {
   if (context.executionPass >= MAX_EXECUTION_PASSES) return false;
 
-  const state = await getState();
-  const profile = state.profiles.find((entry) => entry.profileVersionId === context.profileVersionId);
+  const state = await getState(); assertWritableRun(context, state);
+  const profile = findProfile(state, context.profileVersionId);
   if (!profile) return false;
 
   const rescannedReply = await sendToContent<{ scan: unknown; notes: string[] }>(
@@ -452,8 +631,9 @@ async function continueWithRevealedFields(context: RunContext): Promise<boolean>
     routeKey: nextScan.routeKey,
     formFingerprint: nextScan.formFingerprint,
   }, nextScan.descriptors);
-  const nextPlan = planRun({
+  const nextPlan = await cachedPlanRun({
     scan: nextScan,
+    scopeKeys: await questionKeysForRun(context),
     profile,
     rules,
     userRecordBindings: context.userRecordBindings,
@@ -521,6 +701,11 @@ export async function handleProgress(payload: {
   context.lastSeq = payload.seq;
 
   if (payload.outcome) {
+    // A value we only observed as equal is not ours to reinsert after a later page update.
+    if (payload.outcome.outcome === 'unchanged') {
+      const descriptor = context.scan.descriptors.find(d => d.fieldId === payload.outcome!.fieldId);
+      if (descriptor) context.automaticRetryKeys.add(descriptorIdentity(descriptor));
+    }
     // 计划阶段这些字段记录为动作，执行结果回来后覆盖为真实结果。
     const known = context.plan.actions.find((action) => action.fieldId === payload.outcome!.fieldId);
     if (known && !context.report.fields.some((field) => field.fieldId === known.fieldId)) {
@@ -619,7 +804,7 @@ function scheduleWatchdog(context: RunContext): void {
       context.report.finishedAt = new Date().toISOString();
       context.report.fields = context.report.fields.map((field) =>
         field.outcome === 'pending' && field.reasonCode === 'TIMEOUT'
-          ? { ...field, reasonCode: 'STALE_PAGE' as const }
+          ? { ...field,detail:undefined,stage:'execute' as const, reasonCode: 'STALE_PAGE' as const }
           : field,
       );
       context.finished = true;
@@ -632,9 +817,14 @@ function scheduleWatchdog(context: RunContext): void {
 }
 
 export interface RunSnapshot {
+  questionScopeKey?: string;
+  coverageNotices?: import('../shared/feedback-detail').CoverageNotice[];
+  /** 仅用于历史诊断，不能用于定位、绑定或执行；浏览器会话结束即清除。 */
+  archivedEvidence?: Pick<RunSnapshot, 'diagnosticContext' | 'descriptors'>;
   report: RunReport;
   planned: number;
   summary: Record<string, number>;
+  diagnosticContext: { adapterId: string | null; adapterVersion: number | null; truncated: boolean; truncationReason: string | null } | null;
   descriptors: Array<{
     fieldId: string;
     label: string;
@@ -644,21 +834,69 @@ export interface RunSnapshot {
     required: boolean;
     empty: boolean;
     options: number;
+    disabled: boolean;
+    readOnly: boolean;
+    visible: boolean;
+    evidence: import('../shared/types').FieldDescriptor['evidence'] | null;
+    matchEvidence: import('../shared/matching').MatchDecision | null;
     unsupportedReason: string | null;
     recordInstanceId: string | null;
   }>;
   jobCandidate: ScanResult['jobCandidate'];
   notes: string[];
   excessEmptyRecordInstanceIds: string[];
+  needsRescan: boolean;
+}
+
+/** 仅记录本轮本人决定，不调用内容脚本，不发放填写授权。 */
+export async function setFieldReviewDecision(runId:string,fieldId:string,decision:'keep-web'|'skip'|null) {
+  const context=runs.get(runId);const report=context?.report ?? (await getState()).recentRuns.find(r=>r.id===runId);
+  if(!report)throw new RunError('RUN_NOT_FOUND','找不到本轮结果');
+  if(context)assertVaultSession(context.vaultSession);
+  if(['scanning','filling'].includes(report.phase))throw new RunError('RUN_ACTIVE','请等待本轮结束');
+  const field=report.fields.find(f=>f.fieldId===fieldId);if(!field)throw new RunError('FIELD_NOT_FOUND','找不到该字段');
+  if(decision==='keep-web'&&field.outcome!=='preserved')throw new RunError('NOT_TODO','只有网页存在不同原值时才可确认保留');
+  if(decision&&['filled','unchanged','ready'].includes(field.outcome))throw new RunError('NOT_TODO','已核验项不需要略过');
+  if(decision) {field.reviewDecision=decision;delete field.userResolved;}else delete field.reviewDecision;
+  await persistReport(report);return {saved:true};
+}
+
+/** 用户标记「已在网页完成」：移出待办，不改网页、不改履历。 */
+export async function setFieldUserResolved(
+  runId: string,
+  fieldId: string,
+  resolved: boolean,
+): Promise<{ fieldId: string; userResolved: 'page-done' | null }> {
+  const context = runs.get(runId);
+  let report: RunReport | null = context?.report ?? null;
+  if (!report) {
+    const state = await getState();
+    report = state.recentRuns.find((entry) => entry.id === runId) ?? null;
+  }
+  if (!report) throw new RunError('RUN_NOT_FOUND', '找不到这一轮运行记录');
+  if (context) assertVaultSession(context.vaultSession);
+  const field = report.fields.find((item) => item.fieldId === fieldId);
+  if (!field) throw new RunError('FIELD_NOT_FOUND', '找不到这个字段');
+  if (field.outcome !== 'pending' && field.outcome !== 'failed') {
+    throw new RunError('NOT_TODO', '只有待办或失败项可以标记为已在网页完成');
+  }
+  if (resolved) {field.userResolved = 'page-done';delete field.reviewDecision;}
+  else delete field.userResolved;
+  if (context) context.report = report;
+  await persistReport(report);
+  return { fieldId, userResolved: field.userResolved ?? null };
 }
 
 export async function getRun(runId: string): Promise<RunSnapshot> {
   const context = runs.get(runId);
   if (context) {
     return {
-      report: context.report,
+      questionScopeKey: context.questionScopeKey,
+      needsRescan: Boolean(context.needsRescan), report: context.report,
+      coverageNotices: context.scan.coverageNotices ?? [],
       planned: context.plan.actions.length,
       summary: summarizeResults(context.report.fields),
+      diagnosticContext: { adapterId: context.scan.adapterId, adapterVersion: context.scan.adapterVersion ?? null, truncated: context.scan.truncated, truncationReason: context.scan.truncationReason },
       descriptors: context.scan.descriptors.map((descriptor) => ({
         fieldId: descriptor.fieldId,
         label: descriptor.label,
@@ -668,6 +906,11 @@ export async function getRun(runId: string): Promise<RunSnapshot> {
         required: descriptor.required,
         empty: descriptor.empty,
         options: descriptor.options.length,
+        disabled: descriptor.disabled,
+        readOnly: descriptor.readOnly,
+        visible: descriptor.visible,
+        evidence: descriptor.evidence ?? null,
+        matchEvidence: context.plan.matchEvidence[descriptor.fieldId] ?? null,
         unsupportedReason: descriptor.unsupportedReason,
         recordInstanceId: descriptor.recordInstanceId,
       })),
@@ -681,12 +924,14 @@ export async function getRun(runId: string): Promise<RunSnapshot> {
   const report = state.recentRuns.find((entry) => entry.id === runId);
   if (!report) throw new RunError('RUN_NOT_FOUND', '找不到这一轮运行记录');
   return {
-    report,
+    needsRescan: true, report,
     planned: report.fields.filter((field) => field.outcome === 'ready').length,
     summary: summarizeResults(report.fields),
+    diagnosticContext: null,
+    archivedEvidence: await loadRunEvidence(runId),
     descriptors: [],
     jobCandidate: null,
-    notes: ['扩展后台重启过，字段定位信息需要重新扫描'],
+    notes: ['扩展后台重启过；若会话缓存仍在，可导出历史诊断。字段定位和填写必须重新扫描。'],
     excessEmptyRecordInstanceIds: [],
   };
 }
@@ -722,6 +967,8 @@ export interface RetryFieldInput {
   fieldId: string;
   source: FieldRef;
   overwriteExisting: boolean;
+  /** Only executeConfirmation may supply this after consuming a bound grant. */
+  confirmationStamp?: string;
 }
 
 export interface RetryFieldOutput {
@@ -734,41 +981,23 @@ export interface RetryFieldOutput {
 export async function retryField(input: RetryFieldInput): Promise<RetryFieldOutput> {
   const context = runs.get(input.runId);
   if (!context) throw new RunError('RUN_NOT_FOUND', '这一轮运行已经结束，请重新扫描');
-  const state = await getState();
-  const profile = state.profiles.find((entry) => entry.profileVersionId === context.profileVersionId);
+  const state = await getState(); assertWritableRun(context, state);
+  const profile = findProfile(state, context.profileVersionId);
   if (!profile) throw new RunError('PROFILE_NOT_FOUND', '找不到本轮使用的履历版本');
 
   const descriptor = context.scan.descriptors.find((item) => item.fieldId === input.fieldId);
   if (!descriptor) throw new RunError('FIELD_NOT_FOUND', '找不到这个字段，请重新扫描');
 
-  const manualBindings = new Map<string, Omit<FieldRef, 'recordId'>>([
-    [input.fieldId, { section: input.source.section, field: input.source.field }],
-  ]);
-  const recordOverride = new Map<string, string>();
-  if (descriptor.recordInstanceId && input.source.recordId) {
-    recordOverride.set(descriptor.recordInstanceId, input.source.recordId);
-  }
-
-  const plan = planRun({
-    scan: {
-      ...context.scan,
-      recordInstances: context.scan.recordInstances.map((instance) =>
-        recordOverride.has(instance.recordInstanceId)
-          ? { ...instance, identityHint: null, degreeHint: null }
-          : instance,
-      ),
-    },
+  const plan = planFieldRetry({
+    scan: context.scan,
+    scopeKeys: await questionKeysForRun(context),
     profile,
-    rules: [],
-    manualBindings,
-    onlyFieldIds: new Set([input.fieldId]),
-    overwriteFieldIds: input.overwriteExisting ? new Set([input.fieldId]) : new Set(),
+    fieldId: input.fieldId,
+    source: input.source,
+    overwriteExisting: input.overwriteExisting,
+    confirmedOnce: Boolean(input.confirmationStamp),
   });
-
-  // 用户明确指定了记录时直接改写动作的 source，避免再次经过绑定推断。
-  const actions: FillAction[] = plan.actions.map((action) =>
-    action.fieldId === input.fieldId ? { ...action, source: input.source } : action,
-  );
+  const actions = plan.actions.map((action) => input.confirmationStamp ? { ...action, confirmationStamp: input.confirmationStamp } : action);
 
   if (actions.length === 0) {
     const failedResult = plan.results.find((result) => result.fieldId === input.fieldId);
@@ -780,6 +1009,9 @@ export async function retryField(input: RetryFieldInput): Promise<RetryFieldOutp
       elapsedMs: 0,
     };
     mergeOutcome(context.report, context.scan, outcome);
+    // Preserve the planner's source and authorization reason, so failed AI/manual acceptance links to fact review.
+    const index = context.report.fields.findIndex(field => field.fieldId === input.fieldId);
+    if (failedResult && index >= 0) context.report.fields[index] = failedResult;
     await persistReport(context.report);
     return { outcome, verified: false, descriptor: null };
   }
@@ -822,7 +1054,7 @@ function waitForFieldOutcome(context: RunContext, fieldId: string, timeoutMs: nu
       const field = context.report.fields.find((entry) => entry.fieldId === fieldId);
       // RUN_PROGRESS 只是即时结果；内容脚本随后还会检查异步校验和网页回滚。
       // 必须等 RUN_FINISHED 合并最终结果，否则调用方可能在旧执行仍运行时开始下一轮。
-      if (context.finished && field && field.outcome !== 'pending') {
+      if (context.finished && field && field.outcome !== 'ready') {
         resolve({
           fieldId,
           outcome: field.outcome,
@@ -842,12 +1074,25 @@ function waitForFieldOutcome(context: RunContext, fieldId: string, timeoutMs: nu
   });
 }
 
+/** User-started writes return to their application page once. Scan/preview and
+ * automatic continuation never steal focus; all original write guards remain. */
+async function activateExecutionTab(tabId: number): Promise<void> {
+  const tab = await chrome.tabs.get(tabId);
+  if (!tab.active) await chrome.tabs.update(tabId, { active: true });
+}
+
 async function beginManualExecution(context: RunContext, actions: FillAction[]): Promise<void> {
+  assertVaultSession(context.vaultSession); assertWritableRun(context, await getState());
+  if (runs.get(context.runId) !== context) throw new RunError('RUN_NOT_FOUND', '运行已失效');
+  if (actions.length) {
+    await activateExecutionTab(context.tabId);
+    assertVaultSession(context.vaultSession); assertWritableRun(context, await getState());
+  }
   const actionByField = new Map(actions.map((action) => [action.fieldId, action]));
   context.report.fields = context.report.fields.map((field) => {
     const action = actionByField.get(field.fieldId);
     return action
-      ? { ...field, source: action.source, outcome: 'pending' as const, reasonCode: 'TIMEOUT' as const, elapsedMs: 0 }
+      ? { ...field,detail:undefined,stage:'execute' as const, source: action.source, outcome: 'pending' as const, reasonCode: 'TIMEOUT' as const, elapsedMs: 0 }
       : field;
   });
   context.report.phase = 'filling';
@@ -897,8 +1142,8 @@ export interface BindRecordOutput {
 export async function bindRecord(input: BindRecordInput): Promise<BindRecordOutput> {
   const context = runs.get(input.runId);
   if (!context) throw new RunError('RUN_NOT_FOUND', '这一轮运行已经结束，请重新扫描');
-  const state = await getState();
-  const profile = state.profiles.find((entry) => entry.profileVersionId === context.profileVersionId);
+  const state = await getState(); assertWritableRun(context, state);
+  const profile = findProfile(state, context.profileVersionId);
   if (!profile) throw new RunError('PROFILE_NOT_FOUND', '找不到本轮使用的履历版本');
 
   const instance = context.scan.recordInstances.find((item) => item.recordInstanceId === input.recordInstanceId);
@@ -917,8 +1162,9 @@ export async function bindRecord(input: BindRecordInput): Promise<BindRecordOutp
     formFingerprint: context.scan.formFingerprint,
   }, context.scan.descriptors);
 
-  const plan = planRun({
+  const plan = await cachedPlanRun({
     scan: context.scan,
+    scopeKeys: await questionKeysForRun(context),
     profile,
     rules,
     userRecordBindings: context.userRecordBindings,
@@ -1032,7 +1278,7 @@ export async function reconcileActiveRuns(): Promise<void> {
         finishedAt: new Date().toISOString(),
         fields: report.fields.map((field) =>
           field.outcome === 'pending' && field.reasonCode === 'TIMEOUT'
-            ? { ...field, reasonCode: 'STALE_PAGE' as const }
+            ? { ...field,detail:undefined,stage:'execute' as const, reasonCode: 'STALE_PAGE' as const }
             : field,
         ),
       };
@@ -1043,4 +1289,115 @@ export async function reconcileActiveRuns(): Promise<void> {
     });
     await removeActiveRun(meta.runId);
   }
+}
+
+
+const grants = new ConfirmationGrants();
+interface PendingConfirmation {
+  input: RetryFieldInput;
+  context: ConfirmationContext;
+  session: string;
+  expiresAt: number;
+}
+const confirmationPreviews = new Map<string, PendingConfirmation>();
+const liveFieldSchema = z.object({ currentValue: z.string().max(200000).optional(), descriptor: fieldDescriptorSchema, origin: z.string(), routeKey: z.string(), formFingerprint: z.string(), targetStamp: z.string().min(1).max(120) }).strict();
+
+export function isRunSender(payload: { runId: string; nonce: string }, sender: chrome.runtime.MessageSender): boolean {
+  const context = runs.get(payload.runId);
+  return Boolean(context && context.nonce === payload.nonce && context.tabId === sender.tab?.id && context.documentId === sender.documentId);
+}
+
+export async function lockAllRuns(): Promise<void> {
+  const active = [...runs.values()];
+  runs.clear(); runsByDocument.clear(); grants.clear(); confirmationPreviews.clear(); lastPersist.clear();
+  for (const timer of watchdogs.values()) clearTimeout(timer);
+  watchdogs.clear();
+  const persisted = await getActiveRuns().catch(() => []);
+  const seen = new Set(active.map((context) => context.runId));
+  const stale = persisted.filter((context) => !seen.has(context.runId));
+  const cancellations = Promise.allSettled([...active, ...stale].map((context) => sendToContent(context.tabId, 'CANCEL_EXECUTION', { runId: context.runId, nonce: context.nonce })));
+  await new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 1500);
+    void cancellations.then(() => { clearTimeout(timer); resolve(); });
+  });
+  if (persisted.length) await setActiveRuns([]);
+}
+
+async function liveConfirmation(input: RetryFieldInput) {
+  const context = runs.get(input.runId);
+  if (!context || !context.finished) throw new RunError('RUN_NOT_FOUND', '请等待本轮结束或重新扫描');
+  assertVaultSession(context.vaultSession);
+  const state = await getState(); assertWritableRun(context, state);
+  if (state.activeProfileVersionId !== context.profileVersionId) throw new RunError('STALE_PROFILE', '档案已切换，请使用当前版本重新扫描');
+  const profile = findProfile(state, context.profileVersionId);
+  if (!profile) throw new RunError('PROFILE_NOT_FOUND', '档案不存在');
+  const identity = (await chrome.scripting.executeScript({ target: { tabId: context.tabId, frameIds: [0] }, func: () => ({ origin: location.origin, href: location.href }) }))[0];
+  if (!identity?.documentId || identity.documentId !== context.documentId || identity.result?.origin !== context.origin || buildRouteKey(identity.result.href) !== context.routeKey) throw new RunError('STALE_PAGE', '页面身份或路由已变化，请重新扫描');
+  const live = liveFieldSchema.parse(await sendToContent(context.tabId, 'CHECK_FIELD', { runId: input.runId, nonce: context.nonce, fieldId: input.fieldId }));
+  const original = context.scan.descriptors.find((field) => field.fieldId === input.fieldId);
+  if (!original || original.semanticFingerprint !== live.descriptor.semanticFingerprint || live.origin !== context.origin || live.routeKey !== context.routeKey) throw new RunError('STALE_PAGE', '目标字段已变化，请重新扫描');
+  const plan = planFieldRetry({ scopeKeys: await questionKeysForRun(context), scan: { ...context.scan, descriptors: [live.descriptor] }, profile, fieldId: input.fieldId, source: input.source, overwriteExisting: input.overwriteExisting, confirmedOnce: true });
+  const action = plan.actions[0];
+  if (!action) throw new RunError('CONFIRMATION_FORBIDDEN', '此来源尚未核对、仅限手动、精度不足或不适用于当前页面，不能一次性放行');
+  const value = readFieldValue(profile.data, input.source);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify([value, action.value, action.overwrite])));
+  assertVaultSession(context.vaultSession);
+  const bound: ConfirmationContext = { runId: input.runId, tabId: context.tabId, documentId: identity.documentId, origin: live.origin, routeKey: live.routeKey, planRevision: context.planRevision, profileVersionId: profile.profileVersionId, sourceKey: JSON.stringify([input.source.section, input.source.recordId ?? null, input.source.field]), fieldId: input.fieldId, fingerprint: `${live.descriptor.semanticFingerprint}:${live.targetStamp}:${live.formFingerprint}`, valueDigest: Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('') };
+  return { context, bound, action, live, sourceLabel: describeFieldRef(profile.data, input.source) };
+}
+
+export async function previewConfirmation(input: RetryFieldInput) {
+  const live = await liveConfirmation(input);
+  for (const [id, preview] of confirmationPreviews) if (preview.expiresAt <= Date.now()) confirmationPreviews.delete(id);
+  if (confirmationPreviews.size >= 100) throw new RunError('TOO_MANY_PREVIEWS', '待确认项过多，请重新扫描');
+  if (profileDeletionLocks.has(live.bound.profileVersionId) || !findProfile(await getState(), live.bound.profileVersionId)) throw new RunError('PROFILE_NOT_FOUND', '该履历已删除，请重新扫描。');
+  const previewId = crypto.randomUUID();
+  confirmationPreviews.set(previewId, { input: structuredClone(input), context: live.bound, session: live.context.vaultSession, expiresAt: Date.now() + 60_000 });
+  return { previewId, origin: live.live.origin, label: live.live.descriptor.label, sourceLabel: live.sourceLabel, value: live.action.value, currentValue: live.live.currentValue, overwrite: input.overwriteExisting, expiresInSeconds: 60 };
+}
+
+export function cancelConfirmation(previewId: string): void { confirmationPreviews.delete(previewId); }
+export async function executeConfirmation(previewId: string): Promise<RetryFieldOutput> {
+  const preview = confirmationPreviews.get(previewId); confirmationPreviews.delete(previewId);
+  if (!preview || preview.expiresAt <= Date.now()) throw new RunError('CONFIRMATION_EXPIRED', '确认已使用或过期，请重新预览');
+  assertVaultSession(preview.session);
+  const actual = await liveConfirmation(preview.input);
+  const token = grants.issue(preview.context);
+  if (!grants.consume(token, actual.bound)) throw new RunError('STALE_PAGE', '页面、答案或计划已变化，请重新预览');
+  return retryField({ ...preview.input, confirmationStamp: actual.live.targetStamp });
+}
+
+
+/** AI observes a live, idle run only; session/profile/page checks happen before and after requests. */
+export async function aiRunContext(runId: string) {
+  const context = runs.get(runId);
+  if (!context) throw new RunError('RUN_NOT_FOUND', '后台连接已失效，请重新扫描后使用AI');
+  const state = await getState(); assertWritableRun(context, state); assertVaultSession(context.vaultSession);
+  if (!context.finished || context.report.phase === 'filling') throw new RunError('RUN_ACTIVE', '请等待本轮填写结束');
+  if (state.activeProfileVersionId !== context.profileVersionId) throw new RunError('STALE_PROFILE', '履历已切换，请重新扫描');
+  const profile = findProfile(state, context.profileVersionId);
+  if (!profile) throw new RunError('PROFILE_NOT_FOUND', '本轮履历已不可用');
+  const fresh = await sendToContent<{scan:unknown}>(context.tabId, 'ADD_RECORDS', {runId,nonce:context.nonce,requests:[]});
+  const scan = scanResultSchema.parse(fresh.scan);
+  if (await structureSignature(scan) !== await structureSignature(context.scan)) {
+    context.needsRescan = true;
+    throw new RunError('STALE_PAGE', '页面字段或结构已改变，请重新扫描');
+  }
+  const stamp = await structureSignature(context.scan);
+  return { scan: context.scan, profile, report: context.report, userRecordBindings: context.userRecordBindings,
+    stamp: `${context.profileVersionId}:${context.planRevision}:${stamp}` };
+}
+export async function recordAiAttempt(runId:string) {
+  const context=runs.get(runId);if(!context)throw new RunError('RUN_NOT_FOUND','运行已失效');
+  context.report.modelUsage ??= {knownInputTokens:0,knownOutputTokens:0,unreportedRequests:context.report.modelCalls};
+  context.report.modelCalls+=1;context.report.modelUsage.unreportedRequests+=1;await persistReport(context.report);
+}
+
+export async function recordAiUsage(runId:string,usage:{inputTokens:number|null;outputTokens:number|null}) {
+  const context=runs.get(runId);if(!context?.report.modelUsage)return;
+  const total=context.report.modelUsage;
+  if(usage.inputTokens!==null)total.knownInputTokens+=usage.inputTokens;
+  if(usage.outputTokens!==null)total.knownOutputTokens+=usage.outputTokens;
+  if(usage.inputTokens!==null&&usage.outputTokens!==null)total.unreportedRequests=Math.max(0,total.unreportedRequests-1);
+  await persistReport(context.report);
 }

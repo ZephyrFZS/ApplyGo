@@ -1,0 +1,104 @@
+{
+  "version": "0.16.106",
+  "runId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+  "testProfileId": "profile-2e025267-eecc-4cc8-a8bf-6c94a848befa-v1",
+  "cancelledGrantRejected": "CONFIRMATION_EXPIRED",
+  "manualClosure": {
+    "marked": {
+      "fieldId": "field-50",
+      "section": "selfIntroduction",
+      "source": {
+        "section": "selfIntroduction",
+        "field": "text"
+      },
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "label": "自我描述",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "authorizationReason": "CONFIRMATION_REQUIRED",
+      "userResolved": "page-done"
+    },
+    "persisted": false
+  },
+  "error": "processed-filter-missing",
+  "phase": "completed",
+  "summary": {
+    "ready": 0,
+    "filled": 4,
+    "unchanged": 0,
+    "preserved": 0,
+    "pending": 50,
+    "failed": 0
+  },
+  "confirmPolicy": "confirm",
+  "sourceRestored": true,
+  "fields": [
+    {
+      "fieldId": "field-46",
+      "label": "语言类型",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "language"
+      },
+      "outcome": "filled",
+      "reason": "FILLED_VERIFIED",
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-47",
+      "label": "掌握程度",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "proficiency"
+      },
+      "outcome": "filled",
+      "reason": "FILLED_VERIFIED",
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-48",
+      "label": "听说",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "listeningSpeaking"
+      },
+      "outcome": "filled",
+      "reason": "FILLED_VERIFIED",
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-49",
+      "label": "读写",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "readingWriting"
+      },
+      "outcome": "filled",
+      "reason": "FILLED_VERIFIED",
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-50",
+      "label": "自我描述",
+      "section": "selfIntroduction",
+      "source": {
+        "section": "selfIntroduction",
+        "field": "text"
+      },
+      "outcome": "pending",
+      "reason": "REQUIRES_USER_ACTION",
+      "userResolved": "page-done",
+      "stage": "plan"
+    }
+  ],
+  "interpretation": "UI marked memory state before async persistence/UI acknowledgement; the immediate persisted:false is not a proven storage failure. Script stopped at processed-filter-missing; no undo occurred. Final sourceRestored=true."
+}

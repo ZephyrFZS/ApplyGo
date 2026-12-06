@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-11-22",
+  "version": "0.16.23",
+  "scope": "xiaopeng-feishu-education-work-dates",
+  "fromLiveRuns": {
+    "起止时间*": "UNSUPPORTED_WIDGET x2, source=null, label not split to 开始/结束",
+    "学历* / 学历类型*": "REQUIRES_USER_ACTION, source=null (readonly select shell)",
+    "学校名称*": "AMBIGUOUS_OPTION after ~3.5s open",
+    "专业* / 公司 / 职位": "FILLED or VALUE_ALREADY_EQUAL"
+  },
+  "rootCauses": [
+    "period form item often has dual inputs without .ud__picker root",
+    "UD/atsx select input[readonly] blocked planner before binding"
+  ],
+  "fix": {
+    "feishu-ud-range": "period-labeled form item + dual inputs",
+    "scanner readOnly": "combobox inside .ud__select/.atsx-select not treated as locked",
+    "adapterVersion": 9
+  },
+  "e2e": "11-feishu-adapter 3/3 green",
+  "stillOpen": "school AMBIGUOUS_OPTION when search list has no unique exact match"
+}

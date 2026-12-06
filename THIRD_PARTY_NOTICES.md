@@ -1,8 +1,15 @@
 # Third-Party Notices
 
-The built ApplyKit extension includes the following third-party software.
+The built ApplyGo extension includes the following third-party software.
 
-## Zod 3.25.76
+## ApplyKit (upstream foundation)
+
+ApplyGo is derived from ApplyKit: <https://github.com/DeepestWind/ApplyKit>.
+Copyright (c) 2026 ApplyKit contributors. Licensed under the MIT License;
+the complete upstream license is retained in LICENSE.
+ApplyGo branding and subsequent modifications are part of this derivative build.
+
+## Zod 4.6.7
 
 Project: <https://github.com/colinhacks/zod>
 
@@ -27,3 +34,27 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Mozilla PDF.js 6.5.438
+
+Project: https://github.com/mozilla/pdf.js
+Copyright 2024 Mozilla Foundation. Bundled/minified for this extension; no remote loader or renderer is used.
+
+License: Apache-2.0. Full license is distributed as vendor/PDFJS-LICENSE.txt.
+PDF.js worker and CMaps are bundled locally. Standard font and CMap license files are retained in their bundled directories.
+
+## zip.js 2.25.0
+
+Project: https://github.com/gildas-lormeau/zip.js
+License: BSD-3-Clause. Full copyright, conditions and disclaimer are distributed as vendor/ZIPJS-LICENSE.txt.
+
+## Tesseract.js / tesseract.js-core 7.0.0
+
+Projects: https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core
+License: Apache-2.0. Unmodified local worker, LSTM core variants and WASM binaries are distributed under vendor/ocr. Full licenses are TESSERACT-LICENSE.txt, CORE-LICENSE.txt and WORKER-LICENSES.txt. ApplyGo uses the pinned worker message protocol to support cancellation during initialization; upstream worker/core files are not modified.
+
+## Chinese Simplified and English OCR language data
+
+Packages: @tesseract.js-data/chi_sim 1.0.0 and @tesseract.js-data/eng 1.0.0, using 4.0.0_best_int traineddata.
+Repository: https://github.com/naptha/tessdata ; traineddata upstream https://github.com/tesseract-ocr/tessdata_best .
+Language data is Apache-2.0 (see the upstream repository LICENSE and bundled CORE-LICENSE.txt for the full Apache-2.0 terms). NPM package metadata declares MIT for the package wrappers; author and package metadata are preserved in vendor/ocr/lang/*-package.json with the package README. No user images or documents are part of these model assets.

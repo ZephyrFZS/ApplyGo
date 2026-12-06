@@ -1,0 +1,1064 @@
+{
+  "beisen": [
+    {
+      "index": 0,
+      "label": "姓名",
+      "masked": true
+    },
+    {
+      "controls": [],
+      "index": 1,
+      "label": "性别",
+      "text": "性别\n男\n女\n保密"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2002-03-12"
+        }
+      ],
+      "index": 2,
+      "label": "出生日期",
+      "text": "出生日期\n2002-03-12\n2002-03-12"
+    },
+    {
+      "index": 3,
+      "label": "邮箱",
+      "masked": true
+    },
+    {
+      "index": 4,
+      "label": "手机号码",
+      "masked": true
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "1年"
+        }
+      ],
+      "index": 5,
+      "label": "工作年限",
+      "text": "工作年限\n1年\n1年"
+    },
+    {
+      "index": 6,
+      "label": "证件照",
+      "masked": true
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 7,
+      "label": "现从事行业",
+      "text": "现从事行业\n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 8,
+      "label": "现从事职业",
+      "text": "现从事职业\n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 9,
+      "label": "现工作城市",
+      "text": "现工作城市\n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 10,
+      "label": "现月薪(税前)",
+      "text": "现月薪(税前)\n \n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 11,
+      "label": "期望从事行业",
+      "text": "期望从事行业\n \n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 12,
+      "label": "期望从事职业",
+      "text": "期望从事职业\n请选择"
+    },
+    {
+      "controls": [],
+      "index": 13,
+      "label": "期望工作城市",
+      "text": "期望工作城市\n \n杭州市\n上海市\n北京市"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 14,
+      "label": "期望月薪(税前)",
+      "text": "期望月薪(税前)\n \n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 15,
+      "label": "到岗时间",
+      "text": "到岗时间\n \n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "示例海外理工大学（虚构）"
+        }
+      ],
+      "index": 16,
+      "label": "学校名称",
+      "text": "学校名称\n没有搜索到该学校，将使用你输入的学校"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2025-09"
+        }
+      ],
+      "index": 17,
+      "label": "开始时间",
+      "text": "开始时间\n2025-09\n2025-09"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2027-06"
+        }
+      ],
+      "index": 18,
+      "label": "结束时间",
+      "text": "结束时间\n2027-06\n2027-06"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "信息系统"
+        }
+      ],
+      "index": 19,
+      "label": "专业名称",
+      "text": "专业名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "硕士研究生"
+        }
+      ],
+      "index": 20,
+      "label": "学历",
+      "text": "学历\n硕士研究生\n硕士研究生"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "硕士"
+        }
+      ],
+      "index": 21,
+      "label": "学位",
+      "text": "学位\n硕士\n硕士"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "示例工程学院（虚构）"
+        }
+      ],
+      "index": 22,
+      "label": "学校名称",
+      "text": "学校名称\n没有搜索到该学校，将使用你输入的学校"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2020-09"
+        }
+      ],
+      "index": 23,
+      "label": "开始时间",
+      "text": "开始时间\n2020-09\n2020-09"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2024-06"
+        }
+      ],
+      "index": 24,
+      "label": "结束时间",
+      "text": "结束时间\n2024-06\n2024-06"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "软件工程"
+        }
+      ],
+      "index": 25,
+      "label": "专业名称",
+      "text": "专业名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "本科"
+        }
+      ],
+      "index": 26,
+      "label": "学历",
+      "text": "学历\n本科\n本科"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "学士"
+        }
+      ],
+      "index": 27,
+      "label": "学位",
+      "text": "学位\n学士\n学士"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "示例产品科技1（虚构）"
+        }
+      ],
+      "index": 28,
+      "label": "公司名称",
+      "text": "公司名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "产品经理"
+        }
+      ],
+      "index": 29,
+      "label": "职位名称",
+      "text": "职位名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2024-07"
+        }
+      ],
+      "index": 30,
+      "label": "开始时间",
+      "text": "开始时间\n2024-07\n2024-07"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "2025-08"
+        }
+      ],
+      "index": 31,
+      "label": "结束时间",
+      "text": "结束时间\n2025-08\n2025-08"
+    },
+    {
+      "controls": [
+        {
+          "disabled": false,
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "value": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+        }
+      ],
+      "index": 32,
+      "label": "工作职责",
+      "text": "工作职责\n90/2000"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 33,
+      "label": "公司名称",
+      "text": "公司名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 34,
+      "label": "职位名称",
+      "text": "职位名称"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 35,
+      "label": "开始时间",
+      "text": "开始时间\n请选择"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "index": 36,
+      "label": "结束时间",
+      "text": "结束时间\n请选择"
+    },
+    {
+      "controls": [
+        {
+          "disabled": false,
+          "tag": "TEXTAREA",
+          "type": "textarea",
+          "value": ""
+        }
+      ],
+      "index": 37,
+      "label": "工作职责",
+      "text": "工作职责\n0/2000"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "英语"
+        }
+      ],
+      "index": 38,
+      "label": "语言类型",
+      "text": "语言类型\n英语\n英语"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "熟练"
+        }
+      ],
+      "index": 39,
+      "label": "掌握程度",
+      "text": "掌握程度\n熟练\n熟练"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "熟练"
+        }
+      ],
+      "index": 40,
+      "label": "听说",
+      "text": "听说\n熟练\n熟练"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "text",
+          "value": "熟练"
+        }
+      ],
+      "index": 41,
+      "label": "读写",
+      "text": "读写\n熟练\n熟练"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "file",
+          "value": ""
+        }
+      ],
+      "index": 42,
+      "label": "简历附件",
+      "text": "简历附件\n上传文件"
+    },
+    {
+      "controls": [
+        {
+          "checked": false,
+          "disabled": false,
+          "tag": "INPUT",
+          "type": "file",
+          "value": ""
+        }
+      ],
+      "index": 43,
+      "label": "作品集",
+      "text": "作品集\n上传文件"
+    }
+  ],
+  "feishu": [
+    {
+      "index": 0,
+      "label": "简历附件",
+      "text": "将你的简历拖拽至此处\n\n选择文件\n\n支持格式：PDF、DOC、DOCX、PPT、PPTX、PNG、JPG、JPEG、HTML",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "label": "年龄*",
+      "text": "年龄*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "24"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "label": "性别*",
+      "text": "性别*\n男",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "label": "国籍（地区）*",
+      "text": "国籍（地区）*\n中国",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "label": "所在地点*",
+      "text": "所在地点*\n杭州",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "label": "婚姻状况*",
+      "text": "婚姻状况*\n未婚",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "label": "期望工作地点",
+      "text": "期望工作地点\n北京\n上海\n杭州",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "label": "是否有驾驶证*",
+      "text": "是否有驾驶证*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "label": "学校名称*",
+      "text": "学校名称*\n学校名称为必填",
+      "inputs": [
+        {
+          "fieldId": "school",
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "label": "学历*",
+      "text": "学历*\n硕士",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "label": "学历类型*",
+      "text": "学历类型*\n海外及港澳台",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "label": "专业*",
+      "text": "专业*",
+      "inputs": [
+        {
+          "fieldId": "field_of_study",
+          "placeholder": "",
+          "value": "信息系统"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "label": "起止时间*",
+      "text": "起止时间*\n无准确的毕业时间可填写预计毕业时间",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2025-09"
+        },
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2027-06"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "label": "公司名称",
+      "text": "公司名称",
+      "inputs": [
+        {
+          "fieldId": "company",
+          "placeholder": "",
+          "value": "示例产品科技1（虚构）"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "label": "职位名称",
+      "text": "职位名称",
+      "inputs": [
+        {
+          "fieldId": "title",
+          "placeholder": "",
+          "value": "产品经理"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "label": "起止时间",
+      "text": "起止时间",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2024-07"
+        },
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2025-08"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "label": "描述",
+      "text": "描述",
+      "inputs": [
+        {
+          "fieldId": "desc",
+          "placeholder": "",
+          "value": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "label": "公司名称*",
+      "text": "公司名称*",
+      "inputs": [
+        {
+          "fieldId": "company",
+          "placeholder": "",
+          "value": "示例实习科技（虚构）"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "label": "职位名称*",
+      "text": "职位名称*",
+      "inputs": [
+        {
+          "fieldId": "title",
+          "placeholder": "",
+          "value": "产品经理实习生"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "label": "起止时间*",
+      "text": "起止时间*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2023-06"
+        },
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2023-09"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "label": "描述*",
+      "text": "描述*",
+      "inputs": [
+        {
+          "fieldId": "desc",
+          "placeholder": "",
+          "value": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "label": "项目名称*",
+      "text": "项目名称*",
+      "inputs": [
+        {
+          "fieldId": "name",
+          "placeholder": "",
+          "value": "示例产品项目1（虚构）"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "label": "项目角色",
+      "text": "项目角色",
+      "inputs": [
+        {
+          "fieldId": "role",
+          "placeholder": "",
+          "value": "产品负责人"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "label": "起止时间*",
+      "text": "起止时间*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2022-03"
+        },
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": "2022-06"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "label": "项目链接",
+      "text": "项目链接",
+      "inputs": [
+        {
+          "fieldId": "link",
+          "placeholder": "",
+          "value": "https://example.test/project/1"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "label": "描述*",
+      "text": "描述*",
+      "inputs": [
+        {
+          "fieldId": "desc",
+          "placeholder": "",
+          "value": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "label": "作品链接",
+      "text": "作品链接",
+      "inputs": [
+        {
+          "fieldId": "link",
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "label": "作品附件",
+      "text": "作品附件\n\n将你的作品拖拽至此处\n\n选择文件\n\n请将文件控制在 300MB 以内",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "label": "描述",
+      "text": "描述",
+      "inputs": [
+        {
+          "fieldId": "desc",
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "label": "获奖名称*",
+      "text": "获奖名称*",
+      "inputs": [
+        {
+          "fieldId": "name",
+          "placeholder": "",
+          "value": "产品创新奖1（虚构）"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "label": "获奖时间*",
+      "text": "获奖时间*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "YYYY",
+          "value": "2023"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "label": "描述",
+      "text": "描述",
+      "inputs": [
+        {
+          "fieldId": "desc",
+          "placeholder": "",
+          "value": "仅用于本地测试，不是真实奖项、论文或资质。"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "label": "语言*",
+      "text": "语言*\n英语",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "label": "精通程度*",
+      "text": "精通程度*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "label": "语言*",
+      "text": "语言*\n英语",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "label": "精通程度*",
+      "text": "精通程度*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "label": "语言*",
+      "text": "语言*\n英语",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "label": "精通程度*",
+      "text": "精通程度*",
+      "inputs": [
+        {
+          "fieldId": null,
+          "placeholder": "",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "beisenNameValidation": {
+    "fieldId": "field-0",
+    "pageError": "不支持输入特殊字符",
+    "testInput": "林全测（虚构）",
+    "conclusion": "Test input contains parentheses; page validation error confirmed. Not a silent filling success."
+  },
+  "feishuProficiencyOptions": [
+    [
+      "入门",
+      "日常会话",
+      "商务会话",
+      "无障碍沟通",
+      "母语"
+    ]
+  ],
+  "feishuProficiencySource": "熟练",
+  "limitations": [
+    "Visible option vocabulary differs; do not automatically equate 熟练 with 商务会话 or 无障碍沟通.",
+    "Only first proficiency dropdown was opened read-only; other two report same reason and same source term, their popup options were not independently opened."
+  ]
+}

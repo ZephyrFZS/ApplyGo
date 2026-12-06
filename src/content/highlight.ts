@@ -2,8 +2,8 @@ import { EXTENSION_MARK } from './dom-utils';
 
 /** 页面内的短暂高亮与进度提示。不显示任何个人信息。 */
 
-const STYLE_ID = 'applykit-style';
-const TOAST_ID = 'applykit-toast';
+const STYLE_ID = 'applygo-style';
+const TOAST_ID = 'applygo-toast';
 
 function ensureStyle(document: Document): void {
   if (document.getElementById(STYLE_ID)) return;
@@ -47,8 +47,8 @@ export function showProgress(document: Document, text: string): void {
   toast.textContent = text;
 }
 
-export function hideProgress(document: Document, delayMs = 2500): void {
-  const toast = document.getElementById(TOAST_ID);
-  if (!toast) return;
-  setTimeout(() => toast.remove(), delayMs);
+export function hideProgress(document: Document): void {
+  // Completed work must not depend on another (possibly throttled) page timer.
+  // Removing now also prevents an old cleanup from removing the next run's toast.
+  document.getElementById(TOAST_ID)?.remove();
 }

@@ -1,0 +1,22 @@
+{
+  "version": "0.16.104",
+  "runId": "run-91d07b21-a541-4446-b2b3-69fe3f16f674",
+  "controlKind": "date-picker",
+  "result": {
+    "outcome": {
+      "fieldId": "field-41",
+      "outcome": "failed",
+      "reasonCode": "TIMEOUT",
+      "message": "",
+      "elapsedMs": 10045
+    },
+    "verified": false,
+    "descriptor": {
+      "label": "结束时间",
+      "section": "projects",
+      "controlKind": "date-picker",
+      "fingerprint": "f1:41691ad4"
+    },
+    "mappingSaved": false
+  }
+}

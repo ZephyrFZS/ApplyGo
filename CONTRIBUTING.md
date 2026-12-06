@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你改进 ApplyKit。提交代码前，请先阅读 [PRIVACY.md](PRIVACY.md) 和 [SECURITY.md](SECURITY.md)。
+感谢你改进 ApplyGo。提交代码前，请先阅读 [PRIVACY.md](PRIVACY.md) 和 [SECURITY.md](SECURITY.md)。
 
 ## 开发环境
 

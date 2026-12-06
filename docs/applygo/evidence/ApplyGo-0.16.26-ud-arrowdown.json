@@ -1,0 +1,21 @@
+{
+  "version": "0.16.26",
+  "site": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+  "date": "2026-11-22",
+  "findings": [
+    "选项层在 resumeEditForm-wrapper 旁，不在 .ud__select 内；关闭态带 ud__select__dropdown-hidden，选项仍在 DOM",
+    "只点 .ud__select__selector：实站常仍 hidden（openCount=0）",
+    "对只读 search input 发 ArrowDown：可去掉 hidden / 进入 enter 动画",
+    "对已挂载 hidden 层内 .ud__select__list__item 直接 click：性别 男→女、学历→硕士 成功",
+    "enter-prepare 时 checkVisibility 不可靠，不能作为打开判定"
+  ],
+  "fix": {
+    "custom-select": "UD: ArrowDown + unique hidden dropdown match + 1500ms wait",
+    "feishu getSelectPopup": "isOpenUdSelectDropdown 不再要求 isVisible",
+    "adapter": 12
+  },
+  "artifacts": [
+    "outputs/live-ud-arrowdown-path.json",
+    "outputs/live-gender-open-now.json"
+  ]
+}

@@ -14,7 +14,7 @@ let beisenPage: Page;
 let profileVersionId: string;
 
 test.beforeAll(async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-beisen-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-beisen-')));
   context = fixture.context;
   appPage = await context.newPage();
   await appPage.goto(appUrl(fixture.extensionId));
@@ -52,7 +52,38 @@ test('北森扫描只保留真实表单，并识别稳定标签、分区和 Phoe
   expect(byLabel('发布时间')).toEqual([expect.objectContaining({ controlKind: 'date-picker', datePrecision: 'day' })]);
 });
 
+test('仅一个已知分区标题时，未知标题分区控件仍进入扫描且侧栏噪声仍排除', async () => {
+  await beisenPage.reload();
+  await beisenPage.evaluate(() => {
+    for (const section of document.querySelectorAll('.beisen-section')) {
+      const heading = section.querySelector('.beisen-section-heading')?.textContent?.trim();
+      if (heading !== '个人信息') section.remove();
+    }
+    const extra = document.createElement('div');
+    extra.className = 'beisen-section';
+    extra.innerHTML = [
+      '<div class="beisen-section-heading">补充问题</div>',
+      '<div class="form-item form-item--phoenix">',
+      '<div class="form-item__title"><label class="form-item__text">补充说明</label></div>',
+      '<div class="form-item__control"><div class="phoenix-input">',
+      '<input class="phoenix-input__input" name="extra-note" placeholder="请输入">',
+      '</div></div></div>',
+    ].join('');
+    document.querySelector('#beisen-form')!.append(extra);
+  });
+
+  const tab = await findDemoTab(appPage, 'beisen-style.html');
+  const { run, snapshot } = await runFill(appPage, tab.tabId, profileVersionId, 'scan');
+  expect(run.scan.adapterId).toBe('beisen-zhiye-phoenix');
+  for (const label of ['姓名', '邮箱', '补充说明']) {
+    expect(snapshot.descriptors.some((field) => field.label === label), label).toBe(true);
+  }
+  expect(snapshot.report.fields.some((field) => field.label === '房间')).toBe(false);
+  expect(snapshot.report.fields.some((field) => field.label === '密码')).toBe(false);
+});
+
 test('北森适配器通过页面控件填写、增加经历并在第二轮稳定回读', async () => {
+  await beisenPage.reload();
   const tab = await findDemoTab(appPage, 'beisen-style.html');
   const { snapshot } = await runFill(appPage, tab.tabId, profileVersionId);
 
@@ -70,23 +101,27 @@ test('北森适配器通过页面控件填写、增加经历并在第二轮稳�
   await expect(beisenPage.locator('[name="preferred-city"]')).toHaveAttribute('data-selected-value', '杭州市');
   await expect(beisenPage.locator('[name="current-city"]')).toHaveAttribute('data-selected-value', '杭州市');
   await expect(beisenPage.locator('[name="native-place"]')).toHaveAttribute('data-selected-value', '苏州市');
-  await expect(beisenPage.locator('[name="student-origin"]')).toHaveAttribute('data-selected-value', '苏州市');
-  await expect(beisenPage.locator('[name="highest-education-type"]')).toHaveAttribute('data-selected-value', '全国普通高等院校全日制');
-  await expect(beisenPage.locator('[name="highest-graduation-date"]')).toHaveAttribute('data-selected-value', '2027年6月30日');
-  expect(snapshot.report.fields.find((field) => field.label === '毕业时间')).toEqual(
-    expect.objectContaining({ outcome: 'filled', reasonCode: 'FILLED_VERIFIED' }),
+  // 生源地已与籍贯拆分；演示履历 V1 无 sourcePlace，应明确缺资料而非误用籍贯。
+  await expect(beisenPage.locator('[name="student-origin"]')).not.toHaveAttribute('data-selected-value', /.+/);
+  expect(snapshot.report.fields.find((field) => field.label === '生源地')).toEqual(
+    expect.objectContaining({ outcome: 'pending', reasonCode: 'SOURCE_MISSING' }),
   );
-  await expect(beisenPage.locator('[name="identity-number"]')).toHaveValue('320000200001010000');
-  await expect(beisenPage.locator('[name="emergency-contact"]')).toHaveValue('林家长（虚构）');
-  await expect(beisenPage.locator('[name="emergency-phone"]')).toHaveValue('00000000001');
+  await expect(beisenPage.locator('[name="highest-education-type"]')).toHaveAttribute('data-selected-value', '全国普通高等院校全日制');
+  await expect(beisenPage.locator('[name="highest-graduation-date"]')).not.toHaveAttribute('data-selected-value', /.+/);
+  expect(snapshot.report.fields.find((field) => field.label === '毕业时间')).toEqual(
+    expect.objectContaining({ outcome: 'pending', reasonCode: 'PRECISION_MISMATCH' }),
+  );
+  await expect(beisenPage.locator('[name="identity-number"]')).toHaveValue('');
+  await expect(beisenPage.locator('[name="emergency-contact"]')).toHaveValue('');
+  await expect(beisenPage.locator('[name="emergency-phone"]')).toHaveValue('');
   await expect(beisenPage.locator('[name="english-level"]')).toHaveAttribute('data-selected-value', '大学英语四级');
   await expect(beisenPage.locator('[name="english-score"]')).toHaveValue('500');
   await expect(beisenPage.locator('[name="expected-city"]')).toHaveAttribute(
     'data-selected-values', JSON.stringify(['杭州市', '上海市']),
   );
-  await expect(beisenPage.locator('[name="availability"]')).toHaveAttribute('data-selected-value', '一周内');
+  await expect(beisenPage.locator('[name="availability"]')).not.toHaveAttribute('data-selected-value', /.+/);
   await expect(beisenPage.locator('[data-name="gender"] .phoenix-radio--checked')).toHaveText('男');
-  await expect(beisenPage.locator('[data-name="relocation"] .phoenix-radio--checked')).toHaveText('否');
+  await expect(beisenPage.locator('[data-name="relocation"] .phoenix-radio--checked')).toHaveCount(0);
   await expect(beisenPage.locator('[name="birth-date"]')).toHaveAttribute('data-selected-value', '2002年4月15日');
 
   await expect(beisenPage.locator('[data-repeated="education"] [data-record]')).toHaveCount(2);
@@ -111,7 +146,10 @@ test('北森适配器通过页面控件填写、增加经历并在第二轮稳�
   await expect(beisenPage.locator('[name="project-result-1"]')).toHaveValue('使用 Python 实现一个虚构的文档检索演示，包含导入、查询和结果展示。');
   await expect(beisenPage.locator('[name="project-present-1"]')).toBeChecked();
   await expect(beisenPage.locator('[name="award-name-1"]')).toHaveValue('示例创新实践奖（虚构）');
-  await expect(beisenPage.locator('[name="award-date-1"]')).toHaveAttribute('data-selected-value', '2025年11月1日');
+  await expect(beisenPage.locator('[name="award-date-1"]')).not.toHaveAttribute('data-selected-value', /.+/);
+  expect(snapshot.report.fields.find((field) => field.label === '获奖时间')).toEqual(
+    expect.objectContaining({ outcome: 'pending', reasonCode: 'PRECISION_MISMATCH' }),
+  );
   await expect(beisenPage.locator('[name="publication-name-1"]')).toHaveValue('示例智能检索框架研究（虚构）');
   await expect(beisenPage.locator('[name="publication-date-1"]')).toHaveAttribute('data-selected-value', '2025年9月20日');
   await expect(beisenPage.locator('[name="certificate-name-1"]')).toHaveValue('示例软件能力证书（虚构）');
@@ -123,11 +161,11 @@ test('北森适配器通过页面控件填写、增加经历并在第二轮稳�
   expect(received['preferred-city']).toBe('杭州市');
   expect(received['current-city']).toBe('杭州市');
   expect(received['native-place']).toBe('苏州市');
-  expect(received['student-origin']).toBe('苏州市');
+  expect(received['student-origin'] ?? '').toBe('');
   expect(received['highest-education-type']).toBe('全国普通高等院校全日制');
   expect(received['english-level']).toBe('大学英语四级');
   expect(received['expected-city']).toBe(JSON.stringify(['杭州市', '上海市']));
-  expect(received['availability']).toBe('一周内');
+  expect(received['availability'] ?? '').toBe('');
   expect(received['education-student-number-1']).toBe('202409000001');
   expect(received['education-start-1']).toBe('2024年9月');
   expect(received['gender']).toBe('男');
@@ -136,4 +174,21 @@ test('北森适配器通过页面控件填写、增加经历并在第二轮稳�
   expect(second.snapshot.report.fields.filter((field) => field.outcome === 'failed')).toHaveLength(0);
   expect(second.snapshot.report.fields.some((field) => field.label === '请选择')).toBe(false);
   await expect(beisenPage.locator('[data-repeated="education"] [data-record]')).toHaveCount(2);
+});
+
+test('北森学校 auto-complete 无词库选项时按履历原文保留', async () => {
+  await beisenPage.reload();
+  await beisenPage.evaluate(() => {
+    for (const box of document.querySelectorAll<HTMLElement>('.phoenix-auto-complete-container[data-options]')) {
+      box.dataset.options = '[]';
+    }
+  });
+  const tab = await findDemoTab(appPage, 'beisen-style.html');
+  const { snapshot } = await runFill(appPage, tab.tabId, profileVersionId);
+  expect(snapshot.report.phase).toBe('completed');
+  const schools = snapshot.report.fields.filter((field) => field.label === '学校名称');
+  expect(schools.length).toBeGreaterThanOrEqual(1);
+  expect(schools.every((field) => field.outcome === 'filled' || field.outcome === 'unchanged')).toBe(true);
+  await expect(beisenPage.locator('[name="education-school-1"]')).toHaveAttribute('data-selected-value', '示例理工大学');
+  await expect(beisenPage.locator('[name="education-school-1"]')).toHaveValue('示例理工大学');
 });

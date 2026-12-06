@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.105",
+  "contentMarker": "applygo-semantic-v44",
+  "status": "LOCAL_CHECKS_PASSED_LIVE_PENDING",
+  "entry": "docs/applygo/DATE-PROGRESS-0.16.105.md",
+  "baseline": "0.16.104",
+  "reproduction": {
+    "browserCommandFilter": "61 paused + 68 clamped",
+    "expectedFailures": 2,
+    "progress": "Expected no progress after completion; got one toast when cleanup timer held",
+    "date": "10s bounded driver failed under deterministic 1s timer clamp / paused animation frames; no changes to installed browser settings",
+    "causalityLimit": "Models a mechanism matching symptoms; does not prove the historical live TIMEOUT used this exact causal chain."
+  },
+  "checks": {
+    "browserPassed": 16,
+    "browserFiles": [
+      "61-action-wait.spec.ts",
+      "62-feishu-ud-year.spec.ts",
+      "67-feishu-formily-records.spec.ts",
+      "68-feishu-date-timing.spec.ts"
+    ],
+    "browserSeconds": 46.9,
+    "clampedDateScenarioSeconds": 5.3,
+    "unitPassed": 8,
+    "unitFiles": [
+      "action-wait.test.ts"
+    ],
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionFiles": 218,
+    "productionEqualsDist": true,
+    "fullSuite": false
+  },
+  "changes": [
+    "Remove completed progress synchronously without page timer",
+    "Wait for observed UD year change instead of unconditional frame and delay per year; unchanged header remains bounded"
+  ],
+  "permissionsChanged": false,
+  "schemaChanged": false,
+  "realProfileModified": false,
+  "liveWritesThisRound": 0,
+  "liveValidation": "not run on 105; existing 104 final values retained in historical evidence",
+  "rollback": {
+    "archive": "work/rollback/0.16.104-7b11c8b3-e9bb-4d3e-a1c6-8f75f0584a8c",
+    "checked": true,
+    "files": 218
+  },
+  "remaining": [
+    "105 targeted live readback and progress clear",
+    "Extension automatic Add live acceptance",
+    "Moka language projection decision",
+    "One-time authorization negative path and manual closure"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.103",
+  "contentMarker": "applygo-semantic-v42",
+  "baseline": "0.16.102",
+  "steps": {
+    "1_scope": "COMPLETED",
+    "2_high_risk_logic": "LOCAL_CHECKS_PASSED",
+    "3_live_full_journey": "ASSESSED_NOT_PASSED"
+  },
+  "unitTests": {
+    "passed": 114,
+    "files": 7,
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passedUniqueScenarios": 5,
+    "files": [
+      "17-one-time-confirmation.spec.ts",
+      "66-ud-free-text.spec.ts"
+    ],
+    "fullSuite": false,
+    "note": "Initial run 4 passed and 1 timed out on stale UI selectors. After updating the existing confirm-once locator/removing obsolete details expansion, only that scenario was rerun and passed."
+  },
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "productionMatchesDist": {
+    "files": 218,
+    "identical": true
+  },
+  "permissionsChanged": false,
+  "schemaChanged": false,
+  "realProfileModified": false,
+  "modelCalls": 0,
+  "applicationSavedOrSubmitted": false,
+  "installedChromeVersionObserved": "0.16.103",
+  "rollback": {
+    "archive": "work/rollback/0.16.102-6f9d628f-d6e0-4699-a585-8ef25fb4058b",
+    "checkedFiles": 218,
+    "check": "passed",
+    "restored": false
+  },
+  "findings": [
+    {
+      "id": "salary-cross-band",
+      "before": "22-30k could select 25001–30000 by midpoint, and a partial existing range could be reported equal.",
+      "after": "Only a uniquely covering range or uniquely containing single amount; no midpoint/overlap substitution. Cross-band remains manual.",
+      "checks": "salary-bands, projection, review-display"
+    },
+    {
+      "id": "industry-fragment-substitution",
+      "before": "互联网／软件 split into fragments could select 互联网/电子商务; a unique substring result could select another category.",
+      "after": "Keep full source + slash variants; full path equality or unchanged unique terminal category; no parent-to-child or substring substitution.",
+      "checks": "industry-search-candidates, projection, beisen-match"
+    }
+  ],
+  "evidenceLimitations": [
+    "0.16.102 C-gate evidence is historical and is not a 0.16.103 live pass.",
+    "The pre-run oracle is authored before the new engine run, but actual page identities/record anchors still need to be attached and verified.",
+    "Confirmation may only have source values before dynamic popup options are available; exact option wording and manual exits require the pending live journey check.",
+    "114 unit and five browser scenarios are scoped checks, not full regression, human research or live site acceptance."
+  ],
+  "liveBlocker": null,
+  "actualBrowserTestPageModified": true,
+  "actualTestFieldsCleared": 14,
+  "newAutomatedLiveRunsStarted": 0,
+  "userReportedLiveRuns": 3,
+  "independentAccessibilityReadbacks": 3,
+  "latestLiveAssessment": "docs/applygo/LIVE-ACCEPTANCE-0.16.103.md"
+}

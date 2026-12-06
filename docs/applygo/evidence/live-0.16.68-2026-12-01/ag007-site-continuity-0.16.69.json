@@ -1,0 +1,519 @@
+{
+  "date": "2026-12-01T22:08+08:00",
+  "version": "0.16.69",
+  "task": "AG-007 follow-up site continuity #1: verify written fields stable; boundary stay pending; no code unless new evidence",
+  "xiaopeng": {
+    "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+    "coreStillPresent": {
+      "姓名": {
+        "label": "姓名*",
+        "val": "林全测（虚构）",
+        "chips": [],
+        "err": "",
+        "text": "姓名*"
+      },
+      "邮箱年龄性别国籍婚姻": [
+        {
+          "label": "邮箱*",
+          "val": "full-test@example.test",
+          "chips": [],
+          "err": "",
+          "text": "邮箱*"
+        },
+        {
+          "label": "年龄*",
+          "val": "24",
+          "chips": [],
+          "err": "",
+          "text": "年龄*"
+        },
+        {
+          "label": "性别*",
+          "val": "",
+          "chips": [
+            "男"
+          ],
+          "err": "",
+          "text": "性别* 男"
+        },
+        {
+          "label": "国籍（地区）*",
+          "val": "",
+          "chips": [
+            "中国"
+          ],
+          "err": "",
+          "text": "国籍（地区）* 中国"
+        },
+        {
+          "label": "婚姻状况*",
+          "val": "",
+          "chips": [
+            "未婚"
+          ],
+          "err": "",
+          "text": "婚姻状况* 未婚"
+        }
+      ],
+      "学历专业类型": [
+        {
+          "label": "学历*",
+          "val": "",
+          "chips": [
+            "硕士"
+          ],
+          "err": "",
+          "text": "学历* 硕士"
+        },
+        {
+          "label": "学历类型*",
+          "val": "",
+          "chips": [
+            "海外及港澳台"
+          ],
+          "err": "",
+          "text": "学历类型* 海外及港澳台"
+        },
+        {
+          "label": "专业*",
+          "val": "信息系统",
+          "chips": [],
+          "err": "",
+          "text": "专业*"
+        }
+      ],
+      "获奖": [
+        {
+          "label": "获奖名称*",
+          "val": "产品创新奖1（虚构）",
+          "chips": [],
+          "err": "",
+          "text": "获奖名称* 获奖时间* 描述 添加"
+        },
+        {
+          "label": "获奖名称*",
+          "val": "产品创新奖1（虚构）",
+          "chips": [],
+          "err": "",
+          "text": "获奖名称*"
+        },
+        {
+          "label": "获奖时间*",
+          "val": "2023",
+          "chips": [],
+          "err": "",
+          "text": "获奖时间*"
+        }
+      ],
+      "城市相关": [
+        {
+          "label": "所在地点*",
+          "val": "",
+          "chips": [
+            "杭州"
+          ],
+          "err": "",
+          "text": "所在地点* 杭州"
+        },
+        {
+          "label": "期望工作地点",
+          "val": "",
+          "chips": [],
+          "err": "",
+          "text": "期望工作地点 北京 上海 杭州"
+        }
+      ],
+      "英语技能": [
+        {
+          "label": "语言*",
+          "val": "",
+          "chips": [
+            "英语",
+            "英语",
+            "英语"
+          ],
+          "err": "",
+          "text": "语言* 英语 精通程度* 语言* 英语 精通程度* 语言* 英语 精通程度* 添加"
+        },
+        {
+          "label": "语言*",
+          "val": "",
+          "chips": [
+            "英语"
+          ],
+          "err": "",
+          "text": "语言* 英语"
+        },
+        {
+          "label": "语言*",
+          "val": "",
+          "chips": [
+            "英语"
+          ],
+          "err": "",
+          "text": "语言* 英语"
+        },
+        {
+          "label": "语言*",
+          "val": "",
+          "chips": [
+            "英语"
+          ],
+          "err": "",
+          "text": "语言* 英语"
+        }
+      ]
+    },
+    "boundaryStillPending": {
+      "学校": [
+        {
+          "label": "学校名称*",
+          "val": "",
+          "chips": [
+            "硕士",
+            "海外及港澳台"
+          ],
+          "err": "学校名称为必填",
+          "text": "学校名称* 学校名称为必填 学历* 硕士 学历类型* 海外及港澳台 专业* 起止时间* 无准确的毕业时间可填写预计毕业时间 添加"
+        },
+        {
+          "label": "学校名称*",
+          "val": "",
+          "chips": [],
+          "err": "学校名称为必填",
+          "text": "学校名称* 学校名称为必填"
+        }
+      ],
+      "驾驶证": [
+        {
+          "label": "是否有驾驶证*",
+          "val": "",
+          "chips": [],
+          "err": "",
+          "text": "是否有驾驶证*"
+        }
+      ],
+      "精通程度": [
+        {
+          "label": "精通程度*",
+          "val": "",
+          "chips": [],
+          "err": "",
+          "text": "精通程度*"
+        },
+        {
+          "label": "精通程度*",
+          "val": "",
+          "chips": [],
+          "err": "",
+          "text": "精通程度*"
+        },
+        {
+          "label": "精通程度*",
+          "val": "",
+          "chips": [],
+          "err": "",
+          "text": "精通程度*"
+        }
+      ]
+    },
+    "verdict": "core values/chips still on page; school/license/proficiency still empty required — no new defect evidence"
+  },
+  "beisen": {
+    "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+    "coreStillPresent": [
+      {
+        "i": 2,
+        "text": "出生日期 2002-03-12 2002-03-12",
+        "val": "2002-03-12",
+        "err": null
+      },
+      {
+        "i": 3,
+        "text": "邮箱",
+        "val": "full-test@example.test",
+        "err": null
+      },
+      {
+        "i": 4,
+        "text": "手机号码 中国大陆",
+        "val": "[账号手机·已脱敏]",
+        "err": null
+      },
+      {
+        "i": 5,
+        "text": "工作年限 1年 1年",
+        "val": "1年",
+        "err": null
+      },
+      {
+        "i": 13,
+        "text": "期望工作城市 杭州市 上海市 北京市",
+        "val": null,
+        "err": null
+      },
+      {
+        "i": 16,
+        "text": "学校名称 没有搜索到该学校，将使用你输入的学校",
+        "val": "示例海外理工大学（虚构）",
+        "err": null
+      },
+      {
+        "i": 19,
+        "text": "专业名称",
+        "val": "信息系统",
+        "err": null
+      },
+      {
+        "i": 20,
+        "text": "学历 硕士研究生 硕士研究生",
+        "val": "硕士研究生",
+        "err": null
+      },
+      {
+        "i": 21,
+        "text": "学位 硕士 硕士",
+        "val": "硕士",
+        "err": null
+      },
+      {
+        "i": 22,
+        "text": "学校名称 没有搜索到该学校，将使用你输入的学校",
+        "val": "示例工程学院（虚构）",
+        "err": null
+      },
+      {
+        "i": 25,
+        "text": "专业名称",
+        "val": "软件工程",
+        "err": null
+      },
+      {
+        "i": 26,
+        "text": "学历 本科 本科",
+        "val": "本科",
+        "err": null
+      },
+      {
+        "i": 27,
+        "text": "学位 学士 学士",
+        "val": "学士",
+        "err": null
+      },
+      {
+        "i": 32,
+        "text": "工作职责 90/2000",
+        "val": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。 （1）完成用户访谈与需求归类。 （2）设计关注流程并协同研发交付。 （3）测试指标：关注转化率10%→12%，样本1000。",
+        "err": null
+      },
+      {
+        "i": 38,
+        "text": "语言类型 英语 英语",
+        "val": "英语",
+        "err": null
+      }
+    ],
+    "intentStillEmpty": [
+      {
+        "i": 7,
+        "text": "现从事行业 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 8,
+        "text": "现从事职业 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 9,
+        "text": "现工作城市 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 10,
+        "text": "现月薪(税前) 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 11,
+        "text": "期望从事行业 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 12,
+        "text": "期望从事职业 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 14,
+        "text": "期望月薪(税前) 请选择",
+        "val": "",
+        "err": null
+      },
+      {
+        "i": 15,
+        "text": "到岗时间 请选择",
+        "val": "",
+        "err": null
+      }
+    ],
+    "nameBoundary": [
+      {
+        "i": 0,
+        "text": "姓名 不支持输入特殊字符",
+        "val": "林全测（虚构）",
+        "err": "不支持输入特殊字符"
+      }
+    ],
+    "secondWorkEmpty": [
+      {
+        "i": 37,
+        "text": "工作职责 0/2000",
+        "val": "",
+        "err": null
+      }
+    ],
+    "verdict": "schools free-text tip intact; intent-like fields still 请选择; no new write defect found"
+  },
+  "codeChange": false,
+  "submitted": false,
+  "wholeFourSitePass": false,
+  "sohu": {
+    "url": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+    "interesting": [
+      {
+        "title": "姓名",
+        "value": "[账号姓名·已脱敏]",
+        "display": "",
+        "text": "姓名"
+      },
+      {
+        "title": "手机号码",
+        "value": "[账号手机·已脱敏]",
+        "display": "",
+        "text": "手机号码"
+      },
+      {
+        "title": "邮箱",
+        "value": "",
+        "display": "",
+        "text": "邮箱"
+      },
+      {
+        "title": "最高学历",
+        "value": "",
+        "display": "硕士",
+        "text": "最高学历 硕士"
+      },
+      {
+        "title": "出生日期 (年龄)",
+        "value": "2002-03 (24岁)",
+        "display": "",
+        "text": "出生日期 (年龄)"
+      },
+      {
+        "title": "学校名称",
+        "value": "",
+        "display": "示例海外理工大学（虚构）",
+        "text": "学校名称 示例海外理工大学（虚构）"
+      },
+      {
+        "title": "专业名称",
+        "value": "",
+        "display": "信息系统",
+        "text": "专业名称 信息系统"
+      },
+      {
+        "title": "学历",
+        "value": "",
+        "display": "硕士",
+        "text": "学历 硕士"
+      },
+      {
+        "title": "学校名称",
+        "value": "",
+        "display": "示例工程学院（虚构）",
+        "text": "学校名称 示例工程学院（虚构）"
+      },
+      {
+        "title": "专业名称",
+        "value": "",
+        "display": "软件工程",
+        "text": "专业名称 软件工程"
+      },
+      {
+        "title": "学历",
+        "value": "",
+        "display": "本科",
+        "text": "学历 本科"
+      },
+      {
+        "title": "项目名称",
+        "value": "示例产品项目1（虚构）",
+        "display": "",
+        "text": "项目名称"
+      },
+      {
+        "title": "项目描述",
+        "value": "【虚构测试项目1】 背景：用户路径存在重复步骤。 行动：梳理需求、原型和验收规则。 结果：减少2个操作步骤；不代表真实成果。",
+        "display": "",
+        "text": "项目描述"
+      },
+      {
+        "title": "项目中职责",
+        "value": "产品负责人",
+        "display": "",
+        "text": "项目中职责"
+      },
+      {
+        "title": "项目名称",
+        "value": "示例产品项目2（虚构）",
+        "display": "",
+        "text": "项目名称"
+      },
+      {
+        "title": "项目描述",
+        "value": "【虚构测试项目2】 背景：用户路径存在重复步骤。 行动：梳理需求、原型和验收规则。 结果：减少2个操作步骤；不代表真实成果。",
+        "display": "",
+        "text": "项目描述"
+      },
+      {
+        "title": "项目中职责",
+        "value": "需求与验收负责人",
+        "display": "",
+        "text": "项目中职责"
+      },
+      {
+        "title": "项目名称",
+        "value": "",
+        "display": "",
+        "text": "项目名称"
+      },
+      {
+        "title": "项目描述",
+        "value": "",
+        "display": "",
+        "text": "项目描述"
+      },
+      {
+        "title": "项目中职责",
+        "value": "",
+        "display": "",
+        "text": "项目中职责"
+      },
+      {
+        "title": "项目经验项目经验",
+        "value": "",
+        "display": "男",
+        "text": "个人信息 性别 男 工作经验 1 年 最高学历 硕士 所在地 最近公司 证件号码 身份证 出生日期 (年龄) 求职意向 当前薪资 期望薪资 期望城市 工作经历 添加 起止时间 2024 7 - 2025 8 至今 公司名称 职位名称 工作职责 教育背景 添加 就读时间 2025 9 - 2027 6 学校名称 示例海外"
+      }
+    ],
+    "verdict": "school/major/birth still present; account locks unchanged — no new defect"
+  }
+}

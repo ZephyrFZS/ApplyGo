@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.64",
+  "marker": "applygo-semantic-v21",
+  "runId": "run-176cfa9e-7170-4542-8fc1-751bdadde79e",
+  "profileVersionId": "profile-full-test-live-sites-v2",
+  "evidenceMethod": "Observed Chrome DevTools public API JSON through native accessibility; scoped export did not execute, no downloaded JSON claimed",
+  "attempted": [
+    {
+      "fieldId": "field-26",
+      "label": "学校名称",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 3982,
+      "verified": false
+    }
+  ],
+  "remainingTargetsAttempted": false,
+  "loopStoppedOnFirstUnverified": true,
+  "cancelAcknowledged": false,
+  "afterDomReadbackAvailable": false,
+  "wholeThreeSiteAcceptance": false
+}

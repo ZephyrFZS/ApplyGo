@@ -1,0 +1,44 @@
+{
+  "version": "0.16.61",
+  "runId": "run-6e4be4d1-6ca6-4e32-942a-3f366691d00a",
+  "profileVersionId": "profile-full-test-live-sites-v2",
+  "fields": [
+    {
+      "fieldId": "field-7",
+      "section": "personal",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "label": "期望工作地点",
+      "elapsedMs": 704,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-17",
+      "section": "awards",
+      "source": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "date"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "label": "获奖时间*",
+      "elapsedMs": 306,
+      "stage": "verify"
+    }
+  ],
+  "readback": {
+    "cities": [
+      "北京",
+      "上海",
+      "杭州"
+    ],
+    "marker": "applygo-semantic-v18",
+    "year": "2023"
+  },
+  "scope": "two targeted RETRY_FIELD calls only, no full form execution or submission"
+}

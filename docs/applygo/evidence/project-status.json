@@ -1,0 +1,160 @@
+{
+  "asOf": "2026-12-03",
+  "productVersion": "0.16.111",
+  "phase": "PERSONAL_USE_AND_SMALL_REAL_USER_TRIAL",
+  "sourceOfTruth": "docs/applygo/PROJECT-MANAGEMENT.md",
+  "realParticipantCount": 0,
+  "storeStatus": "NOT_SUBMITTED",
+  "tasks": [
+    {
+      "id": "AG-038",
+      "priority": "P1",
+      "status": "SCOPED_DONE",
+      "title": "按钮式下拉与腾讯本轮目标",
+      "ownerRole": "开发",
+      "dependencyOrCurrentScope": "111定向执行和最终增量扫描已收口",
+      "completionCriteria": "8唯一相关场景/类型/构建；29新写+2相同；4缺选项有证据",
+      "evidence": "TENCENT-EXAM-0.16.111.md"
+    },
+    {
+      "id": "AG-037",
+      "priority": "P1",
+      "status": "SCOPED_DONE",
+      "title": "声明标签与独立区号",
+      "ownerRole": "开发",
+      "dependencyOrCurrentScope": "110用户诊断两项核对，111相关保护回归",
+      "completionCriteria": "标签正确、不可自动声明、不把完整手机号写区号",
+      "evidence": "TENCENT-CLASSIFICATION-0.16.110.md"
+    },
+    {
+      "id": "AG-036",
+      "priority": "P1",
+      "status": "SCOPED_DONE",
+      "title": "工作台启动执行的前台激活",
+      "ownerRole": "开发",
+      "dependencyOrCurrentScope": "109对照取证并修复，111正式入口执行",
+      "completionCriteria": "用户发起切页；仅扫描不切页；原守卫不降级",
+      "evidence": "TENCENT-FOREGROUND-0.16.109.md"
+    },
+    {
+      "id": "AG-039",
+      "priority": "P2",
+      "status": "OPTIONAL_BACKLOG",
+      "title": "论文与教育经历的明确归属",
+      "ownerRole": "产品/开发",
+      "dependencyOrCurrentScope": "需用户实际场景和明确归属模型；没有自动归属",
+      "completionCriteria": "选定归属/范围可预览；多论文不乱拼；保留原值/事实",
+      "evidence": "TENCENT-EXAM-0.16.111.md"
+    },
+    {
+      "id": "AG-040",
+      "priority": "P2",
+      "status": "OPTIONAL_BACKLOG",
+      "title": "考试类型与分数的同记录安全联动",
+      "ownerRole": "产品/开发",
+      "dependencyOrCurrentScope": "需原子/依赖计划；当前分数人工",
+      "completionCriteria": "同记录类型成功才允许分数；错类型/取消/覆盖/重试/回读负例",
+      "evidence": "TENCENT-EXAM-0.16.111.md"
+    },
+    {
+      "id": "AG-041",
+      "priority": "P1",
+      "status": "REAL_USER_PENDING",
+      "title": "首次真实使用与6任务反馈",
+      "ownerRole": "用户邀请/参与者执行/开发分析",
+      "dependencyOrCurrentScope": "工具齐；实际参与者0，不能由自动化代替",
+      "completionCriteria": "匿名记录实际版本/协助/失败；真实P0/P1闭环，无统计性夸大",
+      "evidence": "REAL-USER-TEST-PLAN.md"
+    },
+    {
+      "id": "AG-034",
+      "priority": "P1",
+      "status": "EXTERNAL_INPUT",
+      "title": "商店正式提交",
+      "ownerRole": "发布者本人",
+      "dependencyOrCurrentScope": "缺公网政策/支持入口及发布者账号/数据/法律声明",
+      "completionCriteria": "链接可访问，账号声明本人核对，实际提交/审核状态有证据",
+      "evidence": "RELEASE-0.16.111.md"
+    },
+    {
+      "id": "AG-035",
+      "priority": "P2",
+      "status": "EVIDENCE_DRIVEN",
+      "title": "未知复杂控件与共性兼容",
+      "ownerRole": "用户提供场景/开发",
+      "dependencyOrCurrentScope": "108与111已有共性能力；未知结构不保证",
+      "completionCriteria": "取得真实最小结构、判明阶段、最小修复/相关回归/定向回读",
+      "evidence": "COMPATIBILITY-PARSER-0.16.108.md"
+    },
+    {
+      "id": "AG-001",
+      "priority": "P2",
+      "status": "EVIDENCE_DRIVEN",
+      "title": "英文简历更多真实样本",
+      "ownerRole": "用户提供授权样本/开发",
+      "dependencyOrCurrentScope": "英文基础已实现，非所有格式通过",
+      "completionCriteria": "事实/记录/日期原文对照；无法判断归属留人工",
+      "evidence": "COMPATIBILITY-PARSER-0.16.108.md"
+    },
+    {
+      "id": "AG-004",
+      "priority": "P2",
+      "status": "EVIDENCE_DRIVEN",
+      "title": "复杂绕排及不明确跨页版式",
+      "ownerRole": "用户提供授权样本/开发",
+      "dependencyOrCurrentScope": "清晰分栏/通栏与保守跨页已有；绕排仍开",
+      "completionCriteria": "来源正确、冲突不合并、原文可追溯；不以非空率替正确率",
+      "evidence": "COMPATIBILITY-PARSER-0.16.108.md"
+    },
+    {
+      "id": "AG-005",
+      "priority": "P2",
+      "status": "EXTERNAL_INPUT",
+      "title": "真实扫描简历OCR样本验证",
+      "ownerRole": "用户提供脱敏授权样本/开发",
+      "dependencyOrCurrentScope": "本地OCR已实现，本轮无新真实扫描件",
+      "completionCriteria": "姓名/电话/指标/日期/栏序对照；失败有提示，不泛化所有质量",
+      "evidence": "MAPPING-DRAFT-OCR.md"
+    },
+    {
+      "id": "AG-006",
+      "priority": "P2",
+      "status": "EXTERNAL_INPUT",
+      "title": "BYOK新增保护的真实模型复测",
+      "ownerRole": "用户授权相应真实请求/开发",
+      "dependencyOrCurrentScope": "有历史DeepSeek证据，后续防护主要本地/模拟验证",
+      "completionCriteria": "获相应授权后单次用途明确请求；记录版本/模型/用量，禁止付费自动重试",
+      "evidence": "DEVELOPER-HANDOFF-PRE-CONSOLIDATION-2026-12-03.md"
+    },
+    {
+      "id": "AG-016",
+      "priority": "P2",
+      "status": "OPTIONAL_BACKLOG",
+      "title": "经历逐段版本差异与一键恢复",
+      "ownerRole": "产品/开发",
+      "dependencyOrCurrentScope": "当前标量版本对照已做，深拆未做",
+      "completionCriteria": "明确影响范围/预览、原值与手改保护、可恢复边界",
+      "evidence": "WORKBENCH-IA.md"
+    },
+    {
+      "id": "AG-024",
+      "priority": "P2",
+      "status": "EVIDENCE_DRIVEN",
+      "title": "极简单字段夹具终态旧复现",
+      "ownerRole": "开发",
+      "dependencyOrCurrentScope": "旧极简夹具有ready残留记载，当前未重新验证，非已修结论",
+      "completionCriteria": "只在证据需要时重现并定位报告归并，不据此重跑三站",
+      "evidence": "KNOWN-ISSUES-PRE-CONSOLIDATION-2026-12-03.md"
+    },
+    {
+      "id": "AG-013",
+      "priority": "P2",
+      "status": "OPTIONAL_BACKLOG",
+      "title": "替代引擎/CDP路线对照",
+      "ownerRole": "产品/开发",
+      "dependencyOrCurrentScope": "腾讯本轮目标已完成；引擎替换仍后置",
+      "completionCriteria": "先有同资料/页面/字段证据；不默认新增debugger或替换现引擎",
+      "evidence": "FILL-ENGINE-EVALUATION.md"
+    }
+  ]
+}

@@ -1,17 +1,18 @@
+import { decryptVault } from '../../src/shared/applygo/vault-format';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import {
   appUrl, callBackground, DEMO_ORIGIN, findDemoTab, getState, importDemoProfile, launchExtension,
-  ROOT, runFill,
+  ROOT, runFill, TEST_PASSPHRASE,
 } from './helpers';
 
 /** E11 / E12：备份恢复到新的测试环境、浏览器重启与扩展重载后数据仍在且不重复执行旧任务。 */
 
 test.describe.configure({ mode: 'serial' });
 
-const tmpDir = mkdtempSync(path.join(tmpdir(), 'applykit-e2e-persist-'));
+const tmpDir = mkdtempSync(path.join(tmpdir(), 'applygo-e2e-persist-'));
 const profileDir = path.join(tmpDir, 'profile-a');
 const restoreDir = path.join(tmpDir, 'profile-b');
 let backupPath = '';
@@ -58,6 +59,8 @@ test('E12 浏览器重启后履历、记录与规则仍在，旧任务不会重�
 
   // 导出完整备份，供下一个测试在全新环境恢复。
   await appPage.goto(appUrl(first.extensionId, 'backup'));
+  await appPage.locator('#backup-passphrase').fill(TEST_PASSPHRASE);
+  await appPage.locator('#backup-passphrase-confirm').fill(TEST_PASSPHRASE);
   const download = appPage.waitForEvent('download');
   await appPage.locator('#btn-export-backup').click();
   backupPath = path.join(tmpDir, 'backup.json');
@@ -91,11 +94,11 @@ test('E12 浏览器重启后履历、记录与规则仍在，旧任务不会重�
 
 test('E11 完整备份可以在一个全新的扩展环境中恢复', async () => {
   expect(backupPath).not.toBe('');
-  const backup = JSON.parse(readFileSync(backupPath, 'utf8')) as {
+  const backup = JSON.parse(await decryptVault(JSON.parse(readFileSync(backupPath, 'utf8')), TEST_PASSPHRASE, 'backup')) as {
     kind: string;
     state: { profiles: unknown[]; applications: unknown[]; mappings: unknown[] };
   };
-  expect(backup.kind).toBe('applykit-backup');
+  expect(backup.kind).toBe('applygo-backup');
   expect(backup.state.profiles).toHaveLength(1);
 
   const fresh = await launchExtension(restoreDir);
@@ -108,8 +111,9 @@ test('E11 完整备份可以在一个全新的扩展环境中恢复', async () =
   expect(empty.applications).toHaveLength(0);
 
   await page.locator('#backup-file').setInputFiles(backupPath);
+  await page.locator('#restore-backup-passphrase').fill(TEST_PASSPHRASE);
   await page.locator('#btn-check-backup').click();
-  await page.locator('#btn-restore-backup').click();
+  await page.locator('#btn-restore-backup').click(); await page.locator('#dialog-confirm').click(); await expect(page.locator('#action-dialog')).toHaveCount(0);
 
   await expect.poll(async () => (await getState(page)).profiles.length).toBe(1);
   const restored = await getState(page);
@@ -129,7 +133,7 @@ test('E11 完整备份可以在一个全新的扩展环境中恢复', async () =
 });
 
 test('无效导入不会破坏已有数据', async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-invalid-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-invalid-')));
   const page = await fixture.context.newPage();
   await page.goto(appUrl(fixture.extensionId));
   await importDemoProfile(page);

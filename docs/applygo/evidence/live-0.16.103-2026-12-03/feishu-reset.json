@@ -1,0 +1,664 @@
+{
+  "fictionalIdentityChecked": true,
+  "actualTextClears": [
+    {
+      "after": "",
+      "before": "示例海外理工大学（虚构）",
+      "label": "学校名称*"
+    },
+    {
+      "after": "",
+      "before": "信息系统",
+      "label": "专业*"
+    },
+    {
+      "after": "",
+      "before": "示例产品科技1（虚构）",
+      "label": "公司名称"
+    },
+    {
+      "after": "",
+      "before": "产品经理",
+      "label": "职位名称"
+    },
+    {
+      "after": "",
+      "before": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "label": "描述"
+    },
+    {
+      "after": "",
+      "before": "示例实习科技（虚构）",
+      "label": "公司名称*"
+    },
+    {
+      "after": "",
+      "before": "产品经理实习生",
+      "label": "职位名称*"
+    },
+    {
+      "after": "",
+      "before": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "label": "描述*"
+    },
+    {
+      "after": "",
+      "before": "示例产品项目1（虚构）",
+      "label": "项目名称*"
+    },
+    {
+      "after": "",
+      "before": "产品负责人",
+      "label": "项目角色"
+    },
+    {
+      "after": "",
+      "before": "https://example.test/project/1",
+      "label": "项目链接"
+    },
+    {
+      "after": "",
+      "before": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "label": "描述*"
+    },
+    {
+      "after": "",
+      "before": "产品创新奖1（虚构）",
+      "label": "获奖名称*"
+    },
+    {
+      "after": "",
+      "before": "仅用于本地测试，不是真实奖项、论文或资质。",
+      "label": "描述"
+    }
+  ],
+  "textClearAttemptsNotRetained": [
+    {
+      "after": "2025-09",
+      "before": "2025-09",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2027-06",
+      "before": "2027-06",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2024-07",
+      "before": "2024-07",
+      "label": "起止时间"
+    },
+    {
+      "after": "2025-08",
+      "before": "2025-08",
+      "label": "起止时间"
+    },
+    {
+      "after": "2023-06",
+      "before": "2023-06",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2023-09",
+      "before": "2023-09",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2022-03",
+      "before": "2022-03",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2022-06",
+      "before": "2022-06",
+      "label": "起止时间*"
+    },
+    {
+      "after": "2023",
+      "before": "2023",
+      "label": "获奖时间*"
+    }
+  ],
+  "websiteClearAttempts": [
+    {
+      "clearedVia": "website-clear",
+      "expectedPrevious": [
+        "北京",
+        "上海",
+        "杭州"
+      ],
+      "label": "期望工作地点"
+    },
+    {
+      "clearedVia": "website-clear",
+      "expectedPrevious": [
+        "硕士"
+      ],
+      "label": "学历*"
+    }
+  ],
+  "websiteClearOutcome": "No change: independent after snapshot still shows all 3 cities and master degree. Do not count attempts as clears.",
+  "beforeWrite": [
+    {
+      "index": 0,
+      "label": "姓名*",
+      "fieldKey": "name",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": true,
+      "value": null,
+      "selected": [],
+      "rootText": null
+    },
+    {
+      "index": 1,
+      "label": "邮箱*",
+      "fieldKey": "email",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": true,
+      "value": null,
+      "selected": [],
+      "rootText": null
+    },
+    {
+      "index": 2,
+      "label": "年龄*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "24",
+      "selected": [],
+      "rootText": "年龄*"
+    },
+    {
+      "index": 3,
+      "label": "性别*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "男"
+      ],
+      "rootText": "性别*\n男"
+    },
+    {
+      "index": 4,
+      "label": "国籍（地区）*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "中国"
+      ],
+      "rootText": "国籍（地区）*\n中国"
+    },
+    {
+      "index": 5,
+      "label": "所在地点*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "杭州"
+      ],
+      "rootText": "所在地点*\n杭州"
+    },
+    {
+      "index": 6,
+      "label": "婚姻状况*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "未婚"
+      ],
+      "rootText": "婚姻状况*\n未婚"
+    },
+    {
+      "index": 7,
+      "label": "期望工作地点",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "期望工作地点\n北京\n上海\n杭州"
+    },
+    {
+      "index": 8,
+      "label": "是否有驾驶证*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "是否有驾驶证*"
+    },
+    {
+      "index": 9,
+      "label": "学校名称*",
+      "fieldKey": "school",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "学校名称*\n学校名称为必填"
+    },
+    {
+      "index": 10,
+      "label": "学历*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "硕士"
+      ],
+      "rootText": "学历*\n硕士"
+    },
+    {
+      "index": 11,
+      "label": "学历类型*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "海外及港澳台"
+      ],
+      "rootText": "学历类型*\n海外及港澳台"
+    },
+    {
+      "index": 12,
+      "label": "专业*",
+      "fieldKey": "field_of_study",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "专业*\n专业为必填"
+    },
+    {
+      "index": 13,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2025-09",
+      "selected": [],
+      "rootText": "起止时间*\n无准确的毕业时间可填写预计毕业时间"
+    },
+    {
+      "index": 14,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2027-06",
+      "selected": [],
+      "rootText": "起止时间*\n无准确的毕业时间可填写预计毕业时间"
+    },
+    {
+      "index": 15,
+      "label": "没有工作经历",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "checkbox",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "false",
+      "selected": [],
+      "rootText": ""
+    },
+    {
+      "index": 16,
+      "label": "公司名称",
+      "fieldKey": "company",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "公司名称"
+    },
+    {
+      "index": 17,
+      "label": "职位名称",
+      "fieldKey": "title",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "职位名称"
+    },
+    {
+      "index": 18,
+      "label": "起止时间",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2024-07",
+      "selected": [],
+      "rootText": "起止时间"
+    },
+    {
+      "index": 19,
+      "label": "起止时间",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2025-08",
+      "selected": [],
+      "rootText": "起止时间"
+    },
+    {
+      "index": 20,
+      "label": "描述",
+      "fieldKey": "desc",
+      "tag": "TEXTAREA",
+      "type": "textarea",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "描述"
+    },
+    {
+      "index": 21,
+      "label": "公司名称*",
+      "fieldKey": "company",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "公司名称*\n公司名称为必填"
+    },
+    {
+      "index": 22,
+      "label": "职位名称*",
+      "fieldKey": "title",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "职位名称*\n职位名称为必填"
+    },
+    {
+      "index": 23,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2023-06",
+      "selected": [],
+      "rootText": "起止时间*"
+    },
+    {
+      "index": 24,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2023-09",
+      "selected": [],
+      "rootText": "起止时间*"
+    },
+    {
+      "index": 25,
+      "label": "描述*",
+      "fieldKey": "desc",
+      "tag": "TEXTAREA",
+      "type": "textarea",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "描述*\n描述为必填"
+    },
+    {
+      "index": 26,
+      "label": "项目名称*",
+      "fieldKey": "name",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "项目名称*\n项目名称为必填"
+    },
+    {
+      "index": 27,
+      "label": "项目角色",
+      "fieldKey": "role",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "项目角色"
+    },
+    {
+      "index": 28,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2022-03",
+      "selected": [],
+      "rootText": "起止时间*"
+    },
+    {
+      "index": 29,
+      "label": "起止时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2022-06",
+      "selected": [],
+      "rootText": "起止时间*"
+    },
+    {
+      "index": 30,
+      "label": "项目链接",
+      "fieldKey": "link",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "项目链接"
+    },
+    {
+      "index": 31,
+      "label": "描述*",
+      "fieldKey": "desc",
+      "tag": "TEXTAREA",
+      "type": "textarea",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "描述*\n描述为必填"
+    },
+    {
+      "index": 32,
+      "label": "作品链接",
+      "fieldKey": "link",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "作品链接"
+    },
+    {
+      "index": 33,
+      "label": "描述",
+      "fieldKey": "desc",
+      "tag": "TEXTAREA",
+      "type": "textarea",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "描述"
+    },
+    {
+      "index": 34,
+      "label": "获奖名称*",
+      "fieldKey": "name",
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "获奖名称*\n获奖名称为必填"
+    },
+    {
+      "index": 35,
+      "label": "获奖时间*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "text",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "2023",
+      "selected": [],
+      "rootText": "获奖时间*"
+    },
+    {
+      "index": 36,
+      "label": "描述",
+      "fieldKey": "desc",
+      "tag": "TEXTAREA",
+      "type": "textarea",
+      "disabled": false,
+      "readOnly": false,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "描述"
+    },
+    {
+      "index": 37,
+      "label": "语言*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [
+        "英语"
+      ],
+      "rootText": "语言*\n英语"
+    },
+    {
+      "index": 38,
+      "label": "精通程度*",
+      "fieldKey": null,
+      "tag": "INPUT",
+      "type": "search",
+      "disabled": false,
+      "readOnly": true,
+      "masked": false,
+      "value": "",
+      "selected": [],
+      "rootText": "精通程度*"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "method": "Independent native Chrome accessibility tree; manually compared with pre-existing fictional V8 baseline",
+  "education": [
+    {
+      "school": "示例海外理工大学（虚构）",
+      "degreeDisplayed": "硕士",
+      "typeDisplayed": "海外及港澳台",
+      "sourceOverseasFlag": true,
+      "major": "信息系统",
+      "start": "2025-09",
+      "end": "2027-06"
+    },
+    {
+      "school": "示例工程学院（虚构）",
+      "degreeDisplayed": "本科",
+      "typeDisplayed": "统招全日制",
+      "major": "软件工程",
+      "start": "2020-09",
+      "end": "2024-06"
+    }
+  ],
+  "projects": [
+    {
+      "name": "示例产品项目1（虚构）",
+      "role": "产品负责人",
+      "start": "2022-03",
+      "end": "2022-06",
+      "url": "https://example.test/project/1",
+      "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+    },
+    {
+      "name": "示例产品项目2（虚构）",
+      "role": "需求与验收负责人",
+      "start": "2023-03",
+      "end": "2023-06",
+      "url": "https://example.test/project/2",
+      "description": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+    }
+  ],
+  "fieldAssertions": 24,
+  "allMatched": true,
+  "progressToastVisibleAfterCompletion": false,
+  "incompleteRangeErrorVisible": false,
+  "limitations": "Native UI observation, not serialized full DOM. No personal/account fields saved."
+}

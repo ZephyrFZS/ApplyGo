@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.110",
+  "contentMarker": "applygo-semantic-v47",
+  "entry": "docs/applygo/TENCENT-CLASSIFICATION-0.16.110.md",
+  "status": "CLASSIFIED_55_TARGETED_LOCAL_AND_USER_SCAN_LABELS_PASSED_NOT_WHOLE_FORM",
+  "classification": {
+    "fields": 55,
+    "readyBaseline": 34,
+    "pendingBaseline": 21,
+    "pendingCategoryCounts": {
+      "网站限制": 1,
+      "身份资料": 1,
+      "识别缺陷已修": 2,
+      "敏感资料": 2,
+      "企业问答": 5,
+      "来源缺失": 2,
+      "来源形状不唯一": 2,
+      "分区开关": 3,
+      "第三方资料": 3
+    },
+    "allReadyExecuted": false
+  },
+  "fixes": [
+    "bounded adjacent choice label recovery with explicit-label priority, visibility and single-control guard",
+    "separate dial-code identification and protection against applicant phone mapping"
+  ],
+  "checks": {
+    "browserPassedUnique": 4,
+    "browserFiles": {
+      "73-adjacent-choice-phone-prefix.spec.ts": 2,
+      "56-field-rows.spec.ts": 2
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionEqualsDist": true,
+    "productionFiles": 218,
+    "fullSuite": false,
+    "threeLiveSitesRepeated": false
+  },
+  "liveEvidence": "read-only current Tencent structure plus user110 diagnostic planned report; target labels and manual protection verified; no new live fill",
+  "userChromeLastObserved": "0.16.110",
+  "newVersionReloadConfirmed": true,
+  "liveRescan": {
+    "runId": "run-d8d2cfd8-a273-49f7-8be3-dcc772c69421",
+    "ready": 34,
+    "pending": 21,
+    "filled": 0,
+    "failed": 0,
+    "detailVerification": "PASSED: diagnostic5 field4 independent dial-code unsupported/source null; field54 full declaration label unsupported/manual; old unrelated label absent",
+    "diagnostic": "diagnostic-5-targets.json",
+    "evidenceSource": "session-cache",
+    "needsRescanAtExport": true,
+    "scope": "user scan report labels only; no current DOM value/check-state or execution claim"
+  },
+  "browserBlocker": null,
+  "rollback": {
+    "archive": "work/rollback/0.16.109-e129710c-c7d9-406b-9c25-f002c45bce55",
+    "version": "0.16.109",
+    "files": 218,
+    "hashInventoryChecked": true
+  },
+  "permissionsChanged": false,
+  "storageSchemaChanged": false,
+  "modelCalls": 0,
+  "saveOrSubmitClicked": false,
+  "declarationsTouched": false,
+  "realParticipantCount": 0,
+  "publishAssets": "109 kit retained as historical; no new110 store packaging this repair"
+}

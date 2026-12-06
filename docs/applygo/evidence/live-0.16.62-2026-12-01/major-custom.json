@@ -1,0 +1,6 @@
+{
+  "kind": "moka-major",
+  "trigger": "添加专业全称",
+  "input": "<input class=\"option-input-FALuIq9VMN\" placeholder=\"请输入就读专业全称\" value=\"\">",
+  "panel": "<div class=\"sd-Select-scrollable-6CVW5\"><div class=\"sd-Empty-empty-wrapper-2I9kI\"><div class=\"sd-foundation-body-primary-1WIfs\">暂无选项</div></div><div class=\"custom-option-p7EUK1NOpj\"><input class=\"option-input-FALuIq9VMN\" placeholder=\"请输入就读专业全称\" value=\"\"><button class=\"sd_global_focus_controller_class sd-Button-container-1cq0K sd-foundation-bold-body-secondary-1UKiw sd-Button-primary-Riulm sd-Button-md-2fkTl\" type=\"button\"><span class=\"sd-Button-content-1Zgzx\"><span>添加</span></span></button></div></div>"
+}

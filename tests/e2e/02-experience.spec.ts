@@ -17,7 +17,7 @@ let demoPage: Page;
 let profileVersionId: string;
 
 test.beforeAll(async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-exp-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-exp-')));
   context = fixture.context;
   appPage = await context.newPage();
   await appPage.goto(appUrl(fixture.extensionId));

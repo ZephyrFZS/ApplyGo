@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-02",
+  "version": "0.16.82",
+  "kind": "selected key-user-journey acceptance in isolated browsers",
+  "testFile": "tests/e2e/65-key-user-journeys.spec.ts",
+  "uniquePassed": 4,
+  "fullSuite": false,
+  "all23StoriesComplete": false,
+  "humanUsabilityTest": false,
+  "realSitesUsed": false,
+  "productionCodeChanged": false,
+  "typecheck": "passed",
+  "buildE2eBeforeBrowser": "passed; actual extension manifest asserted 0.16.82",
+  "previous165UnitsAnd7BrowserScenarios": "not rerun; retained prior release evidence",
+  "journeys": [
+    {
+      "id": "J1",
+      "result": "passed",
+      "steps": [
+        "actual DOCX upload",
+        "modify city through province/city controls",
+        "leave to profiles",
+        "reload and resume draft",
+        "formally save and activate"
+      ],
+      "checks": [
+        "no profile/source created before formal save",
+        "edited value preserved across leave/reload",
+        "saved version and active source agree"
+      ]
+    },
+    {
+      "id": "J2",
+      "result": "passed",
+      "setup": "public API seeded fictional education draft and incomplete source fragment",
+      "steps": [
+        "adopt two fields into existing record",
+        "manually edit adopted major and unrelated school",
+        "preview partial undo",
+        "undo safe description",
+        "reload"
+      ],
+      "checks": [
+        "hand-edited major and school kept",
+        "description restored only",
+        "only withdrawn source returned to pending"
+      ]
+    },
+    {
+      "id": "J3",
+      "result": "passed",
+      "setup": "public API seeded formal profile and another unfinished draft; localhost form only",
+      "steps": [
+        "scan unmatched question",
+        "explicitly choose existing draft",
+        "enter answer",
+        "return without formal save",
+        "reopen draft",
+        "review answer",
+        "save and rescan",
+        "preview and confirm single use"
+      ],
+      "checks": [
+        "return waits for save acknowledgement (deterministic gate)",
+        "draft answer kept while formal source unchanged before save",
+        "all intended draft changes saved together",
+        "rescan alone does not write",
+        "only explicit single-use confirmation writes local form"
+      ]
+    },
+    {
+      "id": "J4",
+      "result": "passed",
+      "setup": "two independent temporary browser profiles; fictional formal resume and draft",
+      "steps": [
+        "UI export encrypted drafts package",
+        "UI export full backup with drafts",
+        "wrong password attempt in second browser",
+        "UI import drafts package",
+        "UI restore full backup after explicit confirmation"
+      ],
+      "checks": [
+        "downloaded encrypted file does not expose plaintext test value",
+        "wrong password leaves target empty",
+        "drafts-only import leaves formal resumes untouched",
+        "full restore includes formal profile and draft content"
+      ]
+    }
+  ],
+  "executionHistory": [
+    "Initial J1 stopped on incorrect test selector: region wrapper is not an input; corrected to actual province/city selects, no product change.",
+    "J1 and J2 then passed. J3 originally asserted hidden old review text before asynchronous return completed; stale storage read was not evidence of data loss.",
+    "Bounded diagnostic trace showed input and both saves preserving the answer. Replaced premature assertion with a controlled save acknowledgement gate, then waited for actual review URL and visible view.",
+    "Only J3 and not-yet-run J4 executed next; both passed. No arbitrary sleeps or repeated full regressions."
+  ],
+  "screenshots": [
+    "01-import-save.png",
+    "02-partial-undo-preview.png",
+    "03-question-confirmation.png",
+    "04-backup-restore-preview.png"
+  ],
+  "visualCheck": "02-partial-undo-preview.png inspected; one spot check, not complete responsive/accessibility acceptance",
+  "modelCalls": 0,
+  "actualUserDataChanged": false
+}

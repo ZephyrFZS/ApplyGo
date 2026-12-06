@@ -109,7 +109,7 @@ export function readBeisenMultiAreaValues(element: Element): string[] {
 
   const root = element.closest('.phoenix-select') ?? element;
   const explicit = [...root.querySelectorAll<HTMLElement>(
-    '.phoenix-select__tipEle, [data-select-display], [class*="multiple"][class*="label"], '
+    '.phoenix-select__tag, .phoenix-select__tipEle, [data-select-display], [class*="multiple"][class*="label"], '
       + '[class*="multi"][class*="label"], [class*="tag"][class*="label"]',
   )]
     .filter(isVisible)
@@ -258,7 +258,7 @@ export async function fillBeisenMultiAreaPicker(
   acceptable: string[],
   overwrite: boolean,
 ): Promise<ControlResult> {
-  const input = entry.primary as HTMLInputElement;
+  const input = entry.primary;
   const desired = uniqueAreaValues(acceptable.map((value) => normalizeLabel(value)).filter(Boolean));
   if (desired.length === 0) return failResult('AMBIGUOUS_OPTION', '履历中的意向城市列表为空');
 
@@ -272,8 +272,9 @@ export async function fillBeisenMultiAreaPicker(
     return failResult('EXISTING_VALUE', '网页已有履历以外的意向城市，已保留原值');
   }
 
-  input.focus({ preventScroll: true });
-  input.click();
+  const opener = input.querySelector<HTMLInputElement>('input.phoenix-select__input') ?? input;
+  opener.focus({ preventScroll: true });
+  opener.click();
   const opened = await waitFor(() => visibleAreaPicker(input.ownerDocument) !== null, OPEN_TIMEOUT_MS);
   let picker = visibleAreaPicker(input.ownerDocument);
   if (!opened || !picker) return failResult('TIMEOUT', '多选地区选择器没有在 2 秒内打开');

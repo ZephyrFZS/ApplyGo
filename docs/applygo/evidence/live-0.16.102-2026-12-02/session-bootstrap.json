@@ -1,0 +1,57 @@
+{
+  "asOf": "2026-12-02T22:10+08:00",
+  "version": "0.16.102",
+  "extensionPath": "outputs/ApplyGo-extension",
+  "privacy": "redacted — extension id / resume ids / jobAdId / tenant brands removed from titles",
+  "hostGrants": {
+    "explicit_host": [],
+    "scriptable_host": [],
+    "note": "activeTab until toolbar popup on each site"
+  },
+  "tabsObserved": [
+    {
+      "title": "Extensions ApplyGo",
+      "url": "chrome://extensions/?id=[redacted]",
+      "role": "extension-mgmt",
+      "versionSeenInUI": "0.16.102"
+    },
+    {
+      "title": "北森招聘（代表页）",
+      "url": "https://beisen.zhiye.com/form?[jobAdId=redacted]",
+      "role": "c-gate-site",
+      "templateFamily": "beisen-phoenix"
+    },
+    {
+      "title": "Moka 校招简历（代表页）",
+      "url": "https://app.mokahr.com/campus_apply/[tenant]/…/candidateHome/resume",
+      "role": "c-gate-site",
+      "templateFamily": "moka"
+    },
+    {
+      "title": "飞书校招简历编辑（代表页）",
+      "url": "https://[tenant].jobs.feishu.cn/campus/resume/edit",
+      "role": "c-gate-site",
+      "templateFamily": "feishu-atsx",
+      "pageNote": "创建简历空白表；账号手机预填（已脱敏）"
+    },
+    {
+      "title": "北森同构其它租户页",
+      "url": "https://campus.[tenant].com/form",
+      "role": "extra-not-c-primary",
+      "templateFamily": "beisen-phoenix"
+    },
+    {
+      "title": "飞书其它租户投递页",
+      "url": "https://[tenant].jobs.feishu.cn/campus/resume/[redacted]/apply",
+      "role": "extra-not-c-primary",
+      "templateFamily": "feishu-atsx"
+    },
+    {
+      "title": "腾讯登录",
+      "url": "https://join.qq.com/login.html",
+      "role": "postponed-tencent"
+    }
+  ],
+  "writes": "none-at-bootstrap",
+  "submits": "none"
+}

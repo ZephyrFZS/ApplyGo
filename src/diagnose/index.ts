@@ -145,8 +145,8 @@ export function diagnose(profileInput?: unknown): DiagnoseReport {
 
 declare global {
   interface Window {
-    __applykitDiagnose?: (profileInput?: unknown) => DiagnoseReport;
+    __applygoDiagnose?: (profileInput?: unknown) => DiagnoseReport;
   }
 }
 
-window.__applykitDiagnose = diagnose;
+window.__applygoDiagnose = diagnose;

@@ -2,31 +2,44 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>投简助手</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简投 ApplyGo · 快速填写</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="popup">
   <header class="popup-head">
-    <h1>投简助手</h1>
+    <div class="popup-brand"><img class="brand-mark" src="icons/icon-128.png" alt="" aria-hidden="true"><div><h1>简投</h1><span class="brand-caption">ApplyGo · 让投递更简单</span></div></div>
     <p class="muted">本地填写，不会自动提交申请</p>
   </header>
 
   <section class="popup-block">
-    <div class="row"><span class="row-label">当前履历</span><span id="current-profile">加载中…</span></div>
-    <div class="row"><span class="row-label">当前网站</span><span id="current-site">加载中…</span></div>
+    <label for="popup-profile-select">用于填写的履历</label>
+    <select id="popup-profile-select" aria-describedby="popup-profile-hint"></select>
+    <p id="popup-profile-hint" class="hint"></p>
+    <p id="popup-review-entry" class="hint" hidden></p>
+    <div class="row popup-site-row">
+      <span class="row-label">当前网站</span>
+      <span id="current-site">加载中…</span>
+      <button type="button" id="btn-refresh-page" class="link" title="重新确认当前页能否填写">刷新状态</button>
+    </div>
   </section>
 
+  <section id="popup-profile-setup" hidden><button type="button" class="primary" id="btn-import-profile">导入简历／新建／恢复</button></section>
+  <button type="button" id="btn-grant-site-access" class="link" hidden>授权读取已打开的招聘页</button>
   <section class="popup-actions">
-    <button type="button" id="btn-scan" class="ghost">扫描页面</button>
-    <button type="button" id="btn-fill" class="primary">一键填写</button>
-    <button type="button" id="btn-stop" class="ghost" disabled>停止</button>
+    <button type="button" id="btn-fill" class="primary">填写本页</button>
+    <button type="button" id="btn-scan" class="link">仅扫描本页</button>
+    <button type="button" id="btn-refill" class="link" hidden>重新填写本页</button>
+    <button type="button" id="btn-stop" class="ghost" hidden disabled>停止</button>
   </section>
+  <p id="fill-hint" class="hint" hidden></p>
 
-  <p id="status-line" class="status" role="status">准备就绪</p>
+  <p id="status-line" class="status" role="status" hidden></p>
   <section id="summary" class="popup-block"></section>
 
   <footer class="popup-foot">
-    <button type="button" id="link-profiles" class="link">履历管理</button>
+    <button type="button" id="link-profiles" class="link">我的履历</button>
+    <button type="button" id="link-results" class="link">填写结果</button>
     <button type="button" id="link-applications" class="link">投递记录</button>
   </footer>
 

@@ -162,8 +162,43 @@ function setupAdds() {
   }
 }
 
+function activePickerPanel(box) {
+  return document.querySelector(`[data-picker-panel][data-picker-for="${box.dataset.pickerId}"]`)
+    || box.querySelector('[data-picker-panel]');
+}
+
+function ensurePickerId(box) {
+  if (!box.dataset.pickerId) box.dataset.pickerId = `moka-picker-${Math.random().toString(36).slice(2, 9)}`;
+  return box.dataset.pickerId;
+}
+
+function renderDays(box, input, year, month) {
+  const panel = activePickerPanel(box);
+  panel.replaceChildren();
+  const header = document.createElement('span');
+  header.className = 'sd-basic-selector-year-x';
+  header.textContent = `${year}年${month}月`;
+  panel.append(header);
+  const days = new Date(year, month, 0).getDate();
+  for (let day = 1; day <= days; day += 1) {
+    const item = document.createElement('div');
+    item.className = 'sd-basic-year-wrapper-x';
+    const option = document.createElement('div');
+    option.className = 'sd-basic-year-item-x';
+    option.textContent = String(day);
+    item.append(option);
+    option.addEventListener('click', () => {
+      input.value = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')} (age)`;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      panel.remove();
+    });
+    panel.append(item);
+  }
+}
+
 function renderMonths(box, input, year) {
-  const panel = box.querySelector('[data-picker-panel]');
+  const panel = activePickerPanel(box);
   panel.replaceChildren();
   const header = document.createElement('span');
   header.className = 'sd-basic-selector-year-x';
@@ -177,18 +212,13 @@ function renderMonths(box, input, year) {
     option.className = 'sd-basic-year-item-x';
     option.textContent = name;
     item.append(option);
-    option.addEventListener('click', () => {
-      input.value = `${year}-${String(index + 1).padStart(2, '0')} (age)`;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-      panel.remove();
-    });
+    option.addEventListener('click', () => renderDays(box, input, year, index + 1));
     panel.append(item);
   });
 }
 
 function renderYears(box, input, start = 1990) {
-  const panel = box.querySelector('[data-picker-panel]');
+  const panel = activePickerPanel(box);
   panel.replaceChildren();
   const left = document.createElement('span');
   left.className = 'sd-Icon-icondoubleLeft-x';
@@ -215,18 +245,27 @@ function renderYears(box, input, start = 1990) {
 
 function setupMonthPicker(box) {
   const input = box.querySelector('input');
-  input.addEventListener('click', () => {
-    box.querySelector('[data-picker-panel]')?.remove();
+  const pickerId = ensurePickerId(box);
+  const open = () => {
+    document.querySelectorAll('[data-picker-panel]').forEach((node) => node.remove());
     const panel = document.createElement('div');
     panel.dataset.pickerPanel = '1';
+    panel.dataset.pickerFor = pickerId;
+    // 模拟搜狐实站：弹层 portal 到 body，不挂在 Dropdown 容器内。
+    document.body.append(panel);
     const header = document.createElement('span');
     header.className = 'sd-basic-selector-year-x';
     header.textContent = '2000年';
     header.addEventListener('click', () => renderYears(box, input));
     panel.append(header);
-    box.append(panel);
     renderMonths(box, input, 1990);
-    box.querySelector('[class*="sd-basic-selector-year"]').addEventListener('click', () => renderYears(box, input));
+    panel.querySelector('[class*="sd-basic-selector-year"]').addEventListener('click', () => renderYears(box, input));
+  };
+  input.addEventListener('click', open);
+  const label = input.closest('label');
+  label?.addEventListener('click', (event) => {
+    if (event.target === input) return;
+    open();
   });
 }
 

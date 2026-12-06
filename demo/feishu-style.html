@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="applykit-feishu-fixture" content="true">
+  <meta name="applygo-feishu-fixture" content="true">
   <title>投递简历 - 示例汽车内推</title>
   <link rel="stylesheet" href="demo.css">
   <style>
@@ -36,6 +36,33 @@
   </style>
 </head>
 <body>
+  <!-- 噪声 wrapper：大量「仅标签」表单项，模拟校招长表预览副本。
+       scanRoot 必须按可交互控件数选主表，不能只比 .atsx-form-item 数量。 -->
+  <aside class="resumeEditForm-wrapper" data-noise="true" hidden aria-hidden="true">
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">姓名*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">姓名</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">手机号码*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">手机号码</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">邮箱*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">邮箱</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">年龄*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">年龄</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">性别*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">性别</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">国籍（地区）*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">国籍（地区）</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">所在地点*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">所在地点</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">婚姻状况*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">婚姻状况</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">期望工作地点</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">学校名称*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">学校名称</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">学历*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">学历</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">起止时间*</div></div>
+    <div class="atsx-row atsx-form-item"><div class="atsx-form-item-label">起止时间</div></div>
+  </aside>
   <main class="resumeEditForm-wrapper">
     <div class="resumeEditForm-header">校招-智能座舱软件开发工程师</div>
     <form class="atsx-form atsx-form-horizontal" id="feishu-form"></form>

@@ -1,0 +1,100 @@
+{
+  "sourceFile": "ApplyGo-diagnostic (5).json",
+  "sourceSha256": "a4d616712947d1b7dbddfa01cb923c1c5ea375ce7acb1d8b262cfc2e3862ecdc",
+  "extensionVersion": "0.16.110",
+  "basis": "current-user-run",
+  "phase": "planned",
+  "modelCalls": 0,
+  "needsRescan": true,
+  "evidenceSource": "session-cache",
+  "scan": {
+    "discoveredFields": 55,
+    "truncated": false
+  },
+  "reportedFields": 55,
+  "counts": {
+    "pending": 21,
+    "ready": 34
+  },
+  "targets": [
+    {
+      "fieldId": "field-4",
+      "label": "手机国际区号",
+      "section": "personal",
+      "outcome": "pending",
+      "reason": "UNSUPPORTED_WIDGET",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "manual-or-supported-driver",
+      "source": null,
+      "control": {
+        "kind": "unsupported",
+        "required": false,
+        "empty": false,
+        "disabled": false,
+        "readOnly": false,
+        "visible": true,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": null,
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "heading",
+        "componentId": "generic-element-ui-single-select-v1",
+        "formItemRoot": "none",
+        "sectionHeading": "基础信息"
+      },
+      "matching": null
+    },
+    {
+      "fieldId": "field-54",
+      "label": "我已阅读并同意 《腾讯招聘隐私政策》 ，且认同腾讯公司正直诚信价值观，承诺所填简历真实可信，并对由于提供虚假信息而引发的结果承担相应的法律责任，如有虚假，责任自负。",
+      "section": "unknown",
+      "outcome": "pending",
+      "reason": "UNSUPPORTED_WIDGET",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      },
+      "stage": "plan",
+      "authorization": null,
+      "nextStep": "manual-or-supported-driver",
+      "source": null,
+      "control": {
+        "kind": "unsupported",
+        "required": false,
+        "empty": true,
+        "disabled": false,
+        "readOnly": false,
+        "visible": false,
+        "optionCount": 0,
+        "datePrecision": null,
+        "inRecordGroup": false,
+        "unsupportedReason": "声明与授权类勾选需要你自己确认",
+        "formItemRoot": "none"
+      },
+      "evidence": {
+        "labelSource": "nearby",
+        "sectionSource": "none",
+        "componentId": null,
+        "formItemRoot": "none",
+        "sectionHeading": null
+      },
+      "matching": null
+    }
+  ],
+  "labelChecksPassed": true,
+  "limitations": [
+    "session-cache planned report, not current live DOM snapshot",
+    "no selected dial-code value exported; +86 retention covered by prior native observation and local execution regression only",
+    "unsupported choice empty/visible values do not prove checked/unchecked state",
+    "not an execution or whole-form readback result"
+  ]
+}

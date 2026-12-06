@@ -1,0 +1,28 @@
+{
+  "asOf": "2026-11-21",
+  "version": "0.16.18",
+  "scope": "feishu-formily-orphan-labels",
+  "liveEvidence": {
+    "extensionVersion": "0.16.17",
+    "runId": "run-18600b95-5ba6-4cdd-a46a-6d6fa0f56ef2",
+    "origin": "https://xiaopeng.jobs.feishu.cn",
+    "finishedAt": "2026-11-21T15:23:48.345Z",
+    "signature": "32 UNSUPPORTED paired 姓名*/姓名…; ready 0",
+    "cacheClasses": [
+      "ud-formily-item",
+      "ud-formily-item-label",
+      "ud-formily-item-control",
+      "data-form-field-id",
+      "ud__select",
+      "ud__input"
+    ]
+  },
+  "rootCause": "Campus resume edit migrated to Formily (ud-formily-item). Orphan fieldScope and label resolve only knew atsx-form-item, so inner <label>姓名*</label> became unsupported custom widgets while real inputs lost labels.",
+  "fix": [
+    "fieldScope + orphan skip: .ud-formily-item",
+    "resolveLabel / feishu labelFor: .ud-formily-item-label",
+    "transparent shells: .ud__select / .ud__input",
+    "fieldIdOf: data-form-field-id",
+    "adapter v5"
+  ]
+}

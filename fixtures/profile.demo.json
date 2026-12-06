@@ -1,5 +1,5 @@
 {
-  "kind": "applykit-profile",
+  "kind": "applygo-profile",
   "schemaVersion": 1,
   "profileId": "profile-demo-lin",
   "profileVersionId": "profile-demo-lin-v1",
@@ -215,6 +215,6 @@
         "description": "仅用于验证证书名称和描述；获得时间有意留空。"
       }
     ],
-    "selfIntroduction": "我关注 AI 应用与后端开发，熟悉 Python 与常见 Web 开发流程。以上履历全部是用于 ApplyKit 本地演示的虚构内容，不代表任何真实个人。"
+    "selfIntroduction": "我关注 AI 应用与后端开发，熟悉 Python 与常见 Web 开发流程。以上履历全部是用于 ApplyGo 本地演示的虚构内容，不代表任何真实个人。"
   }
 }

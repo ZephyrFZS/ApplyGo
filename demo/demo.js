@@ -195,7 +195,7 @@ function setupAsyncValidation() {
 let projectCount = 1;
 
 function setupAddProject() {
-  const button = document.querySelector('button[data-applykit-add="projects"]');
+  const button = document.querySelector('button[data-applygo-add="projects"]');
   if (!button) return;
   const host = document.getElementById('project-records');
   button.addEventListener('click', () => {

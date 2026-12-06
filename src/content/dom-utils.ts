@@ -1,8 +1,10 @@
+import { assertActionActive, captureWaitGuard, guardedDelay } from './action-wait';
 import { collapseWhitespace, normalizeLabel, normalizeText } from '../shared/normalize';
+import { FORM_ITEM_LABEL_SELECTOR, formItemRootOf } from './form-item';
 
 /** 内容脚本使用的 DOM 基础工具：可见性、标签解析、事件触发。 */
 
-export const EXTENSION_MARK = 'data-applykit';
+export const EXTENSION_MARK = 'data-applygo';
 
 export function isOwnElement(element: Element): boolean {
   return element.closest(`[${EXTENSION_MARK}]`) !== null;
@@ -62,6 +64,8 @@ function textOf(element: Element | null): string {
   clone.querySelectorAll('input, select, textarea, button').forEach((node) => node.remove());
   // 下拉中的已选值是字段内容，不是标签；否则第二轮会把「软件工程」当成字段名。
   clone.querySelectorAll(selectDisplay).forEach((node) => node.remove());
+  // Open Moka menus can be nested in the wrapping label; their options are values, not field titles.
+  clone.querySelectorAll('[class*="sd-Dropdown-dropdown"], [class*="sd-Select-scrollable"]').forEach(node => node.remove());
   // 展示用文本保留页面原样（含全角字符），匹配时再单独做 NFKC 归一化。
   return collapseWhitespace(clone.textContent ?? '');
 }
@@ -70,6 +74,39 @@ export interface LabelResolution {
   raw: string;
   normalized: string;
   source: 'label-for' | 'wrapping-label' | 'aria-labelledby' | 'aria-label' | 'nearby' | 'none';
+}
+
+/** Structural field row: a direct short title and a separate input area. */
+export function fieldRowTitle(element: Element): HTMLElement | null {
+  const row = element.closest('.info_box');
+  const title = row?.querySelector<HTMLElement>(':scope > .subtitle') ?? null;
+  return title && !title.querySelector('input,select,textarea,[role="combobox"]') &&
+    Boolean(row?.querySelector('input,select,textarea,[role="combobox"]')) ? title : null;
+}
+
+/** A separate dial-code select beside a phone-number input is not the phone itself. */
+export function isPhonePrefixControl(element: Element): boolean {
+  if (!(element instanceof HTMLInputElement) || !element.readOnly || !/^\+\d{1,4}$/.test(element.value.trim())) return false;
+  const select = element.closest('.el-select');
+  const container = select?.parentElement;
+  if (!select || !container) return false;
+  const others = [...container.querySelectorAll('input,textarea,select')].filter(n => !select.contains(n));
+  return others.length === 1 && others[0] instanceof HTMLInputElement &&
+    /手机|手机号|phone|mobile/i.test(others[0].placeholder);
+}
+
+/** Empty choice labels sometimes have their declaration in the immediately adjacent branch.
+ * Never walk to page-wide text or borrow text from a multi-control row. */
+function adjacentChoiceLabel(element: Element): string {
+  if (!element.matches('input[type="checkbox"],input[type="radio"]')) return '';
+  const shell = element.closest('label') ?? element;
+  const parent = shell.parentElement;
+  if (!parent || parent.matches('body,html,form') ||
+      parent.querySelectorAll('input,select,textarea,[role="combobox"]').length !== 1) return '';
+  const sibling = shell.nextElementSibling;
+  if (!sibling || containsControl(sibling) || !isVisible(sibling) || isOwnElement(sibling)) return '';
+  const text = textOf(sibling);
+  return text.length <= 500 ? text : '';
 }
 
 /** 标签解析顺序：label[for] → 包裹 label → aria-labelledby → aria-label → 紧邻可见文本。 */
@@ -99,6 +136,11 @@ export function resolveLabel(element: Element): LabelResolution {
   if (ariaLabel && collapseWhitespace(ariaLabel)) {
     return { raw: collapseWhitespace(ariaLabel), normalized: normalizeLabel(ariaLabel), source: 'aria-label' };
   }
+  const adjacent = adjacentChoiceLabel(element);
+  if (adjacent) return { raw: adjacent, normalized: normalizeLabel(adjacent), source: 'nearby' };
+  if (isPhonePrefixControl(element)) {
+    return { raw: '手机国际区号', normalized: normalizeLabel('手机国际区号'), source: 'nearby' };
+  }
   // Phoenix checkbox 的可见文字是 input 所在 box 的兄弟节点，不使用原生 label。
   const phoenixChoiceLabel = textOf(
     element.closest('.phoenix-checkbox')?.querySelector(
@@ -115,11 +157,31 @@ export function resolveLabel(element: Element): LabelResolution {
   if (formItemText) {
     return { raw: formItemText, normalized: normalizeLabel(formItemText), source: 'nearby' };
   }
-  // 飞书招聘的标题和控件是 atsx-form-item 下的两个直属列。
-  const atsxItem = element.closest('.atsx-form-item');
-  const atsxItemText = textOf(atsxItem?.querySelector(':scope > .atsx-form-item-label') ?? null);
-  if (atsxItemText) {
-    return { raw: atsxItemText, normalized: normalizeLabel(atsxItemText), source: 'nearby' };
+  // 飞书招聘：旧版 atsx-form-item 两列；校招长表多为 Formily ud-formily-item。
+  // 标签不一定是表单项的直属子节点（中间还有 col / label 包装），不能只用 :scope >。
+  const feishuItem = formItemRootOf(element);
+  const feishuItemText = textOf(feishuItem?.querySelector(FORM_ITEM_LABEL_SELECTOR) ?? null);
+  if (feishuItemText) {
+    return { raw: feishuItemText, normalized: normalizeLabel(feishuItemText), source: 'nearby' };
+  }
+  const examTitle = fieldRowTitle(element);
+  const examRow = examTitle?.parentElement;
+  if (examRow && /^(?:外语考试[／/]等级|语言考试)$/.test(normalizeLabel(textOf(examTitle)))) {
+    const buttons = examRow.querySelectorAll('.el-dropdown > [role="button"][aria-haspopup="list"][aria-controls]');
+    const inputs = examRow.querySelectorAll('input');
+    if (buttons.length === 1 && inputs.length === 1 && /^(?:请填写)?分数$/.test((inputs[0] as HTMLInputElement).placeholder)) {
+      const label = element === buttons[0] ? '语言证书' : element === inputs[0] ? '语言考试分数' : '';
+      if (label) return {raw:label,normalized:normalizeLabel(label),source:'nearby'};
+    }
+  }
+  const rowTitle = fieldRowTitle(element);
+  const row = rowTitle?.parentElement;
+  const select = element.closest('.el-select');
+  // A select plus another input in one row may be a phone prefix; retain its separate handling.
+  const mixedSelect = select && row && [...row.querySelectorAll('input')].some(node => !select.contains(node));
+  if (rowTitle && !mixedSelect) {
+    const text = textOf(rowTitle);
+    if (text && text.length <= MAX_LABEL_LENGTH) return { raw: text, normalized: normalizeLabel(text), source: 'nearby' };
   }
   const nearby = findNearbyLabelText(element);
   if (nearby) return { raw: nearby, normalized: normalizeLabel(nearby), source: 'nearby' };
@@ -164,12 +226,22 @@ const SELECT_LIKE_PLACEHOLDER = /^(请选择|请选取|请选|选择|please\s*se
 /** 容器类名里出现 select / dropdown 等，说明它是自定义下拉。 */
 const SELECT_LIKE_CONTAINER = /(^|[-_ ])(select|dropdown|cascader|combobox|auto-?complete)([-_ ]|$)/i;
 /** 日期/时间选择器：结构是日历而不是选项列表，不能按下拉处理。 */
-const DATE_LIKE_CONTAINER = /(^|[-_ ])(date-?picker|date-?input|calendar|time-?picker|month-?picker|date-?range)([-_ ]|$)/i;
+const DATE_LIKE_CONTAINER = /(^|[-_ ])(date-?picker|date-?input|calendar|time-?picker|month-?picker|date-?range|range-?input|ud__picker)([-_ ]|$)/i;
 // “到岗时间”“可工作时间”等也常是普通枚举下拉。只有明确的日期词或
 // 开始/结束端点才按日期控件处理；日期组件类名仍具有最高优先级。
-const DATE_LIKE_TEXT = /(日期|年月|开始时间|结束时间|起始时间|入学时间|毕业时间|获奖时间|发布时间|获得时间|考试时间)/;
+const DATE_LIKE_TEXT = /(日期|年月|起止时间|开始时间|结束时间|起始时间|入学时间|毕业时间|获奖时间|发布时间|获得时间|考试时间)/;
 
 export type SelectLikeKind = 'custom-select' | 'date-picker';
+
+/** UD can retain its Select wrapper after switching to a free-text Input. */
+export function isUdFreeTextInput(element: Element): boolean {
+  if (!(element instanceof HTMLInputElement) || element.type !== 'text' || element.readOnly) return false;
+  const shell = element.closest('.ud__select');
+  if (!shell || !element.closest('.ud__input') || !element.matches('.ud__native-input')) return false;
+  if (element.getAttribute('options')?.trim() || SELECT_LIKE_PLACEHOLDER.test(element.placeholder)) return false;
+  return shell.querySelectorAll('input, textarea, select').length === 1 &&
+    !shell.querySelector('.ud__select__selector, [role="combobox"], [role="listbox"], [aria-haspopup], [aria-controls], [aria-owns]');
+}
 
 /**
  * 判断一个文本输入框其实是自定义下拉或日期选择器的壳。
@@ -196,6 +268,7 @@ export function classifySelectLikeInput(element: Element, label: string): Select
   if (!looksSelectable) return null;
   // 标签或容器指向日期，就按日期选择器处理，不去点它的日历。
   if (dateContainer || DATE_LIKE_TEXT.test(label) || DATE_LIKE_TEXT.test(placeholder)) return 'date-picker';
+  if (isUdFreeTextInput(element)) return null;
   return 'custom-select';
 }
 
@@ -222,7 +295,13 @@ export function selectContainersOf(element: Element): Element[] {
  * `display-value` 节点；只读取输入框同一个 label 内的可见展示节点。
  */
 export function displayedSelectValue(element: Element): string {
-  const localRoot = element.closest('.phoenix-select, .atsx-select') ?? element.parentElement;
+  const localRoot = element.closest('.phoenix-select, .atsx-select, .ud__select') ?? element.parentElement;
+  // Formily UD：选中值在 .ud__select__selector__selectItem，input.value 常为空（小鹏实站已验证）。
+  const udSelected = localRoot?.querySelector<HTMLElement>('.ud__select__selector__selectItem');
+  if (udSelected && isVisible(udSelected)) {
+    const value = normalizeText(udSelected.textContent ?? '');
+    if (value) return value;
+  }
   // 飞书多选项会在可见文案前放一个序号 tag（例如 DOM 文本是“1上海”）。
   // 优先读取真正的 label，避免把序号误当作字段值并在最终复查时误报失败。
   const atsxChoiceLabels = localRoot?.querySelectorAll<HTMLElement>(
@@ -316,21 +395,39 @@ export function dispatchInputEvents(element: HTMLElement, options: { blur?: bool
   if (options.blur) element.dispatchEvent(new FocusEvent('blur', { bubbles: false }));
 }
 
+/** Paint is a settling opportunity, never an unbounded dependency on a visible window. */
 export function nextFrames(count = 2): Promise<void> {
-  return new Promise((resolve) => {
-    let remaining = count;
-    const step = () => {
-      remaining -= 1;
-      if (remaining <= 0) resolve();
-      else requestAnimationFrame(step);
+  const guard = captureWaitGuard();
+  return new Promise((resolve, reject) => {
+    let remaining = count, done = false, frame = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const end = Date.now() + 250;
+    const finish = (error?: unknown) => {
+      if (done) return;
+      done = true; clearTimeout(timer); cancelAnimationFrame(frame);
+      if (error) reject(error); else resolve();
     };
-    requestAnimationFrame(step);
+    const check = () => {
+      try { assertActionActive(guard); }
+      catch (error) { finish(error); return false; }
+      return true;
+    };
+    const step = () => {
+      if (done || !check()) return;
+      if (--remaining <= 0) finish(); else frame = requestAnimationFrame(step);
+    };
+    const poll = () => {
+      if (done || !check()) return;
+      if (Date.now() >= end) finish(); else timer = setTimeout(poll, 50);
+    };
+    if (!check()) return;
+    if (count <= 0) { finish(); return; }
+    timer = setTimeout(poll, 50);
+    frame = requestAnimationFrame(step);
   });
 }
 
-export function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+export function delay(ms: number): Promise<void> { return guardedDelay(ms); }
 
 /** 等待条件成立，最长 timeoutMs；用于异步下拉与动态记录。 */
 export async function waitFor(
@@ -338,11 +435,15 @@ export async function waitFor(
   timeoutMs: number,
   intervalMs = 50,
 ): Promise<boolean> {
+  const guard = captureWaitGuard();
+  assertActionActive(guard);
   const deadline = Date.now() + timeoutMs;
-  if (predicate()) return true;
+  const matched = () => { const result = predicate(); assertActionActive(guard); return result; };
+  if (matched()) return true;
   while (Date.now() < deadline) {
     await delay(intervalMs);
-    if (predicate()) return true;
+    assertActionActive(guard);
+    if (matched()) return true;
   }
   return false;
 }
@@ -363,6 +464,13 @@ export function readValidationError(element: Element): string | null {
     }
     return '网页把这个字段标记为无效';
   }
+  // Phoenix renders its custom validation beside the control, without aria-invalid.
+  // Stay in the nearest verified field row; never borrow another field's error.
+  const row = element.closest('.form-item--phoenix');
+  const errors = row ? [...row.querySelectorAll<HTMLElement>('.form-item__error')]
+    .filter(node => node.closest('.form-item--phoenix') === row && isVisible(node))
+    .map(node => collapseWhitespace(node.textContent ?? '')).filter(Boolean) : [];
+  if (errors.length) return errors.join(' ');
   const candidate = element as HTMLInputElement;
   if (typeof candidate.checkValidity === 'function' && !candidate.checkValidity()) {
     return candidate.validationMessage || '未通过网页自身的格式校验';

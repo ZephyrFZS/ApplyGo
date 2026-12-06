@@ -1,0 +1,9 @@
+{
+  "birth": "<label class=\"sd-Input-container-2S_vM day_info sd-Input-lg-3X8ma\" style=\"width: 100%;\"><input type=\"text\" class=\"sd-Input-input-10L0t sd-Input-common-input-1XimE sd-Input-has-addon-3djHe\" readonly=\"\" placeholder=\"\" fieldinfo=\"[object Object]\" callsource=\"apply-web\" placement=\"bottomLeft\" maxlength=\"255\" value=\"2002-03 (24岁)\"><span class=\"sd-Input-addon-1Dv-z sd-picker-addon-1SMM0\"><div class=\"\"></div></span></label>",
+  "selects": [
+    "<label class=\"sd-Input-container-2S_vM sd-Select-container-1Eq4x select no-adaptive-tooltip sd-Input-lg-3X8ma\" style=\"width: 100%;\"><span class=\"sd-Input-display-value-RwqDy sd-Input-display-value-spacing-2BKCS\"></span><input type=\"text\" class=\"sd-Input-input-10L0t sd-Input-common-input-1XimE sd-Input-has-addon-3djHe\" placeholder=\"请选择\" autocomplete=\"nope\" maxlength=\"-1\" value=\"\"><span class=\"sd-Input-addon-1Dv-z sd-Select-addon-26oV3\"><div class=\"sd-Input-shadow-2mn0F\"></div><span class=\"sd-Icon-container-1EGHG sd-Icon-iconcaretDown-juEqC sd-Input-icon--R4ZV sd-Select-icon-Bs6XN\" style=\"font-size: 16px;\"></span></span></label>"
+  ],
+  "majors": [
+    "<label class=\"sd-Input-container-2S_vM sd-Select-container-1Eq4x no-adaptive-tooltip sd-Input-lg-3X8ma\" style=\"width: 100%;\"><span class=\"sd-Input-display-value-RwqDy sd-Input-display-value-spacing-2BKCS\"></span><input type=\"text\" class=\"sd-Input-input-10L0t sd-Input-common-input-1XimE sd-Input-has-addon-3djHe\" placeholder=\"请输入专业名称\" autocomplete=\"nope\" maxlength=\"-1\" value=\"\"><span class=\"sd-Input-addon-1Dv-z sd-Select-addon-26oV3\"><div class=\"sd-Input-shadow-2mn0F\"></div><span class=\"sd-Icon-container-1EGHG sd-Icon-iconcaretDown-juEqC sd-Input-icon--R4ZV sd-Select-icon-Bs6XN\" style=\"font-size: 16px;\"></span></span></label>"
+  ]
+}

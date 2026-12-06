@@ -1,7 +1,8 @@
+import { profileFileImportSchema } from '../../src/shared/schemas';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { projectValue } from '../../src/shared/projection';
+import { projectValue, rankingRepresentations } from '../../src/shared/projection';
 import { getCatalogField, readFieldValue } from '../../src/shared/field-catalog';
 import { fieldFingerprint } from '../../src/shared/fingerprints';
 import { normalizeLabel } from '../../src/shared/normalize';
@@ -10,7 +11,7 @@ import type {
 } from '../../src/shared/types';
 
 const root = path.resolve(__dirname, '../..');
-const demoProfile = JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8')) as ProfileFile;
+const demoProfile = profileFileImportSchema.parse(JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8'))) as ProfileFile;
 const data = demoProfile.data;
 
 function descriptor(
@@ -60,10 +61,10 @@ function project(ref: FieldRef, target: FieldDescriptor) {
 const masterEnd: FieldRef = { section: 'education', recordId: 'edu-demo-master', field: 'endDate' };
 const masterStart: FieldRef = { section: 'education', recordId: 'edu-demo-master', field: 'startDate' };
 
-describe('U02 日期默认值与精度', () => {
-  it('只精确到月的毕业日期按约定补为 6 月 30 日', () => {
+describe('U02 日期精度与事实保护', () => {
+  it('只精确到月的毕业日期在日控件保持待确认', () => {
     const result = project(masterEnd, descriptor('毕业时间', 'date'));
-    expect(result).toEqual({ ok: true, value: '2027-06-30' });
+    expect(result).toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
   });
 
   it('月份控件按 yyyy-mm 写入', () => {
@@ -85,7 +86,7 @@ describe('U02 日期默认值与精度', () => {
     expect(result).toEqual({ ok: true, value: '2024-09' });
   });
 
-  it('教育开始时间只有年份时按约定补为 9 月', () => {
+  it('教育开始时间只有年份时不补月份', () => {
     const yearOnly = structuredClone(data);
     yearOnly.education[0]!.startDate = { year: 2024 };
     const field = getCatalogField('education', 'startDate')!;
@@ -93,10 +94,10 @@ describe('U02 日期默认值与精度', () => {
     const result = projectValue(value, descriptor('入学时间', 'select', [{ label: '9月', value: '9' }], {
       datePart: { edge: 'start', unit: 'month' },
     }), field);
-    expect(result).toEqual({ ok: true, value: '9' });
+    expect(result).toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
   });
 
-  it('教育起止日期只有年份时按约定补成完整日期', () => {
+  it('教育起止日期只有年份时不补月日', () => {
     const yearOnly = structuredClone(data);
     yearOnly.education[0]!.startDate = { year: 2024 };
     yearOnly.education[0]!.endDate = { year: 2027 };
@@ -106,12 +107,37 @@ describe('U02 日期默认值与精度', () => {
       readFieldValue(yearOnly, masterStart),
       descriptor('入学日期', 'date'),
       startField,
-    )).toEqual({ ok: true, value: '2024-09-01' });
+    )).toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
     expect(projectValue(
       readFieldValue(yearOnly, masterEnd),
       descriptor('毕业日期', 'date'),
       endField,
-    )).toEqual({ ok: true, value: '2027-06-30' });
+    )).toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
+  });
+
+  it.each(['month', 'date-picker'] as const)('年精度不能被投影到 %s 年月控件', (kind) => {
+    const field = getCatalogField('education', 'startDate')!;
+    expect(projectValue({ kind: 'date', value: { year: 2024 } }, descriptor('入学时间', kind), field))
+      .toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
+  });
+
+  it.each(['date', 'date-picker'] as const)('完整日期在 %s 保留用户提供的非默认月日', (kind) => {
+    const field = getCatalogField('education', 'endDate')!;
+    const value = { kind: 'date' as const, value: { year: 2027, month: 7, day: 12 } };
+    const before = structuredClone(value);
+    expect(projectValue(value, descriptor('毕业时间', kind, [], { datePrecision: 'day' }), field))
+      .toEqual({ ok: true, value: '2027-07-12' });
+    expect(value).toEqual(before);
+  });
+
+  it('待确认日期补全后可重新投影，原始年月资料不被修改', () => {
+    const field = getCatalogField('education', 'endDate')!;
+    const value = { kind: 'date' as const, value: { year: 2027, month: 6 } };
+    expect(projectValue(value, descriptor('毕业时间', 'date'), field))
+      .toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
+    expect(value.value).toEqual({ year: 2027, month: 6 });
+    expect(projectValue({ kind: 'date', value: { ...value.value, day: 18 } }, descriptor('毕业时间', 'date'), field))
+      .toEqual({ ok: true, value: '2027-06-18' });
   });
 
   it('「至今」不会被替换成今天，也不能写进日期控件', () => {
@@ -270,7 +296,7 @@ describe('多值、布尔与长度限制', () => {
     expect(result).toEqual({ ok: true, value: '2002-04' });
   });
 
-  it('完整日期选择器保留已有日，其他月精度日期按约定补为 1 日', () => {
+  it('完整日期选择器保留已有日，月精度日期保持待确认', () => {
     const birth = project(
       { section: 'personal', field: 'birthDate' },
       descriptor('出生日期', 'date-picker', [], { datePrecision: 'day' }),
@@ -281,7 +307,7 @@ describe('多值、布尔与长度限制', () => {
       { section: 'awards', recordId: 'award-demo-001', field: 'date' },
       descriptor('获奖时间', 'date-picker', [], { datePrecision: 'day' }),
     );
-    expect(award).toEqual({ ok: true, value: '2025-11-01' });
+    expect(award).toMatchObject({ ok: false, reasonCode: 'PRECISION_MISMATCH' });
   });
 
   it('只要求年份的选择器不虚构月份', () => {
@@ -309,5 +335,100 @@ describe('多值、布尔与长度限制', () => {
     const result = project({ section: 'personal', field: 'github' }, descriptor('GitHub', 'text'));
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.reasonCode).toBe('SOURCE_MISSING');
+  });
+});
+
+
+it('国籍旧值中国恢复唯一等价候选，保留原事实；未知或有歧义的值不得猜选', () => {
+ const copy=structuredClone(data);copy.personal.nationality='中国';
+ const ref:FieldRef={section:'personal',field:'nationality'};
+ const value=readFieldValue(copy,ref);
+ expect(value).toMatchObject({kind:'enum',value:'中国',equivalents:expect.arrayContaining(['中国大陆','中华人民共和国'])});
+ expect(projectValue(value,descriptor('国籍(地区)','combobox'),getCatalogField('personal','nationality')!)).toMatchObject({ok:true});
+ expect(copy.personal.nationality).toBe('中国');
+ copy.personal.nationality='未识别国籍';
+ expect(readFieldValue(copy,ref)).toMatchObject({kind:'enum',equivalents:[]});
+});
+
+it('新多选驱动要求完整列表，单选保持候选语义', () => {
+  const multi = descriptor('开发语言', 'combobox');
+  multi.evidence = {componentId: 'generic-element-ui-multi-select-v1',labelSource:'component',sectionSource:'heading',sectionHeading:'求职意向'};
+  const field = getCatalogField('preferences', 'developmentLanguages')!;
+  expect(projectValue({kind:'stringList',value:['Python','SQL']},multi,field)).toEqual({ok:true,value:['Python','SQL']});
+  expect(projectValue({kind:'text',value:'Python'},multi,field)).toMatchObject({ok:false,reasonCode:'REQUIRES_USER_ACTION'});
+  expect(projectValue({kind:'stringList',value:['Python','SQL']},descriptor('开发语言','combobox'),field)).toMatchObject({ok:false});
+});
+it('排名只做精确比例转换，不向更好档位取整', () => {
+  expect(rankingRepresentations('10/100')).toEqual(['10/100','前10%']);
+  for(const raw of ['8/120','0/100','101/100','10/0','9007199254740990/9007199254740991','不详']) expect(rankingRepresentations(raw)).toEqual([raw]);
+});
+
+describe('精确工作年数表示',()=>{
+  it('精确1年保留为1年，不转成1-3年',()=>{
+    const source=structuredClone(data);source.personal.workExperience='1年';
+    const value=readFieldValue(source,{section:'personal',field:'workExperience'});
+    expect(value).toMatchObject({kind:'enum',equivalents:['1年','1 年']});
+    expect(projectValue(value,descriptor('工作年限','combobox'),getCatalogField('personal','workExperience')!)).toMatchObject({ok:true,value:['1年','1 年']});
+  });
+  it('范围和无效文字不推成精确年数',()=>{
+    const source=structuredClone(data);source.personal.workExperience='1-3年';
+    const value=readFieldValue(source,{section:'personal',field:'workExperience'});
+    expect(value.kind==='enum'&&value.equivalents).not.toContain('1年');
+    source.personal.workExperience='大约一年多';
+    expect(readFieldValue(source,{section:'personal',field:'workExperience'})).toMatchObject({kind:'enum',equivalents:[]});
+  });
+});
+
+describe('北森意向选项形（0.16.86）', () => {
+  it('工作城市「杭州」投影含「杭州市」', () => {
+    const source = structuredClone(data);
+    const baseWork = source.workExperiences?.[0];
+    expect(baseWork).toBeTruthy();
+    source.workExperiences = [{
+      ...baseWork!,
+      id: 'work-1',
+      city: '杭州',
+    }];
+    const value = readFieldValue(source, { section: 'workExperiences', field: 'city', recordId: 'work-1' });
+    expect(projectValue(value, descriptor('现工作城市', 'combobox'), getCatalogField('workExperiences', 'city')!))
+      .toEqual({ ok: true, value: ['杭州', '杭州市'] });
+    expect(projectValue(
+      value,
+      descriptor('现工作城市', 'select', [{ label: '杭州市', value: 'hz' }]),
+      getCatalogField('workExperiences', 'city')!,
+    )).toEqual({ ok: true, value: 'hz' });
+  });
+
+  it('行业复合写法仅保留完整的分隔符等价候选，不写死站点别名', () => {
+    const source = structuredClone(data);
+    const baseWork = source.workExperiences?.[0];
+    expect(baseWork).toBeTruthy();
+    source.workExperiences = [{
+      ...baseWork!,
+      id: 'work-1',
+      industry: '互联网／软件',
+    }];
+    const value = readFieldValue(source, { section: 'workExperiences', field: 'industry', recordId: 'work-1' });
+    expect(value).toMatchObject({
+      kind: 'enum',
+      equivalents: ['互联网／软件', '互联网/软件'],
+    });
+    expect(projectValue(value, descriptor('现从事行业', 'combobox'), getCatalogField('workExperiences', 'industry')!))
+      .toMatchObject({ ok: true, value: ['互联网／软件', '互联网/软件'] });
+  });
+
+  it('目录内行业键不丢失完整路径（如电子／半导体）', () => {
+    const source = structuredClone(data);
+    const baseWork = source.workExperiences?.[0];
+    expect(baseWork).toBeTruthy();
+    source.workExperiences = [{
+      ...baseWork!,
+      id: 'work-1',
+      industry: '电子／半导体',
+    }];
+    const value = readFieldValue(source, { section: 'workExperiences', field: 'industry', recordId: 'work-1' });
+    expect(value.kind === 'enum' && value.equivalents).toEqual(
+      expect.arrayContaining(['电子／半导体', '电子/半导体']),
+    );
   });
 });

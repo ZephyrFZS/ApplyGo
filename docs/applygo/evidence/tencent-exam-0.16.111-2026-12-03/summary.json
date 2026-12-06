@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.111",
+  "contentMarker": "applygo-semantic-v49",
+  "entry": "docs/applygo/TENCENT-EXAM-0.16.111.md",
+  "status": "TARGETED_EXECUTION_READBACK_AND_FINAL_SCAN_PASSED_WITH_MANUAL_BOUNDARIES",
+  "checks": {
+    "browserPassedUnique": 8,
+    "browserFiles": {
+      "74-element-dropdown-exam.spec.ts": 6,
+      "73-adjacent-choice-phone-prefix.spec.ts": 2
+    },
+    "finalNavigationFilterRetested": {
+      "file": "74-element-dropdown-exam.spec.ts",
+      "passed": 6,
+      "countedAsAdditionalUnique": false
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionEqualsDist": true,
+    "productionFiles": 218,
+    "fullSuite": false,
+    "threeLiveSitesRepeated": false,
+    "modelCalls": 0
+  },
+  "liveTencent": {
+    "source": "independent fictional V8",
+    "sourceConfirmed": true,
+    "userChromeObserved": "0.16.111",
+    "newVersionReloadConfirmed": true,
+    "executionRun": "run-58a4173d-7042-4321-a93a-8fa901d05642",
+    "executionContentMarker": "applygo-semantic-v48",
+    "executionScannedFields": 58,
+    "plannedWrites": 35,
+    "filled": 29,
+    "unchanged": 2,
+    "pending": 27,
+    "failed": 0,
+    "extraNavigationPendingExcludedInFinal": 1,
+    "finalScopeFields": 57,
+    "finalScopeOutcomes": {
+      "pending": 26,
+      "filled": 29,
+      "unchanged": 2
+    },
+    "finalScanRun": "run-c7e91ead-dddb-4e5e-9b22-f900ff8359c2",
+    "finalScanFields": 57,
+    "finalScanReady": 35,
+    "finalScanPending": 22,
+    "finalScanTruncated": false,
+    "finalOnlyScanNoRepeatedWrite": true,
+    "examType": "IELTS FILLED_VERIFIED; independent native AX button IELTS",
+    "nativeIndependentReadback": [
+      "fictional personal fields and Hangzhou formal geographic path",
+      "education/internship/project date values match supplied day precision",
+      "education/internship/project text and homepage remain",
+      "desired cities Shanghai/Beijing; programming language Python",
+      "dial-code +86 and existing declarations/absence switches retained"
+    ],
+    "optionMissingFields": {
+      "field-12": {
+        "reason": "website option absent",
+        "expected": [
+          "杭州",
+          "上海",
+          "北京"
+        ],
+        "actualRetained": [
+          "上海",
+          "北京"
+        ],
+        "missing": [
+          "杭州"
+        ],
+        "options": [
+          "深圳总部",
+          "北京",
+          "上海",
+          "广州"
+        ]
+      },
+      "field-14": {
+        "reason": "website option absent",
+        "expected": "杭州",
+        "actualRetained": "",
+        "options": [
+          "深圳",
+          "远程面试"
+        ]
+      },
+      "field-17": {
+        "reason": "website option absent",
+        "expected": "悉尼",
+        "actualRetained": "",
+        "evidence": "109 native search no matches +111 option_missing"
+      },
+      "field-48": {
+        "reason": "website option absent",
+        "expected": [
+          "Python",
+          "SQL"
+        ],
+        "actualRetained": [
+          "Python"
+        ],
+        "missing": [
+          "SQL"
+        ],
+        "options": [
+          "C",
+          "C++",
+          "C#",
+          "Go",
+          "Groovy",
+          "Java",
+          "JavaScript",
+          "Kotlin",
+          "PHP",
+          "Python",
+          "Ruby",
+          "Scala",
+          "Swift",
+          "TypeScript",
+          "其他"
+        ]
+      }
+    },
+    "manualBoundaries": [
+      "paper education ownership not represented; no auto-flattening publications",
+      "exam score pairing not implemented; remain manual",
+      "identity/reference/consent/company-specific questions remain manual"
+    ],
+    "profileWritesOrSourceSwitchInvoked": false,
+    "governmentIdOrIdTypeWritten": false,
+    "declarationsTouched": false,
+    "saveOrSubmitClicked": false,
+    "wholeTencentFormPassed": false,
+    "allWebSupported": false
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.110-de149f05-9c24-4cc1-8584-707239a58159",
+    "version": "0.16.110",
+    "files": 218,
+    "hashInventoryChecked": true
+  },
+  "permissionsChanged": false,
+  "storageSchemaChanged": false,
+  "realUsers": {
+    "participants": 0,
+    "kit": "outputs/ApplyGo-usability-kit",
+    "status": "NOT_STARTED"
+  }
+}

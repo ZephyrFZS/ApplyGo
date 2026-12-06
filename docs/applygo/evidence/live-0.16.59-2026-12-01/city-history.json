@@ -1,0 +1,159 @@
+[
+  {
+    "runId": "run-73b4b324-faa0-4b7a-86f6-3190dd07cf90",
+    "phase": "planned",
+    "fields": 17,
+    "city": {
+      "fieldId": "field-7",
+      "section": "personal",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "ready",
+      "reasonCode": "READY_TO_FILL",
+      "stage": "plan",
+      "label": "期望工作地点",
+      "elapsedMs": 0
+    },
+    "descriptor": {
+      "fieldId": "field-7",
+      "label": "期望工作地点",
+      "section": "personal",
+      "controlKind": "combobox",
+      "datePrecision": null,
+      "required": false,
+      "empty": true,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "heading",
+        "sectionHeading": "基本信息",
+        "componentId": "feishu-ud-tree-area-multi",
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "matched",
+        "source": {
+          "section": "preferences",
+          "field": "preferredCities"
+        },
+        "score": 95,
+        "reasons": [
+          "site-adapter"
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    }
+  },
+  {
+    "runId": "run-84dd7ac4-febd-4df1-9826-c7d886c1d13c",
+    "phase": "completed",
+    "fields": 17,
+    "city": {
+      "fieldId": "field-7",
+      "section": "personal",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "label": "期望工作地点",
+      "elapsedMs": 409,
+      "stage": "execute",
+      "detail": {
+        "code": "option_multiple",
+        "stage": "execute"
+      }
+    },
+    "descriptor": {
+      "fieldId": "field-7",
+      "label": "期望工作地点",
+      "section": "personal",
+      "controlKind": "combobox",
+      "datePrecision": null,
+      "required": false,
+      "empty": false,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "heading",
+        "sectionHeading": "基本信息",
+        "componentId": "feishu-ud-tree-area-multi",
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "matched",
+        "source": {
+          "section": "preferences",
+          "field": "preferredCities"
+        },
+        "score": 95,
+        "reasons": [
+          "site-adapter"
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    }
+  },
+  {
+    "runId": "run-33cdf9fb-7865-480c-8411-91b54dd6831a",
+    "phase": "completed",
+    "fields": 39,
+    "city": {
+      "fieldId": "field-7",
+      "section": "personal",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "preserved",
+      "reasonCode": "EXISTING_VALUE",
+      "label": "期望工作地点",
+      "elapsedMs": 42,
+      "stage": "execute"
+    },
+    "descriptor": {
+      "fieldId": "field-7",
+      "label": "期望工作地点",
+      "section": "personal",
+      "controlKind": "combobox",
+      "datePrecision": null,
+      "required": false,
+      "empty": false,
+      "options": 0,
+      "disabled": false,
+      "readOnly": false,
+      "visible": true,
+      "evidence": {
+        "labelSource": "site-adapter",
+        "sectionSource": "heading",
+        "sectionHeading": "基本信息",
+        "componentId": "feishu-ud-tree-area-multi",
+        "formItemRoot": "ud-formily-item"
+      },
+      "matchEvidence": {
+        "kind": "matched",
+        "source": {
+          "section": "preferences",
+          "field": "preferredCities"
+        },
+        "score": 95,
+        "reasons": [
+          "site-adapter"
+        ]
+      },
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    }
+  }
+]

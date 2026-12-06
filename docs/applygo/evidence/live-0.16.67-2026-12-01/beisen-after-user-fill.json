@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.67",
+  "site": "beisen-zhiye",
+  "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+  "method": "user toolbar fill + AppleScript DOM readback",
+  "counts": {
+    "formItems": 44,
+    "domFilledApprox": 28,
+    "domEmptyApprox": 16,
+    "note": "school rows miscounted as filled when only 必填 error shown; corrected below"
+  },
+  "filledVerified": {
+    "姓名": "林全测（虚构）",
+    "姓名网页提示": "不支持输入特殊字符",
+    "出生日期": "2002-03-12",
+    "邮箱": "full-test@example.test",
+    "手机号码": "[账号手机·已脱敏]",
+    "工作年限": "1年",
+    "期望工作城市": [
+      "杭州市",
+      "上海市",
+      "北京市"
+    ],
+    "教育1": {
+      "专业": "信息系统",
+      "学历": "硕士研究生",
+      "学位": "硕士",
+      "起止": "2025-09~2027-06",
+      "学校": ""
+    },
+    "教育2": {
+      "专业": "软件工程",
+      "学历": "本科",
+      "学位": "学士",
+      "起止": "2020-09~2024-06",
+      "学校": ""
+    },
+    "工作1": {
+      "公司": "示例产品科技1（虚构）",
+      "职位": "产品经理",
+      "起止": "2024-07~2025-08",
+      "职责": "filled"
+    },
+    "语言": {
+      "类型": "英语",
+      "掌握程度": "熟练",
+      "听说": "熟练",
+      "读写": "熟练"
+    },
+    "性别": "男"
+  },
+  "remainingEmptyOrPending": [
+    {
+      "field": "学校名称×2",
+      "class": "by_design",
+      "reason": "虚构校名；页上必填"
+    },
+    {
+      "field": "证件照/简历附件/作品集",
+      "class": "manual_upload"
+    },
+    {
+      "field": "现从事行业/职业/城市/月薪",
+      "class": "no_source"
+    },
+    {
+      "field": "期望从事行业/职业/月薪/到岗时间",
+      "class": "no_source"
+    },
+    {
+      "field": "第二段工作空槽",
+      "class": "empty_slot"
+    }
+  ],
+  "keCampus": {
+    "url": "https://campus.ke.com/form?fromPage=editMyResume",
+    "state": "still mostly empty; not the tab filled this pass"
+  },
+  "submitted": false
+}

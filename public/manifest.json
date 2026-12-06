@@ -1,17 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "投简助手 ApplyKit",
-  "version": "0.1.0",
-  "description": "使用本地履历填写招聘表单，校验结果并管理投递记录。",
+  "name": "简投 ApplyGo",
+  "version": "0.16.111",
+  "description": "让投递更简单。上传简历生成履历，核对后辅助填写招聘表单，并管理投递进展。",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "action": {
-    "default_title": "投简助手",
+    "default_title": "简投 ApplyGo",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -26,6 +30,9 @@
   },
   "options_page": "app.html",
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  }
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'; connect-src 'self' https:"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
 }

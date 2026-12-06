@@ -1,0 +1,12 @@
+{
+  "source": "Native Chrome AX, Xiaopeng language proficiency dropdown, 2026-12-01",
+  "options": [
+    "入门",
+    "日常会话",
+    "商务会话",
+    "无障碍沟通",
+    "母语"
+  ],
+  "sourceValue": "熟练",
+  "decision": "No automatic equivalence inferred; user needs to choose an accurate level. No source profile changed."
+}

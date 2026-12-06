@@ -1,0 +1,17 @@
+{
+  "version": "0.16.27",
+  "site": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+  "rootCauses": {
+    "婚姻": "SENSITIVE_PATTERN 含婚姻状况 → planner 直接 REQUIRES_USER_ACTION；requiresConfirmation 再挡一层",
+    "国籍": "可搜索 input；过滤关键字若用「中华人民共和国」页面无选项；页面是「中国」",
+    "学历类型": "多教育卡片共用 UD 层；未 focus 当前项时 hidden 点选可能写到上一份",
+    "起止": "面板类名 throne-biz-date-range-picker-panel，非常见 ud__picker-dropdown；且常定位离屏导致 isVisible 失败；月文案 01月…12月；左右翻年 Left/RightBoldOutlined"
+  },
+  "fixes": [
+    "scanner 去掉婚姻敏感",
+    "catalog 婚姻不再 requiresConfirmation",
+    "custom-select 短词过滤+focus 后才用 unique dropdown",
+    "feishu-ud-range 识别 throne wrapper",
+    "date-picker 识别 throne 离屏面板并点 interactive-area"
+  ]
+}

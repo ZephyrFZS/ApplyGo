@@ -1,0 +1,1925 @@
+[
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-0",
+    "observedLabel": "姓名*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "fullName"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-1",
+    "observedLabel": "邮箱*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "email"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-2",
+    "observedLabel": "年龄*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "age"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-3",
+    "observedLabel": "性别*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "gender"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-4",
+    "observedLabel": "国籍(地区)*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "nationality"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-5",
+    "observedLabel": "所在地点*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "currentCity"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-6",
+    "observedLabel": "婚姻状况*",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "maritalStatus"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-7",
+    "observedLabel": "期望工作地点",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "preferredCities"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-8",
+    "observedLabel": "是否有驾驶证*",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "NO_MATCH",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-9",
+    "observedLabel": "学校名称*",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "school"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-10",
+    "observedLabel": "学历*",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "degreeLevel"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-11",
+    "observedLabel": "学历类型*",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "educationType"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-12",
+    "observedLabel": "专业*",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "major"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-13",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-14",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-15",
+    "observedLabel": "没有工作经历",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "noWorkExperience"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "UNCONFIRMED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-16",
+    "observedLabel": "公司名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "company"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-17",
+    "observedLabel": "职位名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "title"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-18",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-19",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-20",
+    "observedLabel": "描述",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-21",
+    "observedLabel": "公司名称*",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "company"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-22",
+    "observedLabel": "职位名称*",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "title"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-23",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-24",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-25",
+    "observedLabel": "描述*",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-26",
+    "observedLabel": "项目名称*",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "name"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-27",
+    "observedLabel": "项目角色",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "role"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-28",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-29",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-30",
+    "observedLabel": "项目链接",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "url"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-31",
+    "observedLabel": "描述*",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-32",
+    "observedLabel": "作品链接",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "NO_MATCH",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-33",
+    "observedLabel": "描述",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "AMBIGUOUS_FIELD",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-34",
+    "observedLabel": "获奖名称*",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "name"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-35",
+    "observedLabel": "获奖时间*",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "date"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-36",
+    "observedLabel": "描述",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-37",
+    "observedLabel": "语言*",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "language"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-38",
+    "observedLabel": "精通程度*",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "proficiency"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "feishu",
+    "scanRunId": "run-5c71e95d-6503-43ef-80f1-153034b6b6dc",
+    "scanFieldId": "field-39",
+    "observedLabel": "手机号码*",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "UNSUPPORTED_WIDGET",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-0",
+    "observedLabel": "姓名",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "fullName"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-1",
+    "observedLabel": "性别",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "gender"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-2",
+    "observedLabel": "出生日期",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "birthDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-3",
+    "observedLabel": "邮箱",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "email"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-4",
+    "observedLabel": "手机号码",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "phone"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-5",
+    "observedLabel": "工作年限",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "workExperience"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-6",
+    "observedLabel": "现从事行业",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "industry"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-7",
+    "observedLabel": "现从事职业",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "NO_MATCH",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-8",
+    "observedLabel": "现工作城市",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "city"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-9",
+    "observedLabel": "现月薪(税前)",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "currentSalary"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-10",
+    "observedLabel": "期望从事行业",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "NO_MATCH",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-11",
+    "observedLabel": "期望从事职业",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "NO_MATCH",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-12",
+    "observedLabel": "期望工作城市",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "preferredCities"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-13",
+    "observedLabel": "期望月薪(税前)",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "expectedSalary"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-14",
+    "observedLabel": "到岗时间",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "availabilityText"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-15",
+    "observedLabel": "学校名称",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "school"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-16",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-17",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-18",
+    "observedLabel": "专业名称",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "major"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-19",
+    "observedLabel": "学历",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "degreeLevel"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-20",
+    "observedLabel": "学位",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "academicDegree"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-21",
+    "observedLabel": "公司名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "company"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-22",
+    "observedLabel": "职位名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "title"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-23",
+    "observedLabel": "开始时间",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-24",
+    "observedLabel": "结束时间",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-25",
+    "observedLabel": "至今",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-26",
+    "observedLabel": "工作职责",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-27",
+    "observedLabel": "语言类型",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "language"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-28",
+    "observedLabel": "掌握程度",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "proficiency"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-29",
+    "observedLabel": "听说",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "listeningSpeaking"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "beisen",
+    "scanRunId": "run-e2470500-410a-4b8f-8b3d-b894751ba45b",
+    "scanFieldId": "field-30",
+    "observedLabel": "读写",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "readingWriting"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-0",
+    "observedLabel": "姓名",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-1",
+    "observedLabel": "手机号码",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-2",
+    "observedLabel": "邮箱",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-3",
+    "observedLabel": "性别",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "gender"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-4",
+    "observedLabel": "工作经验",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "workExperience"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-5",
+    "observedLabel": "最高学历",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "highestDegree"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "UNCONFIRMED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-6",
+    "observedLabel": "所在地",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "currentCity"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-7",
+    "observedLabel": "最近公司",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "recentCompany"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "UNCONFIRMED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-8",
+    "observedLabel": "证件号码",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-9",
+    "observedLabel": "证件号码",
+    "engineProposedSource": null,
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-10",
+    "observedLabel": "出生日期 (年龄)",
+    "engineProposedSource": {
+      "section": "personal",
+      "field": "birthDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-11",
+    "observedLabel": "当前薪资",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "currentSalary"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-12",
+    "observedLabel": "期望薪资",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "expectedSalary"
+    },
+    "planOutcome": "pending",
+    "reason": "REQUIRES_USER_ACTION",
+    "authorizationReason": "CONFIRMATION_REQUIRED",
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-13",
+    "observedLabel": "期望城市",
+    "engineProposedSource": {
+      "section": "preferences",
+      "field": "primaryPreferredCity"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-14",
+    "observedLabel": "开始时间（年）",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-15",
+    "observedLabel": "开始时间（月）",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-16",
+    "observedLabel": "结束时间（年）",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-17",
+    "observedLabel": "结束时间（月）",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-18",
+    "observedLabel": "至今",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-19",
+    "observedLabel": "公司名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "company"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-20",
+    "observedLabel": "职位名称",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "title"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-21",
+    "observedLabel": "工作职责",
+    "engineProposedSource": {
+      "section": "workExperiences",
+      "recordId": "work-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-22",
+    "observedLabel": "开始时间（年）",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-23",
+    "observedLabel": "开始时间（月）",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-24",
+    "observedLabel": "结束时间（年）",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-25",
+    "observedLabel": "结束时间（月）",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-26",
+    "observedLabel": "学校名称",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "school"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-27",
+    "observedLabel": "专业名称",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "major"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-28",
+    "observedLabel": "学历",
+    "engineProposedSource": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "degreeLevel"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-29",
+    "observedLabel": "开始时间（年）",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-30",
+    "observedLabel": "开始时间（月）",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-31",
+    "observedLabel": "结束时间（年）",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-32",
+    "observedLabel": "结束时间（月）",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-33",
+    "observedLabel": "至今",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-34",
+    "observedLabel": "公司名称",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "company"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-35",
+    "observedLabel": "职位名称",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "title"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-36",
+    "observedLabel": "工作职责",
+    "engineProposedSource": {
+      "section": "internships",
+      "recordId": "intern-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-37",
+    "observedLabel": "开始时间（年）",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-38",
+    "observedLabel": "开始时间（月）",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "startDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-39",
+    "observedLabel": "结束时间（年）",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-40",
+    "observedLabel": "结束时间（月）",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-41",
+    "observedLabel": "至今",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "endDate"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-42",
+    "observedLabel": "项目名称",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "name"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-43",
+    "observedLabel": "职责",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "role"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-44",
+    "observedLabel": "项目描述",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "description"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-45",
+    "observedLabel": "项目中职责",
+    "engineProposedSource": {
+      "section": "projects",
+      "recordId": "project-demo-001",
+      "field": "role"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-46",
+    "observedLabel": "语言类型",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "language"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-47",
+    "observedLabel": "掌握程度",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "proficiency"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-48",
+    "observedLabel": "听说",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "listeningSpeaking"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-49",
+    "observedLabel": "读写",
+    "engineProposedSource": {
+      "section": "languages",
+      "recordId": "full-language-2",
+      "field": "readingWriting"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-50",
+    "observedLabel": "自我描述",
+    "engineProposedSource": {
+      "section": "selfIntroduction",
+      "field": "text"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-51",
+    "observedLabel": "获奖时间（年）",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "date"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-52",
+    "observedLabel": "获奖时间（月）",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "date"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  },
+  {
+    "family": "moka",
+    "scanRunId": "run-3da5479e-a163-4dbe-85a8-a99a84c7582d",
+    "scanFieldId": "field-53",
+    "observedLabel": "奖项名称",
+    "engineProposedSource": {
+      "section": "awards",
+      "recordId": "award-demo-001",
+      "field": "name"
+    },
+    "planOutcome": "ready",
+    "reason": "READY_TO_FILL",
+    "authorizationReason": null,
+    "independentExpectedRuleFile": "../prelaunch-0.16.103-2026-12-03/expected-rules.json",
+    "verdict": "PLAN_ONLY_NOT_WRITE_ACCEPTANCE"
+  }
+]

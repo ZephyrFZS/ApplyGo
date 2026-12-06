@@ -1,0 +1,3622 @@
+{
+  "date": "2026-12-03",
+  "candidate": "0.16.107",
+  "method": "106 full representative-page runs + 107 five-field delta; row IDs matched by independent section/record anchors; original raw reports preserved",
+  "status": "INCREMENTAL_SCOPED_ACCEPTANCE_COMPLETED_MANUAL_REQUIRED",
+  "counts": {
+    "unchanged": 61,
+    "preserved": 2,
+    "pending": 20,
+    "filled": 74
+  },
+  "rows": [
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:0:姓名",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "expectedValueOrManualReason": "林全测",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-0",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:1:性别",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "gender"
+      },
+      "expectedValueOrManualReason": "male",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-1",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-screenshot: male selected (image not stored; account data excluded)",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:2:出生日期",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "birthDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2002,
+        "month": 3,
+        "day": 12
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-2",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:3:邮箱",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "email"
+      },
+      "expectedValueOrManualReason": "full-test@example.test",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-3",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:4:手机号码",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "phone"
+      },
+      "expectedValueOrManualReason": "已有不同内容保持原样；不作为与履历一致的成功项",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-4",
+      "engineOutcome": "preserved",
+      "reasonCode": "EXISTING_VALUE",
+      "independentReadback": "native-AX-existing-value-retained; no account value stored",
+      "verdict": "original-protected"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:5:工作年限",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "workExperience"
+      },
+      "expectedValueOrManualReason": "1年（已有核对来源）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-5",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:6:现从事行业",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "industry"
+      },
+      "expectedValueOrManualReason": "完整来源互联网／软件没有唯一等价选项，网页保持空；本人选择分类或略过可选项",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-6",
+      "engineOutcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:7:现从事职业",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "职业分类须本人选择，不从职位名称猜测",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-7",
+      "engineOutcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:8:现工作城市",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "city"
+      },
+      "expectedValueOrManualReason": "杭州",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-8",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:9:现月薪(税前)",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "currentSalary"
+      },
+      "expectedValueOrManualReason": "需要本次明确确认；未获得确认则留空，不自动写入",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-9",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:10:期望从事行业",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "没有期望行业来源；本人选择或略过可选项",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-10",
+      "engineOutcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:11:期望从事职业",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "职业分类须本人选择，不从职位名称猜测",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-11",
+      "engineOutcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:12:期望工作城市",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "expectedValueOrManualReason": [
+        "杭州",
+        "上海",
+        "北京"
+      ],
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-12",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:13:期望月薪(税前)",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "expectedSalary"
+      },
+      "expectedValueOrManualReason": "需要本次明确确认；未获得确认则留空，不自动写入",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-13",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:14:到岗时间",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "availabilityText"
+      },
+      "expectedValueOrManualReason": "需要本次明确确认；未获得确认则留空，不自动写入",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-14",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:15:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例海外理工大学（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-15",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:16:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-16",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:17:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2027,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-17",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:18:专业名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "信息系统",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-18",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:19:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "master",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-19",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:20:学位",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "academicDegree"
+      },
+      "expectedValueOrManualReason": "硕士",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-20",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:21:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例工程学院（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-21",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:22:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2020,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-22",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:23:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-23",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:24:专业名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "软件工程",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-24",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:25:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "bachelor",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-25",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:26:学位",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "academicDegree"
+      },
+      "expectedValueOrManualReason": "学士",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-26",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:27:公司名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "company"
+      },
+      "expectedValueOrManualReason": "示例产品科技1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-27",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:28:职位名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "title"
+      },
+      "expectedValueOrManualReason": "产品经理",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-28",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:29:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 7,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-29",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:30:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-30",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:31:至今",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-31",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "engine verification plus native explicit end-month; checkbox selection not separately image-exported",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:32:工作职责",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-32",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:33:语言类型",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "language"
+      },
+      "expectedValueOrManualReason": "英语",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-33",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:34:掌握程度",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "proficiency"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-34",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:35:听说",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "listeningSpeaking"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-35",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "beisen",
+      "pageFieldIdentity": "beisen:36:读写",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "readingWriting"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-b5c555e2-a4e3-4495-8fce-ab860fb71a4a",
+      "fieldId": "field-36",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:0:姓名",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "账号/受限控件保持原状，由本人核对；不自动覆盖",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-0",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:1:手机号码",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "账号/受限控件保持原状，由本人核对；不自动覆盖",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-1",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:2:邮箱",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "账号/受限控件保持原状，由本人核对；不自动覆盖",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-2",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:3:性别",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "gender"
+      },
+      "expectedValueOrManualReason": "male",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-3",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:4:工作经验",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "workExperience"
+      },
+      "expectedValueOrManualReason": "1年（已有核对来源）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-4",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:5:最高学历",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "highestDegree"
+      },
+      "expectedValueOrManualReason": "来源未核对或网页自动汇总项；保留现状，不代为补授权",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-5",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:6:所在地",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "expectedValueOrManualReason": "杭州",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-6",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:7:最近公司",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "recentCompany"
+      },
+      "expectedValueOrManualReason": "来源未核对或网页自动汇总项；保留现状，不代为补授权",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-7",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:8:证件号码",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "证件敏感字段由本人处理，未填入测试身份信息",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-8",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:9:证件号码",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "证件敏感字段由本人处理，未填入测试身份信息",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-9",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:10:出生日期 (年龄)",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "birthDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2002,
+        "month": 3,
+        "day": 12
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-10",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:11:当前薪资",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "currentSalary"
+      },
+      "expectedValueOrManualReason": "需要本次明确确认；未获得确认则留空，不自动写入",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-11",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:12:期望薪资",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "expectedSalary"
+      },
+      "expectedValueOrManualReason": "需要本次明确确认；未获得确认则留空，不自动写入",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-12",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:13:期望城市",
+      "sectionAndRecordAnchor": {
+        "section": "preferences",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "primaryPreferredCity"
+      },
+      "expectedValueOrManualReason": "杭州",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-13",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:14:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 7,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-14",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:15:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 7,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-15",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:16:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-16",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:17:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-17",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:18:至今",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-18",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "engine verification plus native explicit end-month; checkbox selection not separately image-exported",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:19:公司名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "company"
+      },
+      "expectedValueOrManualReason": "示例产品科技1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-19",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:20:职位名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "title"
+      },
+      "expectedValueOrManualReason": "产品经理",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-20",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:21:工作职责",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-21",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:22:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-22",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:23:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-23",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:24:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2027,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-24",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:25:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2027,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-25",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:26:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例海外理工大学（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-26",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:27:专业名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "信息系统",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-27",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:28:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "master",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-28",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:29:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2020,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-29",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:30:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2020,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-30",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:31:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-31",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:32:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-32",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:33:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例工程学院（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-33",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:34:专业名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "软件工程",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-34",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:35:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "bachelor",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-35",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:36:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-36",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:37:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-37",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:38:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-38",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:39:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-39",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:40:至今",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-40",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "engine verification plus native explicit end-month; checkbox selection not separately image-exported",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:41:公司名称",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "company"
+      },
+      "expectedValueOrManualReason": "示例实习科技（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-41",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:42:职位名称",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "title"
+      },
+      "expectedValueOrManualReason": "产品经理实习生",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-42",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:43:工作职责",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-43",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:44:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-44",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:45:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-45",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:46:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-46",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:47:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-47",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:48:至今",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-48",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "engine verification plus native explicit end-month; checkbox selection not separately image-exported",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:49:项目名称",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "示例产品项目1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-49",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:50:职责",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "产品负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-50",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:51:项目描述",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-51",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:52:项目中职责",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "产品负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-52",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:53:开始时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-53",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:54:开始时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-54",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:55:结束时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-55",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:56:结束时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-56",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:57:至今",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-57",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "engine verification plus native explicit end-month; checkbox selection not separately image-exported",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:58:项目名称",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "示例产品项目2（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-58",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:59:职责",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "需求与验收负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-59",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:60:项目描述",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-60",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:61:项目中职责",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "需求与验收负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-61",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:62:语言类型",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "language"
+      },
+      "expectedValueOrManualReason": "英语",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-62",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:63:掌握程度",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "proficiency"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-63",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:64:听说",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "listeningSpeaking"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-64",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:65:读写",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "readingWriting"
+      },
+      "expectedValueOrManualReason": "熟练",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-65",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:66:自我描述",
+      "sectionAndRecordAnchor": {
+        "section": "selfIntroduction",
+        "anchor": "selfIntroduction"
+      },
+      "expectedSource": {
+        "section": "selfIntroduction",
+        "field": "text"
+      },
+      "expectedValueOrManualReason": "已有不同内容保持原样；不作为与履历一致的成功项",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-66",
+      "engineOutcome": "preserved",
+      "reasonCode": "EXISTING_VALUE",
+      "independentReadback": "native-AX-existing-value-retained; no account value stored",
+      "verdict": "original-protected"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:67:获奖时间（年）",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "date"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 5,
+        "day": 20
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-67",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:68:获奖时间（月）",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "date"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 5,
+        "day": 20
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-68",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "moka",
+      "pageFieldIdentity": "moka:69:奖项名称",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "产品创新奖1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-6a97dd6e-0c28-47ae-8c27-0b385e3b519c",
+      "fieldId": "field-69",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:0:姓名",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "expectedValueOrManualReason": "林全测",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-0",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:1:邮箱",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "email"
+      },
+      "expectedValueOrManualReason": "full-test@example.test",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-1",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:2:年龄",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "age"
+      },
+      "expectedValueOrManualReason": 24,
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-2",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:3:性别",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "gender"
+      },
+      "expectedValueOrManualReason": "male",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-3",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:4:国籍(地区)",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "nationality"
+      },
+      "expectedValueOrManualReason": "中国",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-4",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:5:所在地点",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "expectedValueOrManualReason": "杭州",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-5",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:6:婚姻状况",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "maritalStatus"
+      },
+      "expectedValueOrManualReason": "未婚",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-6",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:7:期望工作地点",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "preferences"
+      },
+      "expectedSource": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "expectedValueOrManualReason": [
+        "杭州",
+        "上海",
+        "北京"
+      ],
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-7",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:8:是否有驾驶证",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "无驾驶证事实来源，须本人如实选择；必填阻塞不伪造",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-8",
+      "engineOutcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:9:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例海外理工大学（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-9",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:10:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "master",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-10",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:11:学历类型",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "educationType"
+      },
+      "expectedValueOrManualReason": "fullTime",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-11",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:12:专业",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "信息系统",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-12",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:13:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-13",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:14:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-master"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2027,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-14",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:15:学校名称",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "school"
+      },
+      "expectedValueOrManualReason": "示例工程学院（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-15",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:16:学历",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "degreeLevel"
+      },
+      "expectedValueOrManualReason": "bachelor",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-16",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:17:学历类型",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "educationType"
+      },
+      "expectedValueOrManualReason": "fullTimeUnified",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-17",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:18:专业",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "major"
+      },
+      "expectedValueOrManualReason": "软件工程",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-18",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:19:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2020,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-19",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:20:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "education",
+        "anchor": "edu-demo-bachelor"
+      },
+      "expectedSource": {
+        "section": "education",
+        "recordId": "edu-demo-bachelor",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-20",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:21:没有工作经历",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "personal"
+      },
+      "expectedSource": {
+        "section": "personal",
+        "field": "noWorkExperience"
+      },
+      "expectedValueOrManualReason": "已人工取消勾选显现工作；保留原引擎pending，不冒充已核验",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-21",
+      "engineOutcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:22:公司名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "company"
+      },
+      "expectedValueOrManualReason": "示例产品科技1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.107",
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldId": "field-22",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:23:职位名称",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "title"
+      },
+      "expectedValueOrManualReason": "产品经理",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.107",
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldId": "field-23",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:24:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2024,
+        "month": 7,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.107",
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldId": "field-24",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:25:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2025,
+        "month": 8,
+        "day": 31
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.107",
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldId": "field-25",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:26:描述",
+      "sectionAndRecordAnchor": {
+        "section": "workExperiences",
+        "anchor": "work-demo-001"
+      },
+      "expectedSource": {
+        "section": "workExperiences",
+        "recordId": "work-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.107",
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldId": "field-26",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:27:公司名称",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "company"
+      },
+      "expectedValueOrManualReason": "示例实习科技（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-22",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:28:职位名称",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "title"
+      },
+      "expectedValueOrManualReason": "产品经理实习生",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-23",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:29:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-24",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:30:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 9,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-25",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:31:描述",
+      "sectionAndRecordAnchor": {
+        "section": "internships",
+        "anchor": "intern-demo-001"
+      },
+      "expectedSource": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-26",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:32:项目名称",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "示例产品项目1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-27",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:33:项目角色",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "产品负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-28",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:34:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-29",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:35:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2022,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-30",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:36:项目链接",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "url"
+      },
+      "expectedValueOrManualReason": "https://example.test/project/1",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-31",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:37:描述",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-001"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-32",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:38:项目名称",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "示例产品项目2（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-33",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:39:项目角色",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "role"
+      },
+      "expectedValueOrManualReason": "需求与验收负责人",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-34",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:40:开始时间",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "startDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 3,
+        "day": 1
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-35",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:41:结束时间",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "endDate"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 6,
+        "day": 30
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-36",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:42:项目链接",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "url"
+      },
+      "expectedValueOrManualReason": "https://example.test/project/2",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-37",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:43:描述",
+      "sectionAndRecordAnchor": {
+        "section": "projects",
+        "anchor": "project-demo-002"
+      },
+      "expectedSource": {
+        "section": "projects",
+        "recordId": "project-demo-002",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-38",
+      "engineOutcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:44:获奖名称",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "name"
+      },
+      "expectedValueOrManualReason": "产品创新奖1（虚构）",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-39",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:45:获奖时间",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "date"
+      },
+      "expectedValueOrManualReason": {
+        "year": 2023,
+        "month": 5,
+        "day": 20
+      },
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-40",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:46:描述",
+      "sectionAndRecordAnchor": {
+        "section": "awards",
+        "anchor": "award-demo-001"
+      },
+      "expectedSource": {
+        "section": "awards",
+        "recordId": "award-demo-001",
+        "field": "description"
+      },
+      "expectedValueOrManualReason": "仅用于本地测试，不是真实奖项、论文或资质。",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-41",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:47:语言",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "language"
+      },
+      "expectedValueOrManualReason": "英语",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-42",
+      "engineOutcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "independentReadback": "native-AX/source-anchor-and-displayed-value",
+      "verdict": "no-observed-mismatch"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:48:精通程度",
+      "sectionAndRecordAnchor": {
+        "section": "languages",
+        "anchor": "full-language-2"
+      },
+      "expectedSource": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "proficiency"
+      },
+      "expectedValueOrManualReason": "熟练不能等价于日常会话/商务会话/无障碍沟通/母语；本人选择，当前仍空",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-43",
+      "engineOutcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    },
+    {
+      "site": "feishu",
+      "pageFieldIdentity": "feishu:49:手机号码",
+      "sectionAndRecordAnchor": {
+        "section": "personal",
+        "anchor": "account-or-manual"
+      },
+      "expectedSource": null,
+      "expectedValueOrManualReason": "账号/受限控件保持原状，由本人核对；不自动覆盖",
+      "before": "see per-run transcript; 106 execution kept existing fields; 107 five work fields independently observed blank",
+      "engineVersion": "0.16.106",
+      "runId": "run-21f6ae8a-afbf-4ecd-b5da-57bd71649418",
+      "fieldId": "field-44",
+      "engineOutcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "independentReadback": "manual-boundary; not verified-filled",
+      "verdict": "manual-required"
+    }
+  ],
+  "limits": [
+    "Not 157 new writes, not a fresh 107 blank-form full rerun",
+    "Expected manual items remain; required missing facts prevent submission",
+    "Native AX/manual observation is independent of executor but not server save proof",
+    "Until-present checkbox rows retain engine check and explicit end-date observation; not separately screenshot-exported",
+    "No application save/submit, no real-profile mutation or AI request"
+  ]
+}

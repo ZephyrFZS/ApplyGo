@@ -1,0 +1,42 @@
+{
+  "asOf": "2026-11-21",
+  "scope": "feishu-atsx-tenant-diag-pre-fix",
+  "sources": [
+    {
+      "tenant": "nio",
+      "url": "https://nio.jobs.feishu.cn/campus/resume/edit",
+      "popupSummary": {
+        "fields": 68,
+        "ready": 0,
+        "pending": 68,
+        "buckets": {
+          "unsupported": 49,
+          "unmatched": 13,
+          "other": 5,
+          "records": 1
+        }
+      },
+      "notes": [
+        "项目/语言/自我评价未展开",
+        "出生日期 YYYY-MM 可见"
+      ]
+    },
+    {
+      "tenant": "xiaopeng",
+      "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+      "observation": "同构 atsx 长表：上传附件+基本信息文本/下拉；用户反馈同样 planned=0"
+    },
+    {
+      "tenant": "wepie",
+      "url": "https://wepie.jobs.feishu.cn/359597/resume/edit",
+      "baseline": "短表曾可写；同适配器"
+    }
+  ],
+  "hypothesesRanked": [
+    "orphan atsx-form-item-label counted as unsupported custom widget",
+    "YYYY-MM / single month atsx-date-picker not in datePickerKind",
+    "multi resumeEditForm-wrapper scanRoot null -> document noise",
+    "tenant-only questions NO_MATCH expected"
+  ],
+  "expectedAdapterId": "feishu-jobs-atsx"
+}

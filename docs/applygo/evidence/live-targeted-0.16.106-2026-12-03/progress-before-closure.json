@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.106",
+  "status": "LANGUAGE_AND_CANCEL_PASSED_CLOSURE_PENDING",
+  "runId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+  "testProfileId": "profile-2e025267-eecc-4cc8-a8bf-6c94a848befa-v1",
+  "loadedVersionObserved": "0.16.106",
+  "phase": "completed",
+  "summary": {
+    "ready": 0,
+    "filled": 4,
+    "unchanged": 0,
+    "preserved": 0,
+    "pending": 50,
+    "failed": 0
+  },
+  "scope": "Independent Moka live page; only language ability auto, selfIntroduction confirm, all remaining fields manual",
+  "language": {
+    "beforeCards": 1,
+    "beforeValues": "blank",
+    "afterCards": 1,
+    "afterValues": {
+      "language": "英语",
+      "proficiency": "熟练",
+      "listeningSpeaking": "熟练",
+      "readingWriting": "熟练"
+    },
+    "independentReadback": "native Chrome AX; old page with four cards not modified",
+    "noExtraCards": true
+  },
+  "cancel": {
+    "fieldId": "field-50",
+    "source": {
+      "section": "selfIntroduction",
+      "field": "text"
+    },
+    "previewCancelled": true,
+    "reuseRejected": "CONFIRMATION_EXPIRED",
+    "longTermPolicyAfter": "confirm",
+    "webValueAfterCancel": "blank; independently observed before operator input"
+  },
+  "manualClosure": {
+    "operatorInputObserved": "【虚构验收】此段由测试操作者在网页手动填写，仅验证收尾，不代表真实经历。",
+    "markUndoPersist": "Marked page-done (outcome remains pending), undo not yet executed; corrected script waits actual persisted record and UI filter readiness before undo",
+    "preparedTransaction": "UI mark done, persisted report check, unverified UI wording, UI undo, export, finally restore original source",
+    "blocker": "Native Return did not execute corrected Console command; requested one manual Enter"
+  },
+  "activeSource": "Original V8 restored by first transaction finally; sourceRestored=true verified in exported diagnostic",
+  "realProfileModified": false,
+  "oldTestPageModified": false,
+  "applicationSavedOrSubmitted": false,
+  "modelCallsInitiated": 0,
+  "fullJourneyPassed": false,
+  "sourceRestored": true
+}

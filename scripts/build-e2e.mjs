@@ -8,7 +8,7 @@ await cleanDir(outdir);
 const manifest = await copyPublic(outdir, (m) => ({
   ...m,
   name: `${m.name}（测试构建）`,
-  host_permissions: ['http://127.0.0.1/*', 'http://localhost/*'],
+  host_permissions: ['http://127.0.0.1/*', 'http://localhost/*', 'https://ai.fixture.test/*'],
 }));
 await bundle({ outdir, sourcemap: true });
 await verifyManifestReferences(outdir, manifest);

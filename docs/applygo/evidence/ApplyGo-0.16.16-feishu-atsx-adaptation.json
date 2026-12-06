@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-11-21",
+  "version": "0.16.16",
+  "scope": "feishu-atsx-tenant-adaptation",
+  "preFixEvidence": "docs/applygo/evidence/ApplyGo-0.16.15-feishu-tenant-diag-pre-fix.json",
+  "codeChanges": [
+    "feishu scanRoot multi-wrapper → largest form-item container",
+    "scanner collectOrphanLabels skip atsx-form-item with control shells",
+    "feishu-month YYYY-MM date picker fill/verify",
+    "bindField nationality/marital/birthDate + area label aliases",
+    "adapter version 3"
+  ],
+  "automated": {
+    "typecheck": "passed",
+    "e2e": {
+      "file": "tests/e2e/11-feishu-adapter.spec.ts",
+      "passed": 3,
+      "covers": ["scan month/year/period", "fill birthDate 2002-04", "multi-wrapper noise ignored", "orphan gender not unsupported"]
+    }
+  },
+  "realSiteWriteback": {
+    "status": "pending-user-authorization",
+    "plan": [
+      "wepie resume/edit regression scan+fill no submit",
+      "xiaopeng resume/edit standard personal write+verify no submit",
+      "nio resume/edit expanded education/internship write+verify no submit"
+    ]
+  }
+}

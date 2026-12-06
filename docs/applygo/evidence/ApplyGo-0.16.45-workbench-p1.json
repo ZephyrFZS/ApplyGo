@@ -1,0 +1,41 @@
+{
+  "version": "0.16.45",
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "files": [
+      "workbench.test.ts",
+      "urls-csv.test.ts",
+      "schemas.test.ts"
+    ],
+    "passed": 39,
+    "fullSuite": false
+  },
+  "browserTests": {
+    "file": "45-workbench-p1.spec.ts",
+    "passed": 2,
+    "fullSuite": false,
+    "scope": [
+      "copy name/cancel/no implicit activation",
+      "switch preview/cancel",
+      "explicit follow-up date, confirmation requirement and clearing",
+      "narrow viewport",
+      "duplicate run grouping and dismissal survives reload with history preserved"
+    ],
+    "note": "isolated browser; fictional profiles only; final markup adds status text and overflow link after functional run"
+  },
+  "productionArtifacts": {
+    "directory": "outputs/ApplyGo-extension",
+    "version": "0.16.45",
+    "identicalToDist": true,
+    "files": 218
+  },
+  "realRecruitmentSitesTestedThisDelivery": false,
+  "modelRequests": 0,
+  "browserInstalledVersionChecked": false,
+  "deferred": [
+    "navigation badges",
+    "dedicated version difference panel"
+  ],
+  "dataCompatibility": "optional followUpDate/homePageKey/homeDismissed; schemaVersion unchanged; legacy CSV without date still imports"
+}

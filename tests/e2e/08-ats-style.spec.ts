@@ -22,7 +22,7 @@ let demoPage: Page;
 let profileVersionId: string;
 
 test.beforeAll(async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-ats-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-ats-')));
   context = fixture.context;
   appPage = await context.newPage();
   await appPage.goto(appUrl(fixture.extensionId));
@@ -90,8 +90,8 @@ test('没有 ARIA 的自定义下拉：点开、精确匹配、点击、回读�
   await expect(demoPage.locator('[name="degree"]')).toHaveValue('硕士');
 
   // 布尔值经等价词表落到「否」这个选项上。
-  bound('是否接受异地');
-  await expect(demoPage.locator('[name="relocation"]')).toHaveValue('否');
+  expect(outcomeOf(snapshot, '是否接受异地').reasonCode).toBe('REQUIRES_USER_ACTION');
+  await expect(demoPage.locator('[name="relocation"]')).toHaveValue('');
 
   // 可搜索下拉：先输入关键字过滤，再点选项。
   bound('实习城市');
@@ -100,7 +100,7 @@ test('没有 ARIA 的自定义下拉：点开、精确匹配、点击、回读�
   // 关键：值必须是页面自己在点击选项后写回的，不是扩展直接塞进输入框的。
   const received = await demoReceived(demoPage);
   expect(received['lang-type']).toBe('英语');
-  expect(received['relocation']).toBe('否');
+  expect(received['relocation'] ?? '').toBe('');
   expect(received['intern-city']).toBe('杭州');
 });
 
@@ -173,8 +173,8 @@ test('通用适配器不会使用履历中的证件号码等敏感字段', async
 
 test('一个网页经历位置对应多条履历经历时保持待处理，不猜', async () => {
   // 本用例专门验证「没有默认标记」时仍不猜；前面的用例使用默认教育记录。
-  const backup = await callBackground<{ state: { profiles: ProfileFile[] } }>(appPage, 'EXPORT_BACKUP');
-  const current = backup.state.profiles.find((profile) => profile.profileVersionId === profileVersionId)!;
+  const backup = await callBackground<{ profiles: ProfileFile[] }>(appPage, 'GET_STATE');
+  const current = backup.profiles.find((profile) => profile.profileVersionId === profileVersionId)!;
   const data = structuredClone(current.data);
   data.education = data.education.map((record) => ({ ...record, primary: false }));
   const state = await getState(appPage);
@@ -235,4 +235,26 @@ test('指定不存在的经历会被拒绝', async () => {
       runId: run.runId, recordInstanceId: instanceId, recordId: 'not-a-real-record', remember: false,
     }),
   ).rejects.toThrow(/找不到这条经历/);
+});
+
+
+test('单字段重试使用用户指定的第二段教育记录，报告来源与页面值一致', async () => {
+  await demoPage.reload();
+  const tab = await findDemoTab(appPage, 'ats-style.html');
+  const { run, snapshot } = await runFill(appPage, tab.tabId, profileVersionId, 'scan');
+  const field = snapshot.report.fields.find((item) => item.label === '学校名称');
+  expect(field).toBeTruthy();
+  const result = await callBackground<{ verified: boolean }>(appPage, 'RETRY_FIELD', {
+    runId: run.runId,
+    fieldId: field!.fieldId,
+    source: { section: 'education', recordId: 'edu-demo-bachelor', field: 'school' },
+    remember: false,
+    overwriteExisting: true,
+  });
+  expect(result.verified).toBe(true);
+  await expect(demoPage.locator('[name="edu-school"]')).toHaveValue('示例工程学院');
+  expect((await demoReceived(demoPage))['edu-school']).toBe('示例工程学院');
+  const report = await callBackground<{ report: { fields: Array<{ fieldId: string; source: unknown }> } }>(appPage, 'GET_RUN', { runId: run.runId });
+  expect(report.report.fields.find((item) => item.fieldId === field!.fieldId)?.source)
+    .toEqual({ section: 'education', recordId: 'edu-demo-bachelor', field: 'school' });
 });

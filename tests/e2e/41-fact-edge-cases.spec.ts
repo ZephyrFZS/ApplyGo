@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+import {mkdtempSync} from 'node:fs';import {tmpdir} from 'node:os';import path from 'node:path';
+import {createProfileDraft} from '../../src/shared/profile-draft';
+import {appUrl,callBackground,getState,launchExtension,ROOT} from './helpers';
+const derived=(field:string)=>`.editor-derived-review[data-source-key='${JSON.stringify(['personal',null,field])}']`;
+test('项目客户不会因AI字段分类错误成为工作经历，正确项目保留',async()=>{
+ const f=await launchExtension(mkdtempSync(path.join(tmpdir(),'applygo-project-not-employer-')),false);
+ try{
+  const app=await f.context.newPage();await app.goto(appUrl(f.extensionId));const endpoint='https://ai.fixture.test/v1/chat/completions';await callBackground(app,'AI_CONFIGURE',{enabled:true,endpoint,model:'fixture-model',apiKey:'fictional-edge-key'});
+  await f.worker.evaluate(endpoint=>{const original=fetch;globalThis.fetch=async(input:any,init?:RequestInit)=>String(input)!==endpoint?original(input,init):new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({entries:[{section:'personal',record:null,field:'fullName',value:'虚构文档用户',quote:'姓名：虚构文档用户'},{section:'workExperiences',record:'wrong-work',field:'company',value:'虚构导入工具',quote:'项目名称：虚构导入工具'},{section:'projects',record:'correct-project',field:'name',value:'虚构导入工具',quote:'项目名称：虚构导入工具'}]})},finish_reason:'stop'}]}));},endpoint);
+  await app.locator('#resume-document-file').setInputFiles(path.join(ROOT,'tests/fixtures/documents/resume.docx'));await app.locator('#btn-import-ai').click();await app.locator('#dialog-confirm').click();await expect(app.locator('#action-dialog-title')).toHaveText('核对AI整理结果');await expect(app.locator('.resume-ai-candidate')).toHaveCount(2);await expect(app.locator('#action-dialog')).toContainText('不属于');await expect(app.locator('.resume-ai-candidate').filter({hasText:'工作经历'})).toHaveCount(0);
+  await app.locator('#dialog-confirm').click();await app.locator('#btn-continue-resume').click();await expect(app.locator('#draft-save-status')).toContainText('已自动保存');const d=(await getState(app)).editorDrafts[0]!.data;expect(d.workExperiences).toEqual([]);expect(d.projects[0]?.name).toBe('虚构导入工具');expect((await getState(app)).profiles).toHaveLength(0);
+ }finally{await f.context.close();}
+});
+test('同公司多段保持最近公司，未来考试不可选为已取得成绩，重排不清空公司核对',async()=>{
+ const f=await launchExtension(mkdtempSync(path.join(tmpdir(),'applygo-repeat-company-')),false);
+ try{
+  const app=await f.context.newPage();await app.goto(appUrl(f.extensionId));const d=createProfileDraft();d.personal.fullName='虚构边界用户';d.workExperiences=['older','newer'].map((id,i)=>({id,company:'同一公司',department:null,title:'产品经理',city:null,startDate:{year:2020+i*3},endDate:{year:2022+i*3},description:null}));d.languages=[{id:'past',language:'英语',certificate:'CET-6',score:'500',examDate:{year:2024}},{id:'future',language:'英语',certificate:'CET-6',score:'650',examDate:{year:2099}}];d.personal.englishLanguageRecordId='future';await callBackground(app,'CREATE_PROFILE',{name:'虚构边界档案',data:d,reviewedSources:[],expectedRevision:(await getState(app)).revision});await app.reload();await app.getByRole('button',{name:'编辑',exact:true}).click();
+  await expect(app.locator('#fact-resolution-notes')).toContainText('日期在未来');await expect(app.locator('#fact-resolution-notes')).not.toContainText('最近正式公司无法唯一判断');await app.locator('#fact-source-bindings > summary').click();await expect(app.locator('[data-path="personal.englishLanguageRecordId"] option').filter({hasText:'650'})).toHaveCount(0);await app.locator('[data-path="personal.englishLanguageRecordId"]').selectOption('past');await expect(app.locator('#fact-resolution-notes')).not.toContainText('日期在未来');
+  await app.locator('#derived-review-options > summary').click();await expect(app.locator('#derived-review-checks label').filter({hasText:'最近公司 = 同一公司'})).toHaveCount(1);await expect(app.locator('#derived-review-checks label').filter({hasText:'英语等级成绩 = 500'})).toHaveCount(1);await app.locator(derived('recentCompany')).check();await app.locator(derived('englishScore')).check();
+  await app.locator('[data-record-id="newer"]').getByRole('button',{name:'上移',exact:true}).click();await expect(app.locator(derived('recentCompany'))).toBeChecked();await app.locator('#btn-save-profile').click();await expect(app.locator('#view-profiles')).toBeVisible();const saved=(await getState(app)).profiles.at(-1)!.data;for(const field of ['recentCompany','englishScore'])expect(saved.fieldAuthorizations.find(p=>p.source.field===field)).toMatchObject({derivationVersion:2,confirmedAt:expect.any(String)});expect(saved.languages.find(r=>r.id==='future')?.score).toBe('650');
+ }finally{await f.context.close();}
+});

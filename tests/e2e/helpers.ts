@@ -7,6 +7,7 @@ import { chromium, expect, type BrowserContext, type Page, type Worker } from '@
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const TEST_DIST = path.join(ROOT, '.test-dist');
+export const TEST_PASSPHRASE = 'fictional-vault-test-passphrase';
 export const DEMO_ORIGIN = 'http://127.0.0.1:4173';
 export const PROFILE_FIXTURE = path.join(ROOT, 'fixtures/profile.demo.json');
 
@@ -16,7 +17,7 @@ export interface ExtensionFixture {
   worker: Worker;
 }
 
-export async function launchExtension(userDataDir: string): Promise<ExtensionFixture> {
+export async function launchExtension(userDataDir: string, autoUnlock = true): Promise<ExtensionFixture> {
   if (!existsSync(TEST_DIST)) {
     throw new Error('缺少 .test-dist/，请先运行 npm run build:e2e');
   }
@@ -30,6 +31,21 @@ export async function launchExtension(userDataDir: string): Promise<ExtensionFix
   });
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
   const extensionId = new URL(worker.url()).host;
+  if (autoUnlock) {
+    const gate = await context.newPage();
+    await gate.goto(appUrl(extensionId));
+    const status = await callBackground<{ configured: boolean; unlocked: boolean }>(gate, 'GET_VAULT_STATUS');
+    if (!status.configured) {
+      // These existing scenarios explicitly opt into encryption; fresh installs remain unprotected.
+      await callBackground(gate, 'SETUP_VAULT', { passphrase: TEST_PASSPHRASE, confirmation: TEST_PASSPHRASE });
+    } else if (!status.unlocked) {
+      await gate.locator('#vault-passphrase').fill(TEST_PASSPHRASE);
+      if (!status.configured) await gate.locator('#vault-passphrase-confirm').fill(TEST_PASSPHRASE);
+      await gate.locator('#btn-unlock-vault').click();
+    }
+    await gate.locator('#btn-new-profile').waitFor();
+    await gate.close();
+  }
   return { context, extensionId, worker };
 }
 
@@ -64,9 +80,16 @@ export async function callBackground<T>(page: Page, type: string, payload: unkno
 }
 
 export interface StateView {
+  versionNumbers: Record<string, number>;
+  trash: ReturnType<typeof import('../../src/background/profile-lifecycle').trashSummaries>;
+  totalVersionCount: number;
   revision: number;
   activeProfileVersionId: string | null;
-  profiles: Array<{ profileVersionId: string; name: string }>;
+  profiles: import('../../src/shared/types').ProfileFile[];
+  editorDrafts: import('../../src/shared/types').EditorDraft[];
+  editorDraft?: import('../../src/shared/types').EditorDraft;
+  sessionId: string;
+  applicationTrash: Array<{ recordId: string; deletedAt: string; record: import('../../src/shared/types').ApplicationRecord }>;
   applications: Array<Record<string, unknown>>;
   mappings: Array<Record<string, unknown>>;
   recentRuns: Array<Record<string, unknown>>;
@@ -77,10 +100,13 @@ export function getState(page: Page): Promise<StateView> {
 }
 
 /** 通过工作台界面导入虚构履历（走真实的文件校验与预览流程）。 */
-export async function importDemoProfile(page: Page): Promise<void> {
+export async function importDemoProfile(page: Page, fixture = PROFILE_FIXTURE): Promise<void> {
   await page.goto(page.url().split('#')[0] + '#profiles');
-  await page.locator('#profile-file').setInputFiles(PROFILE_FIXTURE);
+  await expect(page.locator('#view-profiles')).toBeVisible();
+  await page.locator('#profile-file').setInputFiles(fixture);
   await page.getByRole('button', { name: '校验并导入' }).click();
+  await page.locator('#import-review-standard').check();
+  for (const check of await page.locator('.import-additional-review').all()) await check.check();
   await page.locator('#btn-confirm-import').click();
   await expect.poll(async () => (await getState(page)).activeProfileVersionId).not.toBeNull();
 }
@@ -118,10 +144,20 @@ export interface RunSnapshot {
     phase: string;
     modelCalls: number;
     finishedAt: string | null;
-    fields: Array<{ fieldId: string; label: string; outcome: string; reasonCode: string }>;
+    fields: Array<{ fieldId: string; label: string; outcome: string; reasonCode: string; source?: { section: string; field: string } | null }>;
   };
+  notes: string[];
   summary: Record<string, number>;
-  descriptors: Array<{ fieldId: string; label: string; controlKind: string; datePrecision: 'year' | 'month' | 'day' | null; unsupportedReason: string | null; recordInstanceId: string | null }>;
+  descriptors: Array<{
+    fieldId: string;
+    section: string;
+    label: string;
+    controlKind: string;
+    datePrecision: 'year' | 'month' | 'day' | null;
+    unsupportedReason: string | null;
+    recordInstanceId: string | null;
+    evidence?: { formItemRoot?: string | null } | null;
+  }>;
 }
 
 export async function runFill(

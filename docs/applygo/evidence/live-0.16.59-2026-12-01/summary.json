@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.59",
+  "contentVersion": "applygo-semantic-v16",
+  "profileVersionId": "profile-full-test-live-sites-v2",
+  "verdict": "NOT_PASSED",
+  "completeFieldAcceptance": false,
+  "sites": [
+    {
+      "site": "飞书小鹏",
+      "origin": "https://xiaopeng.jobs.feishu.cn",
+      "runId": "run-33cdf9fb-7865-480c-8411-91b54dd6831a",
+      "phase": "completed",
+      "startedAt": "2026-12-01T03:53:42.850Z",
+      "finishedAt": "2026-12-01T03:54:08.523Z",
+      "fields": 39,
+      "outcomes": {
+        "unchanged": 12,
+        "preserved": 2,
+        "pending": 5,
+        "filled": 19,
+        "failed": 1
+      },
+      "reasons": {
+        "VALUE_ALREADY_EQUAL": 12,
+        "EXISTING_VALUE": 2,
+        "NO_MATCH": 1,
+        "AMBIGUOUS_OPTION": 3,
+        "FILLED_VERIFIED": 19,
+        "TIMEOUT": 1,
+        "UNSUPPORTED_WIDGET": 1
+      },
+      "modelCalls": 0,
+      "contentVersion": "applygo-semantic-v16",
+      "rawReadbackControls": 47,
+      "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+    },
+    {
+      "site": "北森",
+      "origin": "https://beisen.zhiye.com",
+      "runId": "run-28dc9c00-a588-46e7-93bb-9f3bb0563bdb",
+      "phase": "completed",
+      "startedAt": "2026-12-01T03:43:46.992Z",
+      "finishedAt": "2026-12-01T03:44:40.836Z",
+      "fields": 37,
+      "outcomes": {
+        "failed": 1,
+        "filled": 24,
+        "preserved": 1,
+        "pending": 10,
+        "unchanged": 1
+      },
+      "reasons": {
+        "VALIDATION_FAILED": 1,
+        "FILLED_VERIFIED": 24,
+        "EXISTING_VALUE": 1,
+        "NO_MATCH": 7,
+        "REQUIRES_USER_ACTION": 1,
+        "AMBIGUOUS_OPTION": 2,
+        "VALUE_ALREADY_EQUAL": 1
+      },
+      "modelCalls": 0,
+      "contentVersion": "applygo-semantic-v16",
+      "rawReadbackControls": 39,
+      "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+    },
+    {
+      "site": "Moka搜狐测试页",
+      "origin": "https://app.mokahr.com",
+      "runId": "run-0be1bbcb-8fb0-44cc-9e9b-1c672c783cb9",
+      "phase": "completed",
+      "startedAt": "2026-12-01T03:56:27.888Z",
+      "finishedAt": "2026-12-01T03:58:51.062Z",
+      "fields": 82,
+      "outcomes": {
+        "pending": 81,
+        "filled": 1
+      },
+      "reasons": {
+        "REQUIRES_USER_ACTION": 7,
+        "TIMEOUT": 74,
+        "FILLED_VERIFIED": 1
+      },
+      "modelCalls": 0,
+      "contentVersion": "applygo-semantic-v16",
+      "rawReadbackControls": 83,
+      "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+    }
+  ],
+  "manualSetup": {
+    "moka": "User opened a separate empty test form; original real-profile tab was scan-only,61fields",
+    "feishu": "Tester added second education, one internship, one project, one award, one language; work-none checkbox preserved; second project and remaining language records not covered"
+  },
+  "safety": {
+    "applicationSubmitted": false,
+    "saveOrCompleteButtonsClicked": false,
+    "realProfilePageWritten": false,
+    "sourceProfileEdited": false,
+    "modelCalls": 0,
+    "accountPhoneRedacted": true
+  },
+  "importantFindings": [
+    {
+      "id": "LIVE-01",
+      "priority": "P0",
+      "fact": "Moka first actual text action, currentCity, took141440ms;74 later actions were not executed due to exhausted budget",
+      "causeStatus": "First slow stage proven; exact in-action wait not instrumented, do not call74 controls unsupported or assert rAF as root cause"
+    },
+    {
+      "id": "LIVE-02",
+      "priority": "P1",
+      "fact": "Feishu preferred cities kept onlyHangzhou; first17-field run AMBIGUOUS_OPTION, second39-field run EXISTING_VALUE",
+      "causeStatus": "Multi driver recognized in both scans; not single-vs-multi detection. Failed candidate selection and partial-set retry protection need separate fixes"
+    },
+    {
+      "id": "LIVE-03",
+      "priority": "P1",
+      "fact": "Feishu award year TIMEOUT; control remained blank",
+      "causeStatus": "Execution failure confirmed; exact year-popup cause pending"
+    },
+    {
+      "id": "LIVE-04",
+      "priority": "P1",
+      "fact": "North single-field equal-value retry returnedTIMEOUT while site error remained",
+      "causeStatus": "Separate from main run; no claim of a proven false success. Static unchanged-validation gap needs a focused reproduction"
+    }
+  ],
+  "limitations": [
+    "School search candidates not independently captured; fictional-school absence versus component failure still not adjudicated",
+    "Feishu work section stayed hidden behind protected no-work checkbox",
+    "Feishu testedXiaopeng, notWeipai; Beisen testedbeisen.zhiye.com, notKe; Tencent not part of this run",
+    "DOM readback has controls whose business labels are absent; unmatched ledger rows explicitly not independently certified",
+    "No refresh, server persistence, final save, or submission acceptance",
+    "Main-world North frame probe returned2callbacks in1501ms whilevisible; it does not identify the cause of Moka slow text action"
+  ],
+  "evidenceDirectory": "live-0.16.59-2026-12-01"
+}

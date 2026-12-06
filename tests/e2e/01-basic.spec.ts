@@ -18,7 +18,7 @@ let extensionId: string;
 let profileVersionId: string;
 
 test.beforeAll(async () => {
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-basic-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-basic-')));
   context = fixture.context;
   extensionId = fixture.extensionId;
 
@@ -51,7 +51,8 @@ test('E01 填写 basic 页面：网页控件值与页面事件状态都正确', 
   await expect(demoPage.locator('#email')).toHaveValue('lin@example.com');
   await expect(demoPage.locator('#phone')).toHaveValue('00000000000');
   await expect(demoPage.locator('#homepage')).toHaveValue('https://example.com/portfolio');
-  await expect(demoPage.locator('#availability')).toHaveValue('随时到岗');
+  await expect(demoPage.locator('#availability')).toHaveValue('');
+  expect(outcomeOf(snapshot, '到岗时间').reasonCode).toBe('REQUIRES_USER_ACTION');
   await expect(demoPage.locator('#months')).toHaveValue('6个月');
   await expect(demoPage.locator('input[name="weekdays"][value="5天"]')).toBeChecked();
   await expect(demoPage.locator('#intro')).toHaveValue(/AI 应用与后端开发/);
@@ -72,7 +73,7 @@ test('E01 填写 basic 页面：网页控件值与页面事件状态都正确', 
   // 统计与字段结果一致。
   const total = Object.values(snapshot.summary).reduce((sum, value) => sum + value, 0);
   expect(total).toBe(snapshot.report.fields.length);
-  expect(snapshot.summary['filled']).toBeGreaterThanOrEqual(8);
+  expect(snapshot.summary['filled']).toBeGreaterThanOrEqual(7);
   expect(elapsed).toBeLessThan(15_000);
 });
 
@@ -122,6 +123,29 @@ test('E05 扫描后用户编辑的内容会被保留', async () => {
 
   await expect(demoPage.locator('#fullname')).toHaveValue('用户自己写的姓名');
   expect(outcomeOf(snapshot, '姓名')).toEqual({ outcome: 'preserved', reasonCode: 'EXISTING_VALUE' });
+});
+
+test('AG-007 占位手机号即使批准覆盖也不改写网页已有非占位号', async () => {
+  await demoPage.reload();
+  const tab = await findDemoTab(appPage, 'basic.html');
+  await demoPage.locator('#phone').fill('13900001111');
+  const { run, snapshot } = await runFill(appPage, tab.tabId, profileVersionId);
+  expect(outcomeOf(snapshot, '手机号')).toEqual({ outcome: 'preserved', reasonCode: 'EXISTING_VALUE' });
+  await expect(demoPage.locator('#phone')).toHaveValue('13900001111');
+
+  const phone = snapshot.report.fields.find((field) => field.label === '手机号');
+  expect(phone?.source).toEqual({ section: 'personal', field: 'phone' });
+  const retry = await callBackground<{ verified: boolean; outcome: { outcome: string; reasonCode: string } }>(appPage, 'RETRY_FIELD', {
+    runId: run.runId,
+    fieldId: phone!.fieldId,
+    source: { section: 'personal', field: 'phone' },
+    remember: false,
+    overwriteExisting: true,
+  });
+  expect(retry.verified).toBe(false);
+  expect(retry.outcome.outcome).toBe('preserved');
+  expect(retry.outcome.reasonCode).toBe('EXISTING_VALUE');
+  await expect(demoPage.locator('#phone')).toHaveValue('13900001111');
 });
 
 test('E05 连续点击不会创建并行运行', async () => {

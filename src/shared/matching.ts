@@ -1,3 +1,6 @@
+import { questionScopeAllowed } from './question-scope';
+import { requiresAllItems } from './control-semantics';
+import { domainAllowed } from './applygo/authorization';
 import { ALIAS_INDEX, getCatalogField, getSection, isRepeatedSection } from './field-catalog';
 import { normalizeLabel } from './normalize';
 import type {
@@ -62,6 +65,14 @@ export function bindRecords(
   options: BindRecordsOptions = {},
 ): Map<string, RecordBindingResult> {
   const result = new Map<string, RecordBindingResult>();
+  // A new profile has no candidate records to choose from. This is missing data,
+  // not ambiguity, regardless of whether the page permits order fallback.
+  if (records.length === 0) {
+    for (const instance of instances) result.set(instance.recordInstanceId, {
+      ok: false, reasonCode: 'SOURCE_MISSING', message: '履历尚未添加此类经历，请先在档案中补充并核对',
+    });
+    return result;
+  }
   const used = new Set<string>();
   const pending: RecordInstance[] = [];
 
@@ -154,10 +165,10 @@ export function bindRecords(
     }
   }
 
-  // 4) 明确默认记录占用第一个尚未绑定的页面槽位。
+  // 4) 仅剩一个待绑定槽位时可使用明确默认记录。多空槽不凭默认标记推断顺序。
   // 这不是猜测：默认标记由用户在履历编辑器中维护。
   let afterDefault = afterDegree;
-  if (options.defaultRecordId && afterDegree.length > 0 && !used.has(options.defaultRecordId)) {
+  if (options.defaultRecordId && afterDegree.length === 1 && !used.has(options.defaultRecordId)) {
     const exists = records.some((record) => record.id === options.defaultRecordId);
     if (exists) {
       const first = afterDegree.slice().sort((a, b) => a.order - b.order)[0]!;
@@ -202,12 +213,14 @@ export function bindRecords(
 export interface MatchContext {
   data: ProfileData;
   profileId: string;
+  origin?: string;
+  scopeKeys?: string[];
   /** 已按站点、路由与表单结构过滤，并通过页面校验的规则。 */
   rules: SavedMapping[];
   /** 适配器给出的明确绑定：fieldId -> FieldRef（不含 recordId）。 */
   adapterBindings?: Map<string, Omit<FieldRef, 'recordId'>>;
-  /** 用户本轮手动绑定：fieldId -> FieldRef（不含 recordId）。 */
-  manualBindings?: Map<string, Omit<FieldRef, 'recordId'>>;
+  /** 用户本轮手动绑定：fieldId -> 用户选定的完整 FieldRef。 */
+  manualBindings?: Map<string, FieldRef>;
   /** recordInstanceId -> 绑定结果。 */
   recordBindings: Map<string, RecordBindingResult>;
 }
@@ -216,7 +229,7 @@ export type MatchDecision =
   | { kind: 'matched'; source: FieldRef; score: number; reasons: MatchReason[] }
   | { kind: 'rejected'; reasonCode: ReasonCode; message: string; candidates: MatchCandidate[] };
 
-const refKey = (ref: Omit<FieldRef, 'recordId'>) => `${ref.section}.${ref.field}`;
+const refKey = (ref: FieldRef) => `${ref.section}.${ref.field}.${ref.recordId ?? ''}`;
 
 function aliasCandidates(descriptor: FieldDescriptor): MatchCandidate[] {
   const out: MatchCandidate[] = [];
@@ -242,7 +255,9 @@ function aliasCandidates(descriptor: FieldDescriptor): MatchCandidate[] {
     }
   }
   const label = descriptor.normalizedLabel.toLowerCase();
-  const entries = ALIAS_INDEX.get(label) ?? [];
+  const entries = (ALIAS_INDEX.get(label) ?? []).map(entry =>
+    requiresAllItems(descriptor) && entry.section === 'preferences' && entry.field === 'primaryPreferredCity'
+      ? { ...entry, field: 'preferredCities' } : entry);
   if (entries.length > 0) {
     const inSection = entries.filter((entry) => entry.section === descriptor.section);
     const usable = inSection.length > 0 ? inSection : descriptor.section === 'unknown' ? entries : [];
@@ -289,7 +304,7 @@ function ruleCandidate(descriptor: FieldDescriptor, rules: SavedMapping[]): Matc
   if (section === 'unknown') return null;
   if (!getCatalogField(section, rule.sourceField)) return null;
   return {
-    source: { section, field: rule.sourceField },
+    source: { section, field: rule.sourceField, ...(section === 'customFields' && rule.recordSelector.kind === 'record' ? { recordId: rule.recordSelector.recordId } : {}) },
     score: SCORE.userRule,
     reasons: ['user-rule'],
   };
@@ -306,13 +321,38 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
   if (manual) {
     candidates.push({ source: manual, score: SCORE.manual, reasons: ['manual-binding'] });
   } else {
+    const allowedCustomHits = context.data.customFields.filter((field) =>
+      questionScopeAllowed(field, context.scopeKeys) &&
+      (!context.origin || domainAllowed(context.origin, field.applicableDomains)) &&
+      [field.label, ...field.aliases].some((label) => normalizeLabel(label).toLowerCase() === descriptor.normalizedLabel.toLowerCase()),
+    );
+    const priority=(field:import('./types').CustomField)=>field.scope?.kind==='run'?2:field.scope?.kind==='application'?1:0;
+    const maxPriority=Math.max(0,...allowedCustomHits.map(priority));
+    const customHits=allowedCustomHits.filter(field=>priority(field)===maxPriority);
+    if (customHits.length > 1 || (customHits.length > 0 && (ALIAS_INDEX.get(descriptor.normalizedLabel.toLowerCase())?.length ?? 0) > 0)) {
+      return { kind: 'rejected', reasonCode: 'AMBIGUOUS_FIELD', message: '自定义字段与其他来源名称冲突，需要明确选择', candidates: [] };
+    }
+    const customRules = context.rules.filter((rule) => rule.section === 'customFields' && rule.fieldFingerprint === descriptor.semanticFingerprint);
+    if (customRules.some((rule) => rule.recordSelector.kind !== 'record' || rule.recordSelector.profileId !== context.profileId || !context.data.customFields.some((field) => field.id === (rule.recordSelector.kind === 'record' ? rule.recordSelector.recordId : '')))) {
+      return { kind: 'rejected', reasonCode: 'RULE_STALE', message: '自定义来源已删除或属于另一份档案', candidates: [] };
+    }
     const rule = ruleCandidate(descriptor, context.rules);
     if (rule) {
       candidates.push(rule);
     } else {
       const adapter = context.adapterBindings?.get(descriptor.fieldId);
       if (adapter) candidates.push({ source: adapter, score: SCORE.adapter, reasons: ['site-adapter'] });
-      else candidates.push(...aliasCandidates(descriptor), ...hintCandidates(descriptor));
+      else if (customHits.length === 1) candidates.push({ source: { section: 'customFields', recordId: customHits[0]!.id, field: 'value' }, score: SCORE.sectionAlias, reasons: ['custom-alias'] });
+      else {
+        // “联系电话”也可能属于证明人等第三方。未知分区不凭唯一别名或 phone 提示认定为本人。
+        const label = descriptor.normalizedLabel;
+        const uncertainContact = descriptor.section === 'unknown' && /^(联系电话|联系方式)$/.test(label);
+        const thirdPartyContact = /(证明人|推荐人|紧急联系人|联系人).*(电话|手机|联系方式)/.test(label);
+        if (uncertainContact || thirdPartyContact) {
+          return { kind: 'rejected', reasonCode: 'AMBIGUOUS_FIELD', message: '无法确认此联系方式属于本人还是他人，请明确选择资料来源', candidates: [] };
+        }
+        candidates.push(...aliasCandidates(descriptor), ...hintCandidates(descriptor));
+      }
     }
   }
 
@@ -354,12 +394,36 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
   }
 
   const section = best.source.section as KnownSection;
-  if (!getSection(section)) {
+  if (!getSection(section) || !getCatalogField(section, best.source.field)) {
     return { kind: 'rejected', reasonCode: 'NO_MATCH', message: '候选字段不在白名单中', candidates: ranked };
   }
 
+  if (section === 'customFields') {
+    if (!context.data.customFields.some((field) => field.id === best.source.recordId) || best.source.field !== 'value') {
+      return { kind: 'rejected', reasonCode: 'SOURCE_MISSING', message: '自定义答案不存在', candidates: ranked };
+    }
+    return { kind: 'matched', source: { ...best.source }, score: best.score, reasons: best.reasons };
+  }
   if (isRepeatedSection(section)) {
+    // Explicit source selection must determine the value before projection, never merely relabel an action.
+    if (manual?.recordId) {
+      const records = (context.data as unknown as Record<string, unknown>)[section];
+      if (!Array.isArray(records) || !records.some((record: { id?: unknown }) => record.id === manual.recordId)) {
+        return { kind: 'rejected', reasonCode: 'SOURCE_MISSING', message: '用户选定的经历不存在', candidates: ranked };
+      }
+      return { kind: 'matched', source: { ...manual }, score: best.score, reasons: best.reasons };
+    }
     if (!descriptor.recordInstanceId) {
+      // 意向区「现从事行业」等挂在 preferences 槽、无经历卡 instance：仅当履历该分区恰好一条时采用。
+      const alone = (context.data as unknown as Record<string, unknown>)[section];
+      if (Array.isArray(alone) && alone.length === 1 && alone[0] && typeof alone[0] === 'object' && alone[0] !== null && 'id' in alone[0] && typeof (alone[0] as { id: unknown }).id === 'string') {
+        return {
+          kind: 'matched',
+          source: { section, recordId: (alone[0] as { id: string }).id, field: best.source.field },
+          score: best.score,
+          reasons: best.reasons,
+        };
+      }
       return {
         kind: 'rejected',
         reasonCode: 'AMBIGUOUS_RECORD',

@@ -1,0 +1,100 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UCS2-H /DescendantFonts [6 0 R] /ToUnicode 7 0 R >>
+endobj
+5 0 obj
+<< /Length 401 >>
+stream
+BT /F1 12 Tf 72 760 Td <59d3540dff1a865a678400500044004675286237> Tj
+0 -20 Td <90ae7bb1ff1a0063006a006b0040006500780061006d0070006c0065002e0063006f006d> Tj
+0 -20 Td <655980b27ecf5386> Tj
+0 -20 Td <5b666821ff1a865a67844e2d658759275b66> Tj
+0 -20 Td <5b665386ff1a785558eb> Tj
+0 -20 Td <5f0059cb65f695f4ff1a0032003000320034002d00300039> Tj
+0 -20 Td <7ed3675f65f695f4ff1a0032003000320036002d00310030> Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 4 >> /FontDescriptor 8 0 R /DW 1000 >>
+endobj
+7 0 obj
+<< /Length 994 >>
+stream
+/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def /CMapName /FictionalUnicode def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange 48 beginbfchar <59d3> <59d3>
+<540d> <540d>
+<ff1a> <ff1a>
+<865a> <865a>
+<6784> <6784>
+<0050> <0050>
+<0044> <0044>
+<0046> <0046>
+<7528> <7528>
+<6237> <6237>
+<90ae> <90ae>
+<7bb1> <7bb1>
+<0063> <0063>
+<006a> <006a>
+<006b> <006b>
+<0040> <0040>
+<0065> <0065>
+<0078> <0078>
+<0061> <0061>
+<006d> <006d>
+<0070> <0070>
+<006c> <006c>
+<002e> <002e>
+<006f> <006f>
+<6559> <6559>
+<80b2> <80b2>
+<7ecf> <7ecf>
+<5386> <5386>
+<5b66> <5b66>
+<6821> <6821>
+<4e2d> <4e2d>
+<6587> <6587>
+<5927> <5927>
+<7855> <7855>
+<58eb> <58eb>
+<5f00> <5f00>
+<59cb> <59cb>
+<65f6> <65f6>
+<95f4> <95f4>
+<0032> <0032>
+<0030> <0030>
+<0034> <0034>
+<002d> <002d>
+<0039> <0039>
+<7ed3> <7ed3>
+<675f> <675f>
+<0036> <0036>
+<0031> <0031> endbfchar endcmap CMapName currentdict /CMap defineresource pop end end
+endstream
+endobj
+8 0 obj
+<< /Type /FontDescriptor /FontName /STSong-Light /Flags 6 /FontBBox [-25 -254 1000 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 680 /StemV 80 >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000380 00000 n 
+0000000832 00000 n 
+0000001012 00000 n 
+0000002057 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+2229
+%%EOF

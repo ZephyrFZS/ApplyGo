@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01T21:55+08:00",
+  "versionExpected": "0.16.69",
+  "url": "https://campus.ke.com/form?fromPage=editMyResume",
+  "method": "Chrome AppleScript execute javascript after Apple Events recovered",
+  "phone": {
+    "val": "[账号手机·已脱敏]",
+    "err": null,
+    "text": "手机号 中国大陆"
+  },
+  "formShape": "12 form-item; 姓名/邮箱/学校等为空，仅手机有账号预填号",
+  "interpretation": "当前是空白/未再填状态，不是填写后对照。手机仍为账号号且无「请输入11位手机号」，说明至少未被写成 000…；要闭环 0.16.69 仍需在本页用重载后的扩展再点一次填写后回读。",
+  "submitted": false
+}

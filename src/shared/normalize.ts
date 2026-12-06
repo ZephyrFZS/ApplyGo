@@ -34,6 +34,32 @@ export function valuesEqual(a: string, b: string): boolean {
   return normalizeText(a).toLowerCase() === normalizeText(b).toLowerCase();
 }
 
+/**
+ * 虚构测试履历中的全零占位电话（如 00000000000）。
+ * 仅识别足够长的全零数字串，避免把短 QQ/工号误判进来。
+ */
+export function isFictionalPhonePlaceholder(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 8 && /^0+$/.test(digits);
+}
+
+/** 标签是否像手机/电话字段（含紧急联系人电话）。 */
+export function isPhoneFieldLabel(label: string): boolean {
+  return /(手机|电话|mobile|phone|(^|[^a-z])tel([^a-z]|$))/i.test(normalizeText(label));
+}
+
+/**
+ * 履历是全零占位号、网页已有不同的非占位号时，即使用户批准覆盖也不写入。
+ * 空字段仍允许写入占位号，保证 localhost 演示与 e2e 不受影响。
+ */
+export function shouldPreserveExistingPhone(label: string, current: string, next: string): boolean {
+  if (!isPhoneFieldLabel(label)) return false;
+  if (!current.trim() || valuesEqual(current, next)) return false;
+  if (!isFictionalPhonePlaceholder(next)) return false;
+  if (isFictionalPhonePlaceholder(current)) return false;
+  return true;
+}
+
 /** 空值判定。注意 false 与 0 是有效值，不能当作缺失。 */
 export function isMissing(value: unknown): boolean {
   if (value === null || value === undefined) return true;

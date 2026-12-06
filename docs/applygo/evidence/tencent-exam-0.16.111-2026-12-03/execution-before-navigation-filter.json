@@ -1,0 +1,1244 @@
+{
+  "version": "0.16.111",
+  "runId": "run-58a4173d-7042-4321-a93a-8fa901d05642",
+  "phase": "completed",
+  "summary": {
+    "ready": 0,
+    "filled": 29,
+    "unchanged": 2,
+    "preserved": 0,
+    "pending": 27,
+    "failed": 0
+  },
+  "modelCalls": 0,
+  "activeSourceIsV8": true,
+  "fields": [
+    {
+      "fieldId": "field-0",
+      "label": "内推串码",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "disabled",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-1",
+      "label": "姓名*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "fullName"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 88,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-2",
+      "label": "国家/地区*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "nationality"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 376,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-3",
+      "label": "个人证件*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-4",
+      "label": "手机国际区号",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-5",
+      "label": "手机号码*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "phone"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-6",
+      "label": "邮箱*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "email"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-7",
+      "label": "当前所处地",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "currentCity"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 1379,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-8",
+      "label": "微信号*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "wechat"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-9",
+      "label": "QQ号*",
+      "section": "personal",
+      "source": {
+        "section": "personal",
+        "field": "qq"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-10",
+      "label": "紧急联系人*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-11",
+      "label": "紧急联系人电话*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "REQUIRES_USER_ACTION",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "sensitive_target",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-12",
+      "label": "期望工作城市*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "preferredCities"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 848,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      }
+    },
+    {
+      "fieldId": "field-13",
+      "label": "感兴趣的事业群*",
+      "section": "preferences",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-14",
+      "label": "参加面试城市*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "interviewCity"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 226,
+      "stage": "execute"
+    },
+    {
+      "fieldId": "field-15",
+      "label": "学历*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "degreeLevel"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 379,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-16",
+      "label": "学校名称*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "school"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 79,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-17",
+      "label": "目前就读地*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "city"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 2496,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      }
+    },
+    {
+      "fieldId": "field-18",
+      "label": "开始时间",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 204,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-19",
+      "label": "结束时间",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-20",
+      "label": "院系*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "department"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-21",
+      "label": "专业*",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 85,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-22",
+      "label": "成绩排名",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "majorRanking"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 368,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-23",
+      "label": "GPA-GPA",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpa"
+      },
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-24",
+      "label": "GPA-BASE",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "gpaScale"
+      },
+      "outcome": "pending",
+      "reasonCode": "SOURCE_MISSING",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "value_missing",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-25",
+      "label": "导师 *",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "advisor"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-26",
+      "label": "实验室",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "lab"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 75,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-27",
+      "label": "研究方向",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "researchDirection"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-28",
+      "label": "论文",
+      "section": "education",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-29",
+      "label": "无实习经历",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-30",
+      "label": "公司*",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "company"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 131,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-31",
+      "label": "职位*",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "title"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 74,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-32",
+      "label": "开始时间",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 228,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-33",
+      "label": "结束时间",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-34",
+      "label": "至今",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "elapsedMs": 1,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-35",
+      "label": "描述",
+      "section": "internships",
+      "source": {
+        "section": "internships",
+        "recordId": "intern-demo-001",
+        "field": "description"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-36",
+      "label": "无项目经历",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-37",
+      "label": "项目名称*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 79,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-38",
+      "label": "在项目中担任的角色*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "role"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-39",
+      "label": "开始时间",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "startDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 75,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-40",
+      "label": "结束时间",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 76,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-41",
+      "label": "至今",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "endDate"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "elapsedMs": 0,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-42",
+      "label": "描述*",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "description"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 77,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-43",
+      "label": "无获奖信息",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-44",
+      "label": "请列出你常用的 AI 工具&模型*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-45",
+      "label": "请描述一个或多个你与AI协作完成的项目或任务*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-46",
+      "label": "相关项目或作品链接",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-47",
+      "label": "语言考试分数",
+      "section": "languages",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-48",
+      "label": "开发语言*",
+      "section": "preferences",
+      "source": {
+        "section": "preferences",
+        "field": "developmentLanguages"
+      },
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "elapsedMs": 662,
+      "stage": "execute",
+      "detail": {
+        "code": "option_missing",
+        "stage": "execute"
+      }
+    },
+    {
+      "fieldId": "field-49",
+      "label": "个人主页链接",
+      "section": "unknown",
+      "source": {
+        "section": "personal",
+        "field": "homepage"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 78,
+      "stage": "verify"
+    },
+    {
+      "fieldId": "field-50",
+      "label": "以上资料证明人*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-51",
+      "label": "证明人身份*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-52",
+      "label": "联系电话*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_FIELD",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-53",
+      "label": "补充信息*",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-54",
+      "label": "我已阅读并同意 《腾讯招聘隐私政策》 ，且认同腾讯公司正直诚信价值观，承诺所填简历真实可信，并对由于提供虚假信息而引发的结果承担相应的法律责任，如有虚假，责任自负。",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "elapsedMs": 0,
+      "stage": "plan",
+      "detail": {
+        "code": "unsupported_control",
+        "stage": "plan"
+      }
+    },
+    {
+      "fieldId": "field-55",
+      "label": "求职攻略",
+      "section": "unknown",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-56",
+      "label": "个人证件*",
+      "section": "personal",
+      "source": null,
+      "outcome": "pending",
+      "reasonCode": "NO_MATCH",
+      "elapsedMs": 0,
+      "stage": "plan"
+    },
+    {
+      "fieldId": "field-57",
+      "label": "语言证书",
+      "section": "languages",
+      "source": {
+        "section": "languages",
+        "recordId": "full-language-2",
+        "field": "certificate"
+      },
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "elapsedMs": 544,
+      "stage": "verify"
+    }
+  ],
+  "descriptors": [
+    {
+      "fieldId": "field-0",
+      "label": "内推串码",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": "网页将此字段设为禁用或只读，请在网页中处理或修改来源资料",
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-1",
+      "label": "姓名*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-2",
+      "label": "国家/地区*",
+      "section": "personal",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-3",
+      "label": "个人证件*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-4",
+      "label": "手机国际区号",
+      "section": "personal",
+      "controlKind": "unsupported",
+      "unsupportedReason": "这是独立的手机国际区号；当前没有独立区号来源，请在网页核对，扩展保留已有值",
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-5",
+      "label": "手机号码*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-6",
+      "label": "邮箱*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-7",
+      "label": "当前所处地",
+      "section": "personal",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-8",
+      "label": "微信号*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-9",
+      "label": "QQ号*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-10",
+      "label": "紧急联系人*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-11",
+      "label": "紧急联系人电话*",
+      "section": "personal",
+      "controlKind": "text",
+      "unsupportedReason": "敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用",
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-12",
+      "label": "期望工作城市*",
+      "section": "preferences",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-13",
+      "label": "感兴趣的事业群*",
+      "section": "preferences",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-14",
+      "label": "参加面试城市*",
+      "section": "preferences",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-15",
+      "label": "学历*",
+      "section": "education",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-16",
+      "label": "学校名称*",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-17",
+      "label": "目前就读地*",
+      "section": "education",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-18",
+      "label": "开始时间",
+      "section": "education",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-19",
+      "label": "结束时间",
+      "section": "education",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-20",
+      "label": "院系*",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-21",
+      "label": "专业*",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-22",
+      "label": "成绩排名",
+      "section": "education",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-23",
+      "label": "GPA-GPA",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-24",
+      "label": "GPA-BASE",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-25",
+      "label": "导师 *",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-26",
+      "label": "实验室",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-27",
+      "label": "研究方向",
+      "section": "education",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-28",
+      "label": "论文",
+      "section": "education",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": "education-rec-0"
+    },
+    {
+      "fieldId": "field-29",
+      "label": "无实习经历",
+      "section": "unknown",
+      "controlKind": "checkbox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-30",
+      "label": "公司*",
+      "section": "internships",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-31",
+      "label": "职位*",
+      "section": "internships",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-32",
+      "label": "开始时间",
+      "section": "internships",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-33",
+      "label": "结束时间",
+      "section": "internships",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-34",
+      "label": "至今",
+      "section": "internships",
+      "controlKind": "checkbox",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-35",
+      "label": "描述",
+      "section": "internships",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": "internships-rec-0"
+    },
+    {
+      "fieldId": "field-36",
+      "label": "无项目经历",
+      "section": "unknown",
+      "controlKind": "checkbox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-37",
+      "label": "项目名称*",
+      "section": "projects",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-38",
+      "label": "在项目中担任的角色*",
+      "section": "projects",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-39",
+      "label": "开始时间",
+      "section": "projects",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-40",
+      "label": "结束时间",
+      "section": "projects",
+      "controlKind": "date-picker",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-41",
+      "label": "至今",
+      "section": "projects",
+      "controlKind": "checkbox",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-42",
+      "label": "描述*",
+      "section": "projects",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": "projects-rec-0"
+    },
+    {
+      "fieldId": "field-43",
+      "label": "无获奖信息",
+      "section": "unknown",
+      "controlKind": "checkbox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-44",
+      "label": "请列出你常用的 AI 工具&模型*",
+      "section": "unknown",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-45",
+      "label": "请描述一个或多个你与AI协作完成的项目或任务*",
+      "section": "unknown",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-46",
+      "label": "相关项目或作品链接",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-47",
+      "label": "语言考试分数",
+      "section": "languages",
+      "controlKind": "unsupported",
+      "unsupportedReason": "请先核对考试类型与对应成绩；此复合控件的分数需在网页手动填写，避免串用其他考试分数",
+      "recordInstanceId": "languages-rec-0"
+    },
+    {
+      "fieldId": "field-48",
+      "label": "开发语言*",
+      "section": "preferences",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-49",
+      "label": "个人主页链接",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-50",
+      "label": "以上资料证明人*",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-51",
+      "label": "证明人身份*",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-52",
+      "label": "联系电话*",
+      "section": "unknown",
+      "controlKind": "text",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-53",
+      "label": "补充信息*",
+      "section": "unknown",
+      "controlKind": "textarea",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-54",
+      "label": "我已阅读并同意 《腾讯招聘隐私政策》 ，且认同腾讯公司正直诚信价值观，承诺所填简历真实可信，并对由于提供虚假信息而引发的结果承担相应的法律责任，如有虚假，责任自负。",
+      "section": "unknown",
+      "controlKind": "unsupported",
+      "unsupportedReason": "声明与授权类勾选需要你自己确认",
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-55",
+      "label": "求职攻略",
+      "section": "unknown",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-56",
+      "label": "个人证件*",
+      "section": "personal",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": null
+    },
+    {
+      "fieldId": "field-57",
+      "label": "语言证书",
+      "section": "languages",
+      "controlKind": "combobox",
+      "unsupportedReason": null,
+      "recordInstanceId": "languages-rec-0"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": "0.16.107",
+  "baseline": "0.16.106",
+  "date": "2026-12-03",
+  "status": "LOCAL_AND_FIVE_FIELD_LIVE_DELTA_PASSED",
+  "contentMarker": "applygo-semantic-v45",
+  "bug": "Section-level no-work checkbox occupied the sole work source before the actual card; five fields incorrectly SOURCE_MISSING.",
+  "reproduction": {
+    "newUnitTests": 4,
+    "failedBeforeFix": 2
+  },
+  "checks": {
+    "unitPassed": 62,
+    "browserPassed": 4,
+    "browserFile": "67-feishu-formily-records.spec.ts",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "fullSuite": false
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.106-a152d6c3-5363-4dbd-918c-b30ba09d53a4",
+    "files": 218,
+    "checked": true
+  },
+  "permissionsChanged": false,
+  "schemaChanged": false,
+  "realProfileModified": false,
+  "remaining": [
+    "Required missing facts and non-equivalent options require the user; not submission-ready automatically",
+    "Fresh 107 all-empty three-site rerun not performed; accepted scope uses 106 baseline + 107 delta",
+    "Store gate D postponed"
+  ],
+  "live": {
+    "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+    "fieldsFilled": 5,
+    "verified": 5,
+    "independentReadbackMatched": true,
+    "sourceUnchanged": true,
+    "originalV8Unchanged": true,
+    "runtimeVersionObserved": "0.16.107",
+    "noOtherFieldsRetried": true
+  },
+  "entry": "docs/applygo/SECTION-SWITCH-0.16.107.md",
+  "acceptanceStatus": "INCREMENTAL_SCOPED_ACCEPTANCE_COMPLETED_MANUAL_REQUIRED"
+}

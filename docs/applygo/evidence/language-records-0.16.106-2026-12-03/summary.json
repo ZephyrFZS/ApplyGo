@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.106",
+  "contentMarker": "applygo-semantic-v45",
+  "status": "LOCAL_CHECKS_PASSED_LIVE_BLOCKED",
+  "entry": "docs/applygo/LANGUAGE-RECORDS-0.16.106.md",
+  "baseline": "0.16.105",
+  "reproduction": {
+    "unitTests": 9,
+    "expectedFailuresBeforeFix": 6,
+    "observed": "Identical ability records requested three more slots; conflicting abilities still generated actions; empty section requested four slots.",
+    "initialNegativeTestIssue": "approved:false is intentionally rejected by protocol literal true; test corrected to expect BAD_MESSAGE then use CANCEL_CONFIRMATION. No product authorization policy changed."
+  },
+  "checks": {
+    "unitPassed": 90,
+    "unitFiles": [
+      "language-record-plan.test.ts",
+      "storage-planner.test.ts",
+      "matching.test.ts"
+    ],
+    "browserPassedUniqueScenarios": 13,
+    "browserFiles": [
+      "69-language-records.spec.ts",
+      "17-one-time-confirmation.spec.ts",
+      "09-moka-adapter.spec.ts",
+      "67-feishu-formily-records.spec.ts"
+    ],
+    "browserNote": "6 of first 7 passed; corrected the new negative test protocol call and reran only it (passed); 6 original Moka/Feishu regression scenarios passed. 13 unique scenarios total.",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionFiles": 218,
+    "productionEqualsDist": true,
+    "fullSuite": false
+  },
+  "changes": [
+    "Only recognized ability-only language fields collapse identical projections to original representative IDs",
+    "Conflicting abilities require explicit record choice; original exam records retained",
+    "Empty language section discovers one slot before a single bounded refinement; five-slot total cap preserved; failed Add is not retried"
+  ],
+  "authorizationRefusal": "Isolated real UI and API: negative approval rejected, cancelled grant cannot execute, policy unchanged, no page write. Live still pending.",
+  "manualClosure": "Isolated real UI: user-completed does not become verified; reversible and persists across reload. Live still pending.",
+  "liveValidation": {
+    "attempted": true,
+    "writesThisRound": 0,
+    "loaded106Verified": false,
+    "blocker": "Native extension reload button became invalid; fresh state returned cgWindowNotFound. Stopped without repeated attempts.",
+    "lastObservedLoadedVersion": "0.16.105"
+  },
+  "permissionsChanged": false,
+  "schemaChanged": false,
+  "realProfileModified": false,
+  "rollback": {
+    "archive": "work/rollback/0.16.105-49af97a9-3cdf-400a-9438-b6b222a31591",
+    "checked": true,
+    "files": 218
+  },
+  "remaining": [
+    "106 Moka targeted live capability-card check",
+    "one-time authorization refusal live path",
+    "manual closure live path"
+  ]
+}

@@ -1,5 +1,13 @@
+import { requiresAllItems } from '../shared/control-semantics';
+import { dateDisplayMatches } from '../shared/dates';
+import { ActionWaitError, withWaitGuard, type WaitGuard } from './action-wait';
+import { cascaderPathMatches } from './components/element-cascader';
+import { tryGenericDropdown } from './controls/generic-dropdown';
+import {readFeishuUdAreaValues} from './controls/feishu-ud-tree';
 import { fieldFingerprint } from '../shared/fingerprints';
 import { normalizeLabel, valuesEqual } from '../shared/normalize';
+import { industryLabelMatchesCandidate } from '../shared/profile-enums';
+import { matchSalaryOption } from '../shared/salary-bands';
 import type { ExecutionOutcome } from '../shared/protocol';
 import type { FillAction, ReasonCode, SectionKind } from '../shared/types';
 import { fillCombobox } from './controls/combobox';
@@ -15,12 +23,16 @@ import { failResult, okResult, readCurrentValue, revalidateTarget, type ControlR
 
 /** 有限顺序执行、停止、过期检查。所有动作都在目标页面按顺序进行。 */
 
-export const DEFAULT_BUDGET_MS = 45_000;
+export const DEFAULT_BUDGET_MS = 90_000;
 const MAX_RETRIES = 1;
+const MAX_ACTION_MS = 15_000;
 const RETRYABLE: ReasonCode[] = ['TIMEOUT', 'STALE_PAGE'];
 /** 网页可能在写入之后才异步提示错误，结束前统一复查一次。 */
 const ASYNC_VALIDATION_SETTLE_MS = 800;
 const LATE_ROLLBACK_RETRY_KINDS = new Set<FillAction['kind']>(['text', 'textarea']);
+const OVERLAY_KINDS = new Set<FillAction['kind']>([
+  'combobox', 'date-picker', 'select',
+]);
 
 export interface ExecutionContext {
   runId: string;
@@ -32,6 +44,7 @@ export interface ExecutionContext {
   onProgress: (completed: number, total: number, outcome: ExecutionOutcome | null) => void;
   isCancelled: () => boolean;
   isStale: () => boolean;
+  validateConfirmation?: (action: FillAction) => boolean;
 }
 
 export interface ExecutionSummary {
@@ -41,14 +54,19 @@ export interface ExecutionSummary {
 }
 
 /**
- * 自定义选择器会触发 React 重渲染。先完成所有结构化选择，最后再写普通文本，
- * 避免后续下拉拿旧表单快照把已经回读成功的单行输入回滚。
+ * 先写普通文本／原生日期，再点下拉与复杂日期控件。
+ * 小鹏等长表：若先跑 UD 下拉／throne 起止，失败等待会耗尽整轮预算，姓名／公司等永远轮不到。
+ * 下拉引发的 React 快照回滚：结束时 settleAsyncValidation 会对变回空白的文本重提一次。
  */
 function orderedActions(actions: FillAction[]): FillAction[] {
   const priority = (action: FillAction) => {
-    // 邮箱常带异步账号校验；最后写入，避免后续字段更新用旧表单快照覆盖它。
-    if (action.source.section === 'personal' && action.source.field === 'email') return 2;
-    return action.kind === 'text' || action.kind === 'textarea' || action.kind === 'date' || action.kind === 'month' ? 1 : 0;
+    // 邮箱常带异步账号校验；放在文本段末尾。
+    if (action.source.section === 'personal' && action.source.field === 'email') return 1;
+    if (action.kind === 'text' || action.kind === 'textarea' || action.kind === 'date' || action.kind === 'month') {
+      return 0;
+    }
+    if (action.kind === 'checkbox' || action.kind === 'radio') return 2;
+    return 3;
   };
   return actions
     .map((action, index) => ({ action, index }))
@@ -56,29 +74,58 @@ function orderedActions(actions: FillAction[]): FillAction[] {
     .map(({ action }) => action);
 }
 
+/** 清掉上一字段留下的 UD／throne 遮罩，避免挡点击或吞掉后续文本焦点。 */
+function dismissOpenOverlays(document: Document): void {
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+}
+
 function actionValueStillPresent(entry: ControlEntry, action: FillAction): boolean {
   const current = readCurrentValue(entry).trim();
   if (action.kind === 'checkbox') return current === (action.value === true ? 'true' : 'false');
   const candidates = Array.isArray(action.value) ? action.value : [String(action.value)];
+  if (entry.component?.id === 'generic-element-ui-search-cascader-v1') return candidates.some(candidate => cascaderPathMatches(current, candidate));
+  if (entry.component?.readValues) {
+    const selected = entry.component.readValues(entry.primary);
+    if (requiresAllItems(entry.descriptor) && selected.length !== candidates.length) return false;
+    return candidates.every(candidate => selected.some(value => normalizeLabel(value) === normalizeLabel(candidate)));
+  }
+  if (entry.areaPickerKind === 'feishu-ud-tree-area-multi') {
+    const selected = readFeishuUdAreaValues(entry.primary);
+    return candidates.every((candidate) => selected.some((value) => areaValuesEqual(value, candidate)));
+  }
   if (entry.areaPickerKind === 'beisen-phoenix-area-multi') {
     const selected = readBeisenMultiAreaValues(entry.primary);
     return candidates.every((candidate) => selected.some((value) => areaValuesEqual(value, candidate)));
   }
-  if (entry.areaPickerKind === 'beisen-phoenix-area' || entry.areaPickerKind === 'feishu-tree-area' ||
+  if (entry.areaPickerKind === 'beisen-phoenix-area' || entry.areaPickerKind === 'feishu-tree-area' || entry.areaPickerKind === 'feishu-ud-tree-area' ||
       (entry.kind === 'combobox' && /(?:城市|地点|现居|籍贯)/.test(entry.descriptor.normalizedLabel))) {
     return candidates.some((candidate) => areaValuesEqual(current, candidate));
+  }
+  // 月薪：履历自定义「22-30k」写入网页档「25001～30000」后，settle 回读须按档位对齐，不能只比原文。
+  if (/(?:月薪|薪资|年薪)/.test(entry.descriptor.normalizedLabel)) {
+    const normalized = normalizeLabel(current).toLowerCase();
+    return candidates.some((candidate) => {
+      if (valuesEqual(current, candidate) || normalized === normalizeLabel(candidate).toLowerCase()) return true;
+      const hit = matchSalaryOption(candidate, [current]);
+      return hit !== null && normalizeLabel(hit).toLowerCase() === normalized;
+    });
+  }
+  // 行业常量：履历「互联网／软件」经搜索写入「互联网/电子商务」后，按路径前缀／段对齐回读。
+  if (entry.component?.id === 'beisen-phoenix-constant' || /行业/.test(entry.descriptor.normalizedLabel)) {
+    return candidates.some((candidate) =>
+      industryLabelMatchesCandidate(current, candidate) || industryLabelMatchesCandidate(candidate, current));
   }
   if (action.kind === 'date-picker') {
     if (entry.descriptor.datePrecision === 'year') {
       return candidates.some((candidate) => current === candidate);
     }
-    const actual = /(\d{4})\D{0,3}(\d{1,2})(?:\D{0,3}(\d{1,2}))?/.exec(current);
-    return candidates.some((candidate) => {
-      const wanted = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(candidate);
-      return Boolean(actual && wanted && actual[1] === wanted[1] &&
-        Number(actual[2]) === Number(wanted[2]) &&
-        (wanted[3] === undefined || Number(actual[3]) === Number(wanted[3])));
-    });
+    const present = entry.descriptor.datePresentValue;
+    if (present && candidates.some((candidate) => normalizeLabel(candidate) === normalizeLabel(present))) {
+      return normalizeLabel(current) === normalizeLabel(present);
+    }
+    return candidates.some(candidate => dateDisplayMatches(current, candidate,
+      entry.descriptor.datePrecision === 'month' ? 'month' : 'day'));
   }
   const normalized = normalizeLabel(current).toLowerCase();
   return candidates.some((candidate) =>
@@ -90,8 +137,10 @@ function outcomeOf(action: FillAction, result: ControlResult, elapsedMs: number)
     return {
       fieldId: action.fieldId,
       outcome: result.reasonCode === 'VALUE_ALREADY_EQUAL' ? 'unchanged' : 'filled',
+      stage:'verify',
       reasonCode: result.reasonCode,
       message: result.message,
+      ...(result.detail?{detail:result.detail}:{}),
       elapsedMs,
     };
   }
@@ -103,8 +152,10 @@ function outcomeOf(action: FillAction, result: ControlResult, elapsedMs: number)
   return {
     fieldId: action.fieldId,
     outcome: preserved ? 'preserved' : pending.includes(result.reasonCode) ? 'pending' : 'failed',
+    stage:result.detail?.stage??'execute',
     reasonCode: result.reasonCode,
     message: result.message,
+      ...(result.detail?{detail:result.detail}:{}),
     elapsedMs,
   };
 }
@@ -149,11 +200,11 @@ function currentFingerprint(entry: ControlEntry): string {
   });
 }
 
-async function applyAction(entry: ControlEntry, action: FillAction, replaceGeneratedDefault = false): Promise<ControlResult> {
+async function applyAction(entry: ControlEntry, action: FillAction, replaceGeneratedDefault = false, shouldStop: () => boolean = () => false): Promise<ControlResult> {
   const overwrite = action.overwrite === 'user-approved' || replaceGeneratedDefault;
   if (entry.component) {
     if (entry.component.kind !== action.kind) return failResult('STALE_PAGE', '控件类型发生了变化');
-    return entry.component.fill(entry, Array.isArray(action.value) ? action.value : [String(action.value)], overwrite);
+    return entry.component.fill(entry, Array.isArray(action.value) ? action.value : [String(action.value)], overwrite, shouldStop);
   }
   switch (action.kind) {
     case 'text':
@@ -170,8 +221,11 @@ async function applyAction(entry: ControlEntry, action: FillAction, replaceGener
       return fillDateInput(entry, String(action.value), overwrite);
     case 'date-picker':
       return failResult('UNSUPPORTED_WIDGET', '没有可验证的日期组件驱动');
-    case 'combobox':
+    case 'combobox': {
+      const enhanced = await tryGenericDropdown(entry, Array.isArray(action.value) ? action.value : [String(action.value)], overwrite, shouldStop);
+      if (enhanced) return enhanced;
       return fillCombobox(entry, Array.isArray(action.value) ? action.value : [String(action.value)], overwrite);
+    }
     case 'unsupported':
       return failResult('UNSUPPORTED_WIDGET', '这种控件需要手动处理');
   }
@@ -249,7 +303,8 @@ async function executeActions(context: ExecutionContext, edits: WeakMap<Element,
   const deadline = Date.now() + context.budgetMs;
   const document = window.document;
 
-  showProgress(document, `投简助手：正在填写 0/${total}`);
+  if (total === 0) return { phase: 'completed', outcomes, message: '本轮没有可执行填写项，请查看结果中的待处理原因' };
+  showProgress(document, `ApplyGo：正在填写 0/${total}`);
 
   for (const [index, action] of actions.entries()) {
     if (context.isCancelled()) {
@@ -274,11 +329,20 @@ async function executeActions(context: ExecutionContext, edits: WeakMap<Element,
     }
 
     const started = Date.now();
+    const actionDeadline = Math.min(deadline, started + MAX_ACTION_MS);
+    const guard: WaitGuard = () => context.isCancelled() ? 'USER_CANCELLED'
+      : context.isStale() ? 'STALE_PAGE' : Date.now() >= actionDeadline ? 'TIMEOUT' : null;
     let result: ControlResult = failResult('STALE_PAGE', '找不到目标字段');
     const originalEntry = plannedEntries.get(action.fieldId) ?? null;
     let entry = resolveCurrentEntry(originalEntry, action, context.getScan());
 
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+      const interruption = guard();
+      if (interruption) { result = failResult(interruption, '本次动作已停止，请核对网页'); break; }
+      if (action.confirmationStamp && (attempt > 0 || !context.validateConfirmation?.(action))) {
+        result = failResult('STALE_PAGE', '单次确认已失效，请重新预览确认');
+        break;
+      }
       if (!entry) {
         entry = resolveCurrentEntry(originalEntry, action, context.rescan());
         if (!entry) {
@@ -330,7 +394,21 @@ async function executeActions(context: ExecutionContext, edits: WeakMap<Element,
       const generated = generatedDefaults.get(action.fieldId);
       const replaceGeneratedDefault = Boolean(generated && generated.range === range &&
         generated.revision === revision && readCurrentValue(entry) === generated.value);
-      result = await applyAction(entry, action, replaceGeneratedDefault);
+      if (OVERLAY_KINDS.has(action.kind)) {
+        dismissOpenOverlays(document);
+        await delay(40);
+      }
+      try {
+        result = await withWaitGuard(guard, () => applyAction(entry!, action, replaceGeneratedDefault, () => guard() !== null));
+      } catch (error) {
+        if (!(error instanceof ActionWaitError)) throw error;
+        result = failResult(error.reasonCode, error.reasonCode === 'TIMEOUT'
+          ? '单项等待时间用尽，尚未完成核验，请检查网页当前内容' : '本次动作已停止，请检查网页当前内容');
+        break; // An expired action is never retried with a fresh deadline.
+      }
+      if (OVERLAY_KINDS.has(action.kind)) {
+        dismissOpenOverlays(document);
+      }
       if (result.ok && range && revision === (edits.get(range) ?? 0)) {
         for (const peer of peers) {
           const value = readCurrentValue(peer);
@@ -361,10 +439,12 @@ async function executeActions(context: ExecutionContext, edits: WeakMap<Element,
     outcomes.push(outcome);
     if (entry && outcome.outcome === 'filled') highlight(entry.primary, 800);
     context.onProgress(index + 1, total, outcome);
-    showProgress(document, `投简助手：正在填写 ${index + 1}/${total}`);
+    showProgress(document, `ApplyGo：正在填写 ${index + 1}/${total}`);
   }
 
-  await settleAsyncValidation(context, outcomes, actions, plannedEntries);
+  await settleAsyncValidation(context, outcomes, actions, plannedEntries, deadline);
+  if (context.isCancelled()) return {phase: 'cancelled', outcomes, message: '已停止，保留已填内容'};
+  if (context.isStale()) return {phase: 'interrupted', outcomes, message: '页面已变化'};
   hideProgress(document);
   return { phase: 'completed', outcomes, message: null };
 }
@@ -375,19 +455,24 @@ async function settleAsyncValidation(
   outcomes: ExecutionOutcome[],
   actions: FillAction[],
   plannedEntries: Map<string, ControlEntry>,
+  deadline: number,
 ): Promise<void> {
-  if (!outcomes.some((outcome) => outcome.outcome === 'filled')) return;
+  if (!outcomes.some((outcome) => outcome.outcome === 'filled' || outcome.outcome === 'unchanged') || context.isCancelled() || context.isStale()) return;
   await delay(ASYNC_VALIDATION_SETTLE_MS);
+  if (context.isCancelled() || context.isStale()) return;
   const scan = context.rescan();
   const actionByField = new Map(actions.map((action) => [action.fieldId, action]));
   for (const outcome of outcomes) {
-    if (outcome.outcome !== 'filled') continue;
+    if (outcome.outcome !== 'filled' && outcome.outcome !== 'unchanged') continue;
+    if (context.isCancelled() || context.isStale()) return;
     const action = actionByField.get(outcome.fieldId);
     const original = plannedEntries.get(outcome.fieldId) ?? null;
     const entry = action ? resolveCurrentEntry(original, action, scan) : null;
     if (!entry || !action || !entry.primary.isConnected) {
       outcome.outcome = 'failed';
       outcome.reasonCode = 'STALE_PAGE';
+      outcome.stage='verify';
+      delete outcome.detail;
       outcome.message = '最终复查时找不到已填写字段';
       continue;
     }
@@ -395,8 +480,13 @@ async function settleAsyncValidation(
       // 一些 React 表单会在其它字段更新后用旧快照清空先前的普通文本。
       // 只对本轮已经成功写过、如今变回空白的文本做一次延迟重提；若出现
       // 非空新值则视为网页或用户的新状态，绝不覆盖。
-      if (LATE_ROLLBACK_RETRY_KINDS.has(action.kind) && readCurrentValue(entry).trim() === '') {
-        const repair = await applyAction(entry, action);
+      if (outcome.outcome === 'filled' && !action.confirmationStamp && Date.now() < deadline && LATE_ROLLBACK_RETRY_KINDS.has(action.kind) && readCurrentValue(entry).trim() === '') {
+        const repairDeadline = Math.min(deadline, Date.now() + MAX_ACTION_MS);
+        const repairGuard: WaitGuard = () => context.isCancelled() ? 'USER_CANCELLED'
+          : context.isStale() ? 'STALE_PAGE' : Date.now() >= repairDeadline ? 'TIMEOUT' : null;
+        let repair: ControlResult;
+        try { repair = await withWaitGuard(repairGuard, () => applyAction(entry, action, false, () => repairGuard() !== null)); }
+        catch (error) { if (!(error instanceof ActionWaitError)) throw error; repair = failResult(error.reasonCode, '重新核验已停止'); }
         await delay(180);
         const repairedEntry = resolveCurrentEntry(original, action, context.rescan());
         if (repair.ok && repairedEntry && actionValueStillPresent(repairedEntry, action)) {
@@ -406,6 +496,8 @@ async function settleAsyncValidation(
       }
       outcome.outcome = 'failed';
       outcome.reasonCode = 'VALIDATION_FAILED';
+      outcome.stage='verify';
+      outcome.detail={code:'readback_mismatch',stage:'verify'};
       outcome.message = '网页在后续更新后撤销了这个值';
       continue;
     }
@@ -414,10 +506,12 @@ async function settleAsyncValidation(
       if (!error) continue;
       outcome.outcome = 'failed';
       outcome.reasonCode = 'VALIDATION_FAILED';
+      outcome.stage='verify';
+      outcome.detail={code:'page_validation',stage:'verify'};
       outcome.message = `网页提示：${error}`;
       break;
     }
   }
 }
 
-export { runAddRequests };
+export { orderedActions, runAddRequests };

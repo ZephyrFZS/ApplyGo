@@ -1,0 +1,32 @@
+{
+  "version": "0.16.108",
+  "runId": "run-9b47d767-b03a-4919-920f-2513d0fc8796",
+  "foregroundRequested": true,
+  "result": {
+    "outcome": {
+      "fieldId": "field-7",
+      "outcome": "filled",
+      "reasonCode": "FILLED_VERIFIED",
+      "message": "",
+      "elapsedMs": 1239
+    },
+    "verified": true,
+    "descriptor": {
+      "label": "当前所处地",
+      "section": "personal",
+      "controlKind": "combobox",
+      "fingerprint": "f1:33d2efba"
+    },
+    "mappingSaved": false
+  },
+  "raw": [
+    {
+      "reason": "FILLED_VERIFIED",
+      "message": "级联路径在关闭及失焦后保留"
+    },
+    {
+      "reason": "FILLED_VERIFIED",
+      "message": "级联路径在关闭及失焦后保留"
+    }
+  ]
+}

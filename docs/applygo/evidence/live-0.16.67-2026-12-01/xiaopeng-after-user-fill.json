@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.67",
+  "site": "xiaopeng",
+  "url": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+  "method": "AppleScript read-only DOM after user toolbar fill",
+  "filled": {
+    "姓名": "林全测（虚构）",
+    "邮箱": "full-test@example.test",
+    "年龄": "24",
+    "性别": "男",
+    "国籍": "中国",
+    "所在地点": "杭州",
+    "婚姻状况": "未婚",
+    "期望工作地点": [
+      "北京",
+      "上海",
+      "杭州"
+    ],
+    "学历": "硕士",
+    "学历类型": "海外及港澳台",
+    "专业": "信息系统",
+    "教育起止": "2025-09 ~ 2027-06",
+    "获奖名称": "产品创新奖1（虚构）",
+    "获奖时间": "2023",
+    "语言": "英语"
+  },
+  "remainingEmptyOrPending": [
+    {
+      "field": "学校名称",
+      "reason": "虚构校名不在词库；控件为可搜索 UD input，不能改成真校"
+    },
+    {
+      "field": "是否有驾驶证",
+      "reason": "履历无可靠来源"
+    },
+    {
+      "field": "精通程度",
+      "reason": "站点选项与资料「熟练」无法唯一对应"
+    }
+  ],
+  "submitted": false
+}

@@ -1,0 +1,143 @@
+[
+  {
+    "tabId": 167074956,
+    "field": {
+      "fieldId": "field-49",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "label": "项目名称",
+      "elapsedMs": 0,
+      "stage": "verify"
+    },
+    "before": {
+      "before": "示例产品项目1（虚构）",
+      "cleared": "",
+      "index": 48
+    },
+    "reply": {
+      "ok": true,
+      "requestId": "3d41cb78-6ec1-4380-90f7-0dfc08a5e306",
+      "data": {
+        "outcome": {
+          "fieldId": "field-49",
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "message": "",
+          "elapsedMs": 287
+        },
+        "verified": true,
+        "descriptor": {
+          "label": "项目名称",
+          "section": "projects",
+          "controlKind": "text",
+          "fingerprint": "f1:cdf387be"
+        },
+        "mappingSaved": false
+      }
+    },
+    "after": {
+      "value": "示例产品项目1（虚构）"
+    },
+    "restoredManually": false
+  },
+  {
+    "tabId": 167074953,
+    "field": {
+      "fieldId": "field-18",
+      "section": "education",
+      "source": {
+        "section": "education",
+        "recordId": "edu-demo-master",
+        "field": "major"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "label": "专业名称",
+      "elapsedMs": 0,
+      "stage": "verify"
+    },
+    "before": {
+      "before": "信息系统",
+      "cleared": "",
+      "index": 19
+    },
+    "reply": {
+      "ok": true,
+      "requestId": "e73e6908-d5d2-46ca-b2a2-03fb0ad8c10e",
+      "data": {
+        "outcome": {
+          "fieldId": "field-18",
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "message": "",
+          "elapsedMs": 83
+        },
+        "verified": true,
+        "descriptor": {
+          "label": "专业名称",
+          "section": "education",
+          "controlKind": "text",
+          "fingerprint": "f1:d71d2ade"
+        },
+        "mappingSaved": false
+      }
+    },
+    "after": {
+      "value": "信息系统"
+    },
+    "restoredManually": false
+  },
+  {
+    "tabId": 167075087,
+    "field": {
+      "fieldId": "field-26",
+      "section": "projects",
+      "source": {
+        "section": "projects",
+        "recordId": "project-demo-001",
+        "field": "name"
+      },
+      "outcome": "unchanged",
+      "reasonCode": "VALUE_ALREADY_EQUAL",
+      "label": "项目名称*",
+      "elapsedMs": 0,
+      "stage": "verify"
+    },
+    "before": {
+      "before": "示例产品项目1（虚构）",
+      "cleared": "",
+      "index": 25
+    },
+    "reply": {
+      "ok": true,
+      "requestId": "5ac7da67-7bd0-46f6-bf22-c69abcd58adf",
+      "data": {
+        "outcome": {
+          "fieldId": "field-26",
+          "outcome": "filled",
+          "reasonCode": "FILLED_VERIFIED",
+          "message": "",
+          "elapsedMs": 78
+        },
+        "verified": true,
+        "descriptor": {
+          "label": "项目名称*",
+          "section": "projects",
+          "controlKind": "text",
+          "fingerprint": "f1:cdf387be"
+        },
+        "mappingSaved": false
+      }
+    },
+    "after": {
+      "value": "示例产品项目1（虚构）"
+    },
+    "restoredManually": false
+  }
+]

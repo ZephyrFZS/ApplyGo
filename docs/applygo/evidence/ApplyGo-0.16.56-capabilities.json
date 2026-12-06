@@ -1,0 +1,52 @@
+{
+  "version": "0.16.56",
+  "contentMarker": "applygo-semantic-v13",
+  "featureDefault": false,
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 112,
+    "files": [
+      "projection.test.ts",
+      "matching.test.ts",
+      "storage-planner.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 21,
+    "files": [
+      "51-record-boundaries.spec.ts",
+      "52-feishu-log-regression.spec.ts",
+      "55-element-select.spec.ts",
+      "56-field-rows.spec.ts",
+      "57-element-capabilities.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "actualDOMReplay": {
+    "dateEndpoints": 6,
+    "logicalMultiSelects": 2,
+    "educationFields": 14,
+    "educationRecords": 1,
+    "network": "blocked",
+    "writeTested": false,
+    "minimalStyles": true
+  },
+  "realSiteWriteAfterFix": false,
+  "rollbackArchive": "work/rollback/0.16.55-e4b07ee2-f593-4166-96a0-19e38ec56c55",
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "limitations": [
+    "cascader and readonly calendars remain unsupported",
+    "multi different original choices require manual adjustment",
+    "missing cities, incompatible interview options remain pending",
+    "source gaps and user decisions unchanged"
+  ],
+  "evidence": "ApplyGo-0.16.56-capabilities.json",
+  "date": "2026-11-24",
+  "notes": [
+    "No whole-page or live account rerun this batch",
+    "Final ranking safe-integer guard verified by unit tests; same positive 10/100 browser case passed"
+  ]
+}

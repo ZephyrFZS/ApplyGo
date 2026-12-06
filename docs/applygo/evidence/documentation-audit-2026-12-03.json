@@ -1,0 +1,753 @@
+{
+  "date": "2026-12-03",
+  "productVersion": "0.16.111",
+  "kind": "documentation-maintenance-only",
+  "scope": "All docs Markdown inventoried and roles labeled; current product/technical/interaction/progress/acceptance/trial/release docs substantively consolidated. Historical reports retained, not revalidated as product tests.",
+  "markdownDocumentsCataloged": 112,
+  "roles": {
+    "历史/上游参考": 4,
+    "专题实施/设计参考": 51,
+    "历史快照": 14,
+    "现行规范": 16,
+    "分版本证据": 26,
+    "现行用户教程": 1
+  },
+  "checks": {
+    "currentVersionConsistent": true,
+    "sourcePublicDistProductionUnchanged": true,
+    "protectedFilesChecked": 589,
+    "protectedFilesChanged": [],
+    "shippedProductZipUnchanged": true,
+    "historicalEntrySnapshotsPreserved": 10,
+    "historicalSnapshotBodySha256Matches": true,
+    "taskIdsUnique": true,
+    "taskEvidencePathsExist": true,
+    "explicitCurrentSourcePathsExist": true,
+    "checkedLocalMarkdownLinks": 690,
+    "brokenLocalMarkdownLinks": [],
+    "realParticipantsRemainZero": true,
+    "storeStillNotSubmitted": true,
+    "fullProductTestsRunThisRound": false,
+    "productBuildRunThisRound": false,
+    "browserOrRealResumeModifiedThisRound": false,
+    "modelCalls": 0,
+    "productVersionBumped": false
+  },
+  "historicalEntryArchives": {
+    "CONSUMER-PRODUCT-PLAN.md": {
+      "archive": "CONSUMER-PRODUCT-PLAN-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "7959666af9719434388f8add84ee147e6b655a13b3526a27fa864862eedaea57"
+    },
+    "DEVELOPER-HANDOFF.md": {
+      "archive": "DEVELOPER-HANDOFF-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "d505e0af4715f14a97a769c4960bb0329264467b9520a73da27eb46bd87f8a04"
+    },
+    "KNOWN-ISSUES.md": {
+      "archive": "KNOWN-ISSUES-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "03018b4fdb084f5df8dd633203df1215bf3199f5d6004529b076b7ff5f8f8f9a"
+    },
+    "ACCEPTANCE.md": {
+      "archive": "ACCEPTANCE-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "0b730d40cd48f08759c534899ff3d0e5391671f924342e42b9ba51cf87b00232"
+    },
+    "RELEASE-GATES.md": {
+      "archive": "RELEASE-GATES-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "da2733b7a1c2539a979e1c850c73a77419b5b71dfe5f49e91b090bf061904b92"
+    },
+    "FILL-SETTLE-UX.md": {
+      "archive": "FILL-SETTLE-UX-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "94e676d72ba3d1ee8cae8632daed8b251478d31a1ee36d578b1b961b9124204d"
+    },
+    "WORKBENCH-IA.md": {
+      "archive": "WORKBENCH-IA-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "011812b2e82ee4dca6d29df39d6538a9183517d626ba1ead69f2106bc345e880"
+    },
+    "PROGRESS.md": {
+      "archive": "PROGRESS-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "f91260933181bca522890da6aab9c55dd28dbf2016cc5bdb9ef735c52ad361d2"
+    },
+    "REAL-USER-TEST-PLAN.md": {
+      "archive": "REAL-USER-TEST-PLAN-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "7cb9a787e9518f60b789d6e9b9ba876daca94cc4aa151c6fe5c1d0cdb4ede41f"
+    },
+    "STORE-SUBMISSION.md": {
+      "archive": "STORE-SUBMISSION-PRE-CONSOLIDATION-2026-12-03.md",
+      "originalSha256": "2fea2e6d3b2f2ed02655392c005653add8dcc6e4f502933910a1f4927e5428ca"
+    }
+  },
+  "linkRepairs": {
+    "fixed": [
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/applygo/DEVELOPER-HANDOFF.md",
+        "replacement": "DEVELOPER-HANDOFF.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/applygo/KNOWN-ISSUES.md",
+        "replacement": "KNOWN-ISSUES.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/applygo/FILL-ENGINE-EVALUATION.md",
+        "replacement": "FILL-ENGINE-EVALUATION.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "fixtures/profile.demo.json",
+        "replacement": "../../fixtures/profile.demo.json"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/用户使用教程.md",
+        "replacement": "../用户使用教程.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/SITE-COMPATIBILITY.md",
+        "replacement": "../SITE-COMPATIBILITY.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "PRIVACY.md",
+        "replacement": "../../PRIVACY.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "SECURITY.md",
+        "replacement": "../../SECURITY.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "docs/DEMO-ACCEPTANCE.md",
+        "replacement": "../DEMO-ACCEPTANCE.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "assets/branding/applygo-mark.svg",
+        "replacement": "../../assets/branding/applygo-mark.svg"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "public/icons/",
+        "replacement": "../../public/icons"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "CONTRIBUTING.md",
+        "replacement": "../../CONTRIBUTING.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "CODE_OF_CONDUCT.md",
+        "replacement": "../../CODE_OF_CONDUCT.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "CHANGELOG.md",
+        "replacement": "../../CHANGELOG.md"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "LICENSE",
+        "replacement": "../../LICENSE"
+      },
+      {
+        "file": "docs/applygo/README-HISTORY.md",
+        "target": "THIRD_PARTY_NOTICES.md",
+        "replacement": "../../THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "file": "docs/applygo/PRIVACY-HISTORY.md",
+        "target": "SECURITY.md",
+        "replacement": "../../SECURITY.md"
+      }
+    ],
+    "externalIDEReferencesMadeExplicit": [
+      {
+        "file": "docs/applygo/AG-002-PENDING-ADOPT-SKETCH.md",
+        "target": "IDE canvases/ag002-pending-adopt-sketch.canvas.tsx"
+      },
+      {
+        "file": "docs/applygo/AG-002-PENDING-ADOPT-SKETCH.md",
+        "target": "IDE canvases/ag002-p1-conflict-reassign-sketch.canvas.tsx"
+      },
+      {
+        "file": "docs/applygo/AG-002-PENDING-ADOPT-SKETCH.md",
+        "target": "IDE canvases/ag002-p2-unresolved-sketch.canvas.tsx"
+      },
+      {
+        "file": "docs/applygo/AG-002-USABILITY-WALKTHROUGH.md",
+        "target": "IDE canvases/ag002-usability-walkthrough.canvas.tsx"
+      }
+    ]
+  },
+  "taskRegister": "docs/applygo/evidence/project-status.json",
+  "taskCount": 15,
+  "materialArchivesRefreshedForDocumentationOnly": {
+    "outputs/ApplyGo-publish-kit-0.16.111.zip": "7d6d54fd7e099ce6eb2e5d6a9d5bac53d950f0801f95ba0a7e9b8c1ca371ffc8",
+    "outputs/ApplyGo-usability-kit.zip": "2d3ba40c0b6136078461b64a9706d6946da6b3099685444fbe892ce8e71430ad"
+  },
+  "documents": [
+    {
+      "path": "docs/DEMO-ACCEPTANCE.md",
+      "title": "Demo 验收记录",
+      "role": "历史/上游参考"
+    },
+    {
+      "path": "docs/IMPLEMENTATION-STATUS.md",
+      "title": "历史实现记录",
+      "role": "历史/上游参考"
+    },
+    {
+      "path": "docs/SITE-COMPATIBILITY.md",
+      "title": "真实网站兼容性",
+      "role": "历史/上游参考"
+    },
+    {
+      "path": "docs/applygo/ACADEMIC-DEGREE.md",
+      "title": "独立学位字段 · 0.16.59",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/ACCEPTANCE-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo · 验收与证据入口",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/ACCEPTANCE.md",
+      "title": "简投 ApplyGo · 验收与证据",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/ACTION-WAIT-P0.md",
+      "title": "第一批P0修复：动作等待、停止与同值核验（0.16.60）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/AG-002-PENDING-ADOPT-SKETCH.md",
+      "title": "AG-002 待补写入草稿 · 草图 v2",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/AG-002-USABILITY-WALKTHROUGH.md",
+      "title": "AG-002 草图可用性走查",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BATCH-A-IMPLEMENTATION.md",
+      "title": "A批实施备案：原因解释、覆盖范围与任务恢复",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BATCH-B-RECORD-BASELINE.md",
+      "title": "B批第一步：AG-020逐字段基准与记录边界",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BEISEN-CURRENT-RUN-AUDIT.md",
+      "title": "北森当前页面填写检查",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BEISEN-INTENT-SOURCES.md",
+      "title": "北森 zhiye 意向七项 · 来源裁决（AG-029）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BEISEN-STATE-FIX.md",
+      "title": "北森共用修复与回退 · 0.16.58",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BRAND-APPLYGO.md",
+      "title": "简投 · ApplyGo / 0.9.0",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/BRANDING.md",
+      "title": "简投 ApplyGo 品牌规范",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/CITY-YEAR-P1.md",
+      "title": "第二批：城市多选与年份（0.16.61）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/COMPATIBILITY-PARSER-0.16.108.md",
+      "title": "通用控件与复杂解析优化 · 0.16.108",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/CONFLICT-OCR-FIXES.md",
+      "title": "ApplyGo 0.7.1 修复说明",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/CONSUMER-PRODUCT-PLAN-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo 用户体验与填写可靠性产品方案 v1",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/CONSUMER-PRODUCT-PLAN.md",
+      "title": "简投 ApplyGo · 产品方案",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/DATA-AND-RESULTS.md",
+      "title": "0.12.0：投递、结果与数据管理（C 批）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/DATE-PROGRESS-0.16.105.md",
+      "title": "日期等待与进度清理 · 0.16.105",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/DEVELOPER-HANDOFF-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo 开发交接与技术说明",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/DEVELOPER-HANDOFF.md",
+      "title": "简投 ApplyGo · 开发交接",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/DOCUMENT-CATALOG.md",
+      "title": "简投 ApplyGo · 全量文档目录",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/DOCUMENT-IMPORT.md",
+      "title": "ApplyGo 0.4.1：上传简历自动填写履历",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/EDITING.md",
+      "title": "0.11.0：插件与编辑闭环（B 批）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/ELEMENT-CAPABILITIES-V2.md",
+      "title": "34项待办的共有控件修复 · 0.16.56",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/ELEMENT-CASCADER-SEARCH.md",
+      "title": "Element UI 级联搜索修复（0.16.57）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/ELEMENT-SELECT-AUDIT.md",
+      "title": "Element UI 下拉排查与增量 · 0.16.54",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/FEISHU-RECORD-INVESTIGATION-0.16.103.md",
+      "title": "飞书新增经历排查 · 0.16.103 → 0.16.104",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/FEISHU-UD-CITY-AUDIT.md",
+      "title": "飞书 Formily UD 城市控件审计 · 0.16.52",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/FIELD-INPUT-RECOMMENDATIONS.md",
+      "title": "履历字段输入方式——整体建议（0.16.9）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/FIELD-INPUT-REVIEW.md",
+      "title": "履历字段输入方式对照（供人工判断）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/FILL-ENGINE-EVALUATION.md",
+      "title": "填写引擎问题与开源方案评估",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/FILL-SETTLE-UX-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "填写收束与诚实反馈（产品 + 技术方案）",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/FILL-SETTLE-UX.md",
+      "title": "简投 ApplyGo · 填写收束与结果交互",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/FULL-TEST-PROFILES.md",
+      "title": "全字段虚构履历与本地验证资料",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/GENERIC-DROPDOWN-V1.md",
+      "title": "通用下拉第一批实施 · 0.16.53",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/IMPORT-AUTHORIZATION.md",
+      "title": "旧档案导入与授权收口",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/INTERACTION-SPEC.md",
+      "title": "简投 ApplyGo · 用户流程与交互细则",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/KEY-JOURNEYS-0.16.82.md",
+      "title": "0.16.82 关键用户流程补充走查",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/KNOWN-ISSUES-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo 已知缺口与后续开发任务",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/KNOWN-ISSUES.md",
+      "title": "简投 ApplyGo · 当前问题与任务",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/LANGUAGE-RECORDS-0.16.106.md",
+      "title": "语言能力记录投影与收尾检查 · 0.16.106",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/LIFECYCLE.md",
+      "title": "0.10.0 第一批：资料管理与可信操作",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/LIVE-ACCEPTANCE-0.16.103.md",
+      "title": "0.16.103 三类系统实站验收结果",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/LIVE-ACCEPTANCE-0.16.59.md",
+      "title": "ApplyGo 0.16.59 三站实站验收",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/LIVE-ACCEPTANCE-0.16.82.md",
+      "title": "0.16.82 三站实站验收 · 2026-12-02",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/LIVE-TARGETED-0.16.105.md",
+      "title": "自动新增经历、日期与进度 · 0.16.105 实站定向验收",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/LIVE-TARGETED-0.16.106.md",
+      "title": "Moka能力卡、取消授权与人工收尾 · 0.16.106",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/M1-CONTRACT.md",
+      "title": "ApplyGo M1 前置合同",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/MANUAL-CUSTOM-PROFILES.md",
+      "title": "空白建档与自定义字段闭环",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/MAPPING-DRAFT-OCR.md",
+      "title": "ApplyGo 0.6.0：补充映射、草稿与本地 OCR",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/MOKA-FULL-NAME-FLOW.md",
+      "title": "学校与专业全称自填：0.16.65",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/MOKA-REMAINING-0.16.63.md",
+      "title": "搜狐本轮待办修复与停止点",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/OPTIONAL-PROTECTION.md",
+      "title": "ApplyGo 0.5.0：可选本地资料保护",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PARSER-FIXES.md",
+      "title": "ApplyGo 0.7.2 解析修复",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PRELAUNCH-STEPS-1-3.md",
+      "title": "上线前第1～3步 · 当前执行记录",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PRIVACY-CLEANUP.md",
+      "title": "简投 ApplyGo · 隐私清理记录",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PRIVACY-HISTORY.md",
+      "title": "隐私说明历史版本（不作为现行发布声明）",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/PRODUCT-UX-AUDIT-0.16.81.md",
+      "title": "0.16.81 用户流程与交互审查",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/PRODUCT-UX-SOLUTION-0.16.81.md",
+      "title": "简投 ApplyGo 用户流程与交互修复方案",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/PRODUCT-UX-SOLUTION-USABILITY-REVIEW.md",
+      "title": "用户视角模拟可用性分析：0.16.81修复方案",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PROFILE-V2.md",
+      "title": "Profile V2 与结构迁移实现",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/PROGRESS-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo · 当前进度",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/PROGRESS.md",
+      "title": "简投 ApplyGo · 当前进度",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/PROJECT-MANAGEMENT.md",
+      "title": "简投 ApplyGo · 进度与变更管理",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/README-HISTORY.md",
+      "title": "README历史快照（非当前发布说明）",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/README.md",
+      "title": "简投 ApplyGo · 文档入口",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/REAL-USER-TEST-PLAN-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "真人使用反馈执行包 · 0.16.108",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/REAL-USER-TEST-PLAN.md",
+      "title": "真人使用反馈执行包 · 0.16.111",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/RELEASE-0.16.107.md",
+      "title": "0.16.107 发布收口记录",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/RELEASE-0.16.108.md",
+      "title": "0.16.108 交付与发布状态",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/RELEASE-0.16.109.md",
+      "title": "0.16.109 发布准备与交付",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/RELEASE-0.16.110.md",
+      "title": "0.16.110 发布准备与真人试用材料",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/RELEASE-0.16.111.md",
+      "title": "0.16.111 交付与发布准备",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/RELEASE-CONTEXT-HISTORY-2026-12-03.md",
+      "title": "发布收口前的入口快照",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/RELEASE-GATES-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo · 发布／正式使用门禁",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/RELEASE-GATES.md",
+      "title": "简投 ApplyGo · 使用与发布门禁",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/RESULT-REASON-AUDIT.md",
+      "title": "填写原因与用户提示：源码核对",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/RESULTS-PRODUCT-PLAN.md",
+      "title": "填写结果页产品方案 v3：从结果到下一步",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/SECTION-SWITCH-0.16.107.md",
+      "title": "分区开关占用工作经历来源 · 0.16.107",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/STANDARD-POLICIES.md",
+      "title": "ApplyGo 0.2.0：标准字段填写授权",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/STORE-SUBMISSION-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "Chrome商店提交材料",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/STORE-SUBMISSION.md",
+      "title": "简投 ApplyGo · 商店提交准备",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/TECHNICAL-ARCHITECTURE.md",
+      "title": "简投 ApplyGo · 当前技术架构与扩展方案",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/TENCENT-CLASSIFICATION-0.16.110.md",
+      "title": "腾讯55项分类与共性标签修复 · 0.16.110",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/TENCENT-EXAM-0.16.111.md",
+      "title": "腾讯按钮式考试下拉与定向写入 · 0.16.111",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/TENCENT-FIELD-ROW-AUDIT.md",
+      "title": "腾讯实跑诊断后的字段行修复 · 0.16.55",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/TENCENT-FOREGROUND-0.16.109.md",
+      "title": "腾讯前台执行修复 · 0.16.109",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/TENCENT-PENDING-34.md",
+      "title": "腾讯0.16.55的34个待处理位置核对",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/USABILITY-WALKTHROUGH.md",
+      "title": "用户任务可用性模拟与方案修订",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/USER-FACING-FEEDBACK.md",
+      "title": "面向用户的填写提示规范与实施备案",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/USER-RELEASE-GUIDE.md",
+      "title": "简投 ApplyGo · 首发使用与人工收尾",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/UX-0.16.82-IMPLEMENTATION.md",
+      "title": "0.16.82 用户流程修复交付",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/VAULT-CONFIRMATION.md",
+      "title": "本地加密与单次填写确认",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/WORKBENCH-IA-P0-TECH-REVIEW.md",
+      "title": "P0 技术方案评审",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/WORKBENCH-IA-P0-TECH.md",
+      "title": "管理页 IA · P0 技术可行方案",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/WORKBENCH-IA-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "管理页信息架构方案 v4",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/applygo/WORKBENCH-IA-USABILITY.md",
+      "title": "管理页 IA 方案 · 可用性测试（可行性）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/WORKBENCH-IA.md",
+      "title": "简投 ApplyGo · 工作台信息架构",
+      "role": "现行规范"
+    },
+    {
+      "path": "docs/applygo/WORKSPACE-REFRESH.md",
+      "title": "ApplyGo 0.7.0：四项修复与工作台更新",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/XIAOPENG-LOG-AUDIT.md",
+      "title": "小鹏飞书填写记录审计与0.16.51定向修复",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/evidence/live-0.16.102-2026-12-02/README.md",
+      "title": "0.16.102 C 档 · 模板族关键控件证据（已脱敏）",
+      "role": "专题实施/设计参考"
+    },
+    {
+      "path": "docs/applygo/evidence/live-0.16.68-2026-12-01/ag007-item2-phone-placeholder-0.16.69.md",
+      "title": "AG-007 #2 占位手机保留 · 0.16.69",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/evidence/live-0.16.68-2026-12-01/ag007-site-continuity-0.16.69.md",
+      "title": "AG-007 站点续验 · 0.16.69",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/applygo/evidence/live-0.16.68-2026-12-01/ag007-steps-1-3-closure-0.16.69.md",
+      "title": "AG-007 后续 1–3 收口 · 0.16.69",
+      "role": "分版本证据"
+    },
+    {
+      "path": "docs/从零到一实施计划.md",
+      "title": "简投 ApplyGo：从零到一实施计划",
+      "role": "历史/上游参考"
+    },
+    {
+      "path": "docs/用户使用教程-PRE-CONSOLIDATION-2026-12-03.md",
+      "title": "简投 ApplyGo 使用教程",
+      "role": "历史快照"
+    },
+    {
+      "path": "docs/用户使用教程.md",
+      "title": "简投 ApplyGo · 首发使用与人工收尾",
+      "role": "现行用户教程"
+    }
+  ]
+}

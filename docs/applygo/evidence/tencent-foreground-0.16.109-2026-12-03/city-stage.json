@@ -1,0 +1,31 @@
+{
+  "version": "0.16.108",
+  "runId": "run-fc27d571-8231-4a7f-9f59-1c36091ac1f9",
+  "result": {
+    "outcome": {
+      "fieldId": "field-7",
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "message": "",
+      "elapsedMs": 3795
+    },
+    "verified": false,
+    "descriptor": {
+      "label": "当前所处地",
+      "section": "personal",
+      "controlKind": "combobox",
+      "fingerprint": "f1:33d2efba"
+    },
+    "mappingSaved": false
+  },
+  "raw": [
+    {
+      "reason": "UNSUPPORTED_WIDGET",
+      "message": "未确认当前级联选择的唯一弹层"
+    },
+    {
+      "reason": "UNSUPPORTED_WIDGET",
+      "message": "未确认当前级联选择的唯一弹层"
+    }
+  ]
+}

@@ -1,4 +1,8 @@
+> 历史/上游参考（2026-12-03整合）：正文保留原记录，不作为当前版本验收或操作授权；当前简投文档从[applygo/README.md](applygo/README.md)进入。
+
 # Demo 验收记录
+
+> **非当前简投 ApplyGo 验收证明。** 下文为上游／历史 Demo 全量复验数字。当前版本（见 `package.json`）的过／没过、装载与非宣称清单以 [`docs/applygo/ACCEPTANCE.md`](applygo/ACCEPTANCE.md) 为准；任务状态以 [`docs/applygo/KNOWN-ISSUES.md`](applygo/KNOWN-ISSUES.md) 为准。不得把本页用例数写成 0.16.x 门禁已通过。
 
 最新全量复验：2026-09-16。`npm run verify` 通过：118 个单元测试和 52 个扩展端到端场景全部成功；覆盖北森精确敏感字段、通用敏感字段拦截、教育日期默认值、原生日期、Ant Mobile 日期，以及既有 Moka、北森和飞书流程。生产包 629.2 KiB，权限仍为 `activeTab, scripting, storage`。
 

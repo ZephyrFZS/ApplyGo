@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-12-02T22:16+08:00",
+  "version": "0.16.102",
+  "site": "[tenant].jobs.feishu.cn/campus/resume/edit",
+  "templateFamily": "feishu-atsx",
+  "profile": "全量验证 · 正式网站测试 · 虚构勿投递 · V8",
+  "privacy": "redacted",
+  "runSummaryFromWorkbench": {
+    "processed": 34,
+    "todo": 6,
+    "total": 40,
+    "todosExpectedNotBugs": [
+      "精通程度 — 熟练≠选项（本人手选）",
+      "是否有驾驶证 — 无可靠来源",
+      "没有工作经历 — 需确认",
+      "作品链接 — 无来源",
+      "描述 — 未归类",
+      "手机号码 — 账号锁／网页完成"
+    ]
+  },
+  "domReadbackSample": {
+    "姓名": "林全测",
+    "邮箱": "full-test@example.test",
+    "年龄": "24",
+    "性别": "男",
+    "国籍": "中国",
+    "所在地点": "杭州",
+    "婚姻状况": "未婚",
+    "期望工作地点": ["北京", "上海", "杭州"],
+    "学校名称": "示例海外理工大学（虚构）",
+    "学历": "硕士",
+    "学历类型": "海外及港澳台",
+    "专业": "信息系统",
+    "起止时间": ["2025-09", "2027-06"],
+    "获奖时间": "2023",
+    "语言": "英语",
+    "精通程度": "（空，待办）",
+    "手机": "[账号预填·已脱敏·未改]"
+  },
+  "cGateControls": {
+    "text": "passed_sample",
+    "select_dropdown": "passed_sample",
+    "multi_select": "passed_sample 期望工作地点",
+    "date_or_month": "passed_sample 教育起止与获奖年",
+    "submit": "not_clicked"
+  }
+}

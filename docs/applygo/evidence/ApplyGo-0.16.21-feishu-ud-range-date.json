@@ -1,0 +1,28 @@
+{
+  "asOf": "2026-11-22",
+  "version": "0.16.21",
+  "scope": "feishu-formily-ud-range-month",
+  "userEvidence": {
+    "screenshots": [
+      "education: school/degree/educationType/dates empty; major filled",
+      "work: company/title filled; dates+description empty",
+      "internship: company/title/description filled; dates empty",
+      "project: name/description filled; role/dates/link empty"
+    ],
+    "leveldb": "起止时间* reasonCode=UNSUPPORTED_WIDGET; 学校名称 historically AMBIGUOUS_RECORD; 学历类型 UNSUPPORTED_WIDGET on prior runs"
+  },
+  "rootCause": {
+    "primary": "Campus Formily uses ud__picker-rangeInput (two visible inputs). Scanner marked date-picker via placeholders, but datePickerKind only knew atsx period-month → UNSUPPORTED_WIDGET, so all 起止时间 stayed empty.",
+    "secondary": {
+      "至今 final audit": "actionValueStillPresent only regex-matched YYYY-MM, so successful 至今 writes were overturned as VALIDATION_FAILED after settle.",
+      "school/degree/educationType": "search/select widgets; not the same root as UD range. School remote search may still need manual pick when option list has no exact match.",
+      "role/link/work description": "text mapping may be SOURCE_MISSING or AMBIGUOUS; separate from date unsupported."
+    }
+  },
+  "fix": {
+    "datePickerKind": "feishu-ud-range-month",
+    "fill": "open .ud__picker-dropdown → year/month cells; present=至今 with wait+final-audit present check",
+    "adapterVersion": 7,
+    "e2e": "tests/e2e/11-feishu-adapter.spec.ts 3/3 passed after build:e2e"
+  }
+}

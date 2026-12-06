@@ -1,7 +1,11 @@
+import {feedbackDetailSchema,coverageNoticeSchema} from './feedback-detail';
+import { pageObservationSchema, aiConfigureSchema, aiApplySchema } from './ai';
+import { editorDraftInputSchema } from './schemas';
+import { vaultEnvelopeSchema } from './applygo/vault-format';
 import { z } from 'zod';
 import {
-  applicationRecordBaseSchema, applicationRecordSchema, backupFileSchema, blockerSchema, idSchema,
-  controlKindSchema, degreeLevelSchema, fieldRefSchema, profileFileSchema, recordSelectorSchema,
+  applicationRecordBaseSchema, applicationRecordSchema, backupFileImportSchema, blockerSchema, idSchema,
+  controlKindSchema, degreeLevelSchema, fieldRefSchema, profileFileImportSchema, profileDataSchema, recordSelectorSchema,
   sectionKindSchema, applicationStatusSchema,
 } from './schemas';
 
@@ -24,6 +28,14 @@ export const fieldDescriptorSchema = z
     recordInstanceId: z.string().max(120).nullable(),
     label: z.string().max(300),
     normalizedLabel: z.string().max(300),
+    observation: pageObservationSchema.optional(),
+    evidence: z.object({
+      labelSource: z.string().max(40),
+      sectionSource: z.enum(['adapter', 'heading', 'field-label', 'none']),
+      sectionHeading: z.string().max(300).nullable(),
+      componentId: z.string().max(120).nullable(),
+      formItemRoot: z.enum(['ud-formily-item', 'atsx-form-item', 'form-item', 'am-list-item', 'none']).nullable().optional(),
+    }).strict().optional(),
     nameHint: z.string().max(200).nullable(),
     placeholderHint: z.string().max(300).nullable(),
     controlKind: controlKindSchema,
@@ -83,9 +95,11 @@ export const scanResultSchema = z
     orderFallbackSections: z.array(sectionKindSchema).max(12),
     jobCandidate: jobCandidateSchema.nullable(),
     adapterId: z.string().max(80).nullable(),
+    adapterVersion: z.number().int().min(0).optional(),
     truncated: z.boolean(),
     truncationReason: z.string().max(200).nullable(),
     formFingerprint: z.string().max(120),
+    coverageNotices: z.array(coverageNoticeSchema).max(30).optional(),
     diagnostics: z.array(z.string().max(200)).max(30).optional(),
   })
   .strict();
@@ -98,6 +112,7 @@ export const fillActionSchema = z
     kind: controlKindSchema,
     value: z.union([z.string().max(20_000), z.boolean(), z.array(z.string().max(300)).max(50)]),
     overwrite: z.union([z.literal(false), z.literal('user-approved')]),
+    confirmationStamp: z.string().max(120).optional(),
   })
   .strict();
 
@@ -112,6 +127,8 @@ export const reasonCodeSchema = z.enum([
 /** 进度与结果不携带字段值，只有 fieldId、结果与原因。 */
 export const executionOutcomeSchema = z
   .object({
+    stage:z.enum(['plan','execute','verify']).optional(),
+    detail: feedbackDetailSchema.optional(),
     fieldId: z.string().max(120),
     outcome: fieldOutcomeSchema,
     reasonCode: reasonCodeSchema,
@@ -123,18 +140,79 @@ export const executionOutcomeSchema = z
 const expectedRevision = z.number().int().min(0);
 const requestIdSchema = z.string().min(1).max(120);
 
+export const profileDeleteTargetSchema = z.object({ kind: z.enum(['profile', 'version']), id: idSchema }).strict();
+const passphraseSchema = z.string().max(1024).refine((value) => Array.from(value).length >= 12, '口令至少需要 12 个字符');
+const newPassphrasePayload = z.object({ passphrase: passphraseSchema, confirmation: z.string().max(1024) }).strict().refine((value) => value.passphrase === value.confirmation, '两次口令不一致');
+
 /** UI（popup.html / app.html）可以发给后台的消息。 */
 export const uiMessageSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('SAVE_EDITOR_DRAFT'), payload: editorDraftInputSchema.extend({ sessionId: idSchema }).strict() }).strict(),
+  z.object({ type: z.literal('DELETE_EDITOR_DRAFT'), payload: z.object({ sessionId: idSchema, id: idSchema, expectedDraftRevision: z.number().int().min(1) }).strict() }).strict(),
+  z.object({ type: z.literal('GET_DROPDOWN_FEATURE'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('SET_DROPDOWN_FEATURE'), payload: z.object({ enabled: z.boolean() }).strict() }).strict(),
+  z.object({ type: z.literal('GET_VAULT_STATUS'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('SETUP_VAULT'), payload: newPassphrasePayload }).strict(),
+  z.object({ type: z.literal('UNLOCK_VAULT'), payload: z.object({ passphrase: z.string().max(1024) }).strict() }).strict(),
+  z.object({ type: z.literal('DISABLE_VAULT'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('LOCK_VAULT'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('TOUCH_VAULT'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('PREVIEW_BACKUP'), payload: z.object({ file: z.union([vaultEnvelopeSchema, backupFileImportSchema]), passphrase: z.string().max(1024).optional() }).strict() }).strict(),
+  z.object({ type: z.literal('RESTORE_BACKUP'), payload: z.object({ previewId: idSchema, expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('PREVIEW_DRAFTS_PACKAGE'), payload: z.object({ file: vaultEnvelopeSchema, passphrase: z.string().min(1).max(1024) }).strict() }).strict(),
+  z.object({
+    type: z.literal('IMPORT_DRAFTS_PACKAGE'),
+    payload: z.object({
+      previewId: idSchema,
+      expectedRevision,
+      strategy: z.enum(['replace-all', 'skip-existing', 'save-as-new']),
+    }).strict(),
+  }).strict(),
+  z.object({ type: z.literal('PREVIEW_CONFIRMATION'), payload: z.object({ runId: idSchema, fieldId: idSchema, source: fieldRefSchema, overwriteExisting: z.boolean() }).strict() }).strict(),
+  z.object({ type: z.literal('EXECUTE_CONFIRMATION'), payload: z.object({ previewId: idSchema, approved: z.literal(true) }).strict() }).strict(),
+  z.object({ type: z.literal('CANCEL_CONFIRMATION'), payload: z.object({ previewId: idSchema }).strict() }).strict(),
+  z.object({ type: z.literal('PREVIEW_PROFILE_DELETE'), payload: z.object({ target: profileDeleteTargetSchema }).strict() }).strict(),
+  z.object({ type: z.literal('STOP_PROFILE_RUNS'), payload: z.object({ target: profileDeleteTargetSchema }).strict() }).strict(),
+  z.object({ type: z.literal('TRASH_PROFILE'), payload: z.object({ target: profileDeleteTargetSchema, replacementVersionId: idSchema.nullable(), expectedDraftRevision: z.number().int().min(1).nullable(), expectedDrafts: z.record(idSchema, z.number().int().min(1)), draftDisposition: z.enum(['detach', 'discard']), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('PURGE_PROFILE_DIRECT'), payload: z.object({ permanentConfirmed: z.literal(true), target: profileDeleteTargetSchema, replacementVersionId: idSchema.nullable(), expectedDraftRevision: z.number().int().min(1).nullable(), expectedDrafts: z.record(idSchema, z.number().int().min(1)), draftDisposition: z.enum(['detach', 'discard']), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('RESTORE_PROFILE_TRASH'), payload: z.object({ trashId: idSchema, useVersionId: idSchema.nullable().default(null), undo: z.boolean().default(false), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('PURGE_PROFILE_TRASH'), payload: z.object({ trashId: idSchema.nullable(), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('GET_TRASH_PROFILE'), payload: z.object({ versionId: idSchema }).strict() }).strict(),
+  z.object({ type: z.literal('TRASH_APPLICATION'), payload: z.object({ recordId: idSchema, expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('RESTORE_APPLICATION'), payload: z.object({ recordId: idSchema, expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('PURGE_APPLICATION'), payload: z.object({ recordId: idSchema, expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('SET_RUN_HOME_DISMISSED'), payload: z.object({ runId: idSchema, dismissed: z.boolean(), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('SET_FIELD_REVIEW_DECISION'), payload: z.object({ runId: idSchema, fieldId: idSchema, decision: z.enum(['keep-web','skip']).nullable() }).strict() }).strict(),
+  z.object({ type: z.literal('INVALIDATE_RUN'), payload: z.object({ runId: idSchema }).strict() }).strict(),
+  z.object({ type: z.literal('RESCAN_RUN'), payload: z.object({ runId: idSchema, profileVersionId: idSchema }).strict() }).strict(),
+  z.object({ type: z.literal('FILL_FROM_RUN'), payload: z.object({ runId: idSchema }).strict() }).strict(),
+  z.object({
+    type: z.literal('SET_FIELD_USER_RESOLVED'),
+    payload: z.object({ runId: idSchema, fieldId: idSchema, resolved: z.boolean() }).strict(),
+  }).strict(),
+  z.object({ type: z.literal('PREVIEW_PROFILE_IMPORT'), payload: z.object({ file: z.unknown(), passphrase: z.string().max(1024).optional() }).strict() }).strict(),
+  z.object({ type: z.literal('EXPORT_PROFILE'), payload: z.object({ profileVersionId: idSchema, encrypted: z.boolean(), passphrase: z.string().max(1024).optional(), confirmation: z.string().max(1024).optional() }).strict().superRefine((value, ctx) => { if (value.encrypted && (!value.passphrase || Array.from(value.passphrase).length < 12 || value.passphrase !== value.confirmation)) ctx.addIssue({ code: 'custom', message: '加密导出口令至少 12 个字符，两次输入需一致。' }); }) }).strict(),
+  z.object({ type:z.literal('AI_EXTRA_PREPARE'),payload:z.object({kind:z.enum(['connection','resume']),text:z.string().max(20000).optional()}).strict() }).strict(),
+  z.object({ type:z.literal('AI_EXTRA_ANALYZE'),payload:z.object({previewId:z.string().max(120)}).strict() }).strict(),
+  z.object({ type: z.literal('AI_STATUS'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_CONFIGURE'), payload: aiConfigureSchema }).strict(),
+  z.object({ type: z.literal('AI_CLEAR'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_CLEAR_CACHE'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_PREPARE'), payload: z.object({runId:z.string().max(120)}).strict() }).strict(),
+  z.object({ type: z.literal('AI_ANALYZE'), payload: z.object({previewId:z.string().max(120)}).strict() }).strict(),
+  z.object({ type: z.literal('AI_CANCEL'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_APPLY'), payload: aiApplySchema }).strict(),
   z.object({ type: z.literal('GET_STATE'), payload: z.object({}).strict() }).strict(),
   z.object({ type: z.literal('GET_TARGET_TAB'), payload: z.object({}).strict() }).strict(),
   z.object({ type: z.literal('LIST_TARGET_TABS'), payload: z.object({}).strict() }).strict(),
   z.object({
     type: z.literal('IMPORT_PROFILE'),
-    payload: z.object({ file: profileFileSchema, expectedRevision, onConflict: z.enum(['reject', 'save-as-new']).default('reject') }).strict(),
+    payload: z.object({ file: profileFileImportSchema, reviewedSources: z.array(fieldRefSchema).max(2100).default([]), expectedRevision, onConflict: z.enum(['reject', 'save-as-new']).default('reject') }).strict(),
   }).strict(),
+  z.object({ type: z.literal('CREATE_PROFILE'), payload: z.object({ name: z.string().trim().min(1).max(200), data: profileDataSchema, reviewedSources: z.array(fieldRefSchema).max(2100).default([]), activate: z.boolean().default(true), sourceVersionId: idSchema.optional(), draftId: idSchema.optional(), draftRevision: z.number().int().min(1).optional(), documentSource: z.object({ name: z.string().min(1).max(200), format: z.enum(['pdf', 'docx', 'image']) }).strict().optional(), expectedRevision }).strict() }).strict(),
+  z.object({ type: z.literal('CONFIRM_PROFILE_FACTS'), payload: z.object({ profileVersionId: idSchema, sources: z.array(fieldRefSchema).min(1).max(2100), expectedRevision }).strict() }).strict(),
   z.object({
     type: z.literal('SAVE_PROFILE'),
-    payload: z.object({ profileId: z.string().max(120), name: z.string().max(200), data: profileFileSchema.shape.data, expectedRevision }).strict(),
+    payload: z.object({ profileId: z.string().max(120), name: z.string().max(200), data: profileDataSchema, reviewedSources: z.array(fieldRefSchema).max(2100).default([]), activate: z.boolean().default(true), sourceVersionId: idSchema.optional(), draftId: idSchema.optional(), draftRevision: z.number().int().min(1).optional(), baseVersionId: idSchema.optional(), expectedRevision }).strict(),
   }).strict(),
   z.object({
     type: z.literal('SET_ACTIVE_PROFILE'),
@@ -149,6 +227,7 @@ export const uiMessageSchema = z.discriminatedUnion('type', [
       applicationId: z.string().max(120).nullable().default(null),
     }).strict(),
   }).strict(),
+  z.object({ type: z.literal('GET_TARGET_RUN'), payload: z.object({ tabId: z.number().int() }).strict() }).strict(),
   z.object({ type: z.literal('GET_RUN'), payload: z.object({ runId: z.string().max(120) }).strict() }).strict(),
   z.object({ type: z.literal('CANCEL_RUN'), payload: z.object({ runId: z.string().max(120) }).strict() }).strict(),
   z.object({
@@ -222,10 +301,25 @@ export const uiMessageSchema = z.discriminatedUnion('type', [
       expectedRevision,
     }).strict(),
   }).strict(),
-  z.object({ type: z.literal('EXPORT_BACKUP'), payload: z.object({}).strict() }).strict(),
+  z.object({
+    type: z.literal('EXPORT_BACKUP'),
+    payload: z.object({
+      passphrase: passphraseSchema,
+      confirmation: z.string().max(1024),
+      includeDrafts: z.boolean().optional(),
+      legacyQuestions: z.boolean().optional(),
+    }).strict().refine((value) => value.passphrase === value.confirmation, '两次口令不一致'),
+  }).strict(),
+  z.object({
+    type: z.literal('EXPORT_DRAFTS_PACKAGE'),
+    payload: z.object({
+      passphrase: passphraseSchema,
+      confirmation: z.string().max(1024),
+    }).strict().refine((value) => value.passphrase === value.confirmation, '两次口令不一致'),
+  }).strict(),
   z.object({
     type: z.literal('IMPORT_BACKUP'),
-    payload: z.object({ file: backupFileSchema, expectedRevision }).strict(),
+    payload: z.object({ file: backupFileImportSchema, expectedRevision }).strict(),
   }).strict(),
   z.object({
     type: z.literal('SAVE_MAPPING'),
@@ -239,8 +333,9 @@ export const uiMessageSchema = z.discriminatedUnion('type', [
   }).strict(),
 ]);
 
-/** 内容脚本只能回传已登记运行的扫描与进度，不能调用任何管理接口。 */
+/** 内容脚本可回传已登记运行的扫描与进度、读取非敏感下拉开关，不能设置配置或调用管理接口。 */
 export const contentMessageSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('GET_DROPDOWN_FEATURE'), payload: z.object({}).strict() }).strict(),
   z.object({
     type: z.literal('REGISTER_DOCUMENT'),
     payload: z.object({ url: z.string().max(2048), title: z.string().max(300), contentVersion: z.string().max(40) }).strict(),
@@ -271,6 +366,7 @@ export const contentMessageSchema = z.discriminatedUnion('type', [
 
 /** 后台发给内容脚本的命令。 */
 export const backgroundCommandSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('CHECK_FIELD'), payload: z.object({ runId: idSchema, nonce: idSchema, fieldId: idSchema }).strict() }).strict(),
   z.object({
     type: z.literal('SCAN_PAGE'),
     payload: z.object({ runId: z.string().max(120), nonce: z.string().max(120) }).strict(),

@@ -1,0 +1,31 @@
+import { chromium } from '@playwright/test';
+import { mkdtemp, readFile, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dist=path.join(root,'dist');
+const output=process.env.APPLYGO_VALIDATION_DIR;
+if(!output)throw Error('APPLYGO_VALIDATION_DIR required');
+await mkdir(output,{recursive:true});
+const dir=await mkdtemp(path.join(tmpdir(),'applygo-visual-'));
+const context=await chromium.launchPersistentContext(dir,{channel:'chromium',viewport:{width:1440,height:1000},args:[`--disable-extensions-except=${dist}`,`--load-extension=${dist}`,'--no-first-run']});
+try{
+ const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker'); const id=new URL(worker.url()).host;
+ const page=await context.newPage(); await page.goto(`chrome-extension://${id}/app.html#profiles`); await page.locator('#btn-new-profile').waitFor();
+ const file=JSON.parse(await readFile(path.join(root,'fixtures/profile.demo.json'),'utf8'));
+ const reply=await page.evaluate(async(file)=>chrome.runtime.sendMessage({protocolVersion:1,requestId:crypto.randomUUID(),type:'IMPORT_PROFILE',payload:{file,reviewedSources:[],onConflict:'reject',expectedRevision:0}}),file);
+ if(!reply.ok)throw Error(JSON.stringify(reply.error)); await page.reload(); await page.getByText('当前用于填写',{exact:true}).waitFor();
+ await page.screenshot({path:path.join(output,'workspace-profiles-full.png'),fullPage:true});
+ await page.screenshot({path:path.join(output,'workspace-profiles.png')});
+ await page.getByRole('button',{name:'编辑',exact:true}).click();await page.waitForFunction(()=>document.getElementById('tab-editor')?.getAttribute('aria-current')==='page');
+ await page.waitForFunction(()=>document.getElementById('draft-save-status')?.textContent.includes('已自动保存'));
+ await page.evaluate(()=>scrollTo(0,0));
+ await page.screenshot({path:path.join(output,'workspace-editor.png')});
+ await page.setViewportSize({width:390,height:844});
+ if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))throw Error('Mobile overflow');
+ await page.screenshot({path:path.join(output,'workspace-mobile.png')});
+ const popup=await context.newPage();await popup.setViewportSize({width:390,height:660});await popup.goto(`chrome-extension://${id}/popup.html`);await popup.waitForFunction(()=>document.getElementById('current-profile')?.textContent!=='加载中…');
+ await popup.locator('body').screenshot({path:path.join(output,'workspace-popup.png')});
+ console.log('PASS: desktop, editor, mobile and popup captured using fictional profile.');
+}finally{await context.close();await rm(dir,{recursive:true,force:true});}

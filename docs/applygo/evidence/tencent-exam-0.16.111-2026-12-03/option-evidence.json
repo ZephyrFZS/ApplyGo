@@ -1,0 +1,83 @@
+{
+  "host": "join.qq.com",
+  "readOnlyAfterExecution": true,
+  "rows": [
+    {
+      "label": "期望工作城市*",
+      "inputStates": [
+        {
+          "placeholder": "",
+          "value": ""
+        }
+      ],
+      "formalTags": [
+        "上海",
+        "北京"
+      ]
+    },
+    {
+      "label": "参加面试城市*",
+      "inputStates": [
+        {
+          "placeholder": "请输入面试城市",
+          "value": ""
+        }
+      ],
+      "formalTags": []
+    },
+    {
+      "label": "目前就读地*",
+      "inputStates": [
+        {
+          "placeholder": "请选择目前就读地",
+          "value": ""
+        }
+      ],
+      "formalTags": []
+    },
+    {
+      "label": "开发语言*",
+      "inputStates": [
+        {
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "placeholder": "",
+          "value": ""
+        }
+      ],
+      "formalTags": [
+        "Python"
+      ]
+    }
+  ],
+  "desiredCityOptions": [
+    "深圳总部",
+    "北京",
+    "上海",
+    "广州"
+  ],
+  "interviewCityOptions": [
+    "深圳",
+    "远程面试"
+  ],
+  "developmentLanguageOptions": [
+    "C",
+    "C++",
+    "C#",
+    "Go",
+    "Groovy",
+    "Java",
+    "JavaScript",
+    "Kotlin",
+    "PHP",
+    "Python",
+    "Ruby",
+    "Scala",
+    "Swift",
+    "TypeScript",
+    "其他"
+  ],
+  "educationCityEvidence": "109 native Sydney search: no matches;111 attempted source Sydney remains empty"
+}

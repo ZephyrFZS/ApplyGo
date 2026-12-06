@@ -1,0 +1,41 @@
+{
+  "version": "0.16.106",
+  "checks": [
+    {
+      "field": "currentSalary",
+      "label": "当前薪资",
+      "originalPolicy": "confirm",
+      "emptyAtPreview": true,
+      "result": "cancelled-grant-rejected"
+    },
+    {
+      "field": "expectedSalary",
+      "label": "期望薪资",
+      "originalPolicy": "confirm",
+      "emptyAtPreview": true,
+      "result": "cancelled-grant-rejected"
+    }
+  ],
+  "error": null,
+  "testProfileId": "profile-8e41dd4f-193b-4ef9-b0ee-623e4a948b1c-v1",
+  "runId": "run-f2cbb8bd-2408-46c1-ae72-f4ec5e5af10d",
+  "phase": "planned",
+  "summary": {
+    "ready": 0,
+    "filled": 0,
+    "unchanged": 0,
+    "preserved": 0,
+    "pending": 54,
+    "failed": 0
+  },
+  "sourceRestored": true,
+  "originalV8Unchanged": true,
+  "noFillRunStarted": true,
+  "independentReadback": {
+    "method": "Chrome native accessibility tree after transaction",
+    "currentSalaryEmpty": true,
+    "expectedSalaryEmpty": true,
+    "originalV8SelectedInWorkbench": true
+  },
+  "scope": "Production preview/cancel/reuse API on live Moka text salary fields; no new live cancel-button UI test, no salary dropdown equivalence claim."
+}

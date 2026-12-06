@@ -1,3 +1,4 @@
+import { actionIsActive } from '../action-wait';
 import { normalizeLabel, normalizeText } from '../../shared/normalize';
 import { delay, isVisible, nextFrames, waitFor } from '../dom-utils';
 import type { ControlEntry } from '../scanner';
@@ -155,7 +156,7 @@ async function fill(entry: ControlEntry, values: string[], overwrite: boolean): 
     }
     return okResult();
   } finally {
-    if (isVisible(popup)) {
+    if (actionIsActive() && isVisible(popup)) {
       headerButton(popup, '取消')?.click();
       await waitFor(() => !isVisible(popup), 500);
     }

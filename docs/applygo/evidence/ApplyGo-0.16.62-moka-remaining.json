@@ -1,0 +1,61 @@
+{
+  "version": "0.16.62",
+  "source": "User diagnostic (7), 0.16.61 and live Moka DOM",
+  "before": {
+    "filled": 66,
+    "unchanged": 4,
+    "pending": 11,
+    "failed": 1
+  },
+  "contentMarker": "applygo-semantic-v19",
+  "unitTests": {
+    "passed": 43,
+    "files": [
+      "date-display.test.ts",
+      "dates.test.ts",
+      "projection.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 5,
+    "files": [
+      "63-moka-remaining.spec.ts (first three cases)",
+      "09-moka-adapter.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "typecheck": "passed",
+  "build": "passed",
+  "live": {
+    "runId": "run-d4f47dce-ca93-48ca-8cb3-f4cb19cd8b5f",
+    "workExperience": {
+      "outcome": "filled",
+      "elapsedMs": 329,
+      "display": "1 年"
+    },
+    "birthDate": {
+      "outcome": "filled",
+      "elapsedMs": 262,
+      "display": "2002-03 (24岁)",
+      "precision": "month",
+      "dayNotVerified": true
+    },
+    "firstSchool": {
+      "reply": "TIMEOUT",
+      "finalReport": "pending/AMBIGUOUS_OPTION",
+      "readback": "blank"
+    },
+    "remainingTargets": "master major and second school not attempted after first unverified result",
+    "cancelled": true,
+    "fullFormRepeated": false,
+    "submitted": false
+  },
+  "rollbackArchive": "work/rollback/0.16.61-0892b1cd-fc8b-4139-8aa3-befee9186c9d",
+  "rollbackFilesVerified": 218,
+  "productionFilesCompared": 218,
+  "hashMismatches": [],
+  "modelCalls": 0,
+  "schemaChanged": false,
+  "permissionsChanged": false
+}

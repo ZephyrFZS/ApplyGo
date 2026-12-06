@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.103",
+  "profileVersionId": "profile-full-test-live-sites-v8",
+  "stage": "3_live_journey",
+  "verdict": "ASSESSED_NOT_PASSED",
+  "installedVersionConfirmedInChromeUI": true,
+  "threePagesLoggedInAndGranted": true,
+  "initialScannedFields": 125,
+  "scanCounts": [
+    {
+      "family": "feishu",
+      "fields": 40,
+      "summary": {
+        "ready": 35,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 5,
+        "failed": 0
+      },
+      "adapter": {
+        "adapterId": "feishu-jobs-atsx",
+        "adapterVersion": 15,
+        "truncated": false,
+        "truncationReason": null
+      }
+    },
+    {
+      "family": "beisen",
+      "fields": 31,
+      "summary": {
+        "ready": 25,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 6,
+        "failed": 0
+      },
+      "adapter": {
+        "adapterId": "beisen-zhiye-phoenix",
+        "adapterVersion": 2,
+        "truncated": false,
+        "truncationReason": null
+      }
+    },
+    {
+      "family": "moka",
+      "fields": 54,
+      "summary": {
+        "ready": 45,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 9,
+        "failed": 0
+      },
+      "adapter": {
+        "adapterId": "moka-campus-resume",
+        "adapterVersion": 3,
+        "truncated": false,
+        "truncationReason": null
+      }
+    }
+  ],
+  "scanTruncated": false,
+  "automatedFillRunsStarted": 0,
+  "feishuActualTextFieldsCleared": 14,
+  "attemptsAreNotWrites": true,
+  "formalProfileModified": false,
+  "saveOrSubmitClicked": false,
+  "modelCalls": 0,
+  "blocker": null,
+  "limitations": [
+    "125 was the initial scan; 159 is the final visible descriptor/report count after expansion, not all source records.",
+    "117 filled are engine outcomes; 77 independent value assertions sample displayed records/values and are not 77 distinct filled fields.",
+    "This is an assessed NOT_PASSED release gate, not a failed execution or a promise to eliminate legitimate manual work.",
+    "No website save/submission or server persistence verification occurred."
+  ],
+  "userReportedFillCompleted": true,
+  "independentAccessibilityReadbacks": 3,
+  "independentValueComparisonsPassed": 77,
+  "engineTerminalStatusVerified": true,
+  "coverageReviewRequired": [
+    "feishu-second-education-and-project",
+    "moka-identical-language-cards"
+  ],
+  "assessmentStatus": "THREE_USER_RUNS_AND_READBACK_ASSESSED",
+  "diagnosticFilesReceived": 3,
+  "finalScannedFields": 159,
+  "finalCounts": {
+    "pending": 22,
+    "filled": 117,
+    "unchanged": 19,
+    "preserved": 1
+  },
+  "sites": [
+    {
+      "family": "moka",
+      "sourceFile": "ApplyGo-diagnostic.json",
+      "sourceSha256": "3a4c5fb58e6ea64c55911a91e6d9621879373da6a4ebf793bfd3148a033f4e20",
+      "versionAtExport": "0.16.103",
+      "phase": "completed",
+      "scan": {
+        "discoveredFields": 82,
+        "truncated": false
+      },
+      "adapter": {
+        "id": "moka-campus-resume",
+        "version": 3
+      },
+      "counts": {
+        "pending": 9,
+        "filled": 69,
+        "unchanged": 4
+      }
+    },
+    {
+      "family": "beisen",
+      "sourceFile": "ApplyGo-diagnostic (1).json",
+      "sourceSha256": "7a1ecd076c5f29db3350a1c1c35b6dea61554eb42d662f91b60f9c8ae6b434b2",
+      "versionAtExport": "0.16.103",
+      "phase": "completed",
+      "scan": {
+        "discoveredFields": 37,
+        "truncated": false
+      },
+      "adapter": {
+        "id": "beisen-zhiye-phoenix",
+        "version": 2
+      },
+      "counts": {
+        "filled": 28,
+        "preserved": 1,
+        "pending": 7,
+        "unchanged": 1
+      }
+    },
+    {
+      "family": "feishu",
+      "sourceFile": "ApplyGo-diagnostic (2).json",
+      "sourceSha256": "b78b60e43eb5c636534e1311c091d2b28ed6dc6ff2679736e0b54264391397fc",
+      "versionAtExport": "0.16.103",
+      "phase": "completed",
+      "scan": {
+        "discoveredFields": 40,
+        "truncated": false
+      },
+      "adapter": {
+        "id": "feishu-jobs-atsx",
+        "version": 15
+      },
+      "counts": {
+        "unchanged": 14,
+        "pending": 6,
+        "filled": 20
+      }
+    }
+  ],
+  "pendingReasonCounts": {
+    "REQUIRES_USER_ACTION": 13,
+    "AMBIGUOUS_OPTION": 2,
+    "NO_MATCH": 5,
+    "AMBIGUOUS_FIELD": 1,
+    "UNSUPPORTED_WIDGET": 1
+  },
+  "pendingAuthorizationCounts": {
+    "UNCONFIRMED": 3,
+    "CONFIRMATION_REQUIRED": 5
+  },
+  "recordCoverageComplete": false,
+  "outstanding": [
+    "Feishu UI exposes one education and one project while the fictional source contains two each; missing records are outside the current report denominator. Diagnostic v2 does not expose add-action discovery, requested/added/failed counts, or safe add-result codes, so root cause remains unproven.",
+    "Moka has four identical language ability cards projected from four exam records; decide projection semantics without altering original certificates.",
+    "Salary and availability still require one-time confirmation. Cross-band salary refusal has local regression evidence but was not exercised through a live one-time approval in these exports.",
+    "Actual result-page manual completion/skip/keep exits and final readiness have not been fully observed; zero failed is not a release pass."
+  ],
+  "diagnosticLimits": [
+    "No run ID, start/end times or execution-time content version are present. extensionVersion is the exporter manifest version, not a self-contained proof of run version. Attribution to this round uses previously observed installed 0.16.103, user-reported operations and matching UI observations.",
+    "Per-record source IDs and raw notes are intentionally excluded. Do not re-enable raw notes or URLs just to debug record addition."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": "0.16.63",
+  "contentMarker": "applygo-semantic-v20",
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 43,
+    "files": [
+      "date-display.test.ts",
+      "dates.test.ts",
+      "projection.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 7,
+    "files": [
+      "63-moka-remaining.spec.ts",
+      "09-moka-adapter.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "preFixReproduction": {
+    "0.16.61": 3,
+    "0.16.62": 2,
+    "expectedFailures": true
+  },
+  "liveAcceptance": {
+    "browserLoadedVersion": "0.16.62",
+    "passed": [
+      "workExperience same exact year with spacing",
+      "birthDate month display retained, not day precision"
+    ],
+    "firstSchool": "unverified; API returned TIMEOUT while final report is pending/AMBIGUOUS_OPTION",
+    "remainingTwoFields": "not attempted after first unverified result",
+    "runId": "run-d4f47dce-ca93-48ca-8cb3-f4cb19cd8b5f",
+    "cancelled": true,
+    "next": "Awaiting user to expand manual school full-name input; no more automated trial",
+    "version_0_16_63": "not loaded or live tested",
+    "fullThreeSiteAcceptance": false
+  },
+  "modelCalls": 0,
+  "schemaChanged": false,
+  "permissionsChanged": false,
+  "rollbackArchive": "work/rollback/0.16.62-772ef995-0ec0-46f8-a9b6-e1c2a7f3344a",
+  "rollbackPreflight": {
+    "version": "0.16.62",
+    "files": 218
+  },
+  "dataCompatibleWithRollbackVersion": true,
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "evidence": [
+    "ApplyGo-0.16.62-moka-remaining.json",
+    "live-0.16.62-2026-12-01/targeted-live.json"
+  ]
+}

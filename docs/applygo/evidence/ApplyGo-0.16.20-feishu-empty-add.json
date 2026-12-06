@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-11-22",
+  "version": "0.16.20",
+  "scope": "feishu-empty-section-add-button",
+  "userObservation": {
+    "screenshot": "collapsed work/internship/project/awards with +添加; work has 没有工作经历 checked",
+    "symptom": "education/work-like repeated sections not filled unless user clicks Add first"
+  },
+  "rootCauses": [
+    {
+      "id": "plus-add-label",
+      "severity": "primary",
+      "detail": "getAddRecordAction required normalizeLabel(text)==='添加', but campus copy is '+ 添加' and normalizeLabel keeps the plus → addActions empty → planner never ADD_RECORDS → diagnostics say add manually"
+    },
+    {
+      "id": "no-work-checkbox",
+      "severity": "workExperiences-only",
+      "detail": "When 没有工作经历 is checked, page hides Add; ADD runs before checkbox fill, so same run cannot create work slots. Internships/projects are separate sections."
+    }
+  ],
+  "fix": {
+    "adapterVersion": 6,
+    "match": "/^\\+?\\s*(?:添加|新增)$/",
+    "fallback": "button, a, [role=button] when .formOperate-addBtn/.createFormSection-addBtn miss",
+    "fixture": "demo empty section label '+ 添加'"
+  }
+}

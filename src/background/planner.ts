@@ -1,4 +1,9 @@
-import { getCatalogField, getSection, isRepeatedSection, readFieldValue } from '../shared/field-catalog';
+import { questionScopeAllowed } from '../shared/question-scope';
+import { languageRecordProjection } from './language-record-projection';
+import {academicScore} from '../shared/resume/grades';
+import { derivationVersionFor, isDerivedFact } from '../shared/fact-resolution';
+import { authorizeFill } from '../shared/applygo/authorization';
+import { getCatalogField, getSection, isRepeatedSection, readFieldValue, getSourceField } from '../shared/field-catalog';
 import { bindRecords, matchField, type MatchContext, type RecordInstance, type RecordSummary } from '../shared/matching';
 import { projectValue } from '../shared/projection';
 import type { ScanResult } from '../shared/protocol';
@@ -11,19 +16,25 @@ import type {
 
 export interface PlanOptions {
   scan: ScanResult;
+  scopeKeys?: string[];
   profile: ProfileFile;
   rules: SavedMapping[];
-  /** 用户本轮手动绑定：fieldId -> FieldRef（不含 recordId）。 */
-  manualBindings?: Map<string, Omit<FieldRef, 'recordId'>>;
+  /** 用户本轮手动绑定：fieldId -> 用户明确选定的完整 FieldRef。 */
+  manualBindings?: Map<string, FieldRef>;
   /** 允许覆盖已有不同值的字段（必须由用户针对该项发起）。 */
   overwriteFieldIds?: Set<string>;
   /** 只为这些 fieldId 生成动作；为空表示全部。 */
   onlyFieldIds?: Set<string>;
   /** 用户为整组网页经历指定的履历记录：recordInstanceId -> recordId。 */
   userRecordBindings?: Map<string, string>;
+  /** Internal preview/consumed-grant path only, never accepted from page messages. */
+  confirmationFieldIds?: Set<string>;
 }
 
 export interface PlanResult {
+  /** Empty language section: add one authorized slot, then inspect its semantics. */
+  languageProbe?: boolean;
+  matchEvidence: Record<string, import('../shared/matching').MatchDecision>;
   actions: FillAction[];
   results: FieldResult[];
   addRequests: Array<{ section: SectionKind; sectionInstanceId: string; count: number }>;
@@ -34,7 +45,30 @@ export interface PlanResult {
 
 const REPEATED_SECTIONS: KnownSection[] = [
   'education', 'workExperiences', 'internships', 'projects', 'languages', 'awards', 'publications', 'certificates',
+  'familyMembers', 'campusRoles',
 ];
+
+/** Missing metadata fails closed; every automatic path shares the same lower bounds. */
+function authorizeSource(data: ProfileData, source: FieldRef, origin: string, scopeKeys?: string[]) {
+  if (source.section === 'customFields') {
+    const field = data.customFields.find(item=>item.id===source.recordId);
+    if (field && !questionScopeAllowed(field,scopeKeys)) return { kind: 'deny' as const, reason: 'DOMAIN_MISMATCH' as const };
+  }
+  const configured = source.section === 'customFields'
+    ? data.customFields.find((field) => field.id === source.recordId)
+    : data.fieldAuthorizations.find((policy) => policy.source.section === source.section && policy.source.field === source.field && policy.source.recordId === source.recordId);
+  const catalog = getSourceField(data, source);
+  const value = readFieldValue(data, source);
+  return authorizeFill({
+    metadata: {
+      fillPolicy: 'auto', confirmedAt: null, applicableDomains: [], ...configured,
+      ...(isDerivedFact(data,source)&&(!configured||!('derivationVersion' in configured)||configured.derivationVersion!==derivationVersionFor(source))?{confirmedAt:null}:{}),
+      sensitive: configured?.sensitive === true || catalog?.sensitiveAutofill === true,
+      decisionField: configured?.decisionField === true || catalog?.requiresConfirmation === true || (source.section === 'preferences' && ['currentSalary', 'expectedSalary', 'acceptsRelocation', 'availabilityText'].includes(source.field)),
+    },
+    value: value.kind === 'missing' ? null : value.value, origin, blockedTarget: !catalog,
+  });
+}
 
 function identityOf(section: KnownSection, record: Record<string, unknown>): string {
   const value = record['school'] ?? record['company'] ?? record['name'] ?? record['language'] ?? '';
@@ -66,12 +100,39 @@ function resultFor(
     reasonCode,
     label: descriptor.label,
     elapsedMs: 0,
+    stage: 'plan',
   };
 }
 
 export function planRun(options: PlanOptions): PlanResult {
   const { scan, profile } = options;
   const data = profile.data;
+  // 2) 适配器绑定（仍需通过白名单校验）。
+  const adapterBindings = new Map<string, Omit<FieldRef, 'recordId'>>();
+  for (const binding of scan.adapterBindings) {
+    if (binding.section === 'unknown') continue;
+    const section = binding.section as KnownSection;
+    if (!getCatalogField(section, binding.field)) continue;
+    adapterBindings.set(binding.fieldId, { section, field: binding.field });
+  }
+  // Section-level facts (for example "no work experience") can inherit a
+  // structural record ID. Only explicit, catalog-validated non-record bindings
+  // justify excluding such a container; unknown or mixed record fields stay.
+  const recordInstances = scan.recordInstances.filter(instance => {
+    const fields = scan.descriptors.filter(d => d.recordInstanceId === instance.recordInstanceId);
+    return !fields.length || !fields.every(d => {
+      const binding = adapterBindings.get(d.fieldId);
+      return binding && binding.section !== instance.section && !isRepeatedSection(binding.section);
+    });
+  });
+  const languageProjection = languageRecordProjection(scan, data);
+  const summariesFor = (section: KnownSection, includeExplicit = false) => {
+    const records = recordSummaries(data, section);
+    if (section !== 'languages' || !languageProjection) return records;
+    const explicit = includeExplicit ? new Set(recordInstances.filter(i => i.section === 'languages')
+      .map(i => options.userRecordBindings?.get(i.recordInstanceId)).filter(Boolean)) : new Set<string>();
+    return records.filter(r => languageProjection.ids.includes(r.id) || explicit.has(r.id));
+  };
 
   // 1) 重复经历绑定。
   const recordBindings = new Map<string, ReturnType<typeof bindRecords> extends Map<string, infer V> ? V : never>();
@@ -79,7 +140,7 @@ export function planRun(options: PlanOptions): PlanResult {
   const excessEmptyRecordInstanceIds = new Set<string>();
   const excessCounts = new Map<KnownSection, number>();
   for (const section of REPEATED_SECTIONS) {
-    const instances: RecordInstance[] = scan.recordInstances
+    const instances: RecordInstance[] = recordInstances
       .filter((instance) => instance.section === section)
       .map((instance) => ({
         recordInstanceId: instance.recordInstanceId,
@@ -88,7 +149,8 @@ export function planRun(options: PlanOptions): PlanResult {
         order: instance.order,
       }));
     if (instances.length === 0) continue;
-    const summaries = recordSummaries(data, section);
+    const summaries = section === 'languages' && languageProjection?.conflict
+      ? recordSummaries(data, section) : summariesFor(section, true);
     const defaultRecordId = summaries.find((record) => record.primary)?.id;
     const bound = bindRecords(instances, summaries, {
       allowOrderFallback: scan.orderFallbackSections.includes(section),
@@ -96,6 +158,11 @@ export function planRun(options: PlanOptions): PlanResult {
       ...(options.userRecordBindings ? { userBindings: options.userRecordBindings } : {}),
     });
     for (const [key, value] of bound) {
+      if (section === 'languages' && languageProjection?.conflict && !options.userRecordBindings?.has(key)) {
+        recordBindings.set(key, { ok: false, reasonCode: 'AMBIGUOUS_RECORD', message: '同一语种的能力资料不一致，请明确选择一条来源' });
+        recordBindingNotes.push('同一语种的能力资料不一致，请明确选择一条来源');
+        continue;
+      }
       recordBindings.set(key, value);
       if (!value.ok) {
         const fields = scan.descriptors.filter((descriptor) => descriptor.recordInstanceId === key);
@@ -111,28 +178,25 @@ export function planRun(options: PlanOptions): PlanResult {
   }
   for (const [section, count] of excessCounts) {
     recordBindingNotes.push(
-      `${getSection(section)?.label ?? section}：网页多出 ${count} 条完全空白的记录，履历中没有对应经历；详情已按记录折叠，请在网页删除空记录或手动补充。`,
+      recordSummaries(data, section).length === 0
+        ? `${getSection(section)?.label ?? section}：履历尚未添加此类经历，网页字段保持原样；如需填写，请先在档案中补充并核对。`
+        : `${getSection(section)?.label ?? section}：网页多出 ${count} 条完全空白的记录，履历中没有对应经历；详情已按记录折叠，请在网页删除空记录或手动补充。`,
     );
   }
 
-  // 2) 适配器绑定（仍需通过白名单校验）。
-  const adapterBindings = new Map<string, Omit<FieldRef, 'recordId'>>();
-  for (const binding of scan.adapterBindings) {
-    if (binding.section === 'unknown') continue;
-    const section = binding.section as KnownSection;
-    if (!getCatalogField(section, binding.field)) continue;
-    adapterBindings.set(binding.fieldId, { section, field: binding.field });
-  }
 
   const context: MatchContext = {
     data,
     profileId: profile.profileId,
+    origin: scan.origin,
+    scopeKeys: options.scopeKeys,
     rules: options.rules,
     adapterBindings,
     manualBindings: options.manualBindings ?? new Map(),
     recordBindings,
   };
 
+  const matchEvidence: PlanResult['matchEvidence'] = {};
   const actions: FillAction[] = [];
   const results: FieldResult[] = [];
 
@@ -140,7 +204,7 @@ export function planRun(options: PlanOptions): PlanResult {
     if (options.onlyFieldIds && !options.onlyFieldIds.has(descriptor.fieldId)) continue;
 
     if (descriptor.controlKind === 'unsupported') {
-      results.push(resultFor(descriptor, 'pending', 'UNSUPPORTED_WIDGET'));
+      results.push({...resultFor(descriptor, 'pending', 'UNSUPPORTED_WIDGET'),detail:{code:'unsupported_control',stage:'plan'}});
       continue;
     }
     if (descriptor.sensitive) {
@@ -149,38 +213,46 @@ export function planRun(options: PlanOptions): PlanResult {
       const explicit = adapterBindings.get(descriptor.fieldId);
       const allowed = explicit ? getCatalogField(explicit.section, explicit.field)?.sensitiveAutofill === true : false;
       if (!allowed) {
-        results.push(resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'));
+        results.push({...resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'),detail:{code:'sensitive_target',stage:'plan'}});
         continue;
       }
     }
     if (descriptor.disabled || descriptor.readOnly || !descriptor.visible) {
-      results.push(resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'));
+      results.push({...resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'),detail:{code:descriptor.disabled?'disabled':descriptor.readOnly?'readonly':'not_visible',stage:'plan'}});
       continue;
     }
 
     const decision = matchField(descriptor, context);
+    matchEvidence[descriptor.fieldId] = decision;
     if (decision.kind === 'rejected') {
-      results.push(resultFor(descriptor, 'pending', decision.reasonCode));
+      results.push({...resultFor(descriptor, 'pending', decision.reasonCode),...(decision.reasonCode==='SOURCE_MISSING'?{detail:{code:'source_unavailable' as const,stage:'plan' as const}}:{})});
       continue;
     }
     if (descriptor.sensitive) {
       const explicit = adapterBindings.get(descriptor.fieldId);
       if (!explicit || decision.source.section !== explicit.section || decision.source.field !== explicit.field) {
-        results.push(resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'));
+        results.push({...resultFor(descriptor, 'pending', 'REQUIRES_USER_ACTION'),detail:{code:'sensitive_target',stage:'plan'}});
         continue;
       }
     }
 
-    const catalogField = getCatalogField(decision.source.section, decision.source.field);
+    const catalogField = getSourceField(data, decision.source);
     if (!catalogField) {
       results.push(resultFor(descriptor, 'pending', 'NO_MATCH', decision.source));
       continue;
     }
 
     const value = readFieldValue(data, decision.source);
-    const projection = projectValue(value, descriptor, catalogField);
+    const authorization = authorizeSource(data, decision.source, scan.origin, options.scopeKeys);
+    const confirmedOnce = authorization.kind === 'confirm' && options.confirmationFieldIds?.has(descriptor.fieldId) === true;
+    if (authorization.kind !== 'allow' && !confirmedOnce) {
+      results.push({ ...resultFor(descriptor, 'pending', value.kind === 'missing' ? 'SOURCE_MISSING' : 'REQUIRES_USER_ACTION', decision.source), ...(value.kind==='missing'?{detail:{code:'value_missing' as const,stage:'plan' as const}}:{}),authorizationReason: value.kind === 'missing' ? 'SOURCE_MISSING' as const : authorization.reason });
+      continue;
+    }
+    const education=decision.source.section==='education'?data.education.find(record=>record.id===decision.source.recordId):undefined;
+    const projection = projectValue(value, descriptor, confirmedOnce ? { ...catalogField, requiresConfirmation: false } : catalogField,education?academicScore(education).scale:undefined);
     if (!projection.ok) {
-      results.push(resultFor(descriptor, 'pending', projection.reasonCode, decision.source));
+      results.push({...resultFor(descriptor, 'pending', projection.reasonCode, decision.source),...(projection.detail?{detail:projection.detail}:{})});
       continue;
     }
 
@@ -238,29 +310,68 @@ export function planRun(options: PlanOptions): PlanResult {
 
   // 3) 新增经历：只有适配器提供按钮的分区才请求，且不超过履历实际条数。
   const addRequests: PlanResult['addRequests'] = [];
+  let languageProbe = false;
+  const addSectionsSeen = new Set<string>();
   for (const action of scan.addActions) {
     if (action.section === 'unknown') continue;
     const section = action.section as KnownSection;
+    if (section === 'languages' && languageProjection?.conflict) continue;
     if (!getSection(section)) continue;
+    if (addSectionsSeen.has(section)) continue;
+    addSectionsSeen.add(section);
     const selfIntroduction = section === 'selfIntroduction';
     if (!selfIntroduction && !isRepeatedSection(section)) continue;
+    // Adding blank record slots is also a page mutation. Require an auto-authorized
+    // fact in every record; do not filter/reorder records and risk binding them incorrectly.
+    const eligible = selfIntroduction
+      ? authorizeSource(data, { section: 'selfIntroduction', field: 'text' }, scan.origin).kind === 'allow'
+      : summariesFor(section).every((record) => data.fieldAuthorizations.some((policy) => policy.source.section === section && policy.source.recordId === record.id &&
+        (section !== 'languages' || !languageProjection || languageProjection.fields.has(policy.source.field)) &&
+        authorizeSource(data, policy.source, scan.origin).kind === 'allow'));
+    if (!eligible) continue;
     const pageCount = selfIntroduction
       ? Number(scan.descriptors.some((descriptor) => descriptor.section === section))
-      : scan.recordInstances.filter((instance) => instance.section === section).length;
+      : recordInstances.filter((instance) => instance.section === section).length;
     const profileCount = selfIntroduction
       ? Number(Boolean(data.selfIntroduction?.trim()))
-      : recordSummaries(data, section).length;
+      : summariesFor(section).length;
     const missing = profileCount - pageCount;
     if (missing > 0) {
-      addRequests.push({ section, sectionInstanceId: action.sectionInstanceId, count: selfIntroduction ? 1 : Math.min(missing, 5) });
+      const probe = section === 'languages' && !scan.descriptors.some(d => d.section === 'languages');
+      if (probe) languageProbe = true;
+      addRequests.push({ section, sectionInstanceId: action.sectionInstanceId, count: selfIntroduction || probe ? 1 : Math.min(missing, 5) });
     }
   }
 
   return {
+    languageProbe,
     actions,
     results: representedResults,
+    matchEvidence,
     addRequests,
     recordBindingNotes,
     excessEmptyRecordInstanceIds: [...excessEmptyRecordInstanceIds],
   };
+}
+
+/** A retry has a single explicit source; source and projected value must stay inseparable. */
+export function planFieldRetry(input: {
+  scan: ScanResult;
+  scopeKeys?: string[];
+  profile: ProfileFile;
+  fieldId: string;
+  source: FieldRef;
+  overwriteExisting: boolean;
+  confirmedOnce?: boolean;
+}): PlanResult {
+  return planRun({
+    scan: input.scan,
+    scopeKeys: input.scopeKeys,
+    profile: input.profile,
+    rules: [],
+    confirmationFieldIds: input.confirmedOnce ? new Set([input.fieldId]) : new Set(),
+    manualBindings: new Map([[input.fieldId, input.source]]),
+    onlyFieldIds: new Set([input.fieldId]),
+    overwriteFieldIds: input.overwriteExisting ? new Set([input.fieldId]) : new Set(),
+  });
 }

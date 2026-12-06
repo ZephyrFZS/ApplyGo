@@ -1,0 +1,41 @@
+{
+  "version": "0.16.108",
+  "runId": "run-799d65ff-bb6d-406c-b176-63ba4f4660e0",
+  "field": {
+    "fieldId": "field-7",
+    "section": "personal",
+    "source": {
+      "section": "personal",
+      "field": "currentCity"
+    },
+    "outcome": "ready",
+    "reasonCode": "READY_TO_FILL",
+    "stage": "plan",
+    "label": "当前所处地",
+    "elapsedMs": 0
+  },
+  "result": {
+    "outcome": {
+      "fieldId": "field-7",
+      "outcome": "pending",
+      "reasonCode": "UNSUPPORTED_WIDGET",
+      "message": "",
+      "elapsedMs": 3174
+    },
+    "verified": false,
+    "descriptor": {
+      "label": "当前所处地",
+      "section": "personal",
+      "controlKind": "combobox",
+      "fingerprint": "f1:33d2efba"
+    },
+    "mappingSaved": false
+  },
+  "dom": {
+    "inputExpanded": "false",
+    "rootClass": "el-cascader",
+    "rootExpanded": null,
+    "suggestions": [],
+    "valueEmpty": true
+  }
+}

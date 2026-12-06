@@ -1,3 +1,4 @@
+import { profileFileImportSchema } from '../../src/shared/schemas';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,7 @@ import type { ProfileFile } from '../../src/shared/types';
 const root = path.resolve(__dirname, '../..');
 const readFixture = (name: string) => readFileSync(path.join(root, 'fixtures', name), 'utf8');
 
-const demoProfile = JSON.parse(readFixture('profile.demo.json')) as ProfileFile;
+const demoProfile = profileFileImportSchema.parse(JSON.parse(readFixture('profile.demo.json'))) as ProfileFile;
 
 describe('U09 schema、导入版本与大小错误', () => {
   it('附带的虚构样例是合法实例', () => {
@@ -19,16 +20,17 @@ describe('U09 schema、导入版本与大小错误', () => {
   });
 
   it('把投递记录文件送进履历入口会被拒绝并说明实际类型', () => {
-    const result = parseImportText(readFixture('invalid/profile.wrong-kind.json'), 'applykit-profile');
+    const result = parseImportText(readFixture('invalid/profile.wrong-kind.json'), 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors[0]?.path).toBe('kind');
-      expect(result.errors[0]?.message).toContain('applykit-applications');
+      expect(result.errors[0]?.message).toContain('投递记录');
+      expect(result.errors[0]?.message).toContain('需要履历');
     }
   });
 
   it('未知 schemaVersion 被拒绝', () => {
-    const result = parseImportText(readFixture('invalid/profile.future-version.json'), 'applykit-profile');
+    const result = parseImportText(readFixture('invalid/profile.future-version.json'), 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors.some((issue) => issue.message.includes('schemaVersion'))).toBe(true);
@@ -36,7 +38,7 @@ describe('U09 schema、导入版本与大小错误', () => {
   });
 
   it('不存在的日期给出具体路径', () => {
-    const result = parseImportText(readFixture('invalid/profile.bad-date.json'), 'applykit-profile');
+    const result = parseImportText(readFixture('invalid/profile.bad-date.json'), 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors[0]?.path).toContain('birthDate.day');
@@ -44,20 +46,20 @@ describe('U09 schema、导入版本与大小错误', () => {
   });
 
   it('有日没有月被拒绝', () => {
-    const result = parseImportText(readFixture('invalid/profile.day-without-month.json'), 'applykit-profile');
+    const result = parseImportText(readFixture('invalid/profile.day-without-month.json'), 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.errors[0]?.message).toContain('月');
   });
 
   it('非 http/https 链接被拒绝', () => {
-    const result = parseImportText(readFixture('invalid/profile.bad-url.json'), 'applykit-profile');
+    const result = parseImportText(readFixture('invalid/profile.bad-url.json'), 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.errors[0]?.path).toContain('homepage');
   });
 
   it('超过 2 MiB 的文件被拒绝', () => {
-    const huge = JSON.stringify({ kind: 'applykit-profile', filler: 'x'.repeat(MAX_IMPORT_BYTES + 10) });
-    const result = parseImportText(huge, 'applykit-profile');
+    const huge = JSON.stringify({ kind: 'applygo-profile', filler: 'x'.repeat(MAX_IMPORT_BYTES + 10) });
+    const result = parseImportText(huge, 'applygo-profile');
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.errors[0]?.message).toContain('2 MiB');
   });
@@ -65,7 +67,7 @@ describe('U09 schema、导入版本与大小错误', () => {
   it('applied 状态缺少证据时不通过校验', () => {
     const result = parseImportText(
       readFixture('invalid/applications.applied-without-evidence.json'),
-      'applykit-applications',
+      'applygo-applications',
     );
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -111,14 +113,15 @@ describe('U01 布尔 false、数字 0 与 null', () => {
     expect(readFieldValue(empty, { section: 'preferences', field: 'targetRoles' })).toEqual({ kind: 'missing' });
   });
 
-  it('在读状态与默认实习可提供工作经验和最近公司，不编造新事实', () => {
+  it('在读状态不代替工作经验，实习不冒充最近正式公司', () => {
     const derived = structuredClone(data);
     derived.personal.workExperience = null;
     derived.personal.recentCompany = null;
     derived.workExperiences = [];
     expect(readFieldValue(derived, { section: 'personal', field: 'workExperience' }))
-      .toEqual({ kind: 'text', value: '在校生' });
+      .toEqual({ kind: 'missing' });
     expect(readFieldValue(derived, { section: 'personal', field: 'recentCompany' }))
-      .toEqual({ kind: 'text', value: derived.internships[0]!.company });
+      .toEqual({ kind: 'missing' });
+    expect(readFieldValue(derived,{section:'personal',field:'recentInternshipCompany'})).toEqual({kind:'text',value:derived.internships[0]!.company});
   });
 });

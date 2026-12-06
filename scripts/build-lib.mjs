@@ -77,6 +77,24 @@ export async function copyPublic(outdir, manifestTransform) {
   await Promise.all(
     ['LICENSE', 'THIRD_PARTY_NOTICES.md'].map((file) => copyFile(path.join(ROOT, file), path.join(outdir, file))),
   );
+  const vendor = path.join(outdir, 'vendor');
+  await mkdir(vendor, { recursive: true });
+  await copyFile(path.join(ROOT, 'node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs'), path.join(vendor, 'pdf.worker.mjs'));
+  await copyDir(path.join(ROOT, 'node_modules/pdfjs-dist/cmaps'), path.join(vendor, 'cmaps'));
+  await copyDir(path.join(ROOT, 'node_modules/pdfjs-dist/standard_fonts'), path.join(vendor, 'standard_fonts'));
+  await copyFile(path.join(ROOT, 'node_modules/pdfjs-dist/LICENSE'), path.join(vendor, 'PDFJS-LICENSE.txt'));
+  await copyFile(path.join(ROOT, 'node_modules/@zip.js/zip.js/LICENSE'), path.join(vendor, 'ZIPJS-LICENSE.txt'));
+  const ocr = path.join(vendor, 'ocr'); await mkdir(path.join(ocr, 'lang'), { recursive: true }); await mkdir(path.join(ocr, 'core'), { recursive: true });
+  await copyFile(path.join(ROOT, 'node_modules/tesseract.js/dist/worker.min.js'), path.join(ocr, 'worker.min.js'));
+  await copyFile(path.join(ROOT, 'node_modules/tesseract.js/dist/worker.min.js.LICENSE.txt'), path.join(ocr, 'WORKER-LICENSES.txt'));
+  for (const name of await readdir(path.join(ROOT, 'node_modules/tesseract.js-core'))) if (/lstm\.wasm(?:\.js)?$/.test(name)) await copyFile(path.join(ROOT, 'node_modules/tesseract.js-core', name), path.join(ocr, 'core', name));
+  for (const lang of ['chi_sim', 'eng']) await copyFile(path.join(ROOT, `node_modules/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`), path.join(ocr, 'lang', `${lang}.traineddata.gz`));
+  for (const lang of ['chi_sim', 'eng']) {
+    await copyFile(path.join(ROOT, `node_modules/@tesseract.js-data/${lang}/package.json`), path.join(ocr, 'lang', `${lang}-package.json`));
+    await copyFile(path.join(ROOT, `node_modules/@tesseract.js-data/${lang}/README.md`), path.join(ocr, 'lang', `${lang}-README.md`));
+  }
+  await copyFile(path.join(ROOT, 'node_modules/tesseract.js/LICENSE.md'), path.join(ocr, 'TESSERACT-LICENSE.txt'));
+  await copyFile(path.join(ROOT, 'node_modules/tesseract.js-core/LICENSE'), path.join(ocr, 'CORE-LICENSE.txt'));
   const manifestPath = path.join(outdir, 'manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
   const finalManifest = manifestTransform ? manifestTransform(manifest) : manifest;

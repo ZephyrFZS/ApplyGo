@@ -30,5 +30,5 @@ body:
     attributes:
       label: 项目边界
       options:
-        - label: 我理解 ApplyKit 不自动上传附件、确认声明、处理验证码或提交申请。
+        - label: 我理解 ApplyGo 不自动上传附件、确认声明、处理验证码或提交申请。
           required: true

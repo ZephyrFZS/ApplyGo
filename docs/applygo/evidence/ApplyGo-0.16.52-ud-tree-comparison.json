@@ -1,0 +1,117 @@
+{
+  "version": "0.16.52",
+  "date": "2026-11-23",
+  "scope": "Feishu Formily UD 2.20.6 TreeSelect generation, no tenant domain condition",
+  "sourceEvidence": [
+    {
+      "url": "https://lf-package-cn.feishucdn.com/obj/atsx-throne/hire-fe-prod/portal/saas-career/static/js/5075.e9265986.js",
+      "sha256": "ea8dce41306f75ab13c4fd71acc05b18e0d7db7a4fade2b16bc204a247944b54"
+    },
+    {
+      "url": "https://lf-package-cn.feishucdn.com/obj/atsx-throne/hire-fe-prod/portal/saas-career/static/js/5712.a4b53dd7.js",
+      "sha256": "8a9a8669ea1efed1c940ac1bc91042b8a408d11eef73fc47d1816c20ddd4cf84"
+    },
+    {
+      "url": "https://lf-package-cn.feishucdn.com/obj/atsx-throne/hire-fe-prod/portal/saas-career/static/js/3256.35164d2b.js",
+      "sha256": "bf8022bcfc9f4c8edab9d189f11deb342ff8576b6dac9eba55713673ab1f3586"
+    }
+  ],
+  "rootCauses": [
+    "current city old ATSX area driver waits for absent ATSX tree instead of UD TreeSelect",
+    "preferred city generic select driver does not select UD tree nodes; filter text is not committed value",
+    "closing leave portals remain mounted and visible; ownership must exclude them and snapshot logical open state"
+  ],
+  "school": "User confirmed fictional school absent from site option library; no school driver change",
+  "originalComponentRuntime": {
+    "before": [
+      {
+        "label": "所在地点",
+        "component": "feishu-tree-area",
+        "result": {
+          "ok": false,
+          "reasonCode": "TIMEOUT",
+          "message": "地区树没有在 2 秒内打开"
+        },
+        "readback": "",
+        "input": "",
+        "committed": {
+          "city": null,
+          "cities": []
+        }
+      },
+      {
+        "label": "期望工作地点",
+        "component": null,
+        "result": {
+          "ok": false,
+          "reasonCode": "AMBIGUOUS_OPTION",
+          "message": "下拉里没有完全对应的选项，需要手动选择"
+        },
+        "readback": "",
+        "input": "",
+        "committed": {
+          "city": null,
+          "cities": []
+        }
+      }
+    ],
+    "after": [
+      {
+        "label": "所在地点",
+        "component": "feishu-ud-tree-area",
+        "result": {
+          "ok": true,
+          "reasonCode": "FILLED_VERIFIED",
+          "message": "已确认城市正式回显并在关闭后保留"
+        },
+        "readback": "杭州市",
+        "input": "",
+        "committed": {
+          "city": "hz",
+          "cities": []
+        }
+      },
+      {
+        "label": "期望工作地点",
+        "component": "feishu-ud-tree-area-multi",
+        "result": {
+          "ok": true,
+          "reasonCode": "FILLED_VERIFIED",
+          "message": "已确认城市正式回显并在关闭后保留"
+        },
+        "readback": "杭州市、上海市、北京市",
+        "input": "",
+        "committed": {
+          "city": "hz",
+          "cities": [
+            "hz",
+            "sh",
+            "bj"
+          ]
+        }
+      }
+    ]
+  },
+  "validation": {
+    "typecheck": "passed",
+    "unitPassed": 83,
+    "unitFiles": [
+      "projection.test.ts",
+      "projection-text.test.ts",
+      "storage-planner.test.ts"
+    ],
+    "browserPassed": 8,
+    "browserFiles": [
+      "11-feishu-adapter.spec.ts",
+      "53-feishu-ud-tree.spec.ts"
+    ],
+    "fullSuite": false,
+    "liveSiteAfterFix": false
+  },
+  "limits": [
+    "Saved HTML is shell/config, not rendered dropdown DOM",
+    "Original public React/UD component ran offline with synthetic location options and network blocked",
+    "User Chrome actual loaded extension version not verified; no live-site 0.16.52 acceptance or submission"
+  ],
+  "savedHtmlSha256": "60fa8949abaaf69bbe3ddcf9dd0cd3ea842eeb6797c743e8e37a970ed9acaead"
+}

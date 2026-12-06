@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.104",
+  "contentMarker": "applygo-semantic-v43",
+  "adapterVersion": 16,
+  "status": "LOCAL_FIX_PASSED_LIVE_VALUES_COMPLETE_RELIABILITY_OPEN",
+  "reproduction": {
+    "source": "fixtures/feishu-formily-arrays.json",
+    "oldVersion": "0.16.103",
+    "expectedAddSections": [
+      "education",
+      "projects"
+    ],
+    "actualAddSections": [],
+    "expectedFailureConfirmed": true
+  },
+  "checks": {
+    "browserScenarios": 9,
+    "files": [
+      "67-feishu-formily-records.spec.ts",
+      "11-feishu-adapter.spec.ts",
+      "66-ud-free-text.spec.ts"
+    ],
+    "result": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "productionFiles": 218,
+    "productionEqualsDist": true,
+    "fullSuite": false
+  },
+  "live": {
+    "loadedVersion": "0.16.104",
+    "profile": "fictional V8",
+    "scanRunId": "run-782d2fe8-b4ff-4e19-8e92-b8df9e73f1c3",
+    "projectRunId": "run-bf8468ad-78e7-4ae3-a628-f01f3a50d1c0",
+    "education": {
+      "addMethod": "bounded direct site click before reload",
+      "cardsBefore": 1,
+      "cardsAfter": 2,
+      "fillMethod": "BIND_RECORD adapter-education-record-1 to edu-demo-bachelor",
+      "filled": 6,
+      "pending": 0,
+      "independentAXReadback": [
+        "school matches fictional bachelor",
+        "major matches software engineering",
+        "degree bachelor",
+        "start 2020-09",
+        "end 2024-06"
+      ]
+    },
+    "projects": {
+      "addMethod": "bounded direct site click; NOT extension automatic Add live acceptance",
+      "cardsBefore": 1,
+      "cardsAfter": 2,
+      "fillMethod": "BIND_RECORD adapter-projects-record-1 to project-demo-002",
+      "filled": 5,
+      "pending": 1,
+      "outcomes": {
+        "field-38": "filled",
+        "field-39": "filled",
+        "field-40": "filled",
+        "field-41": "failed",
+        "field-42": "filled",
+        "field-43": "filled"
+      },
+      "failure": {
+        "fieldId": "field-41",
+        "sourceField": "endDate",
+        "outcome": "failed",
+        "reason": "TIMEOUT",
+        "stage": "execute",
+        "detail": null,
+        "elapsedMs": 990
+      },
+      "independentFinalReadback": {
+        "result": "all 6 values match fictional source",
+        "name": "示例产品项目2（虚构）",
+        "role": "需求与验收负责人",
+        "startDate": "2023-03",
+        "endDate": "2023-06",
+        "url": "https://example.test/project/2",
+        "description": "matches fictional project 2 description",
+        "rangeIncompleteValidation": false,
+        "source": "independent native AX after comparison"
+      },
+      "timingsMs": {
+        "name": 1937,
+        "role": 1998,
+        "startDate": 11992,
+        "endDate": 990,
+        "url": 1991,
+        "description": 2003
+      },
+      "panelProbe": "Bounded synthetic end-shell open succeeds; month panel 2026 and 01–12 months observed. Exact failure mechanism not yet proven.",
+      "isolatedRetry": {
+        "version": "0.16.104",
+        "runId": "run-91d07b21-a541-4446-b2b3-69fe3f16f674",
+        "controlKind": "date-picker",
+        "result": {
+          "outcome": {
+            "fieldId": "field-41",
+            "outcome": "failed",
+            "reasonCode": "TIMEOUT",
+            "message": "",
+            "elapsedMs": 10045
+          },
+          "verified": false,
+          "descriptor": {
+            "label": "结束时间",
+            "section": "projects",
+            "controlKind": "date-picker",
+            "fingerprint": "f1:41691ad4"
+          },
+          "mappingSaved": false
+        }
+      },
+      "foregroundComparison": {
+        "version": "0.16.104",
+        "runId": "run-3169cc3c-71e2-484f-9402-8e8acae59aeb",
+        "targetActivatedBeforeRetry": true,
+        "result": {
+          "outcome": {
+            "fieldId": "field-41",
+            "outcome": "unchanged",
+            "reasonCode": "VALUE_ALREADY_EQUAL",
+            "message": "",
+            "elapsedMs": 42
+          },
+          "verified": false,
+          "descriptor": {
+            "label": "结束时间",
+            "section": "projects",
+            "controlKind": "date-picker",
+            "fingerprint": "f1:41691ad4"
+          },
+          "mappingSaved": false
+        }
+      }
+    },
+    "blocker": null,
+    "applicationSavedOrSubmitted": false,
+    "realProfileModified": false,
+    "modelCallsInitiated": 0,
+    "remaining": [
+      "Foreground attempt returned unchanged/VALUE_ALREADY_EQUAL in 42ms, not proof of fresh write. Change from empty to 2023-06 occurred between observations; cannot attribute to background timing or this attempt.",
+      "Page still displayed progress 1/1 while popup showed completed 1 same / no new writes; stale progress display requires isolated reproduction.",
+      "Automatic Add live acceptance still pending; site Add was bounded direct click."
+    ]
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.103-1ce26989-33fe-4b7e-b362-36a0ad78346e",
+    "checked": true,
+    "files": 218
+  }
+}

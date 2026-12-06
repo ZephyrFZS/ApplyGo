@@ -72,13 +72,17 @@ export async function fillCombobox(
     () => isVisible(listbox) && visibleOptions(listbox).length > 0,
     OPEN_TIMEOUT_MS,
   );
-  if (!opened) {
+  // Formily UD 常有 listbox 壳但选项不是 role=option，或挂在 UD portal；改走结构点选。
+  if (!opened || visibleOptions(listbox).length === 0) {
+    if (element instanceof HTMLInputElement) return fillCustomSelect(entry, acceptable, overwrite);
     return failResult('TIMEOUT', '下拉选项没有在 2 秒内出现');
   }
 
   const options = visibleOptions(listbox);
   const declaredSize = Number(listbox.getAttribute('aria-setsize') ?? options[0]?.getAttribute('aria-setsize') ?? '0');
   if (declaredSize > 0 && declaredSize > options.length) {
+    // 虚拟列表：先尝试过滤输入再结构点选，而不是直接放弃。
+    if (element instanceof HTMLInputElement) return fillCustomSelect(entry, acceptable, overwrite);
     return failResult('UNSUPPORTED_WIDGET', '这个下拉是虚拟滚动列表，暂不支持自动选择');
   }
 
@@ -89,14 +93,16 @@ export async function fillCombobox(
   });
 
   if (matched.length === 0) {
-    return failResult('AMBIGUOUS_OPTION', '下拉里没有完全对应的选项，需要手动选择');
+    if (element instanceof HTMLInputElement) return fillCustomSelect(entry, acceptable, overwrite);
+    return failResult('AMBIGUOUS_OPTION', '下拉里没有完全对应的选项，需要手动选择',{code:'option_missing',stage:'execute'});
   }
   if (matched.length > 1) {
-    return failResult('AMBIGUOUS_OPTION', `有 ${matched.length} 个选项都能对应，需要手动选择`);
+    return failResult('AMBIGUOUS_OPTION', `有 ${matched.length} 个选项都能对应，需要手动选择`,{code:'option_multiple',stage:'execute'});
   }
 
   const target = matched[0]!;
   const expectedText = normalizeText(target.textContent ?? '');
+  target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
   target.click();
   await nextFrames(2);
 
@@ -105,6 +111,7 @@ export async function fillCombobox(
   }
   const after = normalizeLabel(readCurrentValue(entry)).toLowerCase();
   if (after !== normalizeLabel(expectedText).toLowerCase()) {
+    if (element instanceof HTMLInputElement) return fillCustomSelect(entry, acceptable, overwrite);
     return failResult('VALIDATION_FAILED', '点击选项后网页没有回显该值');
   }
   return okResult('FILLED_VERIFIED', '');

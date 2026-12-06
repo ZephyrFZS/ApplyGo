@@ -1,0 +1,900 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.103",
+  "method": "Assistant transcription of the browser accessibility tree after user-triggered fill. Independent of ApplyGo readCurrentValue and report outcomes.",
+  "rawHtmlSaved": false,
+  "rawDomExported": false,
+  "observed": {
+    "moka": {
+      "personal": {
+        "genderLabel": "男",
+        "workExperienceLabel": "1 年",
+        "currentCity": "杭州",
+        "birthDisplay": "2002-03 (24岁)",
+        "highestDegreeLabel": "硕士",
+        "highestDegreeDisabled": true
+      },
+      "preferences": {
+        "primaryCity": "杭州",
+        "currentSalaryBlank": true,
+        "expectedSalaryBlank": true
+      },
+      "education": [
+        {
+          "school": "示例海外理工大学（虚构）",
+          "major": "信息系统",
+          "degreeLabel": "硕士",
+          "startMonth": "2025-09",
+          "endMonth": "2027-06"
+        },
+        {
+          "school": "示例工程学院（虚构）",
+          "major": "软件工程",
+          "degreeLabel": "本科",
+          "startMonth": "2020-09",
+          "endMonth": "2024-06"
+        }
+      ],
+      "workExperiences": [
+        {
+          "company": "示例产品科技1（虚构）",
+          "title": "产品经理",
+          "startMonth": "2024-07",
+          "endMonth": "2025-08",
+          "description": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+        }
+      ],
+      "internships": [
+        {
+          "company": "示例实习科技（虚构）",
+          "title": "产品经理实习生",
+          "startMonth": "2023-06",
+          "endMonth": "2023-09",
+          "description": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。"
+        }
+      ],
+      "projects": [
+        {
+          "name": "示例产品项目1（虚构）",
+          "role": "产品负责人",
+          "startMonth": "2022-03",
+          "endMonth": "2022-06",
+          "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        },
+        {
+          "name": "示例产品项目2（虚构）",
+          "role": "需求与验收负责人",
+          "startMonth": "2023-03",
+          "endMonth": "2023-06",
+          "description": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        }
+      ],
+      "languages": [
+        {
+          "language": "英语",
+          "proficiency": "熟练",
+          "listeningSpeaking": "熟练",
+          "readingWriting": "熟练"
+        },
+        {
+          "language": "英语",
+          "proficiency": "熟练",
+          "listeningSpeaking": "熟练",
+          "readingWriting": "熟练"
+        },
+        {
+          "language": "英语",
+          "proficiency": "熟练",
+          "listeningSpeaking": "熟练",
+          "readingWriting": "熟练"
+        },
+        {
+          "language": "英语",
+          "proficiency": "熟练",
+          "listeningSpeaking": "熟练",
+          "readingWriting": "熟练"
+        }
+      ],
+      "selfIntroduction": "【独立虚构测试履历，禁止真实投递】产品经理测试画像，具有软件工程基础、社区与增长产品实践，用于验证结构化资料、多经历和长文本填写。",
+      "awards": [
+        {
+          "name": "产品创新奖1（虚构）",
+          "year": 2023,
+          "month": 5
+        }
+      ],
+      "accountFields": "Disabled values masked; not overwritten by this observer."
+    },
+    "beisen": {
+      "personal": {
+        "fullName": "林全测",
+        "birthDate": "2002-03-12",
+        "workExperienceLabel": "1年",
+        "genderSelection": "not exposed by accessibility tree; options 男/女/保密 visible"
+      },
+      "preferences": {
+        "currentIndustryBlank": true,
+        "currentOccupationBlank": true,
+        "currentWorkCity": "杭州市",
+        "currentSalaryBlank": true,
+        "expectedIndustryBlank": true,
+        "expectedOccupationBlank": true,
+        "preferredCities": [
+          "杭州市",
+          "上海市",
+          "北京市"
+        ],
+        "expectedSalaryBlank": true,
+        "availabilityBlank": true
+      },
+      "education": [
+        {
+          "school": "示例海外理工大学（虚构）",
+          "major": "信息系统",
+          "degreeLabel": "硕士研究生",
+          "startMonth": "2025-09",
+          "endMonth": "2027-06",
+          "academicDegreeLabel": "硕士"
+        },
+        {
+          "school": "示例工程学院（虚构）",
+          "major": "软件工程",
+          "degreeLabel": "本科",
+          "startMonth": "2020-09",
+          "endMonth": "2024-06",
+          "academicDegreeLabel": "学士"
+        }
+      ],
+      "workExperiences": [
+        {
+          "company": "示例产品科技1（虚构）",
+          "title": "产品经理",
+          "startMonth": "2024-07",
+          "endMonth": "2025-08",
+          "description": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+        }
+      ],
+      "languages": [
+        {
+          "language": "英语",
+          "proficiency": "熟练",
+          "listeningSpeaking": "熟练",
+          "readingWriting": "熟练"
+        }
+      ],
+      "overlayObserved": "ApplyGo：正在填写 31/31; diagnostic required to establish terminal status"
+    },
+    "feishu": {
+      "personal": {
+        "fullName": "林全测",
+        "age": 24,
+        "genderLabel": "男",
+        "nationality": "中国",
+        "currentCity": "杭州",
+        "maritalStatus": "未婚"
+      },
+      "preferences": {
+        "preferredCities": [
+          "北京",
+          "上海",
+          "杭州"
+        ],
+        "drivingLicenseBlank": true
+      },
+      "education": [
+        {
+          "school": "示例海外理工大学（虚构）",
+          "major": "信息系统",
+          "degreeLabel": "硕士",
+          "startMonth": "2025-09",
+          "endMonth": "2027-06",
+          "educationTypeLabel": "海外及港澳台"
+        }
+      ],
+      "workExperiences": [
+        {
+          "company": "示例产品科技1（虚构）",
+          "title": "产品经理",
+          "startMonth": "2024-07",
+          "endMonth": "2025-08",
+          "description": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。"
+        }
+      ],
+      "internships": [
+        {
+          "company": "示例实习科技（虚构）",
+          "title": "产品经理实习生",
+          "startMonth": "2023-06",
+          "endMonth": "2023-09",
+          "description": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。"
+        }
+      ],
+      "projects": [
+        {
+          "name": "示例产品项目1（虚构）",
+          "role": "产品负责人",
+          "startMonth": "2022-03",
+          "endMonth": "2022-06",
+          "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        }
+      ],
+      "awards": [
+        {
+          "name": "产品创新奖1（虚构）",
+          "year": 2023,
+          "description": "仅用于本地测试，不是真实奖项、论文或资质。"
+        }
+      ],
+      "languages": [
+        {
+          "language": "英语",
+          "proficiencyBlank": true
+        }
+      ],
+      "noWorkExperienceChecked": false,
+      "portfolioLinkBlank": true,
+      "portfolioDescriptionBlank": true
+    }
+  },
+  "comparisons": [
+    {
+      "family": "moka",
+      "path": "education/edu-demo-master/school",
+      "actual": "示例海外理工大学（虚构）",
+      "expected": "示例海外理工大学（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-master/major",
+      "actual": "信息系统",
+      "expected": "信息系统",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-master/startMonth",
+      "actual": "2025-09",
+      "expected": "2025-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-master/endMonth",
+      "actual": "2027-06",
+      "expected": "2027-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-master/degreeLabelAllowed",
+      "actual": true,
+      "expected": true,
+      "kind": "explicit_display_equivalence",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-bachelor/school",
+      "actual": "示例工程学院（虚构）",
+      "expected": "示例工程学院（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-bachelor/major",
+      "actual": "软件工程",
+      "expected": "软件工程",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-bachelor/startMonth",
+      "actual": "2020-09",
+      "expected": "2020-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-bachelor/endMonth",
+      "actual": "2024-06",
+      "expected": "2024-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "education/edu-demo-bachelor/degreeLabelAllowed",
+      "actual": true,
+      "expected": true,
+      "kind": "explicit_display_equivalence",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "workExperiences/work-demo-001/company",
+      "actual": "示例产品科技1（虚构）",
+      "expected": "示例产品科技1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "workExperiences/work-demo-001/title",
+      "actual": "产品经理",
+      "expected": "产品经理",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "workExperiences/work-demo-001/description",
+      "actual": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "expected": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "workExperiences/work-demo-001/startMonth",
+      "actual": "2024-07",
+      "expected": "2024-07",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "workExperiences/work-demo-001/endMonth",
+      "actual": "2025-08",
+      "expected": "2025-08",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "internships/intern-demo-001/company",
+      "actual": "示例实习科技（虚构）",
+      "expected": "示例实习科技（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "internships/intern-demo-001/title",
+      "actual": "产品经理实习生",
+      "expected": "产品经理实习生",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "internships/intern-demo-001/description",
+      "actual": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "expected": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "internships/intern-demo-001/startMonth",
+      "actual": "2023-06",
+      "expected": "2023-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "internships/intern-demo-001/endMonth",
+      "actual": "2023-09",
+      "expected": "2023-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-001/name",
+      "actual": "示例产品项目1（虚构）",
+      "expected": "示例产品项目1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-001/role",
+      "actual": "产品负责人",
+      "expected": "产品负责人",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-001/description",
+      "actual": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "expected": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-001/startMonth",
+      "actual": "2022-03",
+      "expected": "2022-03",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-001/endMonth",
+      "actual": "2022-06",
+      "expected": "2022-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-002/name",
+      "actual": "示例产品项目2（虚构）",
+      "expected": "示例产品项目2（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-002/role",
+      "actual": "需求与验收负责人",
+      "expected": "需求与验收负责人",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-002/description",
+      "actual": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "expected": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-002/startMonth",
+      "actual": "2023-03",
+      "expected": "2023-03",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "projects/project-demo-002/endMonth",
+      "actual": "2023-06",
+      "expected": "2023-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "awards/award-demo-001/name",
+      "actual": "产品创新奖1（虚构）",
+      "expected": "产品创新奖1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "awards/award-demo-001/year",
+      "actual": 2023,
+      "expected": 2023,
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "awards/award-demo-001/month",
+      "actual": 5,
+      "expected": 5,
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/school",
+      "actual": "示例海外理工大学（虚构）",
+      "expected": "示例海外理工大学（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/major",
+      "actual": "信息系统",
+      "expected": "信息系统",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/startMonth",
+      "actual": "2025-09",
+      "expected": "2025-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/endMonth",
+      "actual": "2027-06",
+      "expected": "2027-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/degreeLabelAllowed",
+      "actual": true,
+      "expected": true,
+      "kind": "explicit_display_equivalence",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-master/academicDegree",
+      "actual": "硕士",
+      "expected": "硕士",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/school",
+      "actual": "示例工程学院（虚构）",
+      "expected": "示例工程学院（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/major",
+      "actual": "软件工程",
+      "expected": "软件工程",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/startMonth",
+      "actual": "2020-09",
+      "expected": "2020-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/endMonth",
+      "actual": "2024-06",
+      "expected": "2024-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/degreeLabelAllowed",
+      "actual": true,
+      "expected": true,
+      "kind": "explicit_display_equivalence",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "education/edu-demo-bachelor/academicDegree",
+      "actual": "学士",
+      "expected": "学士",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "workExperiences/work-demo-001/company",
+      "actual": "示例产品科技1（虚构）",
+      "expected": "示例产品科技1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "workExperiences/work-demo-001/title",
+      "actual": "产品经理",
+      "expected": "产品经理",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "workExperiences/work-demo-001/description",
+      "actual": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "expected": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "workExperiences/work-demo-001/startMonth",
+      "actual": "2024-07",
+      "expected": "2024-07",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "workExperiences/work-demo-001/endMonth",
+      "actual": "2025-08",
+      "expected": "2025-08",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "beisen",
+      "path": "preferences/preferredCities",
+      "actual": [
+        "上海",
+        "北京",
+        "杭州"
+      ],
+      "expected": [
+        "上海",
+        "北京",
+        "杭州"
+      ],
+      "kind": "complete_set_not_order",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "education/edu-demo-master/school",
+      "actual": "示例海外理工大学（虚构）",
+      "expected": "示例海外理工大学（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "education/edu-demo-master/major",
+      "actual": "信息系统",
+      "expected": "信息系统",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "education/edu-demo-master/startMonth",
+      "actual": "2025-09",
+      "expected": "2025-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "education/edu-demo-master/endMonth",
+      "actual": "2027-06",
+      "expected": "2027-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "education/edu-demo-master/degreeLabelAllowed",
+      "actual": true,
+      "expected": true,
+      "kind": "explicit_display_equivalence",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "workExperiences/work-demo-001/company",
+      "actual": "示例产品科技1（虚构）",
+      "expected": "示例产品科技1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "workExperiences/work-demo-001/title",
+      "actual": "产品经理",
+      "expected": "产品经理",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "workExperiences/work-demo-001/description",
+      "actual": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "expected": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "workExperiences/work-demo-001/startMonth",
+      "actual": "2024-07",
+      "expected": "2024-07",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "workExperiences/work-demo-001/endMonth",
+      "actual": "2025-08",
+      "expected": "2025-08",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "internships/intern-demo-001/company",
+      "actual": "示例实习科技（虚构）",
+      "expected": "示例实习科技（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "internships/intern-demo-001/title",
+      "actual": "产品经理实习生",
+      "expected": "产品经理实习生",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "internships/intern-demo-001/description",
+      "actual": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "expected": "参与虚构知识检索系统的接口与任务状态模块开发。该描述仅供本地表单测试。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "internships/intern-demo-001/startMonth",
+      "actual": "2023-06",
+      "expected": "2023-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "internships/intern-demo-001/endMonth",
+      "actual": "2023-09",
+      "expected": "2023-09",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "projects/project-demo-001/name",
+      "actual": "示例产品项目1（虚构）",
+      "expected": "示例产品项目1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "projects/project-demo-001/role",
+      "actual": "产品负责人",
+      "expected": "产品负责人",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "projects/project-demo-001/description",
+      "actual": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "expected": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "projects/project-demo-001/startMonth",
+      "actual": "2022-03",
+      "expected": "2022-03",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "projects/project-demo-001/endMonth",
+      "actual": "2022-06",
+      "expected": "2022-06",
+      "kind": "allowed_month_precision",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "preferences/preferredCities",
+      "actual": [
+        "上海",
+        "北京",
+        "杭州"
+      ],
+      "expected": [
+        "上海",
+        "北京",
+        "杭州"
+      ],
+      "kind": "complete_set_not_order",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "awards/award-demo-001/name",
+      "actual": "产品创新奖1（虚构）",
+      "expected": "产品创新奖1（虚构）",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "awards/award-demo-001/year",
+      "actual": 2023,
+      "expected": 2023,
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "feishu",
+      "path": "awards/award-demo-001/description",
+      "actual": "仅用于本地测试，不是真实奖项、论文或资质。",
+      "expected": "仅用于本地测试，不是真实奖项、论文或资质。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "selfIntroduction",
+      "actual": "【独立虚构测试履历，禁止真实投递】产品经理测试画像，具有软件工程基础、社区与增长产品实践，用于验证结构化资料、多经历和长文本填写。",
+      "expected": "【独立虚构测试履历，禁止真实投递】产品经理测试画像，具有软件工程基础、社区与增长产品实践，用于验证结构化资料、多经历和长文本填写。",
+      "kind": "value",
+      "verdict": "pass"
+    },
+    {
+      "family": "moka",
+      "path": "preferences/primaryPreferredCity",
+      "actual": "杭州",
+      "expected": "杭州",
+      "kind": "value",
+      "verdict": "pass"
+    }
+  ],
+  "comparisonCount": 77,
+  "limits": [
+    "Comparisons count value assertions, not unique webpage fields or completed engine writes.",
+    "Text-valued identity fields are not exported beyond the known fictional name; account contacts remain masked.",
+    "Native search input hints can differ from selected display text; selected year/month text is used for Moka.",
+    "Beisen gender selected state is not independently exposed.",
+    "No claim about server persistence or full report counts; diagnostics still required.",
+    "Feishu project URL was removed by the broad privacy text filter and is not independently asserted in this evidence."
+  ],
+  "coverageReview": [
+    {
+      "family": "feishu",
+      "educationInProfile": 2,
+      "educationVisible": 1,
+      "projectsInProfile": 2,
+      "projectsVisible": 1,
+      "status": "REVIEW_REQUIRED",
+      "note": "Check add-action discovery, planner eligibility and execution notes before assigning a cause; do not count invisible records as completed."
+    },
+    {
+      "family": "moka",
+      "languageCardsVisible": 4,
+      "targetValuesIdentical": true,
+      "status": "SEMANTIC_REVIEW",
+      "note": "Four source exam records become identical language/proficiency cards; projected field values match, but exam identities are not exposed by these controls. Consider a documented conservative projection rather than blindly duplicating cards."
+    }
+  ]
+}

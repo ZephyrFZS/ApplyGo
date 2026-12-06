@@ -1,0 +1,39 @@
+{
+  "version": "0.16.59",
+  "contentMarker": "applygo-semantic-v16",
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 62,
+    "files": [
+      "academic-degree.test.ts",
+      "schemas.test.ts",
+      "resume-import.test.ts",
+      "full-coverage-profile.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 7,
+    "files": [
+      "60-academic-degree.spec.ts",
+      "51-record-boundaries.spec.ts",
+      "56-field-rows.spec.ts"
+    ],
+    "fullSuite": false
+  },
+  "dataChange": "optional education.academicDegree, max100 characters; no inferred default",
+  "oldProfileAndBackupImport": "passed",
+  "fictionalAssetCatalogFields": 161,
+  "oldZipRegenerated": false,
+  "userProfileModified": false,
+  "realSiteExtensionAutofillAfterFix": false,
+  "newModelCalls": 0,
+  "safeFeatureStop": "set academicDegree fillPolicy manual; browser-tested",
+  "rollbackArchive": "work/rollback/0.16.58-734c5b1e-8475-4905-be64-8a6eaadd9c45",
+  "oldPackageWithNewDataCompatible": false,
+  "rollbackLimitation": "Do not directly downgrade new-field data to an old strict schema. Prefer per-field manual policy; full downgrade requires a retained backup and verified data compatibility.",
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "evidence": "ApplyGo-0.16.59-academic-degree.json"
+}

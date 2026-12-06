@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "version": "0.16.82",
+  "baseline": "0.16.81",
+  "scope": "AG-028 UX-01..09 core implementation; no live-site or human acceptance",
+  "typecheck": "passed",
+  "unitTests": {
+    "passed": 165,
+    "files": 14,
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 7,
+    "fullSuite": false,
+    "seconds": 15.5,
+    "files": [
+      "44-pending-import.spec.ts",
+      "64-ux-safety.spec.ts"
+    ],
+    "scenarios": [
+      "existing pending import/save/undo",
+      "home/editor deletion cancel and confirm",
+      "special characters in questionnaire seed",
+      "different drafts saved as copies with truthful counts",
+      "actual 0.16.81 recovery of compatibility copy",
+      "failed autosave keeps editor copy available",
+      "scan -> questionnaire editor -> rescan; cross-page and same-route/different-query isolation"
+    ]
+  },
+  "production": {
+    "version": "0.16.82",
+    "files": 218,
+    "hashMismatches": [],
+    "onlyDirectory": "outputs/ApplyGo-extension",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage"
+    ]
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.81-bc4e35fe-3ee5-4033-acb5-186f6e3f2f0f",
+    "preflightFiles": 218,
+    "oldPackageRestoreTest": "passed with fictional compatibility backup",
+    "directReadOfNewScopedDataByOldPackage": false,
+    "compatibilityCopy": "scope removed only on exported copy; restricted answers forced manual; original unchanged"
+  },
+  "dataFormat": {
+    "stateSchemaVersion": 5,
+    "newOptionalCustomField": "scope",
+    "newOptionalBackupOption": "legacyQuestions",
+    "oldDataReadable": true,
+    "newScopeIsNotBackwardReadableByOldStrictSchema": true
+  },
+  "questionScope": "hash of browser documentId + exact URL, no host/normalized-route fallback; refresh/new document requires reassociation",
+  "realSiteAcceptance": false,
+  "humanUsabilityTest": false,
+  "modelCalls": 0,
+  "userDataOrBrowserModified": false,
+  "limitations": [
+    "only the listed scenarios tested, not all 23 task stories",
+    "company-level and cross-refresh stable scope not implemented",
+    "entering editor still invalidates original run; return explicitly requires rescan",
+    "full-name test profiles and old live records unchanged"
+  ]
+}

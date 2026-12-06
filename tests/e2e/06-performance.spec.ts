@@ -27,7 +27,7 @@ function median(values: number[]): number {
 
 test('性能：三个演示页面各跑 5 次并记录耗时', async () => {
   test.setTimeout(180_000);
-  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applykit-e2e-perf-')));
+  const fixture = await launchExtension(mkdtempSync(path.join(tmpdir(), 'applygo-e2e-perf-')));
   const appPage = await fixture.context.newPage();
   await appPage.goto(appUrl(fixture.extensionId));
   await importDemoProfile(appPage);

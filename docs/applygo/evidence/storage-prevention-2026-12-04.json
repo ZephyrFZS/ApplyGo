@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "archivedHomeGit": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2",
+  "originalGitAbsent": true,
+  "stoppedHomeGitPids": [],
+  "deletedTemporaryFiles": [
+    {
+      "path": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2/objects/pack/tmp_pack_ScFY0A",
+      "bytes": 14032631858
+    },
+    {
+      "path": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2/objects/pack/tmp_pack_3vbSBX",
+      "bytes": 16214632921
+    },
+    {
+      "path": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2/objects/pack/tmp_pack_hDiOoM",
+      "bytes": 16214632921
+    },
+    {
+      "path": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2/objects/pack/tmp_pack_KEz5LW",
+      "bytes": 7864332
+    },
+    {
+      "path": "/Users/<user>/.git-archive-2026-12-04-3f4b35d2/objects/9b/tmp_obj_dIVaPT",
+      "bytes": 121434112
+    }
+  ],
+  "skipped": [],
+  "freedLogicalGiB": 43.391432747244835,
+  "validObjectsDeleted": false,
+  "applygoMovedOrModified": false,
+  "restoreNote": "仅在确认无新主目录Git且确需恢复旧仓库时，将封存目录改回/Users/<user>/.git；这会重新引入主目录仓库，不用于正常开发。",
+  "workspaceBoundary": "/Users/<user>/Documents/Codex/2026-11-23/applygo-chrome-users-fengjing-documents-codex",
+  "boundaryFiles": [
+    ".gitignore",
+    "AGENTS.md",
+    "PROJECT-LOCATION.txt"
+  ],
+  "projectRoot": "/Users/<user>/Documents/Codex/2026-11-18/chatgpt-conversation-6afd032e-4770-83ea-82ec/work/ApplyGo",
+  "checks": {
+    "protectedFilesCompared": 403,
+    "protectedSourcePublicProductionGitChanged": false,
+    "homeNoLongerGitRoot": true,
+    "legacyWorkspaceIsolated": true,
+    "actualProjectGitRootUnchanged": true,
+    "readOnlyGuardPositiveAndNegativeChecked": true,
+    "productTestsOrBuildRun": false,
+    "productVersionChanged": false
+  },
+  "actualProjectMetadataChanged": [
+    ".gitignore",
+    "AGENTS.md",
+    "scripts/check-storage-scope.mjs",
+    "docs/applygo/STORAGE-MAINTENANCE.md"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "name": "applykit",
-  "version": "0.1.0",
+  "name": "applygo",
+  "version": "0.16.111",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "投简助手 ApplyKit：使用本地履历填写招聘表单，校验结果并管理投递记录。",
+  "description": "简投 ApplyGo：上传简历、整理履历、辅助填写与投递记录。",
   "keywords": [
     "chrome-extension",
     "manifest-v3",
@@ -13,11 +13,12 @@
     "job-application"
   ],
   "engines": {
-    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "clean": "node scripts/clean.mjs",
     "build": "node scripts/build.mjs",
+    "sync:extension": "node scripts/sync-extension.mjs",
     "dev": "node scripts/build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -26,10 +27,16 @@
     "build:diagnose": "node scripts/build-diagnose.mjs",
     "diagnose": "node scripts/build-diagnose.mjs && node scripts/diagnose-server.mjs",
     "test:e2e": "node scripts/build-e2e.mjs && playwright test",
-    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "test:production": "node scripts/validate-production.mjs"
   },
   "dependencies": {
-    "zod": "^3.23.8"
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@zip.js/zip.js": "2.25.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -39,13 +46,5 @@
     "typescript": "^7.0.2",
     "vite": "^8.2.2",
     "vitest": "^5.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DeepestWind/ApplyKit.git"
-  },
-  "bugs": {
-    "url": "https://github.com/DeepestWind/ApplyKit/issues"
-  },
-  "homepage": "https://github.com/DeepestWind/ApplyKit#readme"
+  }
 }

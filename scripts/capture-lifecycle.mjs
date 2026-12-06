@@ -1,0 +1,34 @@
+import { chromium } from '@playwright/test';
+import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dist = path.join(root, 'dist');
+const output = process.env.APPLYGO_VALIDATION_DIR;
+if (!output) throw Error('APPLYGO_VALIDATION_DIR required');
+await mkdir(output, { recursive: true });
+const dir = await mkdtemp(path.join(tmpdir(), 'applygo-lifecycle-visual-'));
+const context = await chromium.launchPersistentContext(dir, { channel: 'chromium', viewport: { width: 1440, height: 1000 }, args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`, '--no-first-run'] });
+try {
+ const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker'); const id = new URL(worker.url()).host;
+ const page = await context.newPage(); await page.goto(`chrome-extension://${id}/app.html#profiles`); await page.locator('#btn-new-profile').waitFor();
+ const call = async (type, payload = {}) => { const r = await page.evaluate(async ([type, payload]) => chrome.runtime.sendMessage({ protocolVersion: 1, requestId: crypto.randomUUID(), type, payload }), [type, payload]); if (!r.ok) throw Error(JSON.stringify(r.error)); return r.data; };
+ const file = JSON.parse(await readFile(path.join(root, 'fixtures/profile.demo.json'), 'utf8'));
+ await call('IMPORT_PROFILE', { file, reviewedSources: [], onConflict: 'reject', expectedRevision: 0 });
+ let state = await call('GET_STATE'); const first = state.profiles[0];
+ await call('SAVE_PROFILE', { profileId: first.profileId, name: '产品经理校招版 · 虚构演示', data: { ...first.data, selfIntroduction: '仅用于界面验收的虚构内容。' }, expectedRevision: state.revision });
+ state = await call('GET_STATE');
+ await call('TRASH_PROFILE', { target: { kind: 'version', id: first.profileVersionId }, replacementVersionId: null, expectedDraftRevision: null, expectedDrafts: {}, draftDisposition: 'detach', expectedRevision: state.revision });
+ await page.reload(); await page.locator('.profile-history > summary').click(); await page.locator('#profile-trash > summary').click();
+ await page.screenshot({ path: path.join(output, 'lifecycle-library-full.png'), fullPage: true });
+ await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(output, 'lifecycle-library.png') });
+ await page.locator('.profile-more > summary').click(); await page.locator('[data-action="delete-profile"]').click(); await page.locator('#action-dialog').waitFor();
+ await page.screenshot({ path: path.join(output, 'lifecycle-delete-dialog.png') }); await page.locator('#dialog-cancel').click();
+ await page.locator('[data-action="restore-trash"]').click(); await page.locator('#action-dialog').waitFor();
+ await page.screenshot({ path: path.join(output, 'lifecycle-restore-dialog.png') });
+ await page.setViewportSize({ width: 390, height: 844 });
+ if (!await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)) throw Error('Mobile overflow');
+ await page.screenshot({ path: path.join(output, 'lifecycle-mobile-dialog.png') }); await page.locator('#dialog-cancel').click();
+ await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(output, 'lifecycle-mobile.png') });
+ console.log('PASS: grouped library, history, trash, deletion/recovery dialogs and mobile captured using fictional data.');
+} finally { await context.close(); await rm(dir, { recursive: true, force: true }); }

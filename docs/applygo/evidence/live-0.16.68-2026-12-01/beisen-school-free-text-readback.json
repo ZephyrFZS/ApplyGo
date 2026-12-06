@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.68",
+  "url": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+  "method": "AppleScript DOM after user reload 0.16.68",
+  "schools": [
+    {
+      "value": "示例海外理工大学（虚构）",
+      "hint": "没有搜索到该学校，将使用你输入的学校",
+      "err": ""
+    },
+    {
+      "value": "示例工程学院（虚构）",
+      "hint": "没有搜索到该学校，将使用你输入的学校",
+      "err": ""
+    }
+  ],
+  "必填": false,
+  "submitted": false,
+  "notes": "Confirms Beisen free-text school path; no similar real school selected"
+}

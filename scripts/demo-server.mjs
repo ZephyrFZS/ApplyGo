@@ -18,7 +18,7 @@ const TYPES = new Map(Object.entries({
   '.svg': 'image/svg+xml',
 }));
 
-const PORT = Number(process.env.APPLYKIT_DEMO_PORT ?? 4173);
+const PORT = Number(process.env.APPLYGO_DEMO_PORT ?? process.env.APPLYKIT_DEMO_PORT ?? 4173);
 const HOST = '127.0.0.1';
 
 async function resolveFile(urlPath) {

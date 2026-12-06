@@ -1,3 +1,6 @@
+import { elementDropdownButtonSelector } from './components/element-dropdown-button';
+import {coverageNoticeSchema,type CoverageNotice} from '../shared/feedback-detail';
+import { observeField } from './observation';
 import { collapseWhitespace, normalizeLabel, normalizeText } from '../shared/normalize';
 import { fieldFingerprint, formFingerprint } from '../shared/fingerprints';
 import { buildRouteKey } from '../shared/urls';
@@ -7,12 +10,19 @@ import type {
 import type { ScanResult } from '../shared/protocol';
 import {
   choiceOptionValue, classifySelectLikeInput, displayedSelectValue, groupLabelFor, isChoiceChecked,
-  isOwnElement, isVisible, resolveLabel,
+  isOwnElement, isVisible, isUdFreeTextInput, resolveLabel, isPhonePrefixControl,
 } from './dom-utils';
 import { analyzeStructure, sectionContains, type RecordContainer } from './sections';
 import type { SiteAdapter } from './adapters/types';
 import type { AreaPickerKind, ComponentBinding, DatePickerKind } from './components/types';
 import { discoverComponentControls, resolveComponent } from './components/registry';
+import { feishuUdRangeInputs, findFeishuUdRangeRoot } from './adapters/feishu-ud-range';
+import {
+  FORM_ITEM_CONTROL_SHELL_SELECTOR,
+  FORM_ITEM_ROOT_SELECTOR,
+  formItemRootKindOf,
+  formItemRootOf,
+} from './form-item';
 
 /** DOM 到 FieldDescriptor。元素本身只保存在内容脚本私有 Map 中，不发给后台。 */
 
@@ -45,7 +55,8 @@ const DECLARATION_PATTERN = /(声明|承诺|同意|授权|隐私|条款|协议|�
  * 敏感信息默认列为待处理，绝不用别的字段代替。后台仅允许用户主动保存、
  * 字段目录显式放行并由站点适配器精确绑定的少数字段继续填写。
  */
-const SENSITIVE_PATTERN = /(身份证|证件号|护照号|港澳|台胞证|社保|公积金|银行卡|银行账|开户行|政治面貌|民族|婚姻状况|健康状况|血型|残疾|宗教|户口|户籍所在地|家庭住址|详细地址|通讯地址|紧急联系|家庭成员|亲属|担保人|密码)/;
+// 婚姻状况是校招高频枚举，不按敏感字段拦截（否则适配器未标 sensitiveAutofill 时永远 REQUIRES_USER_ACTION）。
+const SENSITIVE_PATTERN = /(身份证|证件号|护照号|港澳|台胞证|社保|公积金|银行卡|银行账|开户行|政治面貌|民族|健康状况|血型|残疾|宗教|户口|户籍所在地|家庭住址|详细地址|通讯地址|紧急联系|家庭成员|亲属|担保人|密码)/;
 const SKIPPED_INPUT_TYPES = new Set(['password', 'hidden', 'file', 'submit', 'reset', 'button', 'image']);
 
 function inputKind(input: HTMLInputElement): ControlKind | null {
@@ -201,11 +212,17 @@ function collectControls(root: ParentNode, adapter: SiteAdapter): RawControl[] {
   const seenRadioGroups = new Set<string>();
 
   const nodes = root.querySelectorAll<HTMLElement>(
-    'input, textarea, select, [role="combobox"], .phoenix-radio-group, iframe, [contenteditable="true"]',
+    'input, textarea, select, [role="combobox"], .phoenix-select--multi, .phoenix-radio-group, iframe, [contenteditable="true"]',
   );
 
   for (const node of nodes) {
     if (isOwnElement(node)) continue;
+    // Keep a stable shell when Phoenix removes its search input at selection capacity.
+    const multiShell = node.closest<HTMLElement>('.phoenix-select--multi');
+    if (multiShell && adapter.areaPickerKind?.(multiShell) === 'beisen-phoenix-area-multi') {
+      if (node === multiShell && isVisible(node)) controls.push({kind: 'combobox', elements: [node], primary: node});
+      continue;
+    }
 
     if (node.classList.contains('phoenix-radio-group')) {
       if (!isVisible(node)) continue;
@@ -228,13 +245,8 @@ function collectControls(root: ParentNode, adapter: SiteAdapter): RawControl[] {
     }
 
     if (node instanceof HTMLSelectElement) {
-      if (!isVisible(node) || node.multiple) {
-        if (node.multiple && isVisible(node)) {
-          controls.push({ kind: 'unsupported', elements: [node], primary: node, unsupportedReason: '多选列表需要手动选择' });
-        }
-        continue;
-      }
-      controls.push({ kind: 'select', elements: [node], primary: node });
+      if (!isVisible(node)) continue;
+      controls.push({ kind: node.multiple ? 'combobox' : 'select', elements: [node], primary: node });
       continue;
     }
 
@@ -268,6 +280,36 @@ function collectControls(root: ParentNode, adapter: SiteAdapter): RawControl[] {
           });
           continue;
         }
+        // 飞书 atsx / Formily(ud) 下拉：真实 input 常 opacity:0；可见壳是 select 根。
+        // 不收进来的话，只会剩下标签孤儿 → 整表「网页控件需手动填」。
+        const selectShell = node.closest<HTMLElement>('.atsx-select, .ud__select');
+        if (selectShell && isVisible(selectShell) && !isUdFreeTextInput(node)) {
+          controls.push({ kind: 'combobox', elements: [node], primary: node });
+          continue;
+        }
+        const udRange = findFeishuUdRangeRoot(node);
+        if (udRange && isVisible(udRange) && adapter.datePickerKind?.(node) === 'feishu-ud-range-month') {
+          const rangeInputs = feishuUdRangeInputs(udRange);
+          const index = rangeInputs.indexOf(node);
+          if (rangeInputs.length === 2 && index >= 0) {
+            controls.push({
+              kind: 'text', elements: [node], primary: node,
+              forcedDatePart: { edge: index === 0 ? 'start' : 'end', unit: 'month' },
+              forcedLabel: index === 0 ? '开始时间' : '结束时间',
+            });
+            continue;
+          }
+        }
+        const atsxDate = node.closest<HTMLElement>('.atsx-date-picker, .ud__picker');
+        if (atsxDate && isVisible(atsxDate) && adapter.datePickerKind?.(node)) {
+          controls.push({ kind: 'text', elements: [node], primary: node });
+          continue;
+        }
+        const inputShell = node.closest<HTMLElement>('.ud__input, .atsx-input-affix-wrapper');
+        if (inputShell && isVisible(inputShell) && (kind === 'text' || kind === 'textarea')) {
+          controls.push({ kind, elements: [node], primary: node });
+          continue;
+        }
         // Phoenix 把真实 checkbox 设为透明，并用旁边的 box/label 绘制视觉控件。
         // 它通常不在原生 <label> 内，但最近的 .phoenix-checkbox 是可见、可点击的。
         const labelledChoice = (kind === 'checkbox' || kind === 'radio')
@@ -291,6 +333,23 @@ function collectControls(root: ParentNode, adapter: SiteAdapter): RawControl[] {
       if (node.getAttribute('role') === 'combobox' || node.hasAttribute('aria-controls')) {
         controls.push({ kind: 'combobox', elements: [node], primary: node });
         continue;
+      }
+
+      // Formily UD 区间年月：两个 input（可见或透明壳），按 DOM 顺序拆成开始／结束。
+      const udRange = findFeishuUdRangeRoot(node);
+      if (udRange && (kind === 'text' || kind === 'date')) {
+        const rangeInputs = feishuUdRangeInputs(udRange);
+        const index = rangeInputs.indexOf(node);
+        if (rangeInputs.length === 2 && index >= 0) {
+          controls.push({
+            kind: 'text',
+            elements: [node],
+            primary: node,
+            forcedDatePart: { edge: index === 0 ? 'start' : 'end', unit: 'month' },
+            forcedLabel: index === 0 ? '开始时间' : '结束时间',
+          });
+          continue;
+        }
       }
 
       controls.push({ kind, elements: [node], primary: node });
@@ -330,7 +389,7 @@ function collectOrphanLabels(root: ParentNode, controls: RawControl[]): RawContr
   const candidates = root.querySelectorAll<HTMLElement>('label, [class*="label"], [class*="Label"], .am-list-content');
   for (const label of candidates) {
     if (isOwnElement(label) || !isVisible(label)) continue;
-    if (label.closest('nav, a[href], [role="dialog"], [role="listbox"], .am-picker-popup, .am-modal')) continue;
+    if (label.closest('nav, a[href], [role="dialog"], [role="listbox"], [role="option"], .ud__select__dropdown, .atsx-select-dropdown, .am-picker-popup, .am-modal')) continue;
     const nativeLabel = label.tagName.toLowerCase() === 'label';
     const text = collapseWhitespace(label.textContent ?? '');
     if (!nativeLabel) {
@@ -344,11 +403,15 @@ function collectOrphanLabels(root: ParentNode, controls: RawControl[]): RawContr
     if (label.querySelector('input, select, textarea, [role="combobox"]')) continue;
     const row = label.parentElement;
     if (!row) continue;
-    // Phoenix 标题和控件位于同一个 form-item 的两个分支；普通页面仍只检查标签直属行，
-    // 避免向上走到整个 form 后把真正的孤儿控件吞掉。
-    const fieldScope = label.closest('.form-item, .atsx-form-item, .am-list-item') ?? row;
+    // Phoenix / 飞书 Formily 标题和控件位于同一个表单项的两个分支；普通页面仍只检查
+    // 标签直属行，避免向上走到整个 form 后把真正的孤儿控件吞掉。
+    const fieldScope = formItemRootOf(label) ?? row;
     if (controls.some((control) => fieldScope.contains(control.primary))) continue;
     if (orphans.some((orphan) => fieldScope.contains(orphan.primary))) continue;
+    // 标签与控件分列：控件可能是隐藏 input / 自定义壳，未被 collectControls
+    // 收进列表时，仍不应把标签误报成「页面自定义控件」。
+    if (fieldScope.matches(FORM_ITEM_ROOT_SELECTOR) &&
+        fieldScope.querySelector(FORM_ITEM_CONTROL_SHELL_SELECTOR)) continue;
     orphans.push({
       kind: 'unsupported',
       elements: [label],
@@ -361,15 +424,33 @@ function collectOrphanLabels(root: ParentNode, controls: RawControl[]): RawContr
 }
 
 export interface ScanOptions {
+  genericDropdownRevision?: string | null;
   adapter: SiteAdapter;
   adapterFallbackReason: string | null;
   document: Document;
 }
 
 export function scanPage(options: ScanOptions): ScanOutput {
-  const { document, adapter } = options;
+  const { document, adapter, genericDropdownRevision } = options;
   const scanRoot = adapter.scanRoot?.(document) ?? document;
-  const raw = [...collectControls(scanRoot, adapter)];
+  const raw = [...collectControls(scanRoot, adapter)].filter(control => {
+    if (!genericDropdownRevision || !control.primary.matches('input.el-select__input')) return true;
+    return !control.primary.closest('.el-select')?.querySelector('input.el-input__inner[readonly]');
+  });
+  if (genericDropdownRevision) {
+    for (const element of scanRoot.querySelectorAll<HTMLElement>(elementDropdownButtonSelector)) {
+      if (!isVisible(element) || isOwnElement(element) || raw.some(c => c.primary === element)) continue;
+      const component = resolveComponent(element, resolveLabel(element).raw, {genericDropdownRevision});
+      if (component) raw.push({kind: component.kind, elements:[element], primary:element, component});
+    }
+    for (const control of raw) {
+      const label = adapter.labelFor?.(control.primary) ?? resolveLabel(control.primary).raw;
+      if (!control.component && !adapter.componentFor?.(control.primary, label) &&
+          !adapter.datePickerKind?.(control.primary) && !adapter.areaPickerKind?.(control.primary)) {
+        control.component = resolveComponent(control.primary, label, {genericDropdownRevision}) ?? undefined;
+      }
+    }
+  }
   raw.push(...collectOrphanLabels(scanRoot, raw));
 
   const controlElements = raw.map((control) => control.primary);
@@ -420,10 +501,12 @@ export function scanPage(options: ScanOptions): ScanOutput {
 
     const element = control.primary;
     const labelInfo = resolveLabel(element);
+    const adapterLabel = adapter.labelFor?.(element) ?? null;
     const record: RecordContainer | undefined = structure.recordOfControl.get(element);
     const sectionBinding = structure.sectionOfControl.get(element);
 
     // 适配器标注的分区优先。
+    let sectionSource: 'adapter' | 'heading' | 'field-label' | 'none' = sectionBinding ? 'heading' : 'none';
     let section: SectionKind = sectionBinding?.section ?? 'unknown';
     let sectionInstanceId = sectionBinding?.sectionInstanceId ?? 'sec-none';
     let recordInstanceId = record?.recordInstanceId ?? null;
@@ -433,6 +516,7 @@ export function scanPage(options: ScanOptions): ScanOutput {
 
     for (const [root, hint] of hintedSections) {
       if (!root.contains(element)) continue;
+      sectionSource = 'adapter';
       section = hint.section;
       sectionInstanceId = `adapter-${hint.section}`;
       if (hint.isRecord) {
@@ -448,10 +532,22 @@ export function scanPage(options: ScanOptions): ScanOutput {
     const datePart = control.forcedDatePart ?? dateDetection?.part ?? null;
     // radio 组的含义来自组标签，不是某个选项自己的文字。
     const label = control.forcedLabel ?? control.component?.label ?? dateDetection?.label ??
-      (control.kind === 'radio' && groupLabel ? groupLabel : labelInfo.raw);
+      (control.kind === 'radio' && groupLabel ? groupLabel : adapterLabel ?? labelInfo.raw);
     const normalized = normalizeLabel(label);
+    // 只对明确的编程语言标签纠正混合语言区；不跨教育等有明确语义的分区猜测。
+    if ((section === 'languages' || section === 'unknown') &&
+        /^(?:开发语言|编程语言|程序设计语言|开发语言列表|主要开发语言|第一开发语言|其他开发语言|第二开发语言|擅长的开发语言1|擅长的其他开发语言2)$/.test(normalized)) {
+      section = 'preferences';
+      sectionSource = 'field-label';
+      sectionInstanceId = 'sec-programming-skills';
+      recordInstanceId = null;
+      degreeHint = null;
+      recordRoot = null;
+    }
 
     const isDeclaration = control.kind === 'checkbox' && DECLARATION_PATTERN.test(normalized);
+    const isPhonePrefix = isPhonePrefixControl(element);
+    const isExamScore = normalized === '语言考试分数' && Boolean(element.closest('.info_box')?.querySelector(elementDropdownButtonSelector));
     // 长得像输入框的自定义控件：直接写文本只会造成假成功。
     // 自定义下拉可以按「点开 → 精确匹配 → 点击 → 回读」操作；
     // 日期选择器仅交给明确支持该组件的站点适配器。
@@ -465,25 +561,35 @@ export function scanPage(options: ScanOptions): ScanOutput {
     const areaPickerKind = (control.kind === 'combobox' || selectLike === 'custom-select')
       ? (adapter.areaPickerKind?.(element) ?? null)
       : null;
-    const component = control.component ?? resolveComponent(element, label, { datePickerKind, areaPickerKind });
+    const component = control.component ?? adapter.componentFor?.(element, label) ?? resolveComponent(element, label, { datePickerKind, areaPickerKind, genericDropdownRevision });
+    const unsupportedCascader = Boolean(genericDropdownRevision && element.closest('.el-cascader') && !component);
     const datePrecision = component?.datePrecision ?? null;
     const supportedDatePicker = component?.kind === 'date-picker';
-    const kind: ControlKind = isDeclaration || (selectLike === 'date-picker' && !supportedDatePicker)
+    const kind: ControlKind = isDeclaration || isPhonePrefix || isExamScore || unsupportedCascader || (selectLike === 'date-picker' && !supportedDatePicker)
       ? 'unsupported'
+      : component?.kind === 'combobox' ? 'combobox'
+      : component?.kind === 'text'
+        ? 'text'
       : supportedDatePicker
         ? 'date-picker'
       : selectLike === 'custom-select'
         ? 'combobox'
         : control.kind;
 
-    const unsupportedReason = isDeclaration
+    const unsupportedReason = isExamScore
+      ? '请先核对考试类型与对应成绩；此复合控件的分数需在网页手动填写，避免串用其他考试分数'
+      : isPhonePrefix
+      ? '这是独立的手机国际区号；当前没有独立区号来源，请在网页核对，扩展保留已有值'
+      : unsupportedCascader
+      ? '级联地区选择器尚未接入，请在网页手动选择'
+      : isDeclaration
       ? '声明与授权类勾选需要你自己确认'
       : selectLike === 'date-picker' && !supportedDatePicker
         ? '这是网站自定义的日期选择器，扩展不会去点它的日历，请手动选择'
         : sensitive
           ? '敏感信息默认不自动填写；只有履历明确保存且当前站点经过精确适配时才会使用'
-          : locked
-            ? '网站锁定了这个字段（通常来自你的账号资料），只能在网站上修改'
+          : locked && ((element as HTMLInputElement).disabled || (!supportedDatePicker && !component?.readOnlyShell))
+            ? '网页将此字段设为禁用或只读，请在网页中处理或修改来源资料'
             : (control.unsupportedReason ?? null);
 
     const options: FieldOption[] =
@@ -504,19 +610,42 @@ export function scanPage(options: ScanOptions): ScanOutput {
       recordInstanceId,
       label: label || '(未命名字段)',
       normalizedLabel: normalized,
+      observation: observeField(element, label, section, sectionBinding?.headingText ?? null),
+      evidence: {
+        labelSource: control.forcedLabel != null ? 'structural' : control.component?.label != null ? 'component' : dateDetection?.label != null ? 'date-group' : control.kind === 'radio' && groupLabel ? 'group' : adapterLabel != null ? 'site-adapter' : labelInfo.source,
+        sectionSource,
+        sectionHeading: sectionSource === 'heading' ? (sectionBinding?.headingText.slice(0, 300) ?? null) : null,
+        componentId: component?.id ?? null,
+        formItemRoot: formItemRootKindOf(element),
+      },
       nameHint: nameHint && nameHint.length <= 200 ? nameHint : null,
       placeholderHint: placeholderHint && placeholderHint.length <= 300 ? placeholderHint : null,
       controlKind: kind,
       required: element.hasAttribute('required') || element.getAttribute('aria-required') === 'true' ||
         Boolean(element.closest('.form-item')?.querySelector('.form-item__required')) ||
-        Boolean(element.closest('.atsx-form-item')?.querySelector('.atsx-form-item-required')),
+        Boolean(formItemRootOf(element)?.querySelector(
+          '.atsx-form-item-required, .ud-formily-item-asterisk, [class*="required"]',
+        )),
       disabled: (element as HTMLInputElement).disabled === true || element.getAttribute('aria-disabled') === 'true' ||
         (component?.isDisabled?.(element) ?? false),
-      readOnly: supportedDatePicker ? false : (element as HTMLInputElement).readOnly === true,
+      // 飞书 UD／atsx 下拉的真实 input 常是 readOnly；只读壳仍可通过点开选项填写。
+      // 若把 readOnly 原样上报，规划器会直接 REQUIRES_USER_ACTION（学历／学历类型即此）。
+      readOnly: supportedDatePicker || component?.readOnlyShell ||
+        ((kind === 'combobox' || selectLike === 'custom-select') &&
+          Boolean(element.closest('.atsx-select, .ud__select')))
+        ? false
+        : (element as HTMLInputElement).readOnly === true,
       visible: isVisible(element) || (supportedDatePicker && Boolean(
-        element.closest('.atsx-date-picker') && isVisible(element.closest('.atsx-date-picker')!),
+        element.closest('.throne-biz-date-range-picker-wrapper, .atsx-date-picker, .ud__picker') &&
+          isVisible(element.closest('.throne-biz-date-range-picker-wrapper, .atsx-date-picker, .ud__picker')!),
       )) || ((kind === 'checkbox' || kind === 'radio') && Boolean(
         element.closest('label, .phoenix-checkbox') && isVisible(element.closest('label, .phoenix-checkbox')!),
+      )) || (kind === 'combobox' && Boolean(
+        element.closest('.atsx-select, .ud__select') &&
+          isVisible(element.closest('.atsx-select, .ud__select')!),
+      )) || ((kind === 'text' || kind === 'textarea') && Boolean(
+        element.closest('.ud__input, .atsx-input-affix-wrapper') &&
+          isVisible(element.closest('.ud__input, .atsx-input-affix-wrapper')!),
       )),
       empty: component?.readValue ? component.readValue(element).trim() === '' : isEmptyValue(kind, control.elements),
       maxLength: maxLengthOf(element),
@@ -524,7 +653,10 @@ export function scanPage(options: ScanOptions): ScanOutput {
       semanticFingerprint: fieldFingerprint({ section, label: normalized, controlKind: kind, options, nameHint }),
       datePart,
       datePrecision,
-      datePresentValue: datePickerKind === 'feishu-period-month' ? '至今' : null,
+      datePresentValue: (datePickerKind === 'feishu-period-month' || datePickerKind === 'feishu-ud-range-month')
+        && datePart?.edge === 'end'
+        ? '至今'
+        : null,
       degreeHint: (degreeHint as FieldDescriptor['degreeHint']) ?? null,
       recordIdentityHint: null,
       unsupportedReason: kind === 'unsupported' || sensitive || (locked && !supportedDatePicker) ? unsupportedReason : null,
@@ -595,6 +727,10 @@ export function scanPage(options: ScanOptions): ScanOutput {
   for (const [root, hint] of hintedSections) {
     if (hint.isRecord) continue;
     const sectionInstanceId = `adapter-${hint.section}`;
+    // 适配器分区根优先：去掉同分区的结构推断根，避免「添加」动作重复、多插空白经历。
+    for (const [id, binding] of [...sectionRoots.entries()]) {
+      if (binding.section === hint.section && !id.startsWith('adapter-')) sectionRoots.delete(id);
+    }
     sectionRoots.set(sectionInstanceId, { section: hint.section, sectionInstanceId, root });
   }
   for (const sectionBinding of sectionRoots.values()) {
@@ -610,14 +746,28 @@ export function scanPage(options: ScanOptions): ScanOutput {
 
   const jobCandidate = adapter.getJobCandidate?.(document) ?? null;
 
-  const diagnostics = [...new Set(structure.sections.flatMap((section) => {
-    if (section.section === 'unknown' || descriptors.some((field) => field.section === section.section) ||
-        controlElements.some((element) => sectionContains(section, element)) ||
-        addActions.some((action) => action.section === section.section)) return [];
-    const buttons = section.contentRoots.flatMap((root) => [root, ...root.querySelectorAll('button, a, [role="button"]')]);
-    if (!buttons.some((button) => isVisible(button) && /^\+?\s*(?:添加|新增)$/.test(normalizeText(button.textContent ?? '')))) return [];
-    return [`${section.headingText}尚未展开字段，请先在网页添加经历，再重新扫描；本轮未自动点击添加。`];
-  }))].slice(0, 30);
+  const coverageNotices:CoverageNotice[]=[];
+  if(controlElements.some(el=>el.tagName==='IFRAME'))coverageNotices.push({code:'embedded_form'});
+  if(truncated)coverageNotices.push({code:'scan_limit'});
+  const diagnostics = [...new Set([
+    ...structure.sections.flatMap((section) => {
+      if (section.section === 'unknown' || descriptors.some((field) => field.section === section.section) ||
+          controlElements.some((element) => sectionContains(section, element)) ||
+          addActions.some((action) => action.section === section.section)) return [];
+      const buttons = section.contentRoots.flatMap((root) => [root, ...root.querySelectorAll('button, a, [role="button"]')]);
+      if (!buttons.some((button) => isVisible(button) && /^\+?\s*(?:添加|新增)$/.test(normalizeText(button.textContent ?? '')))) return [];
+      const notice=coverageNoticeSchema.safeParse({code:'unexpanded_section',section:section.section});if(notice.success)coverageNotices.push(notice.data);
+      return [`${section.headingText}尚未展开字段，请先在网页添加经历，再重新扫描；本轮未自动点击添加。`];
+    }),
+    // 飞书起止／学历排查指纹：便于对照实站是否拆成开始／结束与 datePickerKind。
+    ...descriptors.flatMap((descriptor) => {
+      if (!descriptor.datePart && !/^(起止时间|开始时间|结束时间|学校名称|学历|学历类型)$/.test(descriptor.normalizedLabel)) {
+        return [];
+      }
+      const entry = entries.get(descriptor.fieldId);
+      return [`${descriptor.normalizedLabel}|${descriptor.controlKind}|dp=${entry?.datePickerKind ?? '-'}|part=${descriptor.datePart?.edge ?? '-'}|ro=${descriptor.readOnly ? 1 : 0}`];
+    }),
+  ])].slice(0, 30);
 
   const result: ScanResult = {
     routeKey: buildRouteKey(document.location.href),
@@ -637,10 +787,12 @@ export function scanPage(options: ScanOptions): ScanOutput {
     orderFallbackSections: adapter.orderFallbackSections?.() ?? [],
     jobCandidate,
     adapterId: adapter.id,
+    adapterVersion: adapter.version,
     truncated,
     truncationReason,
     formFingerprint: formFingerprint(descriptors),
     diagnostics,
+    coverageNotices:coverageNotices.slice(0,30),
   };
 
   return { result, entries, addActionElements };

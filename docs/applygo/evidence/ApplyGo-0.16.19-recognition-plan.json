@@ -1,0 +1,37 @@
+{
+  "asOf": "2026-11-21",
+  "version": "0.16.19",
+  "scope": "recognition-plan-B-C-A-policy",
+  "implemented": {
+    "diagExport": {
+      "runEvidenceKeepsUnsupportedReason": true,
+      "formItemRootAllowlist": ["ud-formily-item", "atsx-form-item", "form-item", "am-list-item", "none"],
+      "diagnosticSchemaVersion": 2,
+      "noRawDomOrPageValues": true
+    },
+    "formilyLift": {
+      "sharedModule": "src/content/form-item.ts",
+      "shellNotes": "src/content/components/formily-shell.ts",
+      "adapterRemainsThin": true
+    },
+    "policy": {
+      "noTenantDomainAdapters": true,
+      "agentBackup": "deferred-AG-013",
+      "engineReplace": false
+    }
+  },
+  "liveAccept": {
+    "status": "docs-and-gates-ready; writeback-awaits-explicit-user-authorization",
+    "agUpdated": ["AG-015", "AG-007"],
+    "preFixScanEvidence": "run-18600b95 on xiaopeng @ 0.16.17 still paired UNSUPPORTED",
+    "fixtureAccept": "e2e 11-feishu-adapter 3/3; name formItemRoot=ud-formily-item",
+    "requiredUserSteps": [
+      "Reload extension 0.16.19 from dist/ or synced outputs/*-extension",
+      "Hard refresh xiaopeng/nio/wepie resume edit",
+      "Scan only; export diagnostic; confirm adapterId=feishu-jobs-atsx, formItemRoot=ud-formily-item, no paired name orphans, ready>0",
+      "Explicitly authorize writeback of name or email; no submit"
+    ],
+    "sites": ["wepie.jobs.feishu.cn", "xiaopeng.jobs.feishu.cn", "nio.jobs.feishu.cn"],
+    "agentMustNot": ["write without authorization", "submit application", "add tenant-domain adapters"]
+  }
+}

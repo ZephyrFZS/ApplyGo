@@ -1,0 +1,38 @@
+{
+  "version": "0.16.54",
+  "asOf": "2026-11-24",
+  "inputFileSha256": "d4efb3f1080fb2cfbb590433e5e90441c57a4014dcc034b16f9748947e77ca07",
+  "inputBytes": 129349,
+  "confirmedDOM": {
+    "shell": "el-select > el-input > input.el-input__inner[readonly]",
+    "comboboxRole": false,
+    "ariaRelation": false,
+    "popup": ".el-select-dropdown",
+    "option": ".el-select-dropdown__item",
+    "roleOption": false,
+    "cityMultiple": true,
+    "cityLimit": 3,
+    "cityOptions": [
+      "深圳总部",
+      "北京",
+      "上海",
+      "广州"
+    ]
+  },
+  "newDriver": "generic-element-ui-single-select-v1",
+  "featureDefault": false,
+  "domainBranchAdded": false,
+  "realSiteWriteAfterFix": false,
+  "limits": [
+    "multiple/cascader/date unresolved",
+    "full field/record binding not validated from partial export"
+  ],
+  "rollbackArchive": "work/rollback/0.16.53-1b332512-519e-4285-b376-2bd4000261ae",
+  "validation": {
+    "browserPassed": 20,
+    "unitPassed": 3,
+    "typecheck": "passed",
+    "build": "passed",
+    "fullSuite": false
+  }
+}

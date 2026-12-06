@@ -336,7 +336,15 @@ function bind(root = document) {
   for (const box of root.querySelectorAll('[data-options]:not([data-area-picker])')) {
     if (box.dataset.bound) continue;
     box.dataset.bound = '1';
-    box.querySelector('input').addEventListener('click', () => openSelect(box));
+    const input = box.querySelector('input');
+    input.addEventListener('click', () => openSelect(box));
+    // 实站北森学校 auto-complete：词库无命中时按输入原文保留（与选项点击殊途同归）。
+    if (box.classList.contains('phoenix-auto-complete-container')) {
+      input.addEventListener('blur', () => {
+        const value = input.value.trim();
+        if (value) setSelectValue(box, input, value);
+      });
+    }
   }
   for (const box of root.querySelectorAll('[data-area-picker]')) {
     if (box.dataset.bound) continue;

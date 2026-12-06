@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-11-21",
+  "version": "0.16.17",
+  "scope": "feishu-atsx-scanroot-and-transparent-select",
+  "liveSymptom": {
+    "origin": "https://xiaopeng.jobs.feishu.cn",
+    "routeKey": "/campus/resume/edit",
+    "runId": "run-18947740-8b89-40f7-ac19-aa02f49931a0",
+    "finishedAt": "2026-11-21T14:55:01.570Z",
+    "fields": 45,
+    "ready": 0,
+    "buckets": {
+      "UNSUPPORTED_WIDGET": 31,
+      "NO_MATCH": 8,
+      "REQUIRES_USER_ACTION": 5
+    },
+    "signature": "paired labels 姓名*/姓名 … 起止时间*/起止时间 all UNSUPPORTED_WIDGET"
+  },
+  "rootCause": [
+    "scanRoot sorted wrappers by .atsx-form-item count; campus long forms often have a preview/sidebar copy with many labels and few inputs → orphan unsupported flood",
+    "atsx-select search inputs use opacity:0; isVisible(checkOpacity) skipped them with no shell fallback → labels became orphans even on the real form"
+  ],
+  "fix": [
+    "feishu scanRoot score interactive controls first, form-item count as tiebreaker; adapter v4",
+    "collectControls: invisible input inside visible .atsx-select / supported .atsx-date-picker still collected",
+    "collectOrphanLabels: closest(.atsx-form-item) + affix-wrapper shell"
+  ],
+  "notYetProven": "real-site writeback on wepie/xiaopeng/nio after user reloads 0.16.17"
+}

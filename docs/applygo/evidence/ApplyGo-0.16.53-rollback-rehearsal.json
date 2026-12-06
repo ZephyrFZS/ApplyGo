@@ -1,0 +1,11 @@
+{
+  "version": "0.16.53",
+  "scenario": "Full production package rollback in isolated Chrome profile",
+  "oldVersion": "0.16.52",
+  "featureSwitchOff": "passed",
+  "archiveHashPreflight": "passed",
+  "oldPackageBoot": "passed",
+  "profileDataPreserved": "passed",
+  "productionDirectoryChanged": false,
+  "fictionalProfileOnly": true
+}

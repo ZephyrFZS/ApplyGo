@@ -1,0 +1,62 @@
+{
+  "asOf": "2026-12-02T23:30+08:00",
+  "version": "0.16.102",
+  "profile": "全量验证 · 正式网站测试 · 虚构勿投递 · V8",
+  "privacy": "redacted — no real phone, real name, or jobAdId in this folder",
+  "gate": "C declared — ATS template-family key control blank-write-readback + partial generic controls",
+  "declaredByUser": "2026-12-02 announce C after visual OK",
+  "sites": [
+    {
+      "templateFamily": "feishu-atsx",
+      "role": "representative-page",
+      "host": "jobs.feishu.cn (tenant subdomain)",
+      "path": "/campus/resume/edit",
+      "runLocalTime": "22:16",
+      "processed": 34,
+      "todo": 6,
+      "evidence": "xiaopeng-c-gate-readback.json",
+      "submit": false
+    },
+    {
+      "templateFamily": "beisen-phoenix",
+      "role": "representative-page",
+      "host": "beisen.zhiye.com",
+      "path": "/form",
+      "runLocalTime": "22:21",
+      "processed": 33,
+      "todo": 4,
+      "evidence": "beisen-c-gate-readback.json",
+      "submit": false,
+      "note": "reload re-run; salary/arrival on page"
+    },
+    {
+      "templateFamily": "moka",
+      "role": "representative-page",
+      "host": "app.mokahr.com",
+      "path": "/campus_apply/…/candidateHome/resume",
+      "runLocalTime": "22:23",
+      "processed": 73,
+      "todo": 9,
+      "evidence": "sohu-c-gate-readback.json",
+      "submit": false
+    }
+  ],
+  "controlsCovered": [
+    "text",
+    "select",
+    "multi-city (feishu/beisen representative pages)",
+    "date/month"
+  ],
+  "partialGeneric": "scan/labels/sections/native text available; generic dropdown enhancements opt-in default off",
+  "allowedClaim": "按 Moka／北森／飞书招聘表组件族：关键控件（文本、下拉、多选城市、日期／月）在 0.16.102 虚构 V8 下可写入并回读；并支持分区扫描、原生输入等部分通用组件。不点租户品牌名；≠ 全网已验；≠ 整表清零；不代提交。",
+  "notClaimed": [
+    "全表 178 清零",
+    "代提交／保存申请",
+    "任意招聘站／全租户已验收",
+    "腾讯专项",
+    "Chrome 商店上架",
+    "账号锁姓名／手机被改写为虚构",
+    "租户／雇主品牌级保证"
+  ],
+  "liveAcceptance0_16_82": "NOT_PASSED unchanged"
+}

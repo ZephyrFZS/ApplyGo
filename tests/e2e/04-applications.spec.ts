@@ -20,7 +20,7 @@ let tmpDir: string;
 const JOB_URL = `${DEMO_ORIGIN}/basic.html?jobId=demo-basic-001&token=should-not-be-saved`;
 
 test.beforeAll(async () => {
-  tmpDir = mkdtempSync(path.join(tmpdir(), 'applykit-e2e-apps-'));
+  tmpDir = mkdtempSync(path.join(tmpdir(), 'applygo-e2e-apps-'));
   const fixture = await launchExtension(tmpDir);
   context = fixture.context;
   extensionId = fixture.extensionId;

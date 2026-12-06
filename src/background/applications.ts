@@ -1,3 +1,4 @@
+import { availableApplications, findApplication } from '../shared/application-metadata';
 import type { ApplicationRecord, ApplicationStatus, AppState, Blocker, TimelineEvent } from '../shared/types';
 import { computeDedupeKey, dedupeConfidence } from '../shared/urls';
 import { normalizeKeyPart } from '../shared/normalize';
@@ -149,12 +150,12 @@ export interface DuplicateInfo {
 
 /** 完全同 key 提示打开已有记录；仅公司与岗位相似时提示可能重复。 */
 export function findDuplicates(state: AppState, candidate: ApplicationRecord): DuplicateInfo {
-  const exact = state.applications.find(
+  const exact = availableApplications(state).find(
     (record) => record.dedupeKey === candidate.dedupeKey && record.id !== candidate.id,
   ) ?? null;
   const company = normalizeKeyPart(candidate.company);
   const role = normalizeKeyPart(candidate.role);
-  const similar = state.applications.filter(
+  const similar = availableApplications(state).filter(
     (record) =>
       record.id !== candidate.id &&
       record.dedupeKey !== candidate.dedupeKey &&
@@ -186,6 +187,7 @@ export interface UpsertInput {
   status: ApplicationStatus;
   blocker: Blocker;
   nextAction: string | null;
+  followUpDate?: string | null;
   notes: string | null;
 }
 
@@ -194,7 +196,7 @@ export async function buildRecord(
   input: UpsertInput,
   now: string,
 ): Promise<{ record: ApplicationRecord; existing: ApplicationRecord | null }> {
-  const existing = input.id ? state.applications.find((record) => record.id === input.id) ?? null : null;
+  const existing = input.id ? findApplication(state, input.id) : null;
   if (input.id && !existing) throw new ApplicationError('NOT_FOUND', `找不到投递记录 ${input.id}`);
 
   if (!existing && !INITIAL_STATUSES.includes(input.status)) {
@@ -229,6 +231,7 @@ export async function buildRecord(
       updatedAt: now,
       appliedAt: null,
       nextAction: input.nextAction,
+      followUpDate: input.followUpDate ?? null,
       notes: input.notes,
       submissionEvidence: null,
       timeline: [{ at: now, from: null, to: input.status, reason: '创建投递记录' }],
@@ -248,6 +251,7 @@ export async function buildRecord(
     dedupeKey,
     profileVersionId: input.profileVersionId,
     nextAction: input.nextAction,
+    followUpDate: input.followUpDate === undefined ? existing.followUpDate : input.followUpDate,
     notes: input.notes,
     updatedAt: now,
   };
@@ -258,6 +262,7 @@ export async function buildRecord(
 }
 
 export function putRecord(state: AppState, record: ApplicationRecord): AppState {
+  if (state.applicationTrash.some((entry) => entry.recordId === record.id)) throw new ApplicationError('APPLICATION_DELETED', '记录在回收站，请先恢复。');
   const exists = state.applications.some((entry) => entry.id === record.id);
   return {
     ...state,
@@ -284,6 +289,7 @@ export function recordToCsvRow(record: ApplicationRecord): CsvRow {
     updatedAt: record.updatedAt,
     appliedAt: record.appliedAt ?? '',
     nextAction: record.nextAction ?? '',
+    followUpDate: record.followUpDate ?? '',
     notes: record.notes ?? '',
   };
 }
@@ -346,6 +352,7 @@ export async function csvRowsToRecords(rows: CsvRow[], now: string): Promise<Csv
       updatedAt: emptyToNull(row.updatedAt) ?? now,
       appliedAt,
       nextAction: emptyToNull(row.nextAction),
+      followUpDate: emptyToNull(row.followUpDate ?? ''),
       notes: emptyToNull(row.notes),
       submissionEvidence: appliedAt
         ? { kind: 'imported', confirmedAt: appliedAt, successSeen: true, note: '历史导入声明，未由扩展亲自验证' }
@@ -383,11 +390,11 @@ export function planImport(state: AppState, incoming: ApplicationRecord[]): Impo
   for (const record of incoming) {
     const byId = state.applications.find((entry) => entry.id === record.id);
     if (byId) {
-      if (sameSummary(byId, record)) plan.identical.push(record);
+      if (!state.applicationTrash.some((entry) => entry.recordId === byId.id) && sameSummary(byId, record)) plan.identical.push(record);
       else plan.conflictsById.push({ incoming: record, existing: byId });
       continue;
     }
-    const byKey = state.applications.find((entry) => entry.dedupeKey === record.dedupeKey);
+    const byKey = availableApplications(state).find((entry) => entry.dedupeKey === record.dedupeKey);
     if (byKey) {
       plan.conflictsByKey.push({ incoming: record, existing: byKey });
       continue;
@@ -424,6 +431,7 @@ export function applyImport(state: AppState, incoming: ApplicationRecord[], stra
       continue;
     }
     if (strategy === 'replace-by-id') {
+      if (state.applicationTrash.some((entry) => entry.recordId === conflict.existing.id)) { skipped += 1; continue; }
       const index = applications.findIndex((entry) => entry.id === conflict.existing.id);
       if (index >= 0) {
         applications[index] = { ...conflict.incoming, id: conflict.existing.id };

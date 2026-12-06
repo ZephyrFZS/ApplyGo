@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "version": "0.16.109",
+  "contentMarker": "applygo-semantic-v46",
+  "entry": "docs/applygo/TENCENT-FOREGROUND-0.16.109.md",
+  "status": "TARGETED_FOREGROUND_FIX_PASSED_NOT_WHOLE_FORM",
+  "checks": {
+    "browserPassedUnique": 7,
+    "browserFiles": {
+      "72-foreground-execution.spec.ts": 3,
+      "17-one-time-confirmation.spec.ts": 4
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "fullSuite": false,
+    "modelCalls": 0,
+    "productionEqualsDist": true,
+    "productionFiles": 218
+  },
+  "tencent": {
+    "host": "join.qq.com",
+    "userChromeObserved": "0.16.109",
+    "scanFields": 55,
+    "ready": 34,
+    "pending": 21,
+    "truncated": false,
+    "source": "fictional V8",
+    "foregroundControl108": "Hangzhou FILLED_VERIFIED; independent native readback retained China / Zhejiang / Hangzhou",
+    "automaticActivation109": {
+      "beforeActive": false,
+      "afterActive": true,
+      "passed": true
+    },
+    "educationCity109": {
+      "expected": "悉尼",
+      "filled": false,
+      "reason": "AMBIGUOUS_OPTION",
+      "driverMessage": "级联搜索没有精确匹配的路径",
+      "nativeSearchObserved": "无匹配数据",
+      "searchDraftClearedOnBlur": true
+    },
+    "profileUnchanged": true,
+    "sourceUnchanged": true,
+    "wholeFormPassed": false,
+    "saveOrSubmitClicked": false,
+    "declarationsTouched": false
+  },
+  "rollback": {
+    "archive": "work/rollback/0.16.108-15237588-dea3-40df-86ec-ec2811ff432d",
+    "version": "0.16.108",
+    "files": 218,
+    "checked": true
+  },
+  "permissionsChanged": false,
+  "storageSchemaChanged": false,
+  "realUsers": {
+    "participants": 0,
+    "status": "NOT_STARTED"
+  }
+}

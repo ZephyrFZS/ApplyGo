@@ -1,0 +1,33 @@
+{
+  "status": "not released; canonical production restored to verified0.16.63",
+  "sourceVersion": "0.16.64",
+  "contentMarker": "applygo-semantic-v21",
+  "changes": [
+    "scroll full-name entry/input/confirmation into view",
+    "scope Add button to custom input container",
+    "close popup before verifying formal display",
+    "exclude Moka menu texts from field labels"
+  ],
+  "typecheck": "passed",
+  "browserTests": {
+    "passed": 4,
+    "failed": 1,
+    "fullSuite": false,
+    "passedCases": [
+      "old Moka fill",
+      "preexisting month protection",
+      "nested custom inputs",
+      "label-only opener"
+    ],
+    "failedCase": "scroll-footer: school filled, subsequent major TIMEOUT (6957ms), no further attempt"
+  },
+  "productionRestored": {
+    "version": "0.16.63",
+    "archive": "work/rollback/0.16.63-0c74f96b-fbcf-4664-a3c2-7dfa27b2cc86",
+    "verifiedFiles": 218,
+    "performed": true
+  },
+  "liveTest": "Native AX observed user-opened full-name input; native input/Console actions had no confirmed effect, stopped",
+  "userInputPending": "manual add exact fictional school and report whether formal value persists",
+  "modelCalls": 0
+}

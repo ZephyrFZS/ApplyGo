@@ -1,0 +1,59 @@
+{
+  "version": "0.16.109",
+  "runId": "run-eab2a1de-d32e-4a79-b013-ee66997f5378",
+  "beforeActive": false,
+  "before": {
+    "empty": true,
+    "visible": false
+  },
+  "expected": "悉尼",
+  "field": {
+    "fieldId": "field-17",
+    "section": "education",
+    "source": {
+      "section": "education",
+      "recordId": "edu-demo-master",
+      "field": "city"
+    },
+    "outcome": "ready",
+    "reasonCode": "READY_TO_FILL",
+    "stage": "plan",
+    "label": "目前就读地*",
+    "elapsedMs": 0
+  },
+  "result": {
+    "outcome": {
+      "fieldId": "field-17",
+      "outcome": "pending",
+      "reasonCode": "AMBIGUOUS_OPTION",
+      "message": "",
+      "elapsedMs": 2401
+    },
+    "verified": false,
+    "descriptor": {
+      "label": "目前就读地*",
+      "section": "education",
+      "controlKind": "combobox",
+      "fingerprint": "f1:7f61c65b"
+    },
+    "mappingSaved": false
+  },
+  "raw": [
+    {
+      "reason": "AMBIGUOUS_OPTION",
+      "message": "级联搜索没有精确匹配的路径"
+    },
+    {
+      "reason": "AMBIGUOUS_OPTION",
+      "message": "级联搜索没有精确匹配的路径"
+    }
+  ],
+  "afterActive": true,
+  "after": {
+    "currentCity": "中国大陆 / 浙江省 / 杭州市",
+    "educationCity": "",
+    "visible": true
+  },
+  "profileUnchanged": true,
+  "sourceUnchanged": true
+}

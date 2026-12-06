@@ -1,5 +1,5 @@
 import type { DegreeLevel, FieldDescriptor, JobCandidate, KnownSection, SectionKind } from '../../shared/types';
-import type { AreaPickerKind, DatePickerKind } from '../components/types';
+import type { AreaPickerKind, DatePickerKind, ComponentBinding } from '../components/types';
 
 /** 站点适配器接口。适配器只提供页面结构上的明确绑定，不能返回可执行脚本。 */
 
@@ -44,6 +44,10 @@ export interface SiteAdapter {
   matches(context: AdapterContext): boolean;
   /** 把扫描限制在站点的真实简历表单，排除页面插件和悬浮工具。 */
   scanRoot?(document: Document): ParentNode | null;
+  /** 已确认的字段标题；不得用控件当前值替代标题。 */
+  labelFor?(element: Element): string | null;
+  /** 站点确认的组件结构，驱动仍不选择履历或经历。 */
+  componentFor?(element: HTMLElement, label: string): ComponentBinding | null;
   /** 页面上真实存在的分区标注。 */
   sectionHints?(document: Document): SectionHint[];
   /** 对单个控件给出明确的源字段绑定。 */

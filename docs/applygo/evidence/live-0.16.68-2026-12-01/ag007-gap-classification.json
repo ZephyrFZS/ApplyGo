@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-01",
+  "version": "0.16.69",
+  "task": "AG-007 follow-up #2：只修有证据的缺口；无证据不猜改",
+  "decision": "除占位手机覆盖外，其余对照差异归入边界待办、账号原值保护或已有 VALIDATION_FAILED；无新的组件代际根因。占位手机覆盖已于 0.16.69 按产品决策落地。",
+  "items": [
+    {
+      "item": "姓名含「虚构」→ 网页「不支持输入特殊字符」",
+      "sites": ["beisen", "ke"],
+      "class": "by_design_profile_vs_site",
+      "evidence": "DOM err + e2e 59-beisen-state-validation / 61-action-wait 已覆盖 page_validation",
+      "action": "不改名、不剥括号；保持失败/提示，不猜替换真名",
+      "codeChange": false
+    },
+    {
+      "item": "贝壳手机 137… → 00000000000 后拒收",
+      "sites": ["ke"],
+      "class": "fixed_placeholder_preserve",
+      "evidence": "ke-still-empty 预填 [账号手机·已脱敏]；ke-after-user-fill / ledger 写入 00000000000 +「请输入11位手机号」。FULL-TEST-PROFILES：电话为000…占位",
+      "action": "0.16.69：fillText 在应写全零占位号且网页已有不同非占位号时返回 EXISTING_VALUE（含 overwrite）。空字段仍可写占位号。单元+e2e+贝壳实站回读均保留 [账号手机·已脱敏]",
+      "codeChange": true,
+      "fixVersion": "0.16.69",
+      "liveVerified": "ke-phone-after-fill-0.16.69.json"
+    },
+    {
+      "item": "小鹏学校必填 / 驾驶证 / 精通程度",
+      "sites": ["xiaopeng"],
+      "class": "by_design_no_source_or_no_unique_option",
+      "evidence": "学校虚构不在飞书词库；驾驶证无来源；精通程度选项与「熟练」无唯一映射（CITY-YEAR-P1）",
+      "action": "不猜填、不改成真校；飞书学校自由文本无本轮实站「可原文提交」证据，不移植北森路径",
+      "codeChange": false
+    },
+    {
+      "item": "北森意向行业/月薪/到岗、上传、空工作槽",
+      "sites": ["beisen"],
+      "class": "by_design_no_source_or_manual",
+      "evidence": "ledger pendingByDesign；AG-023 意向字段无来源",
+      "action": "保持待办",
+      "codeChange": false
+    },
+    {
+      "item": "搜狐账号姓名/手机与测试履历不一致",
+      "sites": ["sohu"],
+      "class": "account_lock_or_existing_value",
+      "evidence": "DOM [账号姓名·已脱敏] / 137…；禁用账号项曾记入 pending16",
+      "action": "不视为串写失败",
+      "codeChange": false
+    },
+    {
+      "item": "北森学校无选项",
+      "sites": ["beisen"],
+      "class": "already_fixed",
+      "evidence": "0.16.68 + 页提示「将使用你输入的学校」",
+      "action": "无新改动",
+      "codeChange": false
+    }
+  ],
+  "codeChange": true,
+  "fixVersion": "0.16.69",
+  "submitted": false,
+  "wholeFourSitePass": false
+}

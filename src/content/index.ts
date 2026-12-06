@@ -1,3 +1,6 @@
+import { readDropdownFeature } from './controls/generic-dropdown';
+import { readCurrentValue } from './verify';
+import type { FillAction } from '../shared/types';
 import {
   backgroundCommandSchema, makeEnvelope, PROTOCOL_VERSION, type BackgroundCommand, type Reply,
 } from '../shared/protocol';
@@ -11,12 +14,12 @@ import { scanPage, type ScanOutput } from './scanner';
 
 // 编辑器重载扩展后，旧标签页可能仍保留上一版隔离世界标记。
 // 能力变更时提升该值，使下一次一键填写能启动新内容脚本。
-const CONTENT_VERSION = '15';
-const MARK = '__applykitContentVersion';
+const CONTENT_VERSION = 'applygo-semantic-v49';
+const MARK = '__applygoContentVersion';
 
 declare global {
   interface Window {
-    __applykitContentVersion?: string;
+    __applygoContentVersion?: string;
   }
 }
 
@@ -38,6 +41,7 @@ interface RunState {
 
 function start(): void {
   let scan: ScanOutput | null = null;
+  let genericDropdownRevision: string | null = null;
   let run: RunState | null = null;
   let routeKey = buildRouteKey(location.href);
   let stale = false;
@@ -65,6 +69,7 @@ function start(): void {
       document,
     });
     scan = scanPage({
+      genericDropdownRevision,
       adapter: selection.adapter,
       adapterFallbackReason: selection.reason,
       document,
@@ -73,6 +78,28 @@ function start(): void {
   };
 
   const getScan = (): ScanOutput => scan ?? doScan();
+  const targetChecks = new Map<string, { node: Element; signature: string; stamp: string }>();
+  const checkTarget = (fieldId: string) => {
+    const previous = getScan().entries.get(fieldId);
+    const fresh = doScan();
+    const current = fresh.entries.get(fieldId);
+    if (!previous || !current || previous.primary !== current.primary || !previous.primary.isConnected) throw new Error('字段节点已变化，请重新扫描');
+    const signature = JSON.stringify([current.descriptor, readCurrentValue(current)]);
+    let check = targetChecks.get(fieldId);
+    if (!check || check.node !== current.primary || check.signature !== signature) {
+      check = { node: current.primary, signature, stamp: crypto.randomUUID() };
+      targetChecks.set(fieldId, check);
+    }
+    return { descriptor: current.descriptor, origin: location.origin, routeKey: buildRouteKey(location.href), formFingerprint: fresh.result.formFingerprint, targetStamp: check.stamp, currentValue: readCurrentValue(current) };
+  };
+  const validateConfirmation = (action: FillAction): boolean => {
+    if (!action.confirmationStamp) return true;
+    try {
+      const result = checkTarget(action.fieldId);
+      targetChecks.delete(action.fieldId);
+      return result.targetStamp === action.confirmationStamp && result.descriptor.semanticFingerprint === action.expectedFingerprint;
+    } catch { return false; }
+  };
 
   const send = (type: string, payload: unknown): void => {
     try {
@@ -115,9 +142,17 @@ function start(): void {
     const ok = (data: unknown): Reply<unknown> => ({ ok: true, requestId, data });
     const fail = (code: string, message: string): Reply<unknown> => ({ ok: false, requestId, error: { code, message } });
 
+    if (buildRouteKey(location.href) !== routeKey) stale = true;
     switch (command.type) {
+      case 'CHECK_FIELD': {
+        if (!run || run.runId !== command.payload.runId || run.nonce !== command.payload.nonce || stale || run.cancelled) return fail('STALE_PAGE', '页面或运行已变化，请重新扫描');
+        return ok(checkTarget(command.payload.fieldId));
+      }
       case 'SCAN_PAGE': {
+        if (run?.running) return fail('ALREADY_RUNNING', '请先停止当前填写，再重新扫描');
+        genericDropdownRevision = (await readDropdownFeature())?.revision ?? null;
         if (stale) return fail('STALE_PAGE', '页面已经跳转或刷新，请重新扫描');
+        targetChecks.clear();
         run = { runId: command.payload.runId, nonce: command.payload.nonce, cancelled: false, running: false, seq: 0 };
         const output = doScan();
         return ok(output.result);
@@ -161,6 +196,7 @@ function start(): void {
               addRequests: [],
               budgetMs: command.payload.budgetMs || DEFAULT_BUDGET_MS,
               getScan,
+              validateConfirmation,
               rescan: doScan,
               onProgress: (completed, total, outcome) => {
                 current.seq += 1;
@@ -173,7 +209,7 @@ function start(): void {
                   outcome,
                 });
               },
-              isCancelled: () => current.cancelled,
+              isCancelled: () => current.cancelled || run !== current,
               isStale: () => stale,
             });
             // 先释放运行锁，再通知后台。后台可能立刻发起一次针对动态新增字段的
@@ -212,6 +248,8 @@ function start(): void {
           return fail('UNKNOWN_RUN', '这一轮运行已经结束');
         }
         run.cancelled = true;
+        targetChecks.clear();
+        scan = null;
         return ok({ cancelled: true });
       }
 
@@ -219,8 +257,11 @@ function start(): void {
         if (!run || run.runId !== command.payload.runId || run.nonce !== command.payload.nonce) {
           return fail('UNKNOWN_RUN', '这一轮运行已经结束');
         }
-        const entry = getScan().entries.get(command.payload.fieldId);
-        if (!entry) return fail('FIELD_NOT_FOUND', '页面上找不到这个字段，可能已经变化');
+        if(stale)return fail('STALE_PAGE','页面已变化，请重新扫描');
+        const previous=getScan().entries.get(command.payload.fieldId);
+        try{checkTarget(command.payload.fieldId);}catch{return fail('STALE_PAGE','原字段节点已变化，请重新扫描');}
+        const entry=getScan().entries.get(command.payload.fieldId);
+        if(!entry||!previous||!entry.descriptor.visible||entry.descriptor.semanticFingerprint!==previous.descriptor.semanticFingerprint||entry.descriptor.recordInstanceId!==previous.descriptor.recordInstanceId)return fail('STALE_PAGE','无法确认原字段位置，请重新扫描');
         highlight(entry.primary, 2000);
         return ok({ located: true });
       }

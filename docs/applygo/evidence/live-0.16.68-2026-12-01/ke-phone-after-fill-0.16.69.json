@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01T22:04+08:00",
+  "version": "0.16.69",
+  "url": "https://campus.ke.com/form?fromPage=editMyResume",
+  "method": "Chrome AppleScript DOM after user fill",
+  "phone": {
+    "beforeIssue": "[账号手机·已脱敏] → 00000000000 + 请输入11位手机号 (0.16.68)",
+    "afterFill01669": "[账号手机·已脱敏]",
+    "err": null,
+    "text": "手机号 中国大陆",
+    "verdict": "preserved_account_phone"
+  },
+  "alsoFilled": {
+    "name": "林全测（虚构） + 不支持输入特殊字符（边界，不改）",
+    "email": "full-test@example.test",
+    "birth": "2002-03-12",
+    "edu": "两校虚构原文 + 学历专业日期已回显"
+  },
+  "submitted": false,
+  "wholeFourSitePass": false
+}

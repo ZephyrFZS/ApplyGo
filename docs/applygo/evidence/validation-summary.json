@@ -1,0 +1,3389 @@
+{
+  "asOf": "2026-12-03",
+  "currentVersion": "0.16.111",
+  "acceptanceGuide": {
+    "humanReadable": "docs/applygo/ACCEPTANCE.md",
+    "howToReadThisFile": "111: generic button-dropdown discovered/filled;35 planned writes produced29 new verified +2 equal,4 exact-option limits. Intermediate58 includes one unrelated navigation field; finalv49 scan57 excludes it.8 unique related browser checks/type/build passed. Paper ownership and score pairing manual; not whole-form/all-web. No store submission or real participants."
+  },
+  "releaseGateA": {
+    "declared": true,
+    "date": "2026-12-02",
+    "scope": "personal use with loaded 0.16.102 package; no auto-submit",
+    "appliesToVersion": "0.16.102"
+  },
+  "releaseGateB": {
+    "declared": true,
+    "date": "2026-12-02",
+    "scope": "internal claim: local main path usable; productionValidate passed; workbench/popup/results entries checked; no real BYOK retest this round",
+    "appliesToVersion": "0.16.102"
+  },
+  "releaseGateC": {
+    "declared": true,
+    "date": "2026-12-02",
+    "scope": "public claim: Moka/Beisen/Feishu template-family key controls (text/select/multi-city/date-month) + partial generic scan/native inputs; fictional V8; generic dropdown enhancements remain opt-in default off",
+    "evidenceSamples": "moka / beisen-zhiye / feishu-atsx representative pages (internal only; no tenant brand in public claim)",
+    "evidence": "docs/applygo/evidence/live-0.16.102-2026-12-02/",
+    "privacy": "redacted",
+    "wholeTable": "NOT_PASSED",
+    "wholeWebGeneric": false,
+    "submit": false,
+    "appliesToVersion": "0.16.102"
+  },
+  "profileSideNote": {
+    "version": "0.16.81",
+    "scope": "AG-014 evidence aliases; AG-004 clear 3-column reading order; AG-016 nav badges + scalar version diff; acceptance docs hub added (docs only); no wrap/cross-page-column or real-site write claimed",
+    "unitTests": "reading-order, profile-diff, custom-field-templates",
+    "typecheckBuild": "tsc --noEmit and npm run build for 0.16.81"
+  },
+  "currentDelivery": {
+    "date": "2026-12-03",
+    "version": "0.16.111",
+    "contentMarker": "applygo-semantic-v49",
+    "entry": "docs/applygo/TENCENT-EXAM-0.16.111.md",
+    "status": "TARGETED_EXECUTION_READBACK_AND_FINAL_SCAN_PASSED_WITH_MANUAL_BOUNDARIES",
+    "checks": {
+      "browserPassedUnique": 8,
+      "browserFiles": {
+        "74-element-dropdown-exam.spec.ts": 6,
+        "73-adjacent-choice-phone-prefix.spec.ts": 2
+      },
+      "finalNavigationFilterRetested": {
+        "file": "74-element-dropdown-exam.spec.ts",
+        "passed": 6,
+        "countedAsAdditionalUnique": false
+      },
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionEqualsDist": true,
+      "productionFiles": 218,
+      "fullSuite": false,
+      "threeLiveSitesRepeated": false,
+      "modelCalls": 0
+    },
+    "liveTencent": {
+      "source": "independent fictional V8",
+      "sourceConfirmed": true,
+      "userChromeObserved": "0.16.111",
+      "newVersionReloadConfirmed": true,
+      "executionRun": "run-58a4173d-7042-4321-a93a-8fa901d05642",
+      "executionContentMarker": "applygo-semantic-v48",
+      "executionScannedFields": 58,
+      "plannedWrites": 35,
+      "filled": 29,
+      "unchanged": 2,
+      "pending": 27,
+      "failed": 0,
+      "extraNavigationPendingExcludedInFinal": 1,
+      "finalScopeFields": 57,
+      "finalScopeOutcomes": {
+        "pending": 26,
+        "filled": 29,
+        "unchanged": 2
+      },
+      "finalScanRun": "run-c7e91ead-dddb-4e5e-9b22-f900ff8359c2",
+      "finalScanFields": 57,
+      "finalScanReady": 35,
+      "finalScanPending": 22,
+      "finalScanTruncated": false,
+      "finalOnlyScanNoRepeatedWrite": true,
+      "examType": "IELTS FILLED_VERIFIED; independent native AX button IELTS",
+      "nativeIndependentReadback": [
+        "fictional personal fields and Hangzhou formal geographic path",
+        "education/internship/project date values match supplied day precision",
+        "education/internship/project text and homepage remain",
+        "desired cities Shanghai/Beijing; programming language Python",
+        "dial-code +86 and existing declarations/absence switches retained"
+      ],
+      "optionMissingFields": {
+        "field-12": {
+          "reason": "website option absent",
+          "expected": [
+            "杭州",
+            "上海",
+            "北京"
+          ],
+          "actualRetained": [
+            "上海",
+            "北京"
+          ],
+          "missing": [
+            "杭州"
+          ],
+          "options": [
+            "深圳总部",
+            "北京",
+            "上海",
+            "广州"
+          ]
+        },
+        "field-14": {
+          "reason": "website option absent",
+          "expected": "杭州",
+          "actualRetained": "",
+          "options": [
+            "深圳",
+            "远程面试"
+          ]
+        },
+        "field-17": {
+          "reason": "website option absent",
+          "expected": "悉尼",
+          "actualRetained": "",
+          "evidence": "109 native search no matches +111 option_missing"
+        },
+        "field-48": {
+          "reason": "website option absent",
+          "expected": [
+            "Python",
+            "SQL"
+          ],
+          "actualRetained": [
+            "Python"
+          ],
+          "missing": [
+            "SQL"
+          ],
+          "options": [
+            "C",
+            "C++",
+            "C#",
+            "Go",
+            "Groovy",
+            "Java",
+            "JavaScript",
+            "Kotlin",
+            "PHP",
+            "Python",
+            "Ruby",
+            "Scala",
+            "Swift",
+            "TypeScript",
+            "其他"
+          ]
+        }
+      },
+      "manualBoundaries": [
+        "paper education ownership not represented; no auto-flattening publications",
+        "exam score pairing not implemented; remain manual",
+        "identity/reference/consent/company-specific questions remain manual"
+      ],
+      "profileWritesOrSourceSwitchInvoked": false,
+      "governmentIdOrIdTypeWritten": false,
+      "declarationsTouched": false,
+      "saveOrSubmitClicked": false,
+      "wholeTencentFormPassed": false,
+      "allWebSupported": false
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.110-de149f05-9c24-4cc1-8584-707239a58159",
+      "version": "0.16.110",
+      "files": 218,
+      "hashInventoryChecked": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "realUsers": {
+      "participants": 0,
+      "kit": "outputs/ApplyGo-usability-kit",
+      "status": "NOT_STARTED"
+    },
+    "releasePreparation": "releasePreparation_0_16_111"
+  },
+  "delivery0_16_83": {
+    "date": "2026-12-02",
+    "version": "0.16.83",
+    "scope": "Feishu UD free-text school; user confirmed school on Feishu representative page; Beisen name 林全测 confirmed",
+    "contentMarker": "applygo-semantic-v27",
+    "evidence": "CHANGELOG 0.16.83; PROGRESS; e2e 66"
+  },
+  "uxDelivery0_16_82": {
+    "date": "2026-12-02",
+    "version": "0.16.82",
+    "baseline": "0.16.81",
+    "scope": "AG-028 UX-01..09 core implementation; no live-site or human acceptance",
+    "typecheck": "passed",
+    "unitTests": {
+      "passed": 165,
+      "files": 14,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 7,
+      "fullSuite": false,
+      "seconds": 15.5,
+      "files": [
+        "44-pending-import.spec.ts",
+        "64-ux-safety.spec.ts"
+      ],
+      "scenarios": [
+        "existing pending import/save/undo",
+        "home/editor deletion cancel and confirm",
+        "special characters in questionnaire seed",
+        "different drafts saved as copies with truthful counts",
+        "actual 0.16.81 recovery of compatibility copy",
+        "failed autosave keeps editor copy available",
+        "scan -> questionnaire editor -> rescan; cross-page and same-route/different-query isolation"
+      ]
+    },
+    "production": {
+      "version": "0.16.82",
+      "files": 218,
+      "hashMismatches": [],
+      "onlyDirectory": "outputs/ApplyGo-extension",
+      "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+      ]
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.81-bc4e35fe-3ee5-4033-acb5-186f6e3f2f0f",
+      "preflightFiles": 218,
+      "oldPackageRestoreTest": "passed with fictional compatibility backup",
+      "directReadOfNewScopedDataByOldPackage": false,
+      "compatibilityCopy": "scope removed only on exported copy; restricted answers forced manual; original unchanged"
+    },
+    "dataFormat": {
+      "stateSchemaVersion": 5,
+      "newOptionalCustomField": "scope",
+      "newOptionalBackupOption": "legacyQuestions",
+      "oldDataReadable": true,
+      "newScopeIsNotBackwardReadableByOldStrictSchema": true
+    },
+    "questionScope": "hash of browser documentId + exact URL, no host/normalized-route fallback; refresh/new document requires reassociation",
+    "realSiteAcceptance": false,
+    "humanUsabilityTest": false,
+    "modelCalls": 0,
+    "userDataOrBrowserModified": true,
+    "limitations": [
+      "only the listed scenarios tested, not all 23 task stories",
+      "company-level and cross-refresh stable scope not implemented",
+      "entering editor still invalidates original run; return explicitly requires rescan",
+      "full-name test profiles and old live records unchanged"
+    ],
+    "latestLiveAcceptance": {
+      "date": "2026-12-02",
+      "verdict": "NOT_PASSED",
+      "report": "docs/applygo/LIVE-ACCEPTANCE-0.16.82.md",
+      "details": "liveAcceptance_0_16_82_2026_12_02",
+      "browserModified": true,
+      "realProfileModified": false,
+      "submitted": false
+    },
+    "userDataOrBrowserModificationNote": "Original isolated build checks did not modify the actual browser; subsequent 2026-12-02 live acceptance added reports and refilled three fictional text controls. No real profile, account data, authorizations, website save or application submission modified."
+  },
+  "realAiP0": {
+    "version": "0.16.3",
+    "scope": "One actual resume and one actual provider response; not a guarantee for every resume or model response",
+    "provider": "api.deepseek.com",
+    "model": "deepseek-flash",
+    "requests": 1,
+    "usage": {
+      "inputTokens": 3805,
+      "outputTokens": 1817,
+      "billing": "provider invoice is authoritative"
+    },
+    "candidateCount": 34,
+    "sevenWorkResultsPreserved": true,
+    "wamClassificationCorrect": true,
+    "missingLocalFieldsRetained": true,
+    "conflictsShown": 3,
+    "reloadedDraftChecked": true,
+    "laterReleasesNotRetestedWithLiveAi": true
+  },
+  "localWebsiteP1": {
+    "tested": 10,
+    "passed": 10,
+    "fullSuite": false,
+    "coverage": [
+      "basic controls and event state",
+      "two education records and split year/month values",
+      "div-based labels",
+      "formal work vs internship separation",
+      "Moka-style fixture",
+      "Beisen-style fixture and second readback",
+      "Feishu-style fixture",
+      "generic non-input controls",
+      "disabled/rejected updates correctly reported",
+      "0/0 distinctions and unconfirmed-profile explanation"
+    ]
+  },
+  "recognitionPlan": {
+    "version": "0.16.19",
+    "directions": {
+      "A_componentLift": "shipped",
+      "B_diagExport": "shipped",
+      "C_orphanBuckets": "merged-with-A",
+      "D_liveWriteback": "pending-user-authorization",
+      "E_tenantDomainHacks": "rejected",
+      "F_agentBackup": "deferred-AG-013",
+      "G_engineReplace": "rejected"
+    },
+    "evidence": "ApplyGo-0.16.19-recognition-plan.json"
+  },
+  "historicalDelivery_0_16_20": {
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "run-diagnostic",
+        "form-item",
+        "run-feedback"
+      ],
+      "passed": 12,
+      "note": "0.16.19 diagnostic formItemRoot + unsupportedReason; see AG-015"
+    },
+    "browserTests": {
+      "files": [
+        "11-feishu-adapter.spec.ts"
+      ],
+      "passed": 3,
+      "fullSuite": false,
+      "note": "0.16.19 formItemRoot on Formily name field; real-site writeback pending-user-authorization"
+    },
+    "planRunCheck": {
+      "file": "profile-grant-plan.test.ts",
+      "result": "create grants name/email actions; import stays UNCONFIRMED; identityNumber still gated"
+    },
+    "realSite": {
+      "company": "微派网络",
+      "url": "https://wepie.jobs.feishu.cn/359597/resume/edit",
+      "beforeFields": 5,
+      "afterFields": 11,
+      "locationBindings": [
+        "所在地点 -> personal.currentCity",
+        "家乡 -> personal.nativePlace",
+        "期望工作地点 -> preferences.preferredCities"
+      ],
+      "pendingUnconfirmed": 7,
+      "missingLocationData": 3,
+      "unsupported": "Account phone is displayed as non-editable custom content",
+      "runId": "run-9bde9bd5-7671-4bff-b5ce-fb6862b06d20",
+      "writingPerformed": false,
+      "submitted": false,
+      "recognitionPlan01619": "scan+diag shipped; writeback requires explicit user authorization (AG-007/015)"
+    },
+    "uxNote": "AG-012 settle + recognition plan B/C/A; Agent deferred AG-013; real-site write still AG-007"
+  },
+  "historicalDelivery_0_16_44": {
+    "version": "0.16.44",
+    "typecheck": {
+      "result": "passed",
+      "checkedOn": "2026-11-23",
+      "basis": "progress audit before documentation synchronization"
+    },
+    "productionArtifacts": {
+      "distVersion": "0.16.44",
+      "deliveryVersion": "0.16.44",
+      "identical": true,
+      "files": 218,
+      "directory": "outputs/ApplyGo-extension"
+    },
+    "buildRerunThisDocumentationUpdate": false,
+    "functionalTestsRerunThisDocumentationUpdate": false,
+    "currentVersionFullLiveAcceptance": "pending",
+    "browserInstalledVersionCheckedThisUpdate": false,
+    "managementIA": {
+      "P0": "implemented in 0.16.42–0.16.44; manual acceptance not established by this audit",
+      "P1": "pending"
+    },
+    "historicalTests": "See historicalDelivery_0_16_20 and versioned evidence; not current-version test passes"
+  },
+  "historicalDelivery_0_16_45": {
+    "version": "0.16.45",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "workbench.test.ts",
+        "urls-csv.test.ts",
+        "schemas.test.ts"
+      ],
+      "passed": 39,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "file": "45-workbench-p1.spec.ts",
+      "passed": 2,
+      "fullSuite": false,
+      "scope": [
+        "copy name/cancel/no implicit activation",
+        "switch preview/cancel",
+        "explicit follow-up date, confirmation requirement and clearing",
+        "narrow viewport",
+        "duplicate run grouping and dismissal survives reload with history preserved"
+      ],
+      "note": "isolated browser; fictional profiles only; final markup adds status text and overflow link after functional run"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.45",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "deferred": [
+      "navigation badges",
+      "dedicated version difference panel"
+    ],
+    "dataCompatibility": "optional followUpDate/homePageKey/homeDismissed; schemaVersion unchanged; legacy CSV without date still imports"
+  },
+  "historicalDelivery_0_16_46": {
+    "version": "0.16.46",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "result-view.test.ts",
+        "run-feedback.test.ts",
+        "run-session.test.ts",
+        "schemas.test.ts",
+        "workbench.test.ts"
+      ],
+      "passed": 34,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "files": [
+        "17-one-time-confirmation.spec.ts",
+        "31-run-diagnostic.spec.ts",
+        "32-empty-fill.spec.ts",
+        "45-workbench-p1.spec.ts",
+        "46-results-v3.spec.ts"
+      ],
+      "passed": 9,
+      "fullSuite": false,
+      "scope": [
+        "preview before write and save mapping only after verification",
+        "preserve/skip/undo/reload and prohibit skipping ready plan",
+        "group preview cancel and confirmed write",
+        "17-field accounting and date source editor",
+        "diagnostic no-value export and historical evidence handling",
+        "single-use, stale node/value/route/profile, lock and expiry protection",
+        "profile create/copy/switch, follow-up, run grouping and dismissal",
+        "390px no horizontal overflow"
+      ],
+      "note": "isolated local Chrome, fictional fixtures; old unconfirmed scenarios now import unreviewed facts (formal manual save already grants nonsensitive auto facts); await execution completion before reload"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.46",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "deferred": [
+      "live site complete write/readback acceptance",
+      "navigation badges",
+      "dedicated version difference panel",
+      "automatic switch back to recruitment tab"
+    ],
+    "dataCompatibility": "optional FieldResult.reviewDecision; schemaVersion and legacy storage keys unchanged; currentValue transient only; outcome and authorization unchanged"
+  },
+  "historicalDelivery_0_16_47": {
+    "version": "0.16.47",
+    "typecheck": "passed",
+    "build": "passed",
+    "browserTests": {
+      "file": "47-active-profile-delete.spec.ts",
+      "passed": 1,
+      "fullSuite": false,
+      "scope": [
+        "active profile delete visible",
+        "version history delete cancel",
+        "active version replacement",
+        "version undo",
+        "whole profile trash and undo"
+      ],
+      "note": "fictional profiles in isolated local browser; production differs only in version metadata from tested build"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.47",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "dataCompatibility": "no schema/storage/deletion logic change; reused original delete dialog and lifecycle"
+  },
+  "historicalDelivery_0_16_48": {
+    "version": "0.16.48",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "user-feedback.test.ts",
+        "run-feedback.test.ts",
+        "result-view.test.ts",
+        "run-session.test.ts"
+      ],
+      "passed": 17,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "files": [
+        "48-user-feedback.spec.ts",
+        "32-empty-fill.spec.ts",
+        "46-results-v3.spec.ts"
+      ],
+      "passed": 4,
+      "fullSuite": false,
+      "scope": [
+        "real local scanner diagnostics retained but hidden from popup",
+        "popup summary and prepare status do not print mixed notes",
+        "date precision copy and source edit reachable",
+        "empty plan and fact-review refill",
+        "preserve/skip/undo/preview/verified mapping save",
+        "group cancel/confirm write and narrow viewport"
+      ],
+      "note": "isolated Chrome with fictional profile; popup target-tab selection stubbed to local fixture, scanning/planning/messages otherwise real; results-v3 passed before final empty-plan wording-only update; final popup link wording changed to distinguish scan plan from issues after browser run"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.48",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "dataCompatibility": "no schema or write logic change; conservative copy for existing reason codes",
+    "deferred": [
+      "structured safe detailCode and parameters",
+      "structured userNotices for empty sections",
+      "live recruitment full write/readback acceptance"
+    ]
+  },
+  "fullTestProfileAssets": {
+    "asOf": "2026-11-23",
+    "productVersion": "0.16.49",
+    "productCodeChanged": false,
+    "directory": "outputs/ApplyGo-full-test-profiles",
+    "profiles": 4,
+    "catalogFieldTypes": 160,
+    "catalogSourcesCovered": 160,
+    "localFormSlots": 220,
+    "discovered": 220,
+    "scanSummary": {
+      "ready": 67,
+      "filled": 0,
+      "unchanged": 0,
+      "preserved": 0,
+      "pending": 153,
+      "failed": 0
+    },
+    "reasonCounts": {
+      "READY_TO_FILL": 67,
+      "AMBIGUOUS_OPTION": 6,
+      "REQUIRES_USER_ACTION": 20,
+      "NO_MATCH": 8,
+      "AMBIGUOUS_RECORD": 96,
+      "AMBIGUOUS_FIELD": 23
+    },
+    "unitTests": {
+      "file": "full-coverage-profile.test.ts",
+      "passed": 4
+    },
+    "browserTests": {
+      "file": "50-full-test-profile.spec.ts",
+      "passed": 1,
+      "scope": "isolated UI import/explicit fact review preserves original; local full form scan, no write or external site"
+    },
+    "typecheck": "passed",
+    "writeReadbackTested": false,
+    "realSiteTested": false,
+    "modelRequests": 0,
+    "actualUserProfilesModified": false
+  },
+  "historicalDelivery_0_16_49": {
+    "version": "0.16.49",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "feedback-detail.test.ts",
+        "projection.test.ts",
+        "projection-text.test.ts",
+        "storage-planner.test.ts",
+        "run-diagnostic.test.ts",
+        "user-feedback.test.ts",
+        "run-feedback.test.ts",
+        "result-view.test.ts"
+      ],
+      "passed": 107,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "files": [
+        "49-explanation-recovery.spec.ts",
+        "48-user-feedback.spec.ts",
+        "31-run-diagnostic.spec.ts",
+        "46-results-v3.spec.ts"
+      ],
+      "passed": 8,
+      "fullSuite": false,
+      "scope": [
+        "date/length/readonly/disabled detail from real scan to report and UI",
+        "structured iframe/unexpanded/300-field truncation coverage",
+        "draft return retains input without changing formal profile",
+        "save rescans but does not write; close tab preserves saved profile and recoverable task",
+        "node replacement prevents false locate success",
+        "async page validation detail with raw error excluded from report",
+        "popup hides technical notes; diagnostic old evidence remains truthful",
+        "existing preserve/skip/undo/preview/mapping/group write regression"
+      ],
+      "note": "isolated Chrome; fictional fixtures; 46 passed before optional stage metadata addition, later runs covered new stage pipeline; final watchdog stage cleanup and version metadata checked by typecheck/unit/build"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.49",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "dataCompatibility": "optional stage/detail and coverageNotices; schemaVersion and legacy keys unchanged; safe detail roundtrip in V5 backup, old reports without detail accepted",
+    "deferred": [
+      "B: live three-site field baseline and component reliability",
+      "further component detail subcauses where coarse codes remain",
+      "C: pending fragment assignment and safe draft export"
+    ],
+    "incidentalFix": "availabilityText enum now uses the same existing availability equivalence mapping as text, with authorization unchanged"
+  },
+  "historicalDelivery_0_16_50": {
+    "version": "0.16.50",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "matching.test.ts",
+        "storage-planner.test.ts"
+      ],
+      "passed": 77,
+      "fullSuite": false,
+      "reproducedBeforeFix": "multi-empty-slot default binding regression failed before fix"
+    },
+    "browserTests": {
+      "files": [
+        "09-moka-adapter.spec.ts",
+        "10-beisen-adapter.spec.ts",
+        "11-feishu-adapter.spec.ts",
+        "50-full-test-profile.spec.ts",
+        "51-record-boundaries.spec.ts"
+      ],
+      "passed": 10,
+      "fullSuite": false,
+      "scope": [
+        "existing three-platform local component fixtures",
+        "220 field source and group expectations; no full form write",
+        "explicit undergraduate group binding writes and reads back 2 fields only; other groups remain blank"
+      ],
+      "note": "Final v7 content-marker-only metadata change checked by typecheck/build without rerunning browser suite."
+    },
+    "localSyntheticScan": {
+      "discovered": 220,
+      "truncated": false,
+      "planned": 82,
+      "reasonCounts": {
+        "READY_TO_FILL": 82,
+        "AMBIGUOUS_OPTION": 7,
+        "REQUIRES_USER_ACTION": 25,
+        "NO_MATCH": 8,
+        "AMBIGUOUS_RECORD": 96,
+        "AMBIGUOUS_FIELD": 2
+      },
+      "selectedSourcesCorrect": 106,
+      "selectedSourcesWrong": 0,
+      "unselectedSources": 114,
+      "writeReadbackTested": false,
+      "evidence": "outputs/ApplyGo-full-test-profiles/local-field-baseline.json"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.50",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": false,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": false,
+    "dataCompatibility": "no schema, stored keys, data, permissions or authorization changes; default record only chooses a single unresolved slot",
+    "deferred": [
+      "AG-020 full local write/readback including inapplicable grades and dates",
+      "eight unmatched display labels and two third-party contact ambiguities",
+      "option projection equivalence and multi-value fixture limitations",
+      "current-version live three-site per-field baseline and write/readback",
+      "C/D work"
+    ],
+    "contentMarker": "applygo-semantic-v7"
+  },
+  "historicalDelivery_0_16_51": {
+    "version": "0.16.51",
+    "contentMarker": "applygo-semantic-v8",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "files": [
+        "projection.test.ts",
+        "matching.test.ts",
+        "profile-enums.test.ts"
+      ],
+      "passed": 64,
+      "fullSuite": false,
+      "beforeFix": "new nationality regression failed; two new browser fixtures failed before production changes"
+    },
+    "browserTests": {
+      "files": [
+        "11-feishu-adapter.spec.ts",
+        "51-record-boundaries.spec.ts",
+        "52-feishu-log-regression.spec.ts"
+      ],
+      "passed": 6,
+      "fullSuite": false,
+      "scope": [
+        "three existing Feishu local component fixtures",
+        "record boundary explicit binding regression",
+        "short award heading/description and proficiency write/readback; portfolio stays blank",
+        "UD portal labels excluded from orphan scan; actual account display still manual"
+      ]
+    },
+    "realSiteEvidence": {
+      "site": "xiaopeng.jobs.feishu.cn",
+      "browserObservedVersion": "0.16.50",
+      "source": "user exported diagnostic plus read-only browser observations",
+      "diagnostic": "ApplyGo-0.16.50-xiaopeng-diagnostic.json",
+      "evidenceSource": "session-cache",
+      "reportedFields": 55,
+      "verifiedInReport": 32,
+      "equalInReport": 1,
+      "pending": 22,
+      "newVersionLiveRecheck": false,
+      "currentVersionFullAcceptance": "pending"
+    },
+    "productionArtifacts": {
+      "directory": "outputs/ApplyGo-extension",
+      "version": "0.16.51",
+      "identicalToDist": true,
+      "files": 218
+    },
+    "realRecruitmentSitesTestedThisDelivery": "read-only inspection; 0.16.50 historical diagnostic; no 0.16.51 live write acceptance",
+    "websiteWritesThisDelivery": 0,
+    "modelRequests": 0,
+    "browserInstalledVersionChecked": true,
+    "browserObservedVersion": "0.16.50",
+    "userBrowserReloadedToNewVersion": false,
+    "dataCompatibility": "schema and storage keys unchanged; nationality representation restores unique existing aliases without changing stored facts/confirmation/policies; permissions unchanged",
+    "deferred": [
+      "live 0.16.51 scan/write/readback recheck",
+      "exact current-city tree and preferred-city dropdown failure stage and DOM",
+      "virtual school option availability versus driver issue",
+      "full three-site current version acceptance",
+      "portfolio record support and absent driving-license fact remain manual"
+    ]
+  },
+  "historicalDelivery_0_16_52": {
+    "version": "0.16.52",
+    "contentMarker": "applygo-semantic-v9",
+    "adapterVersion": 15,
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 83,
+      "files": [
+        "projection.test.ts",
+        "projection-text.test.ts",
+        "storage-planner.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 8,
+      "files": [
+        "11-feishu-adapter.spec.ts",
+        "53-feishu-ud-tree.spec.ts"
+      ],
+      "fullSuite": false,
+      "scope": [
+        "UD single/multi commit after closing",
+        "preserve different existing values",
+        "duplicate/missing options",
+        "asynchronous rollback never reported filled",
+        "stale leave portal isolation",
+        "three existing Feishu regressions"
+      ]
+    },
+    "originalComponentOffline": "React 16.14.0 / actual public UD TreeSelect 2.20.6 before and after comparison passed",
+    "realSiteAfterFix": false,
+    "evidence": "ApplyGo-0.16.52-ud-tree-comparison.json",
+    "limitations": [
+      "Saved HTML is shell/config, not rendered dropdown DOM",
+      "Original public React/UD component ran offline with synthetic location options and network blocked",
+      "User Chrome actual loaded extension version not verified; no live-site 0.16.52 acceptance or submission"
+    ]
+  },
+  "historicalDelivery_0_16_53": {
+    "version": "0.16.53",
+    "contentMarker": "applygo-semantic-v10",
+    "typecheck": "passed",
+    "build": "passed",
+    "featureDefault": false,
+    "unitTests": {
+      "passed": 3,
+      "files": [
+        "dropdown-feature.test.ts",
+        "extension-rollback.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 20,
+      "files": [
+        "11-feishu-adapter.spec.ts",
+        "53-feishu-ud-tree.spec.ts",
+        "54-generic-dropdown.spec.ts"
+      ],
+      "fullSuite": false,
+      "scope": [
+        "eight existing Feishu regressions with switch off",
+        "generic no-adapter semantic single select and asynchronous search",
+        "ambiguous portal, duplicate candidates, multi-select rejected",
+        "readback rollback after existing one-time automatic retry",
+        "switch off during search, off/on revision invalidation",
+        "existing value preservation and settings emergency-stop UI",
+        "enhancement on preserves dedicated Feishu UD single/multi driver priority",
+        "known UD structural shell remains on original path when enhancement enabled"
+      ]
+    },
+    "rollback": {
+      "version": "0.16.53",
+      "scenario": "Full production package rollback in isolated Chrome profile",
+      "oldVersion": "0.16.52",
+      "featureSwitchOff": "passed",
+      "archiveHashPreflight": "passed",
+      "oldPackageBoot": "passed",
+      "profileDataPreserved": "passed",
+      "productionDirectoryChanged": false,
+      "fictionalProfileOnly": true
+    },
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "realSiteAfterFix": false,
+    "limitations": [
+      "First batch only: marked combobox with newly discoverable semantic listbox, no preexisting ARIA relationship or dedicated driver",
+      "Multi-select continuation and Xiaopeng option_multiple remain second batch",
+      "No unseen real-site validation this release",
+      "Stopping cannot undo already executed page actions or saved website data"
+    ]
+  },
+  "historicalDelivery_0_16_54": {
+    "version": "0.16.54",
+    "contentMarker": "applygo-semantic-v11",
+    "featureDefault": false,
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 3,
+      "files": [
+        "dropdown-feature.test.ts",
+        "extension-rollback.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 20,
+      "files": [
+        "54-generic-dropdown.spec.ts",
+        "55-element-select.spec.ts"
+      ],
+      "fullSuite": false,
+      "scope": [
+        "twelve prior generic and dedicated-priority regressions",
+        "eight Element readonly structure scenarios: off, normal, existing, multi refusal, disabled, ambiguous popup, rollback, stop"
+      ]
+    },
+    "actualDOMEvidence": "ApplyGo-0.16.54-element-select.json",
+    "rollbackArchive": "work/rollback/0.16.53-1b332512-519e-4285-b376-2bd4000261ae",
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "realSiteWriteAfterFix": false,
+    "limitations": [
+      "single-select driver connection only",
+      "Tencent field/record matching still unvalidated",
+      "Element multiple/cascader/date remain unresolved",
+      "local DOM-contract tests, no live user-account writes"
+    ]
+  },
+  "historicalDelivery_0_16_55": {
+    "version": "0.16.55",
+    "contentMarker": "applygo-semantic-v12",
+    "featureDefault": false,
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 3,
+      "files": [
+        "dropdown-feature.test.ts",
+        "extension-rollback.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 13,
+      "fullSuite": false,
+      "files": [
+        "51-record-boundaries.spec.ts",
+        "52-feishu-log-regression.spec.ts",
+        "55-element-select.spec.ts",
+        "56-field-rows.spec.ts"
+      ]
+    },
+    "actualDOMReplay": {
+      "educationFields": 14,
+      "educationRecords": 1,
+      "network": "blocked",
+      "styles": "minimal; not coverage measurement"
+    },
+    "liveNewScan": {
+      "version": "0.16.55",
+      "readOnly": true,
+      "discoveredFields": 56,
+      "ready": 23,
+      "pending": 33,
+      "educationMapping": "degree, school, department, major, ranking and research fields mapped to current fictional master record"
+    },
+    "liveNewAttempt": {
+      "version": "0.16.55",
+      "userStopped": true,
+      "stopButtonDisabled": true,
+      "filledVerifiedDisplayed": 19,
+      "alreadyEqualDisplayed": 3,
+      "pendingDisplayed": 34,
+      "pendingCategories": {
+        "checkPage": 1,
+        "sourceOrMapping": 21,
+        "manual": 12
+      },
+      "educationFieldResultsIndividuallyVerified": true,
+      "observationIssue": "Native UI updates/operations unreliable during execution; later showed 19 filled after user stop. No confirmed root cause for apparent stall.",
+      "frameProbe": "Main-world document visible; requestAnimationFrame fired",
+      "nextEvidence": "Latest diagnostic supplied and audited"
+    },
+    "rollbackArchive": "work/rollback/0.16.54-2121e3a3-17d9-4a0b-b9cd-95eadd01fbee",
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "evidence": "ApplyGo-0.16.55-field-rows.json",
+    "limits": [
+      "Listed live fields verified only; 34 pending remain",
+      "Element multi/cascader/date not implemented by this patch",
+      "no full suite"
+    ],
+    "liveAfterDiagnostic": {
+      "extensionVersion": "0.16.55",
+      "phase": "completed",
+      "basis": "current-user-run",
+      "diagnosticSha256": "26aeeda8ffd05fca07f9fcd438c53587db42848f661eef4d9ee7712d15e3491d",
+      "reasons": {
+        "REQUIRES_USER_ACTION": 6,
+        "VALUE_ALREADY_EQUAL": 3,
+        "FILLED_VERIFIED": 19,
+        "NO_MATCH": 18,
+        "UNSUPPORTED_WIDGET": 6,
+        "AMBIGUOUS_OPTION": 1,
+        "SOURCE_MISSING": 2,
+        "AMBIGUOUS_FIELD": 1
+      },
+      "educationVerified": [
+        "学历*",
+        "学校名称*",
+        "院系*",
+        "专业*",
+        "导师 *",
+        "实验室",
+        "研究方向"
+      ],
+      "educationPending": [
+        {
+          "label": "目前就读地*",
+          "reason": "NO_MATCH",
+          "stage": "plan",
+          "source": null
+        },
+        {
+          "label": "起止时间*",
+          "reason": "UNSUPPORTED_WIDGET",
+          "stage": "plan",
+          "source": null
+        },
+        {
+          "label": "起止时间*",
+          "reason": "UNSUPPORTED_WIDGET",
+          "stage": "plan",
+          "source": null
+        },
+        {
+          "label": "成绩排名",
+          "reason": "AMBIGUOUS_OPTION",
+          "stage": "execute",
+          "source": {
+            "section": "education",
+            "field": "majorRanking"
+          }
+        },
+        {
+          "label": "GPA-GPA",
+          "reason": "SOURCE_MISSING",
+          "stage": "plan",
+          "source": {
+            "section": "education",
+            "field": "gpa"
+          }
+        },
+        {
+          "label": "GPA-BASE",
+          "reason": "SOURCE_MISSING",
+          "stage": "plan",
+          "source": {
+            "section": "education",
+            "field": "gpaScale"
+          }
+        },
+        {
+          "label": "论文",
+          "reason": "NO_MATCH",
+          "stage": "plan",
+          "source": null
+        }
+      ],
+      "timeouts": 0
+    }
+  },
+  "historicalDelivery_0_16_56": {
+    "version": "0.16.56",
+    "contentMarker": "applygo-semantic-v13",
+    "featureDefault": false,
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 112,
+      "files": [
+        "projection.test.ts",
+        "matching.test.ts",
+        "storage-planner.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 21,
+      "files": [
+        "51-record-boundaries.spec.ts",
+        "52-feishu-log-regression.spec.ts",
+        "55-element-select.spec.ts",
+        "56-field-rows.spec.ts",
+        "57-element-capabilities.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "actualDOMReplay": {
+      "dateEndpoints": 6,
+      "logicalMultiSelects": 2,
+      "educationFields": 14,
+      "educationRecords": 1,
+      "network": "blocked",
+      "writeTested": false,
+      "minimalStyles": true
+    },
+    "realSiteWriteAfterFix": false,
+    "rollbackArchive": "work/rollback/0.16.55-e4b07ee2-f593-4166-96a0-19e38ec56c55",
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "limitations": [
+      "cascader and readonly calendars remain unsupported",
+      "multi different original choices require manual adjustment",
+      "missing cities, incompatible interview options remain pending",
+      "source gaps and user decisions unchanged"
+    ],
+    "evidence": "ApplyGo-0.16.56-capabilities.json"
+  },
+  "beisenCurrentRunAudit_0_16_57": {
+    "version": "0.16.57",
+    "adapter": "beisen-zhiye-phoenix v2",
+    "discoveredFields": 37,
+    "truncated": false,
+    "phase": "completed",
+    "outcomes": {
+      "filled": 21,
+      "preserved": 1,
+      "pending": 14,
+      "unchanged": 1
+    },
+    "modelCalls": 0,
+    "newFillExecuted": false,
+    "applicationSubmitted": false,
+    "report": "BEISEN-CURRENT-RUN-AUDIT.md",
+    "diagnostic": "ApplyGo-0.16.57-beisen-diagnostic.json",
+    "confirmedGaps": [
+      "custom validation message missed for fullName",
+      "selected Phoenix city multi has no input and is classified unsupported"
+    ],
+    "sourceValueAuditComplete": false
+  },
+  "historicalDelivery_0_16_57": {
+    "version": "0.16.57",
+    "contentMarker": "applygo-semantic-v14",
+    "featureDefault": false,
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 5,
+      "files": [
+        "element-cascader.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 18,
+      "files": [
+        "58-element-cascader.spec.ts",
+        "57-element-capabilities.spec.ts"
+      ],
+      "fullSuite": false,
+      "note": "Final cascader code:10 tests. Existing date/multi:8 passed before the cascader-only expanded-draft readback guard; unchanged date/multi code."
+    },
+    "liveEvidence": {
+      "site": "join.qq.com",
+      "method": "native browser and exported actual DOM",
+      "root": "el-cascader",
+      "popup": "el-cascader__dropdown",
+      "searchCandidate": "中国大陆 / 浙江省 / 杭州市",
+      "manualSearchAndClick": true,
+      "afterBlurRetained": true,
+      "fictionalProfileOnly": true,
+      "applicationSubmitted": false
+    },
+    "realSiteExtensionAutofillAfterFix": false,
+    "rollbackArchive": "work/rollback/0.16.56-fa102c69-a439-4ec8-8efd-c04b6eb6c000",
+    "rollbackPreflight": {
+      "version": "0.16.56",
+      "files": 218
+    },
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "limitations": [
+      "Only editable single searchable Element UI cascaders with full breadcrumb display",
+      "Readonly, multiple, non-searchable and unknown-generation cascaders not covered",
+      "Different committed existing values require manual handling",
+      "New extension automatic real-site verification pending; manual control validation is not full-table acceptance"
+    ],
+    "evidence": "ApplyGo-0.16.57-cascader.json"
+  },
+  "historicalDelivery_0_16_58": {
+    "version": "0.16.58",
+    "contentMarker": "applygo-semantic-v15",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 37,
+      "files": [
+        "projection.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 12,
+      "files": [
+        "10-beisen-adapter.spec.ts",
+        "59-beisen-state-validation.spec.ts"
+      ],
+      "fullSuite": false,
+      "note": "11 passed together after click-opener correction; final input-removal transition passed separately after correcting test setup and preserving the section structure. No product edits after that correction."
+    },
+    "realSiteExtensionAutofillAfterFix": false,
+    "basis": "0.16.57 live diagnostic and sanitized actual Phoenix form DOM; new code tested in isolated browsers",
+    "rollbackArchive": "work/rollback/0.16.57-9adfb7cd-4b93-4288-b66d-53c5b89f6408",
+    "rollbackPreflight": {
+      "version": "0.16.57",
+      "files": 218
+    },
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "limitations": [
+      "School candidates, degree semantics, industry/occupation and salary mappings remain pending",
+      "Existing values and authorization protections unchanged",
+      "Single-field synthetic Phoenix form can finish with READY_TO_FILL; separately recorded, not attributed to this fix"
+    ],
+    "evidence": "ApplyGo-0.16.58-beisen-fix.json"
+  },
+  "liveAcceptance_2026_12_01": {
+    "date": "2026-12-01",
+    "version": "0.16.59",
+    "contentVersion": "applygo-semantic-v16",
+    "profileVersionId": "profile-full-test-live-sites-v2",
+    "verdict": "NOT_PASSED",
+    "completeFieldAcceptance": false,
+    "sites": [
+      {
+        "site": "飞书小鹏",
+        "origin": "https://xiaopeng.jobs.feishu.cn",
+        "runId": "run-33cdf9fb-7865-480c-8411-91b54dd6831a",
+        "phase": "completed",
+        "startedAt": "2026-12-01T03:53:42.850Z",
+        "finishedAt": "2026-12-01T03:54:08.523Z",
+        "fields": 39,
+        "outcomes": {
+          "unchanged": 12,
+          "preserved": 2,
+          "pending": 5,
+          "filled": 19,
+          "failed": 1
+        },
+        "reasons": {
+          "VALUE_ALREADY_EQUAL": 12,
+          "EXISTING_VALUE": 2,
+          "NO_MATCH": 1,
+          "AMBIGUOUS_OPTION": 3,
+          "FILLED_VERIFIED": 19,
+          "TIMEOUT": 1,
+          "UNSUPPORTED_WIDGET": 1
+        },
+        "modelCalls": 0,
+        "contentVersion": "applygo-semantic-v16",
+        "rawReadbackControls": 47,
+        "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+      },
+      {
+        "site": "北森",
+        "origin": "https://beisen.zhiye.com",
+        "runId": "run-28dc9c00-a588-46e7-93bb-9f3bb0563bdb",
+        "phase": "completed",
+        "startedAt": "2026-12-01T03:43:46.992Z",
+        "finishedAt": "2026-12-01T03:44:40.836Z",
+        "fields": 37,
+        "outcomes": {
+          "failed": 1,
+          "filled": 24,
+          "preserved": 1,
+          "pending": 10,
+          "unchanged": 1
+        },
+        "reasons": {
+          "VALIDATION_FAILED": 1,
+          "FILLED_VERIFIED": 24,
+          "EXISTING_VALUE": 1,
+          "NO_MATCH": 7,
+          "REQUIRES_USER_ACTION": 1,
+          "AMBIGUOUS_OPTION": 2,
+          "VALUE_ALREADY_EQUAL": 1
+        },
+        "modelCalls": 0,
+        "contentVersion": "applygo-semantic-v16",
+        "rawReadbackControls": 39,
+        "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+      },
+      {
+        "site": "Moka搜狐测试页",
+        "origin": "https://app.mokahr.com",
+        "runId": "run-0be1bbcb-8fb0-44cc-9e9b-1c672c783cb9",
+        "phase": "completed",
+        "startedAt": "2026-12-01T03:56:27.888Z",
+        "finishedAt": "2026-12-01T03:58:51.062Z",
+        "fields": 82,
+        "outcomes": {
+          "pending": 81,
+          "filled": 1
+        },
+        "reasons": {
+          "REQUIRES_USER_ACTION": 7,
+          "TIMEOUT": 74,
+          "FILLED_VERIFIED": 1
+        },
+        "modelCalls": 0,
+        "contentVersion": "applygo-semantic-v16",
+        "rawReadbackControls": 83,
+        "readbackMeaning": "Control count is not a field count; hidden search controls are not acceptance successes."
+      }
+    ],
+    "manualSetup": {
+      "moka": "User opened a separate empty test form; original real-profile tab was scan-only,61fields",
+      "feishu": "Tester added second education, one internship, one project, one award, one language; work-none checkbox preserved; second project and remaining language records not covered"
+    },
+    "safety": {
+      "applicationSubmitted": false,
+      "saveOrCompleteButtonsClicked": false,
+      "realProfilePageWritten": false,
+      "sourceProfileEdited": false,
+      "modelCalls": 0,
+      "accountPhoneRedacted": true
+    },
+    "importantFindings": [
+      {
+        "id": "LIVE-01",
+        "priority": "P0",
+        "fact": "Moka first actual text action, currentCity, took141440ms;74 later actions were not executed due to exhausted budget",
+        "causeStatus": "First slow stage proven; exact in-action wait not instrumented, do not call74 controls unsupported or assert rAF as root cause"
+      },
+      {
+        "id": "LIVE-02",
+        "priority": "P1",
+        "fact": "Feishu preferred cities kept onlyHangzhou; first17-field run AMBIGUOUS_OPTION, second39-field run EXISTING_VALUE",
+        "causeStatus": "Multi driver recognized in both scans; not single-vs-multi detection. Failed candidate selection and partial-set retry protection need separate fixes"
+      },
+      {
+        "id": "LIVE-03",
+        "priority": "P1",
+        "fact": "Feishu award year TIMEOUT; control remained blank",
+        "causeStatus": "Execution failure confirmed; exact year-popup cause pending"
+      },
+      {
+        "id": "LIVE-04",
+        "priority": "P1",
+        "fact": "North single-field equal-value retry returnedTIMEOUT while site error remained",
+        "causeStatus": "Separate from main run; no claim of a proven false success. Static unchanged-validation gap needs a focused reproduction"
+      }
+    ],
+    "limitations": [
+      "School search candidates not independently captured; fictional-school absence versus component failure still not adjudicated",
+      "Feishu work section stayed hidden behind protected no-work checkbox",
+      "Feishu testedXiaopeng, notWeipai; Beisen testedbeisen.zhiye.com, notKe; Tencent not part of this run",
+      "DOM readback has controls whose business labels are absent; unmatched ledger rows explicitly not independently certified",
+      "No refresh, server persistence, final save, or submission acceptance",
+      "Main-world North frame probe returned2callbacks in1501ms whilevisible; it does not identify the cause of Moka slow text action"
+    ],
+    "evidenceDirectory": "live-0.16.59-2026-12-01"
+  },
+  "historicalDelivery_0_16_59": {
+    "version": "0.16.59",
+    "contentMarker": "applygo-semantic-v16",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 62,
+      "files": [
+        "academic-degree.test.ts",
+        "schemas.test.ts",
+        "resume-import.test.ts",
+        "full-coverage-profile.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 7,
+      "files": [
+        "60-academic-degree.spec.ts",
+        "51-record-boundaries.spec.ts",
+        "56-field-rows.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "dataChange": "optional education.academicDegree, max100 characters; no inferred default",
+    "oldProfileAndBackupImport": "passed",
+    "fictionalAssetCatalogFields": 161,
+    "oldZipRegenerated": false,
+    "userProfileModified": false,
+    "realSiteExtensionAutofillAfterFix": false,
+    "newModelCalls": 0,
+    "safeFeatureStop": "set academicDegree fillPolicy manual; browser-tested",
+    "rollbackArchive": "work/rollback/0.16.58-734c5b1e-8475-4905-be64-8a6eaadd9c45",
+    "oldPackageWithNewDataCompatible": false,
+    "rollbackLimitation": "Do not directly downgrade new-field data to an old strict schema. Prefer per-field manual policy; full downgrade requires a retained backup and verified data compatibility.",
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "evidence": "ApplyGo-0.16.59-academic-degree.json"
+  },
+  "historicalDelivery_0_16_60": {
+    "version": "0.16.60",
+    "contentMarker": "applygo-semantic-v17",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 8,
+      "files": [
+        "action-wait.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 12,
+      "files": [
+        "61-action-wait.spec.ts",
+        "09-moka-adapter.spec.ts",
+        "10-beisen-adapter.spec.ts",
+        "11-feishu-adapter.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "frameFallbackMs": 250,
+    "maxActionMs": 15000,
+    "budgetSemantics": "minimum of per-action and remaining-run budget; shared across retries; cooperative cancellation, not detached Promise.race",
+    "sameValueVerification": "also validates unchanged values; no automatic reinsert if only previously observed equal",
+    "storageSchemaChanged": false,
+    "permissionsChanged": false,
+    "modelCalls": 0,
+    "realSiteExtensionAutofillAfterFix": true,
+    "liveStatus": "One targeted Moka run completed in 26804ms: 68 filled, 5 unchanged, 8 pending, 1 failed, zero TIMEOUT; whole acceptance remains incomplete",
+    "rootCauseLimit": "Unbounded frame wait reproduced under fault injection, not proven sole cause of actual141440ms Moka action",
+    "laterBatches": [
+      "Feishu multi-city partial-set continuation",
+      "Year-only picker",
+      "Language options"
+    ],
+    "rollbackArchive": "work/rollback/0.16.59-3aaaca4c-2b72-4f57-a94f-0adff173d693",
+    "rollbackPreflight": {
+      "version": "0.16.59",
+      "files": 218
+    },
+    "dataCompatibleWithRollbackVersion": true,
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "evidence": "ApplyGo-0.16.60-action-wait.json",
+    "liveEvidence": "ApplyGo-0.16.60-moka-live.json"
+  },
+  "historicalDelivery_0_16_61": {
+    "version": "0.16.61",
+    "contentMarker": "applygo-semantic-v18",
+    "typecheck": "passed",
+    "build": "passed",
+    "browserTests": {
+      "passed": 15,
+      "files": [
+        "53-feishu-ud-tree.spec.ts",
+        "62-feishu-ud-year.spec.ts",
+        "11-feishu-adapter.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "preFixReproduction": {
+      "failedAsExpected": 3,
+      "cases": [
+        "subset preserved",
+        "municipality ambiguous",
+        "UD year timeout"
+      ]
+    },
+    "liveAcceptance": {
+      "scope": "Two targeted RETRY_FIELD calls on Xiaopeng; not full-page or three-site acceptance",
+      "passed": 2,
+      "cities": [
+        "北京",
+        "上海",
+        "杭州"
+      ],
+      "awardYear": "2023",
+      "cityElapsedMs": 704,
+      "yearElapsedMs": 306,
+      "runId": "run-6e4be4d1-6ca6-4e32-942a-3f366691d00a",
+      "evidence": "live-0.16.61-2026-12-01/city-year-live.json",
+      "subsetContinuation": "local browser test only",
+      "submitted": false
+    },
+    "storageSchemaChanged": false,
+    "permissionsChanged": false,
+    "modelCalls": 0,
+    "rollbackArchive": "work/rollback/0.16.60-7a219b16-f6e9-4cb4-98f7-5a6b93cdc1ea",
+    "rollbackPreflight": {
+      "version": "0.16.60",
+      "files": 218
+    },
+    "dataCompatibleWithRollbackVersion": true,
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "remaining": [
+      "Moka birth display versus report mismatch requires initial-action evidence",
+      "Language 熟练 is not uniquely equivalent to site conversational levels",
+      "Fictional schools missing from site catalog are not to be replaced with real schools",
+      "Complete three-site acceptance remains open"
+    ]
+  },
+  "historicalDelivery_0_16_62": {
+    "version": "0.16.62",
+    "source": "User diagnostic (7), 0.16.61 and live Moka DOM",
+    "before": {
+      "filled": 66,
+      "unchanged": 4,
+      "pending": 11,
+      "failed": 1
+    },
+    "contentMarker": "applygo-semantic-v19",
+    "unitTests": {
+      "passed": 43,
+      "files": [
+        "date-display.test.ts",
+        "dates.test.ts",
+        "projection.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 5,
+      "files": [
+        "63-moka-remaining.spec.ts (first three cases)",
+        "09-moka-adapter.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "typecheck": "passed",
+    "build": "passed",
+    "live": {
+      "runId": "run-d4f47dce-ca93-48ca-8cb3-f4cb19cd8b5f",
+      "workExperience": {
+        "outcome": "filled",
+        "elapsedMs": 329,
+        "display": "1 年"
+      },
+      "birthDate": {
+        "outcome": "filled",
+        "elapsedMs": 262,
+        "display": "2002-03 (24岁)",
+        "precision": "month",
+        "dayNotVerified": true
+      },
+      "firstSchool": {
+        "reply": "TIMEOUT",
+        "finalReport": "pending/AMBIGUOUS_OPTION",
+        "readback": "blank"
+      },
+      "remainingTargets": "master major and second school not attempted after first unverified result",
+      "cancelled": true,
+      "fullFormRepeated": false,
+      "submitted": false
+    },
+    "rollbackArchive": "work/rollback/0.16.61-0892b1cd-fc8b-4139-8aa3-befee9186c9d",
+    "rollbackFilesVerified": 218,
+    "productionFilesCompared": 218,
+    "hashMismatches": [],
+    "modelCalls": 0,
+    "schemaChanged": false,
+    "permissionsChanged": false
+  },
+  "currentSourceVersion": "0.16.111",
+  "currentProductionVersion": "0.16.111",
+  "historicalDelivery_0_16_63": {
+    "version": "0.16.63",
+    "contentMarker": "applygo-semantic-v20",
+    "typecheck": "passed",
+    "build": "passed",
+    "unitTests": {
+      "passed": 43,
+      "files": [
+        "date-display.test.ts",
+        "dates.test.ts",
+        "projection.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passed": 7,
+      "files": [
+        "63-moka-remaining.spec.ts",
+        "09-moka-adapter.spec.ts"
+      ],
+      "fullSuite": false
+    },
+    "preFixReproduction": {
+      "0.16.61": 3,
+      "0.16.62": 2,
+      "expectedFailures": true
+    },
+    "liveAcceptance": {
+      "browserLoadedVersion": "0.16.62",
+      "passed": [
+        "workExperience same exact year with spacing",
+        "birthDate month display retained, not day precision"
+      ],
+      "firstSchool": "unverified; API returned TIMEOUT while final report is pending/AMBIGUOUS_OPTION",
+      "remainingTwoFields": "not attempted after first unverified result",
+      "runId": "run-d4f47dce-ca93-48ca-8cb3-f4cb19cd8b5f",
+      "cancelled": true,
+      "next": "Awaiting user to expand manual school full-name input; no more automated trial",
+      "version_0_16_63": "not loaded or live tested",
+      "fullThreeSiteAcceptance": false
+    },
+    "modelCalls": 0,
+    "schemaChanged": false,
+    "permissionsChanged": false,
+    "rollbackArchive": "work/rollback/0.16.62-772ef995-0ec0-46f8-a9b6-e1c2a7f3344a",
+    "rollbackPreflight": {
+      "version": "0.16.62",
+      "files": 218
+    },
+    "dataCompatibleWithRollbackVersion": true,
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "evidence": [
+      "ApplyGo-0.16.62-moka-remaining.json",
+      "live-0.16.62-2026-12-01/targeted-live.json"
+    ]
+  },
+  "historicalDevelopment_0_16_64": {
+    "status": "not released; canonical production restored to verified0.16.63",
+    "sourceVersion": "0.16.64",
+    "contentMarker": "applygo-semantic-v21",
+    "changes": [
+      "scroll full-name entry/input/confirmation into view",
+      "scope Add button to custom input container",
+      "close popup before verifying formal display",
+      "exclude Moka menu texts from field labels"
+    ],
+    "typecheck": "passed",
+    "browserTests": {
+      "passed": 4,
+      "failed": 1,
+      "fullSuite": false,
+      "passedCases": [
+        "old Moka fill",
+        "preexisting month protection",
+        "nested custom inputs",
+        "label-only opener"
+      ],
+      "failedCase": "scroll-footer: school filled, subsequent major TIMEOUT (6957ms), no further attempt"
+    },
+    "productionRestored": {
+      "version": "0.16.63",
+      "archive": "work/rollback/0.16.63-0c74f96b-fbcf-4664-a3c2-7dfa27b2cc86",
+      "verifiedFiles": 218,
+      "performed": true
+    },
+    "liveTest": "Native AX observed user-opened full-name input; native input/Console actions had no confirmed effect, stopped",
+    "userInputPending": "manual add exact fictional school and report whether formal value persists",
+    "modelCalls": 0
+  },
+  "historicalDelivery_0_16_64": {
+    "version": "0.16.64",
+    "note": "HISTORICAL SNAPSHOT only — Moka school/major delivery retained for evidence. Product head is currentVersion (0.16.81+). See acceptanceGuide.howToReadThisFile.",
+    "contentMarker": "applygo-semantic-v21",
+    "typecheck": "passed",
+    "build": "passed",
+    "browserTests": {
+      "passed": 5,
+      "fullSuite": false,
+      "files": [
+        "63-moka-remaining.spec.ts (nested-custom, label-only, scroll-footer)",
+        "09-moka-adapter.spec.ts"
+      ],
+      "schoolAndMajorEntryClicks": 1,
+      "schoolAndMajorCustomInputsCreated": 1
+    },
+    "unitTests": "not rerun; this change covered by targeted browser scenarios",
+    "fixtureCorrection": {
+      "oldFalseFailure": "button bottom clipped by0.171875px but center visible; strict full-rectangle guard rejected click",
+      "correctCondition": "click center inside scroll viewport; offscreen entry still rejected",
+      "unscrolledCase": "initial old implementation failed, scroll still required"
+    },
+    "realSiteAcceptance": {
+      "status": "targeted first school failed; stopped before remaining three fields",
+      "lastConfirmedBrowserVersion": "0.16.64",
+      "lastConfirmedBrowserMarker": "applygo-semantic-v21",
+      "oldSchoolFailureRetained": true,
+      "wholeThreeSiteAcceptance": false,
+      "targetedObservation": {
+        "date": "2026-12-01",
+        "version": "0.16.64",
+        "marker": "applygo-semantic-v21",
+        "runId": "run-176cfa9e-7170-4542-8fc1-751bdadde79e",
+        "profileVersionId": "profile-full-test-live-sites-v2",
+        "evidenceMethod": "Observed Chrome DevTools public API JSON through native accessibility; scoped export did not execute, no downloaded JSON claimed",
+        "attempted": [
+          {
+            "fieldId": "field-26",
+            "label": "学校名称",
+            "source": {
+              "section": "education",
+              "recordId": "edu-demo-master",
+              "field": "school"
+            },
+            "outcome": "pending",
+            "reasonCode": "AMBIGUOUS_OPTION",
+            "elapsedMs": 3982,
+            "verified": false
+          }
+        ],
+        "remainingTargetsAttempted": false,
+        "loopStoppedOnFirstUnverified": true,
+        "cancelAcknowledged": false,
+        "afterDomReadbackAvailable": false,
+        "wholeThreeSiteAcceptance": false
+      }
+    },
+    "modelCalls": 0,
+    "storageSchemaChanged": false,
+    "permissionsChanged": false,
+    "rollbackArchive": "work/rollback/0.16.63-4b9bea9f-403d-4acc-a84e-5745168a7f45",
+    "rollbackPreflight": {
+      "version": "0.16.63",
+      "files": 218
+    },
+    "dataCompatibleWithRollbackVersion": true,
+    "productionFilesCompared": 218,
+    "productionHashMismatches": [],
+    "evidence": "MOKA-FULL-NAME-FLOW.md"
+  },
+  "keyUserJourneyAcceptance_0_16_82": {
+    "status": "four selected core journeys passed",
+    "uniquePassed": 4,
+    "humanTest": false,
+    "all23StoriesComplete": false,
+    "evidence": "docs/applygo/evidence/journeys-0.16.82/results.json",
+    "report": "docs/applygo/KEY-JOURNEYS-0.16.82.md",
+    "productChanges": false
+  },
+  "liveAcceptance_0_16_82_2026_12_02": {
+    "date": "2026-12-02",
+    "version": "0.16.82",
+    "verdict": "NOT_PASSED",
+    "executionStatus": "THREE_SITE_RUNS_COMPLETED",
+    "profile": "independent pre-existing fictional live-site test profile; no identity/fact/authorization changes",
+    "sites": [
+      {
+        "site": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+        "runId": "run-75a763a0-d8ef-4489-b655-00f9a9c9e72f",
+        "baselineSummary": {
+          "ready": 0,
+          "filled": 0,
+          "unchanged": 57,
+          "preserved": 0,
+          "pending": 34,
+          "failed": 0
+        },
+        "finalSummary": {
+          "ready": 0,
+          "filled": 1,
+          "unchanged": 56,
+          "preserved": 0,
+          "pending": 34,
+          "failed": 0
+        },
+        "fields": 91,
+        "adapter": {
+          "adapterId": "moka-campus-resume",
+          "adapterVersion": 3,
+          "truncated": false,
+          "truncationReason": null
+        }
+      },
+      {
+        "site": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+        "runId": "run-92d3540b-1e8e-4af7-afca-ebd1cefdc19d",
+        "baselineSummary": {
+          "ready": 0,
+          "filled": 0,
+          "unchanged": 23,
+          "preserved": 1,
+          "pending": 18,
+          "failed": 1
+        },
+        "finalSummary": {
+          "ready": 0,
+          "filled": 1,
+          "unchanged": 22,
+          "preserved": 1,
+          "pending": 18,
+          "failed": 1
+        },
+        "fields": 43,
+        "adapter": {
+          "adapterId": "beisen-zhiye-phoenix",
+          "adapterVersion": 2,
+          "truncated": false,
+          "truncationReason": null
+        }
+      },
+      {
+        "site": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+        "runId": "run-013979f0-ce98-40fe-8c58-e016a3ac0ddd",
+        "baselineSummary": {
+          "ready": 0,
+          "filled": 0,
+          "unchanged": 36,
+          "preserved": 0,
+          "pending": 8,
+          "failed": 0
+        },
+        "finalSummary": {
+          "ready": 0,
+          "filled": 1,
+          "unchanged": 35,
+          "preserved": 0,
+          "pending": 8,
+          "failed": 0
+        },
+        "fields": 44,
+        "adapter": {
+          "adapterId": "feishu-jobs-atsx",
+          "adapterVersion": 15,
+          "truncated": false,
+          "truncationReason": null
+        }
+      }
+    ],
+    "uniqueFields": 178,
+    "finalCounts": {
+      "pending": 60,
+      "unchanged": 113,
+      "filled": 3,
+      "failed": 1,
+      "preserved": 1
+    },
+    "initialFullRunNewWrites": 0,
+    "targetedNewWrites": 3,
+    "targetedIndependentReadbackPasses": 3,
+    "pendingClassifications": {
+      "PAGE_DISABLED": 5,
+      "SENSITIVE_TARGET": 2,
+      "CONFIRMATION_REQUIRED": 3,
+      "EXCESS_EMPTY_RECORD": 15,
+      "AMBIGUOUS_RECORD": 20,
+      "NO_MATCH": 9,
+      "AMBIGUOUS_OPTION": 4,
+      "AMBIGUOUS_FIELD": 1,
+      "UNSUPPORTED_WIDGET": 1
+    },
+    "initialFullRunDomChanges": 0,
+    "submitted": false,
+    "websiteSaveClicked": false,
+    "modelCalls": 0,
+    "productionVersionVerified": true,
+    "productCodeChanged": false,
+    "newAutomatedTestsRun": false,
+    "limitations": [
+      "This is a completed assessment with NOT_PASSED outcome, not a successful release gate.",
+      "Initial forms already contained previous test values; only three ordinary text controls were independently blanked and refilled.",
+      "No full blank-start dropdown/date/repeated-record write acceptance in this round.",
+      "Engine-selected sources and reported unchanged flags are not independent proof of every field or record.",
+      "No page refresh or server persistence acceptance; no save or submit clicked.",
+      "Independent input snapshots omit some custom select display text; selected leaf form-item text supplements this, not a universal binding oracle."
+    ],
+    "evidence": "docs/applygo/evidence/live-0.16.82-2026-12-02/"
+  },
+  "cursorHandoff": {
+    "date": "2026-12-02",
+    "version": "0.16.84",
+    "entry": "docs/applygo/PROGRESS.md",
+    "activeTask": "AG-029: user reload 0.16.84 and retest Beisen intent matching (industry/city/salary); occupation/expected remain manual",
+    "codeChangesSinceLiveAssessment": true,
+    "feishuSchoolFreeTextFix": true,
+    "liveSchoolRetestDone": true,
+    "beisenNameLiveRetestDone": true,
+    "beisenIntentMatchingShipped": true,
+    "beisenIntentLiveRetestDone": false,
+    "liveAcceptancePassed": false,
+    "codexInterruptedByUsageLimit": true
+  },
+  "historicalDelivery_0_16_102": {
+    "date": "2026-12-02",
+    "version": "0.16.102",
+    "baseline": "0.16.101",
+    "scope": "Review switcher v2; C template-family + partial-generic claim wording; privacy-redacted live evidence",
+    "contentMarker": "applygo-semantic-v41",
+    "typecheck": "passed",
+    "build": "passed",
+    "productionValidate": "passed",
+    "unitTests": {
+      "passed": true,
+      "files": [
+        "result-view.test.ts",
+        "workbench.test.ts",
+        "fill-readiness.test.ts"
+      ],
+      "fullSuite": false
+    },
+    "browserTests": {
+      "fullSuite": false,
+      "liveSiteIntentRetest": false,
+      "cGateKeyControls": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "evidence": "CHANGELOG 0.16.102; RELEASE-GATES.md; evidence/live-0.16.102-2026-12-02"
+  },
+  "prelaunchSteps_1_3_0_16_103": {
+    "entry": "docs/applygo/PRELAUNCH-STEPS-1-3.md",
+    "evidence": "docs/applygo/evidence/prelaunch-0.16.103-2026-12-03/",
+    "steps": {
+      "1_scope": "COMPLETED",
+      "2_high_risk_logic": "LOCAL_CHECKS_PASSED",
+      "3_live_full_journey": "ASSESSED_NOT_PASSED"
+    },
+    "fullLiveAcceptancePassed": false,
+    "liveBlocker": null,
+    "outstanding": "AG-031 record coverage + targeted confirmation/manual closure checks"
+  },
+  "liveAcceptance_0_16_103_2026_12_03": {
+    "date": "2026-12-03",
+    "version": "0.16.103",
+    "profileVersionId": "profile-full-test-live-sites-v8",
+    "stage": "3_live_journey",
+    "verdict": "ASSESSED_NOT_PASSED",
+    "installedVersionConfirmedInChromeUI": true,
+    "threePagesLoggedInAndGranted": true,
+    "initialScannedFields": 125,
+    "scanCounts": [
+      {
+        "family": "feishu",
+        "fields": 40,
+        "summary": {
+          "ready": 35,
+          "filled": 0,
+          "unchanged": 0,
+          "preserved": 0,
+          "pending": 5,
+          "failed": 0
+        },
+        "adapter": {
+          "adapterId": "feishu-jobs-atsx",
+          "adapterVersion": 15,
+          "truncated": false,
+          "truncationReason": null
+        }
+      },
+      {
+        "family": "beisen",
+        "fields": 31,
+        "summary": {
+          "ready": 25,
+          "filled": 0,
+          "unchanged": 0,
+          "preserved": 0,
+          "pending": 6,
+          "failed": 0
+        },
+        "adapter": {
+          "adapterId": "beisen-zhiye-phoenix",
+          "adapterVersion": 2,
+          "truncated": false,
+          "truncationReason": null
+        }
+      },
+      {
+        "family": "moka",
+        "fields": 54,
+        "summary": {
+          "ready": 45,
+          "filled": 0,
+          "unchanged": 0,
+          "preserved": 0,
+          "pending": 9,
+          "failed": 0
+        },
+        "adapter": {
+          "adapterId": "moka-campus-resume",
+          "adapterVersion": 3,
+          "truncated": false,
+          "truncationReason": null
+        }
+      }
+    ],
+    "scanTruncated": false,
+    "automatedFillRunsStarted": 0,
+    "feishuActualTextFieldsCleared": 14,
+    "attemptsAreNotWrites": true,
+    "formalProfileModified": false,
+    "saveOrSubmitClicked": false,
+    "modelCalls": 0,
+    "blocker": null,
+    "limitations": [
+      "125 was the initial scan; 159 is the final visible descriptor/report count after expansion, not all source records.",
+      "117 filled are engine outcomes; 77 independent value assertions sample displayed records/values and are not 77 distinct filled fields.",
+      "This is an assessed NOT_PASSED release gate, not a failed execution or a promise to eliminate legitimate manual work.",
+      "No website save/submission or server persistence verification occurred."
+    ],
+    "userReportedFillCompleted": true,
+    "independentAccessibilityReadbacks": 3,
+    "independentValueComparisonsPassed": 77,
+    "engineTerminalStatusVerified": true,
+    "coverageReviewRequired": [
+      "feishu-second-education-and-project",
+      "moka-identical-language-cards"
+    ],
+    "assessmentStatus": "THREE_USER_RUNS_AND_READBACK_ASSESSED",
+    "diagnosticFilesReceived": 3,
+    "finalScannedFields": 159,
+    "finalCounts": {
+      "pending": 22,
+      "filled": 117,
+      "unchanged": 19,
+      "preserved": 1
+    },
+    "sites": [
+      {
+        "family": "moka",
+        "sourceFile": "ApplyGo-diagnostic.json",
+        "sourceSha256": "3a4c5fb58e6ea64c55911a91e6d9621879373da6a4ebf793bfd3148a033f4e20",
+        "versionAtExport": "0.16.103",
+        "phase": "completed",
+        "scan": {
+          "discoveredFields": 82,
+          "truncated": false
+        },
+        "adapter": {
+          "id": "moka-campus-resume",
+          "version": 3
+        },
+        "counts": {
+          "pending": 9,
+          "filled": 69,
+          "unchanged": 4
+        }
+      },
+      {
+        "family": "beisen",
+        "sourceFile": "ApplyGo-diagnostic (1).json",
+        "sourceSha256": "7a1ecd076c5f29db3350a1c1c35b6dea61554eb42d662f91b60f9c8ae6b434b2",
+        "versionAtExport": "0.16.103",
+        "phase": "completed",
+        "scan": {
+          "discoveredFields": 37,
+          "truncated": false
+        },
+        "adapter": {
+          "id": "beisen-zhiye-phoenix",
+          "version": 2
+        },
+        "counts": {
+          "filled": 28,
+          "preserved": 1,
+          "pending": 7,
+          "unchanged": 1
+        }
+      },
+      {
+        "family": "feishu",
+        "sourceFile": "ApplyGo-diagnostic (2).json",
+        "sourceSha256": "b78b60e43eb5c636534e1311c091d2b28ed6dc6ff2679736e0b54264391397fc",
+        "versionAtExport": "0.16.103",
+        "phase": "completed",
+        "scan": {
+          "discoveredFields": 40,
+          "truncated": false
+        },
+        "adapter": {
+          "id": "feishu-jobs-atsx",
+          "version": 15
+        },
+        "counts": {
+          "unchanged": 14,
+          "pending": 6,
+          "filled": 20
+        }
+      }
+    ],
+    "pendingReasonCounts": {
+      "REQUIRES_USER_ACTION": 13,
+      "AMBIGUOUS_OPTION": 2,
+      "NO_MATCH": 5,
+      "AMBIGUOUS_FIELD": 1,
+      "UNSUPPORTED_WIDGET": 1
+    },
+    "pendingAuthorizationCounts": {
+      "UNCONFIRMED": 3,
+      "CONFIRMATION_REQUIRED": 5
+    },
+    "recordCoverageComplete": false,
+    "outstanding": [
+      "Feishu UI exposes one education and one project while the fictional source contains two each; missing records are outside the current report denominator. Diagnostic v2 does not expose add-action discovery, requested/added/failed counts, or safe add-result codes, so root cause remains unproven.",
+      "Moka has four identical language ability cards projected from four exam records; decide projection semantics without altering original certificates.",
+      "Salary and availability still require one-time confirmation. Cross-band salary refusal has local regression evidence but was not exercised through a live one-time approval in these exports.",
+      "Actual result-page manual completion/skip/keep exits and final readiness have not been fully observed; zero failed is not a release pass."
+    ],
+    "diagnosticLimits": [
+      "No run ID, start/end times or execution-time content version are present. extensionVersion is the exporter manifest version, not a self-contained proof of run version. Attribution to this round uses previously observed installed 0.16.103, user-reported operations and matching UI observations.",
+      "Per-record source IDs and raw notes are intentionally excluded. Do not re-enable raw notes or URLs just to debug record addition."
+    ]
+  },
+  "feishuRecordInvestigation_0_16_103": {
+    "date": "2026-12-03",
+    "status": "ROOT_CAUSE_REPRODUCED_FIXED_104_PARTIAL_LIVE",
+    "entry": "docs/applygo/FEISHU-RECORD-INVESTIGATION-0.16.103.md",
+    "evidence": "docs/applygo/evidence/feishu-records-0.16.104-2026-12-03/summary.json",
+    "productCodeChanged": true,
+    "testsRun": true
+  },
+  "historicalDelivery_0_16_103": {
+    "date": "2026-12-03",
+    "version": "0.16.103",
+    "contentMarker": "applygo-semantic-v42",
+    "baseline": "0.16.102",
+    "steps": {
+      "1_scope": "COMPLETED",
+      "2_high_risk_logic": "LOCAL_CHECKS_PASSED",
+      "3_live_full_journey": "ASSESSED_NOT_PASSED"
+    },
+    "unitTests": {
+      "passed": 114,
+      "files": 7,
+      "fullSuite": false
+    },
+    "browserTests": {
+      "passedUniqueScenarios": 5,
+      "files": [
+        "17-one-time-confirmation.spec.ts",
+        "66-ud-free-text.spec.ts"
+      ],
+      "fullSuite": false,
+      "note": "Initial run 4 passed and 1 timed out on stale UI selectors. After updating the existing confirm-once locator/removing obsolete details expansion, only that scenario was rerun and passed."
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "productionMatchesDist": {
+      "files": 218,
+      "identical": true
+    },
+    "permissionsChanged": false,
+    "schemaChanged": false,
+    "realProfileModified": false,
+    "modelCalls": 0,
+    "applicationSavedOrSubmitted": false,
+    "installedChromeVersionObserved": "0.16.103",
+    "rollback": {
+      "archive": "work/rollback/0.16.102-6f9d628f-d6e0-4699-a585-8ef25fb4058b",
+      "checkedFiles": 218,
+      "check": "passed",
+      "restored": false
+    },
+    "findings": [
+      {
+        "id": "salary-cross-band",
+        "before": "22-30k could select 25001–30000 by midpoint, and a partial existing range could be reported equal.",
+        "after": "Only a uniquely covering range or uniquely containing single amount; no midpoint/overlap substitution. Cross-band remains manual.",
+        "checks": "salary-bands, projection, review-display"
+      },
+      {
+        "id": "industry-fragment-substitution",
+        "before": "互联网／软件 split into fragments could select 互联网/电子商务; a unique substring result could select another category.",
+        "after": "Keep full source + slash variants; full path equality or unchanged unique terminal category; no parent-to-child or substring substitution.",
+        "checks": "industry-search-candidates, projection, beisen-match"
+      }
+    ],
+    "evidenceLimitations": [
+      "0.16.102 C-gate evidence is historical and is not a 0.16.103 live pass.",
+      "The pre-run oracle is authored before the new engine run, but actual page identities/record anchors still need to be attached and verified.",
+      "Confirmation may only have source values before dynamic popup options are available; exact option wording and manual exits require the pending live journey check.",
+      "114 unit and five browser scenarios are scoped checks, not full regression, human research or live site acceptance."
+    ],
+    "liveBlocker": null,
+    "actualBrowserTestPageModified": true,
+    "actualTestFieldsCleared": 14,
+    "newAutomatedLiveRunsStarted": 0,
+    "userReportedLiveRuns": 3,
+    "independentAccessibilityReadbacks": 3,
+    "latestLiveAssessment": "docs/applygo/LIVE-ACCEPTANCE-0.16.103.md",
+    "liveCounts": {
+      "pending": 22,
+      "filled": 117,
+      "unchanged": 19,
+      "preserved": 1
+    }
+  },
+  "historicalDelivery_0_16_104": {
+    "date": "2026-12-03",
+    "version": "0.16.104",
+    "contentMarker": "applygo-semantic-v43",
+    "adapterVersion": 16,
+    "status": "LOCAL_FIX_PASSED_LIVE_VALUES_COMPLETE_RELIABILITY_OPEN",
+    "reproduction": {
+      "source": "fixtures/feishu-formily-arrays.json",
+      "oldVersion": "0.16.103",
+      "expectedAddSections": [
+        "education",
+        "projects"
+      ],
+      "actualAddSections": [],
+      "expectedFailureConfirmed": true
+    },
+    "checks": {
+      "browserScenarios": 9,
+      "files": [
+        "67-feishu-formily-records.spec.ts",
+        "11-feishu-adapter.spec.ts",
+        "66-ud-free-text.spec.ts"
+      ],
+      "result": "passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "fullSuite": false
+    },
+    "live": {
+      "loadedVersion": "0.16.104",
+      "profile": "fictional V8",
+      "scanRunId": "run-782d2fe8-b4ff-4e19-8e92-b8df9e73f1c3",
+      "projectRunId": "run-bf8468ad-78e7-4ae3-a628-f01f3a50d1c0",
+      "education": {
+        "addMethod": "bounded direct site click before reload",
+        "cardsBefore": 1,
+        "cardsAfter": 2,
+        "fillMethod": "BIND_RECORD adapter-education-record-1 to edu-demo-bachelor",
+        "filled": 6,
+        "pending": 0,
+        "independentAXReadback": [
+          "school matches fictional bachelor",
+          "major matches software engineering",
+          "degree bachelor",
+          "start 2020-09",
+          "end 2024-06"
+        ]
+      },
+      "projects": {
+        "addMethod": "bounded direct site click; NOT extension automatic Add live acceptance",
+        "cardsBefore": 1,
+        "cardsAfter": 2,
+        "fillMethod": "BIND_RECORD adapter-projects-record-1 to project-demo-002",
+        "filled": 5,
+        "pending": 1,
+        "outcomes": {
+          "field-38": "filled",
+          "field-39": "filled",
+          "field-40": "filled",
+          "field-41": "failed",
+          "field-42": "filled",
+          "field-43": "filled"
+        },
+        "failure": {
+          "fieldId": "field-41",
+          "sourceField": "endDate",
+          "outcome": "failed",
+          "reason": "TIMEOUT",
+          "stage": "execute",
+          "detail": null,
+          "elapsedMs": 990
+        },
+        "independentFinalReadback": {
+          "result": "all 6 values match fictional source",
+          "name": "示例产品项目2（虚构）",
+          "role": "需求与验收负责人",
+          "startDate": "2023-03",
+          "endDate": "2023-06",
+          "url": "https://example.test/project/2",
+          "description": "matches fictional project 2 description",
+          "rangeIncompleteValidation": false,
+          "source": "independent native AX after comparison"
+        },
+        "timingsMs": {
+          "name": 1937,
+          "role": 1998,
+          "startDate": 11992,
+          "endDate": 990,
+          "url": 1991,
+          "description": 2003
+        },
+        "panelProbe": "Bounded synthetic end-shell open succeeds; month panel 2026 and 01–12 months observed. Exact failure mechanism not yet proven.",
+        "isolatedRetry": {
+          "version": "0.16.104",
+          "runId": "run-91d07b21-a541-4446-b2b3-69fe3f16f674",
+          "controlKind": "date-picker",
+          "result": {
+            "outcome": {
+              "fieldId": "field-41",
+              "outcome": "failed",
+              "reasonCode": "TIMEOUT",
+              "message": "",
+              "elapsedMs": 10045
+            },
+            "verified": false,
+            "descriptor": {
+              "label": "结束时间",
+              "section": "projects",
+              "controlKind": "date-picker",
+              "fingerprint": "f1:41691ad4"
+            },
+            "mappingSaved": false
+          }
+        },
+        "foregroundComparison": {
+          "version": "0.16.104",
+          "runId": "run-3169cc3c-71e2-484f-9402-8e8acae59aeb",
+          "targetActivatedBeforeRetry": true,
+          "result": {
+            "outcome": {
+              "fieldId": "field-41",
+              "outcome": "unchanged",
+              "reasonCode": "VALUE_ALREADY_EQUAL",
+              "message": "",
+              "elapsedMs": 42
+            },
+            "verified": false,
+            "descriptor": {
+              "label": "结束时间",
+              "section": "projects",
+              "controlKind": "date-picker",
+              "fingerprint": "f1:41691ad4"
+            },
+            "mappingSaved": false
+          }
+        }
+      },
+      "blocker": null,
+      "applicationSavedOrSubmitted": false,
+      "realProfileModified": false,
+      "modelCallsInitiated": 0,
+      "remaining": [
+        "Foreground attempt returned unchanged/VALUE_ALREADY_EQUAL in 42ms, not proof of fresh write. Change from empty to 2023-06 occurred between observations; cannot attribute to background timing or this attempt.",
+        "Page still displayed progress 1/1 while popup showed completed 1 same / no new writes; stale progress display requires isolated reproduction.",
+        "Automatic Add live acceptance still pending; site Add was bounded direct click."
+      ]
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.103-1ce26989-33fe-4b7e-b362-36a0ad78346e",
+      "checked": true,
+      "files": 218
+    }
+  },
+  "liveTargeted_0_16_105": {
+    "date": "2026-12-03",
+    "version": "0.16.105",
+    "contentMarker": "applygo-semantic-v44",
+    "status": "TARGETED_LIVE_PASSED_WHOLE_JOURNEY_PENDING",
+    "scope": "Feishu Formily automatic record creation, 24 education/project fields, month dates and progress cleanup on one representative live page",
+    "entry": "docs/applygo/LIVE-TARGETED-0.16.105.md",
+    "source": "Independent copy of already confirmed fictional V8; only 24 education/project auto policies retained, all other policies manual; no new facts; original V8/data unchanged",
+    "before": {
+      "education": 1,
+      "projects": 0,
+      "targetFields": "blank"
+    },
+    "after": {
+      "education": 2,
+      "projects": 2,
+      "newCards": 3,
+      "createdBy": "unmodified production extension; no direct site Add clicks this run"
+    },
+    "runId": "run-9b8ae736-08d5-4071-a3cf-89047aae51c8",
+    "phase": "completed",
+    "summary": {
+      "ready": 0,
+      "filled": 24,
+      "unchanged": 0,
+      "preserved": 0,
+      "pending": 11,
+      "failed": 0
+    },
+    "targetFilled": 24,
+    "targetFailed": 0,
+    "independentReadback": {
+      "method": "Independent native Chrome accessibility tree; manually compared with pre-existing fictional V8 baseline",
+      "education": [
+        {
+          "school": "示例海外理工大学（虚构）",
+          "degreeDisplayed": "硕士",
+          "typeDisplayed": "海外及港澳台",
+          "sourceOverseasFlag": true,
+          "major": "信息系统",
+          "start": "2025-09",
+          "end": "2027-06"
+        },
+        {
+          "school": "示例工程学院（虚构）",
+          "degreeDisplayed": "本科",
+          "typeDisplayed": "统招全日制",
+          "major": "软件工程",
+          "start": "2020-09",
+          "end": "2024-06"
+        }
+      ],
+      "projects": [
+        {
+          "name": "示例产品项目1（虚构）",
+          "role": "产品负责人",
+          "start": "2022-03",
+          "end": "2022-06",
+          "url": "https://example.test/project/1",
+          "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        },
+        {
+          "name": "示例产品项目2（虚构）",
+          "role": "需求与验收负责人",
+          "start": "2023-03",
+          "end": "2023-06",
+          "url": "https://example.test/project/2",
+          "description": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+        }
+      ],
+      "fieldAssertions": 24,
+      "allMatched": true,
+      "progressToastVisibleAfterCompletion": false,
+      "incompleteRangeErrorVisible": false,
+      "limitations": "Native UI observation, not serialized full DOM. No personal/account fields saved."
+    },
+    "modelCalls": 0,
+    "activeSourceRestored": true,
+    "unselectedFields": {
+      "pending": 11,
+      "manual": 9,
+      "noMatch": 1,
+      "unsupportedAccountPhone": 1,
+      "notTargetFailures": true
+    },
+    "guardsObserved": [
+      "CREATE_PROFILE rejected empty reviewed source before creation; corrected only test review list",
+      "FILL_FROM_RUN refused non-current test profile; temporarily selected copy, rescanned and ran; restored V8 after completion"
+    ],
+    "testProfileId": "profile-65e10b29-b864-474a-8e2c-189deb4c8dfe-v1",
+    "originalPageUntouched": true,
+    "applicationSavedOrSubmitted": false,
+    "newTestsOrBuild": false,
+    "remaining": [
+      "Moka duplicate proficiency projection",
+      "one-time authorization refusal live path",
+      "manual closure journey"
+    ],
+    "limitations": [
+      "One live representative template, not whole-site/all-web/three-site full journey",
+      "Does not prove every historical 104 TIMEOUT had same cause",
+      "No claim about unsupported generic widgets"
+    ]
+  },
+  "historicalDelivery_0_16_105": {
+    "date": "2026-12-03",
+    "version": "0.16.105",
+    "contentMarker": "applygo-semantic-v44",
+    "status": "LOCAL_AND_TARGETED_LIVE_PASSED_WHOLE_JOURNEY_PENDING",
+    "entry": "docs/applygo/DATE-PROGRESS-0.16.105.md",
+    "baseline": "0.16.104",
+    "reproduction": {
+      "browserCommandFilter": "61 paused + 68 clamped",
+      "expectedFailures": 2,
+      "progress": "Expected no progress after completion; got one toast when cleanup timer held",
+      "date": "10s bounded driver failed under deterministic 1s timer clamp / paused animation frames; no changes to installed browser settings",
+      "causalityLimit": "Models a mechanism matching symptoms; does not prove the historical live TIMEOUT used this exact causal chain."
+    },
+    "checks": {
+      "browserPassed": 16,
+      "browserFiles": [
+        "61-action-wait.spec.ts",
+        "62-feishu-ud-year.spec.ts",
+        "67-feishu-formily-records.spec.ts",
+        "68-feishu-date-timing.spec.ts"
+      ],
+      "browserSeconds": 46.9,
+      "clampedDateScenarioSeconds": 5.3,
+      "unitPassed": 8,
+      "unitFiles": [
+        "action-wait.test.ts"
+      ],
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "fullSuite": false
+    },
+    "changes": [
+      "Remove completed progress synchronously without page timer",
+      "Wait for observed UD year change instead of unconditional frame and delay per year; unchanged header remains bounded"
+    ],
+    "permissionsChanged": false,
+    "schemaChanged": false,
+    "realProfileModified": false,
+    "liveWritesThisRound": 0,
+    "liveValidation": {
+      "date": "2026-12-03",
+      "version": "0.16.105",
+      "contentMarker": "applygo-semantic-v44",
+      "status": "TARGETED_LIVE_PASSED_WHOLE_JOURNEY_PENDING",
+      "scope": "Feishu Formily automatic record creation, 24 education/project fields, month dates and progress cleanup on one representative live page",
+      "entry": "docs/applygo/LIVE-TARGETED-0.16.105.md",
+      "source": "Independent copy of already confirmed fictional V8; only 24 education/project auto policies retained, all other policies manual; no new facts; original V8/data unchanged",
+      "before": {
+        "education": 1,
+        "projects": 0,
+        "targetFields": "blank"
+      },
+      "after": {
+        "education": 2,
+        "projects": 2,
+        "newCards": 3,
+        "createdBy": "unmodified production extension; no direct site Add clicks this run"
+      },
+      "runId": "run-9b8ae736-08d5-4071-a3cf-89047aae51c8",
+      "phase": "completed",
+      "summary": {
+        "ready": 0,
+        "filled": 24,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 11,
+        "failed": 0
+      },
+      "targetFilled": 24,
+      "targetFailed": 0,
+      "independentReadback": {
+        "method": "Independent native Chrome accessibility tree; manually compared with pre-existing fictional V8 baseline",
+        "education": [
+          {
+            "school": "示例海外理工大学（虚构）",
+            "degreeDisplayed": "硕士",
+            "typeDisplayed": "海外及港澳台",
+            "sourceOverseasFlag": true,
+            "major": "信息系统",
+            "start": "2025-09",
+            "end": "2027-06"
+          },
+          {
+            "school": "示例工程学院（虚构）",
+            "degreeDisplayed": "本科",
+            "typeDisplayed": "统招全日制",
+            "major": "软件工程",
+            "start": "2020-09",
+            "end": "2024-06"
+          }
+        ],
+        "projects": [
+          {
+            "name": "示例产品项目1（虚构）",
+            "role": "产品负责人",
+            "start": "2022-03",
+            "end": "2022-06",
+            "url": "https://example.test/project/1",
+            "description": "【虚构测试项目1】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+          },
+          {
+            "name": "示例产品项目2（虚构）",
+            "role": "需求与验收负责人",
+            "start": "2023-03",
+            "end": "2023-06",
+            "url": "https://example.test/project/2",
+            "description": "【虚构测试项目2】\n背景：用户路径存在重复步骤。\n行动：梳理需求、原型和验收规则。\n结果：减少2个操作步骤；不代表真实成果。"
+          }
+        ],
+        "fieldAssertions": 24,
+        "allMatched": true,
+        "progressToastVisibleAfterCompletion": false,
+        "incompleteRangeErrorVisible": false,
+        "limitations": "Native UI observation, not serialized full DOM. No personal/account fields saved."
+      },
+      "modelCalls": 0,
+      "activeSourceRestored": true,
+      "unselectedFields": {
+        "pending": 11,
+        "manual": 9,
+        "noMatch": 1,
+        "unsupportedAccountPhone": 1,
+        "notTargetFailures": true
+      },
+      "guardsObserved": [
+        "CREATE_PROFILE rejected empty reviewed source before creation; corrected only test review list",
+        "FILL_FROM_RUN refused non-current test profile; temporarily selected copy, rescanned and ran; restored V8 after completion"
+      ],
+      "testProfileId": "profile-65e10b29-b864-474a-8e2c-189deb4c8dfe-v1",
+      "originalPageUntouched": true,
+      "applicationSavedOrSubmitted": false,
+      "newTestsOrBuild": false,
+      "remaining": [
+        "Moka duplicate proficiency projection",
+        "one-time authorization refusal live path",
+        "manual closure journey"
+      ],
+      "limitations": [
+        "One live representative template, not whole-site/all-web/three-site full journey",
+        "Does not prove every historical 104 TIMEOUT had same cause",
+        "No claim about unsupported generic widgets"
+      ]
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.104-7b11c8b3-e9bb-4d3e-a1c6-8f75f0584a8c",
+      "checked": true,
+      "files": 218
+    },
+    "remaining": [
+      "Moka duplicate proficiency projection",
+      "one-time authorization refusal live path",
+      "manual closure journey"
+    ]
+  },
+  "liveTargeted_0_16_106": {
+    "date": "2026-12-03",
+    "version": "0.16.106",
+    "contentMarker": "applygo-semantic-v45",
+    "status": "TARGETED_LIVE_PASSED_WHOLE_JOURNEY_NOT_PASSED",
+    "entry": "docs/applygo/LIVE-TARGETED-0.16.106.md",
+    "fillRunId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+    "closureScanRunId": "run-d60a6bc0-3595-4142-91d8-cbd6322ce04d",
+    "targetProfileId": "profile-2e025267-eecc-4cc8-a8bf-6c94a848befa-v1",
+    "language": {
+      "initialCards": 1,
+      "initialState": "four ability fields blank",
+      "finalCards": 1,
+      "targetFilled": 4,
+      "targetFailed": 0,
+      "wholeRunSummary": {
+        "filled": 4,
+        "pending": 50,
+        "failed": 0
+      },
+      "allTargetsMatchedIndependentAX": true,
+      "originalFourCardPageUntouched": true,
+      "liveEmptyZeroCardAdd": "not tested; isolated browser only"
+    },
+    "cancel": {
+      "previewThenCancel": true,
+      "reuseRejected": "CONFIRMATION_EXPIRED",
+      "pageStillEmptyImmediatelyAfterCancel": true,
+      "longTermConfirmPolicyUnchanged": true,
+      "scope": "ordinary selfIntroduction confirm fact; not a salary-specific or sensitive-decision live case"
+    },
+    "manualClosure": {
+      "operatorManualInputObserved": true,
+      "actualUIButtonsUsed": true,
+      "markPersisted": true,
+      "userMarker": "page-done",
+      "engineOutcomeAfterMark": "pending",
+      "uiExplicitlyUnverified": true,
+      "undoPersisted": true,
+      "manualWebTextRetained": true,
+      "oldPreliminaryMarkerCleared": true,
+      "sourceRestored": true,
+      "sourceIndependentlyObserved": "V8"
+    },
+    "scriptCorrection": "First test script checked memory before storage/UI acknowledgement; immediate false snapshot was later proven persisted=true. Corrected transaction waited durable state and rendered UI. No product changes required.",
+    "permissionsChangedThisLiveTurn": false,
+    "schemaChangedThisLiveTurn": false,
+    "productCodeChangedThisLiveTurn": false,
+    "newTestsOrBuildThisLiveTurn": false,
+    "realProfileModified": false,
+    "modelCallsInitiated": 0,
+    "applicationSavedOrSubmitted": false,
+    "remaining": [
+      "106 targeted checks completed; fresh current-version three-site whole-form classification and independent readback still pending",
+      "Store release gate D still postponed"
+    ],
+    "salaryNegative": {
+      "version": "0.16.106",
+      "checks": [
+        {
+          "field": "currentSalary",
+          "label": "当前薪资",
+          "originalPolicy": "confirm",
+          "emptyAtPreview": true,
+          "result": "cancelled-grant-rejected"
+        },
+        {
+          "field": "expectedSalary",
+          "label": "期望薪资",
+          "originalPolicy": "confirm",
+          "emptyAtPreview": true,
+          "result": "cancelled-grant-rejected"
+        }
+      ],
+      "error": null,
+      "testProfileId": "profile-8e41dd4f-193b-4ef9-b0ee-623e4a948b1c-v1",
+      "runId": "run-f2cbb8bd-2408-46c1-ae72-f4ec5e5af10d",
+      "phase": "planned",
+      "summary": {
+        "ready": 0,
+        "filled": 0,
+        "unchanged": 0,
+        "preserved": 0,
+        "pending": 54,
+        "failed": 0
+      },
+      "sourceRestored": true,
+      "originalV8Unchanged": true,
+      "noFillRunStarted": true,
+      "independentReadback": {
+        "method": "Chrome native accessibility tree after transaction",
+        "currentSalaryEmpty": true,
+        "expectedSalaryEmpty": true,
+        "originalV8SelectedInWorkbench": true
+      },
+      "scope": "Production preview/cancel/reuse API on live Moka text salary fields; no new live cancel-button UI test, no salary dropdown equivalence claim."
+    }
+  },
+  "historicalDelivery_0_16_106": {
+    "date": "2026-12-03",
+    "version": "0.16.106",
+    "contentMarker": "applygo-semantic-v45",
+    "status": "LOCAL_AND_TARGETED_LIVE_PASSED_WHOLE_JOURNEY_NOT_PASSED",
+    "entry": "docs/applygo/LANGUAGE-RECORDS-0.16.106.md",
+    "baseline": "0.16.105",
+    "reproduction": {
+      "unitTests": 9,
+      "expectedFailuresBeforeFix": 6,
+      "observed": "Identical ability records requested three more slots; conflicting abilities still generated actions; empty section requested four slots.",
+      "initialNegativeTestIssue": "approved:false is intentionally rejected by protocol literal true; test corrected to expect BAD_MESSAGE then use CANCEL_CONFIRMATION. No product authorization policy changed."
+    },
+    "checks": {
+      "unitPassed": 90,
+      "unitFiles": [
+        "language-record-plan.test.ts",
+        "storage-planner.test.ts",
+        "matching.test.ts"
+      ],
+      "browserPassedUniqueScenarios": 13,
+      "browserFiles": [
+        "69-language-records.spec.ts",
+        "17-one-time-confirmation.spec.ts",
+        "09-moka-adapter.spec.ts",
+        "67-feishu-formily-records.spec.ts"
+      ],
+      "browserNote": "6 of first 7 passed; corrected the new negative test protocol call and reran only it (passed); 6 original Moka/Feishu regression scenarios passed. 13 unique scenarios total.",
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "fullSuite": false
+    },
+    "changes": [
+      "Only recognized ability-only language fields collapse identical projections to original representative IDs",
+      "Conflicting abilities require explicit record choice; original exam records retained",
+      "Empty language section discovers one slot before a single bounded refinement; five-slot total cap preserved; failed Add is not retried"
+    ],
+    "authorizationRefusal": "Live production API: ordinary confirm and both salary confirm previews cancelled; reused grants rejected; independent native AX shows salary empty, original V8 facts/policies unchanged. Live cancel-button interaction not newly tested.",
+    "manualClosure": "Live actual UI mark/persist/undo passed; engine remains pending, UI explicitly unverified, webpage manual text retained.",
+    "liveValidation": {
+      "date": "2026-12-03",
+      "version": "0.16.106",
+      "contentMarker": "applygo-semantic-v45",
+      "status": "TARGETED_LIVE_PASSED_WHOLE_JOURNEY_NOT_PASSED",
+      "entry": "docs/applygo/LIVE-TARGETED-0.16.106.md",
+      "fillRunId": "run-86cfad87-c725-4441-ad90-77c40b685a06",
+      "closureScanRunId": "run-d60a6bc0-3595-4142-91d8-cbd6322ce04d",
+      "targetProfileId": "profile-2e025267-eecc-4cc8-a8bf-6c94a848befa-v1",
+      "language": {
+        "initialCards": 1,
+        "initialState": "four ability fields blank",
+        "finalCards": 1,
+        "targetFilled": 4,
+        "targetFailed": 0,
+        "wholeRunSummary": {
+          "filled": 4,
+          "pending": 50,
+          "failed": 0
+        },
+        "allTargetsMatchedIndependentAX": true,
+        "originalFourCardPageUntouched": true,
+        "liveEmptyZeroCardAdd": "not tested; isolated browser only"
+      },
+      "cancel": {
+        "previewThenCancel": true,
+        "reuseRejected": "CONFIRMATION_EXPIRED",
+        "pageStillEmptyImmediatelyAfterCancel": true,
+        "longTermConfirmPolicyUnchanged": true,
+        "scope": "ordinary selfIntroduction confirm fact; not a salary-specific or sensitive-decision live case"
+      },
+      "manualClosure": {
+        "operatorManualInputObserved": true,
+        "actualUIButtonsUsed": true,
+        "markPersisted": true,
+        "userMarker": "page-done",
+        "engineOutcomeAfterMark": "pending",
+        "uiExplicitlyUnverified": true,
+        "undoPersisted": true,
+        "manualWebTextRetained": true,
+        "oldPreliminaryMarkerCleared": true,
+        "sourceRestored": true,
+        "sourceIndependentlyObserved": "V8"
+      },
+      "scriptCorrection": "First test script checked memory before storage/UI acknowledgement; immediate false snapshot was later proven persisted=true. Corrected transaction waited durable state and rendered UI. No product changes required.",
+      "permissionsChangedThisLiveTurn": false,
+      "schemaChangedThisLiveTurn": false,
+      "productCodeChangedThisLiveTurn": false,
+      "newTestsOrBuildThisLiveTurn": false,
+      "realProfileModified": false,
+      "modelCallsInitiated": 0,
+      "applicationSavedOrSubmitted": false,
+      "remaining": [
+        "106 targeted checks completed; fresh current-version three-site whole-form classification and independent readback still pending",
+        "Store release gate D still postponed"
+      ],
+      "salaryNegative": {
+        "version": "0.16.106",
+        "checks": [
+          {
+            "field": "currentSalary",
+            "label": "当前薪资",
+            "originalPolicy": "confirm",
+            "emptyAtPreview": true,
+            "result": "cancelled-grant-rejected"
+          },
+          {
+            "field": "expectedSalary",
+            "label": "期望薪资",
+            "originalPolicy": "confirm",
+            "emptyAtPreview": true,
+            "result": "cancelled-grant-rejected"
+          }
+        ],
+        "error": null,
+        "testProfileId": "profile-8e41dd4f-193b-4ef9-b0ee-623e4a948b1c-v1",
+        "runId": "run-f2cbb8bd-2408-46c1-ae72-f4ec5e5af10d",
+        "phase": "planned",
+        "summary": {
+          "ready": 0,
+          "filled": 0,
+          "unchanged": 0,
+          "preserved": 0,
+          "pending": 54,
+          "failed": 0
+        },
+        "sourceRestored": true,
+        "originalV8Unchanged": true,
+        "noFillRunStarted": true,
+        "independentReadback": {
+          "method": "Chrome native accessibility tree after transaction",
+          "currentSalaryEmpty": true,
+          "expectedSalaryEmpty": true,
+          "originalV8SelectedInWorkbench": true
+        },
+        "scope": "Production preview/cancel/reuse API on live Moka text salary fields; no new live cancel-button UI test, no salary dropdown equivalence claim."
+      }
+    },
+    "permissionsChanged": false,
+    "schemaChanged": false,
+    "realProfileModified": false,
+    "rollback": {
+      "archive": "work/rollback/0.16.105-49af97a9-3cdf-400a-9438-b6b222a31591",
+      "checked": true,
+      "files": 218
+    },
+    "remaining": [
+      "106 targeted checks completed; fresh current-version three-site whole-form classification and independent readback still pending",
+      "Store release gate D still postponed"
+    ]
+  },
+  "threeSite_0_16_106": {
+    "entry": "docs/applygo/SECTION-SWITCH-0.16.107.md",
+    "evidence": "docs/applygo/evidence/three-site-0.16.106-2026-12-03",
+    "status": "BLOCKED_BY_FEISHU_PHANTOM_RECORD",
+    "totals": {
+      "fields": 152,
+      "filled": 69,
+      "unchanged": 61,
+      "preserved": 2,
+      "pending": 20,
+      "failed": 0
+    },
+    "wholeJourneyPassed": false
+  },
+  "incrementalAcceptance_0_16_107": {
+    "status": "INCREMENTAL_SCOPED_ACCEPTANCE_COMPLETED_MANUAL_REQUIRED",
+    "ledger": "docs/applygo/evidence/three-site-0.16.106-2026-12-03/field-ledger.json",
+    "independentReadback": "docs/applygo/evidence/three-site-0.16.106-2026-12-03/independent-readback.json",
+    "counts": {
+      "unchanged": 61,
+      "preserved": 2,
+      "pending": 20,
+      "filled": 74
+    },
+    "uniqueFields": 157,
+    "baselineVersion": "0.16.106",
+    "deltaVersion": "0.16.107",
+    "freshAllEmptyCurrentVersionWholeFormPassed": false,
+    "applicationSubmitted": false,
+    "manualBoundaryAccepted": true
+  },
+  "releasePreparation_0_16_107": {
+    "date": "2026-12-03",
+    "version": "0.16.107",
+    "status": "LOCAL_RELEASE_ASSETS_READY_PUBLISHER_INPUTS_REQUIRED",
+    "zip": "outputs/ApplyGo-extension-0.16.107.zip",
+    "zipSha256": "ca19e849935b95acd2abd776e6ce51fb093402697c45cb792fa508004d2b000b",
+    "fileCount": 218,
+    "productionEqualsDist": true,
+    "archiveExactlyEqualsProduction": true,
+    "licensesPreserved": true,
+    "sourceMapsOrFixturesBundled": false,
+    "publisherRequired": [
+      "Provide publisher-controlled public HTTPS privacy-policy URL and support contact",
+      "Complete developer account verification, any required fee/agreement and applicable distribution declarations",
+      "Review store data disclosures against the actual dashboard, choose audience/regions and submit"
+    ],
+    "submittedToStore": false,
+    "entry": "docs/applygo/RELEASE-0.16.107.md",
+    "storeKit": "outputs/ApplyGo-store-kit",
+    "screenshots": 3,
+    "productionSmoke": {
+      "version": "0.16.107",
+      "artifact": "outputs/ApplyGo-extension",
+      "isolation": "new temporary Chromium profile; no real account or resume",
+      "screenshots": "unmodified actual extension UI; 1280x800; fictional import remains unconfirmed",
+      "checks": {
+        "serviceWorkerLoaded": true,
+        "manifestLeastPrivilege": true,
+        "noOptionalOriginGranted": true,
+        "protectionDefaultOff": true,
+        "aiDefaultOff": true,
+        "fictionalImportNoImplicitConfirmation": true,
+        "editorActualNameMatches": true,
+        "profileSurvivesReload": true,
+        "pageErrors": [],
+        "outboundHttpRequests": []
+      },
+      "scope": "Startup/import/editor/settings/reload only; no repeated OCR, three-site fill or AI tests"
+    },
+    "productCodeChanged": false,
+    "fullSuiteRepeated": false,
+    "liveSitesRepeated": false
+  },
+  "historicalDelivery_0_16_107": {
+    "version": "0.16.107",
+    "baseline": "0.16.106",
+    "date": "2026-12-03",
+    "status": "LOCAL_AND_FIVE_FIELD_LIVE_DELTA_PASSED",
+    "contentMarker": "applygo-semantic-v45",
+    "bug": "Section-level no-work checkbox occupied the sole work source before the actual card; five fields incorrectly SOURCE_MISSING.",
+    "reproduction": {
+      "newUnitTests": 4,
+      "failedBeforeFix": 2
+    },
+    "checks": {
+      "unitPassed": 62,
+      "browserPassed": 4,
+      "browserFile": "67-feishu-formily-records.spec.ts",
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "fullSuite": false
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.106-a152d6c3-5363-4dbd-918c-b30ba09d53a4",
+      "files": 218,
+      "checked": true
+    },
+    "permissionsChanged": false,
+    "schemaChanged": false,
+    "realProfileModified": false,
+    "remaining": [
+      "Required missing facts and non-equivalent options require the user; not submission-ready automatically",
+      "Fresh 107 all-empty three-site rerun not performed; accepted scope uses 106 baseline + 107 delta",
+      "Store gate D postponed"
+    ],
+    "live": {
+      "runId": "run-b2c551c4-8ae3-438b-9602-58e0a0915435",
+      "fieldsFilled": 5,
+      "verified": 5,
+      "independentReadbackMatched": true,
+      "sourceUnchanged": true,
+      "originalV8Unchanged": true,
+      "runtimeVersionObserved": "0.16.107",
+      "noOtherFieldsRetried": true
+    },
+    "entry": "docs/applygo/SECTION-SWITCH-0.16.107.md",
+    "acceptanceStatus": "INCREMENTAL_SCOPED_ACCEPTANCE_COMPLETED_MANUAL_REQUIRED"
+  },
+  "releasePreparation_0_16_108": {
+    "date": "2026-12-03",
+    "version": "0.16.108",
+    "status": "LOCAL_RELEASE_ASSETS_READY_PUBLISHER_INPUTS_REQUIRED",
+    "zip": "outputs/ApplyGo-extension-0.16.108.zip",
+    "zipSha256": "b16ac5e88537c60922982eeca5e5bd8f281b7c295a331cf2f855f09aedd7d77b",
+    "fileCount": 218,
+    "archiveExactlyEqualsProduction": true,
+    "productionEqualsDist": true,
+    "licensesPreserved": true,
+    "submittedToStore": false,
+    "entry": "docs/applygo/RELEASE-0.16.108.md",
+    "productionSmoke": {
+      "version": "0.16.108",
+      "artifact": "outputs/ApplyGo-extension",
+      "isolation": "new temporary Chromium profile; no real account or resume",
+      "screenshots": "unmodified actual extension UI; 1280x800; fictional import remains unconfirmed",
+      "checks": {
+        "serviceWorkerLoaded": true,
+        "manifestLeastPrivilege": true,
+        "noOptionalOriginGranted": true,
+        "protectionDefaultOff": true,
+        "aiDefaultOff": true,
+        "fictionalImportNoImplicitConfirmation": true,
+        "editorActualNameMatches": true,
+        "profileSurvivesReload": true,
+        "pageErrors": [],
+        "outboundHttpRequests": []
+      },
+      "scope": "Startup/import/editor/settings/reload only; no repeated OCR, three-site fill or AI tests"
+    },
+    "screenshots": 3,
+    "realParticipants": 0,
+    "tencentLivePassed": false
+  },
+  "historicalDelivery_0_16_108": {
+    "date": "2026-12-03",
+    "version": "0.16.108",
+    "contentMarker": "applygo-semantic-v46",
+    "entry": "docs/applygo/COMPATIBILITY-PARSER-0.16.108.md",
+    "status": "TARGETED_LOCAL_PASSED_TENCENT_LOGIN_REQUIRED_REAL_USERS_NOT_STARTED",
+    "checks": {
+      "unitPassed": 103,
+      "unitFiles": [
+        "reading-order-boundaries",
+        "reading-order",
+        "cross-page",
+        "resume-import",
+        "projection",
+        "projection-text"
+      ],
+      "newParserCases": 7,
+      "observedParserFailuresBeforeFix": 5,
+      "browserPassedUnique": 23,
+      "browserFiles": {
+        "70-native-multiple.spec.ts": 10,
+        "57-element-capabilities.spec.ts": 8,
+        "71-layout-pdf-import.spec.ts": 3,
+        "56-field-rows.spec.ts": 2
+      },
+      "nativeUnsupportedBeforeFix": "one positive case failed pending",
+      "stagedExtraSelectionNegative": "after new driver, delayed extra choice falsely filled; reproduced then fixed common complete-set verification",
+      "testFixtureCorrection": "scalar case under wrong section yielded NO_MATCH; corrected test-only heading and reran only that case",
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "fullSuite": false,
+      "threeLiveSitesRepeated": false,
+      "modelCalls": 0
+    },
+    "capabilityBoundaries": {
+      "nativeMulti": "exact complete list; preserved unrelated existing values; disabled and missing/ambiguous protected",
+      "pdf": "clear horizontal gutters/full-width bands; stable two-column auxiliary sidebar plus bullet continuation only",
+      "crossPage": "explicit role/date/degree/major conflicts split, facts unmodified",
+      "unknownCustomTrees": "not claimed"
+    },
+    "pdfFixtures": [
+      {
+        "file": "tests/fixtures/documents/resume-en-promotion.pdf",
+        "sha256": "db14959b123b7a2d22e02076eb0df9f8fb2df42ef087f76cca44872b3eb28187",
+        "fictional": true
+      },
+      {
+        "file": "tests/fixtures/documents/resume-en-right-dates.pdf",
+        "sha256": "da01fa9f021ead3dd11fd7fb867e454064f5b85483c03085f130643c72c0c796",
+        "fictional": true
+      },
+      {
+        "file": "tests/fixtures/documents/resume-en-sidebar-cross-page.pdf",
+        "sha256": "a861fe96e40183c743dbd59baab13256806be9af67f8ac1271b6d390acb06e9a",
+        "fictional": true
+      }
+    ],
+    "tencent": {
+      "currentPage": "login",
+      "checkedReadOnly": true,
+      "liveScanThisRound": false,
+      "liveWriteThisRound": false,
+      "userLoginRequested": true,
+      "readyReplyReceived": false
+    },
+    "realUsers": {
+      "status": "NOT_STARTED",
+      "participants": 0,
+      "kit": "outputs/ApplyGo-usability-kit",
+      "recorderSmokePassed": true,
+      "simulatedRecordsCountAsReal": false
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.107-14004473-2975-40eb-bd1e-9ef3ee358248",
+      "files": 218,
+      "checked": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "existingProfilesReparsed": false,
+    "userChromeLastObserved": "0.16.107",
+    "newVersionReloadConfirmed": false,
+    "remaining": [
+      "Tencent current live DOM/targeted write requires user login ready",
+      "Unseen virtual/read-only trees and ambiguous wrap layouts not generalized from synthetic cases",
+      "Actual anonymous participant sessions required; 0 started",
+      "Store publisher-controlled public URLs, account declarations and submission remain external"
+    ]
+  },
+  "releasePreparation_0_16_109": {
+    "date": "2026-12-03",
+    "version": "0.16.109",
+    "status": "LOCAL_RELEASE_ASSETS_READY_PUBLISHER_INPUTS_REQUIRED",
+    "zip": "outputs/ApplyGo-extension-0.16.109.zip",
+    "zipSha256": "760e817b646ad3c898acf6f066e17bc7e83241f41eb00e94af710038aa0be71d",
+    "fileCount": 218,
+    "productionEqualsDist": true,
+    "archiveExactlyEqualsProduction": true,
+    "licensesPreserved": true,
+    "productionSmoke": {
+      "version": "0.16.109",
+      "artifact": "outputs/ApplyGo-extension",
+      "isolation": "new temporary Chromium profile; no real account or resume",
+      "screenshots": "unmodified actual extension UI; 1280x800; fictional import remains unconfirmed",
+      "checks": {
+        "serviceWorkerLoaded": true,
+        "manifestLeastPrivilege": true,
+        "noOptionalOriginGranted": true,
+        "protectionDefaultOff": true,
+        "aiDefaultOff": true,
+        "fictionalImportNoImplicitConfirmation": true,
+        "editorActualNameMatches": true,
+        "profileSurvivesReload": true,
+        "pageErrors": [],
+        "outboundHttpRequests": []
+      },
+      "scope": "Startup/import/editor/settings/reload only; no repeated OCR, three-site fill or AI tests"
+    },
+    "publishKit": "outputs/ApplyGo-publish-kit-0.16.109.zip",
+    "entry": "docs/applygo/RELEASE-0.16.109.md",
+    "submittedToStore": false
+  },
+  "historicalDelivery_0_16_109": {
+    "date": "2026-12-03",
+    "version": "0.16.109",
+    "contentMarker": "applygo-semantic-v46",
+    "entry": "docs/applygo/TENCENT-FOREGROUND-0.16.109.md",
+    "status": "TARGETED_FOREGROUND_FIX_PASSED_NOT_WHOLE_FORM",
+    "checks": {
+      "browserPassedUnique": 7,
+      "browserFiles": {
+        "72-foreground-execution.spec.ts": 3,
+        "17-one-time-confirmation.spec.ts": 4
+      },
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "fullSuite": false,
+      "modelCalls": 0,
+      "productionEqualsDist": true,
+      "productionFiles": 218
+    },
+    "tencent": {
+      "host": "join.qq.com",
+      "userChromeObserved": "0.16.109",
+      "scanFields": 55,
+      "ready": 34,
+      "pending": 21,
+      "truncated": false,
+      "source": "fictional V8",
+      "foregroundControl108": "Hangzhou FILLED_VERIFIED; independent native readback retained China / Zhejiang / Hangzhou",
+      "automaticActivation109": {
+        "beforeActive": false,
+        "afterActive": true,
+        "passed": true
+      },
+      "educationCity109": {
+        "expected": "悉尼",
+        "filled": false,
+        "reason": "AMBIGUOUS_OPTION",
+        "driverMessage": "级联搜索没有精确匹配的路径",
+        "nativeSearchObserved": "无匹配数据",
+        "searchDraftClearedOnBlur": true
+      },
+      "profileUnchanged": true,
+      "sourceUnchanged": true,
+      "wholeFormPassed": false,
+      "saveOrSubmitClicked": false,
+      "declarationsTouched": false
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.108-15237588-dea3-40df-86ec-ec2811ff432d",
+      "version": "0.16.108",
+      "files": 218,
+      "checked": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "realUsers": {
+      "participants": 0,
+      "status": "NOT_STARTED"
+    }
+  },
+  "releasePreparation_0_16_110": {
+    "date": "2026-12-03",
+    "version": "0.16.110",
+    "status": "LOCAL_RELEASE_ASSETS_READY_PUBLISHER_INPUTS_REQUIRED",
+    "zip": "outputs/ApplyGo-extension-0.16.110.zip",
+    "zipSha256": "3e00450946674e91b684e14803727e7862ab3ac60c5c201a51bdba637584c993",
+    "fileCount": 218,
+    "productionEqualsDist": true,
+    "archiveExactlyEqualsProduction": true,
+    "licensesPreserved": true,
+    "productionSmoke": {
+      "version": "0.16.110",
+      "artifact": "outputs/ApplyGo-extension",
+      "isolation": "new temporary Chromium profile; no real account or resume",
+      "screenshots": "unmodified actual extension UI; 1280x800; fictional import remains unconfirmed",
+      "checks": {
+        "serviceWorkerLoaded": true,
+        "manifestLeastPrivilege": true,
+        "noOptionalOriginGranted": true,
+        "protectionDefaultOff": true,
+        "aiDefaultOff": true,
+        "fictionalImportNoImplicitConfirmation": true,
+        "editorActualNameMatches": true,
+        "profileSurvivesReload": true,
+        "pageErrors": [],
+        "outboundHttpRequests": []
+      },
+      "scope": "Startup/import/editor/settings/reload only; no repeated OCR, three-site fill or AI tests"
+    },
+    "publishKit": "outputs/ApplyGo-publish-kit-0.16.110.zip",
+    "entry": "docs/applygo/RELEASE-0.16.110.md",
+    "submittedToStore": false
+  },
+  "usabilityPreparation_0_16_110": {
+    "version": "0.16.110",
+    "sixTasks": true,
+    "recorderSmokePassed": true,
+    "executionChecklist": true,
+    "issueTemplate": true,
+    "realParticipants": 0,
+    "sessions": [],
+    "archive": "outputs/ApplyGo-usability-kit.zip"
+  },
+  "tencentContinuation_0_16_110": {
+    "status": "CONTINUED_IN_0_16_111",
+    "entry": "docs/applygo/TENCENT-EXAM-0.16.111.md",
+    "writeStarted": true,
+    "sameTaskNoRepeatedThreeSites": true
+  },
+  "historicalDelivery_0_16_110": {
+    "date": "2026-12-03",
+    "version": "0.16.110",
+    "contentMarker": "applygo-semantic-v47",
+    "entry": "docs/applygo/TENCENT-CLASSIFICATION-0.16.110.md",
+    "status": "CLASSIFIED_55_TARGETED_LOCAL_AND_USER_SCAN_LABELS_PASSED_NOT_WHOLE_FORM",
+    "classification": {
+      "fields": 55,
+      "readyBaseline": 34,
+      "pendingBaseline": 21,
+      "pendingCategoryCounts": {
+        "网站限制": 1,
+        "身份资料": 1,
+        "识别缺陷已修": 2,
+        "敏感资料": 2,
+        "企业问答": 5,
+        "来源缺失": 2,
+        "来源形状不唯一": 2,
+        "分区开关": 3,
+        "第三方资料": 3
+      },
+      "allReadyExecuted": false
+    },
+    "fixes": [
+      "bounded adjacent choice label recovery with explicit-label priority, visibility and single-control guard",
+      "separate dial-code identification and protection against applicant phone mapping"
+    ],
+    "checks": {
+      "browserPassedUnique": 4,
+      "browserFiles": {
+        "73-adjacent-choice-phone-prefix.spec.ts": 2,
+        "56-field-rows.spec.ts": 2
+      },
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionEqualsDist": true,
+      "productionFiles": 218,
+      "fullSuite": false,
+      "threeLiveSitesRepeated": false
+    },
+    "liveEvidence": "read-only current Tencent structure plus user110 diagnostic planned report; target labels and manual protection verified; no new live fill",
+    "userChromeLastObserved": "0.16.110",
+    "newVersionReloadConfirmed": true,
+    "liveRescan": {
+      "runId": "run-d8d2cfd8-a273-49f7-8be3-dcc772c69421",
+      "ready": 34,
+      "pending": 21,
+      "filled": 0,
+      "failed": 0,
+      "detailVerification": "PASSED: diagnostic5 field4 independent dial-code unsupported/source null; field54 full declaration label unsupported/manual; old unrelated label absent",
+      "diagnostic": "diagnostic-5-targets.json",
+      "evidenceSource": "session-cache",
+      "needsRescanAtExport": true,
+      "scope": "user scan report labels only; no current DOM value/check-state or execution claim"
+    },
+    "browserBlocker": null,
+    "rollback": {
+      "archive": "work/rollback/0.16.109-e129710c-c7d9-406b-9c25-f002c45bce55",
+      "version": "0.16.109",
+      "files": 218,
+      "hashInventoryChecked": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "modelCalls": 0,
+    "saveOrSubmitClicked": false,
+    "declarationsTouched": false,
+    "realParticipantCount": 0,
+    "publishAssets": "109 kit retained as historical; no new110 store packaging this repair"
+  },
+  "releasePreparation_0_16_111": {
+    "date": "2026-12-03",
+    "version": "0.16.111",
+    "status": "LOCAL_RELEASE_ASSETS_READY_PUBLISHER_INPUTS_REQUIRED",
+    "zip": "outputs/ApplyGo-extension-0.16.111.zip",
+    "zipSha256": "0d271ae17beec13a434bef120ed53d9aa9ac2e83b8b3ac81e0a26f4f4483f74f",
+    "fileCount": 218,
+    "productionEqualsDist": true,
+    "archiveExactlyEqualsProduction": true,
+    "licensesPreserved": true,
+    "productionSmoke": {
+      "version": "0.16.111",
+      "artifact": "outputs/ApplyGo-extension",
+      "isolation": "new temporary Chromium profile; no real account or resume",
+      "screenshots": "unmodified actual extension UI; 1280x800; fictional import remains unconfirmed",
+      "checks": {
+        "serviceWorkerLoaded": true,
+        "manifestLeastPrivilege": true,
+        "noOptionalOriginGranted": true,
+        "protectionDefaultOff": true,
+        "aiDefaultOff": true,
+        "fictionalImportNoImplicitConfirmation": true,
+        "editorActualNameMatches": true,
+        "profileSurvivesReload": true,
+        "pageErrors": [],
+        "outboundHttpRequests": []
+      },
+      "scope": "Startup/import/editor/settings/reload only; no repeated OCR, three-site fill or AI tests"
+    },
+    "publishKit": "outputs/ApplyGo-publish-kit-0.16.111.zip",
+    "entry": "docs/applygo/RELEASE-0.16.111.md",
+    "submittedToStore": false
+  },
+  "usabilityPreparation_0_16_111": {
+    "version": "0.16.111",
+    "sixTasks": true,
+    "recorderSmokePassed": true,
+    "executionChecklist": true,
+    "issueTemplate": true,
+    "realParticipants": 0,
+    "sessions": [],
+    "archive": "outputs/ApplyGo-usability-kit.zip"
+  },
+  "documentationMaintenance_2026_12_03": {
+    "productVersion": "0.16.111",
+    "entry": "docs/applygo/README.md",
+    "audit": "docs/applygo/evidence/documentation-audit-2026-12-03.json",
+    "catalog": "docs/applygo/DOCUMENT-CATALOG.md",
+    "taskRegister": "docs/applygo/evidence/project-status.json",
+    "markdownDocumentsCataloged": 112,
+    "checks": {
+      "currentVersionConsistent": true,
+      "sourcePublicDistProductionUnchanged": true,
+      "protectedFilesChecked": 589,
+      "protectedFilesChanged": [],
+      "shippedProductZipUnchanged": true,
+      "historicalEntrySnapshotsPreserved": 10,
+      "historicalSnapshotBodySha256Matches": true,
+      "taskIdsUnique": true,
+      "taskEvidencePathsExist": true,
+      "explicitCurrentSourcePathsExist": true,
+      "checkedLocalMarkdownLinks": 690,
+      "brokenLocalMarkdownLinks": [],
+      "realParticipantsRemainZero": true,
+      "storeStillNotSubmitted": true,
+      "fullProductTestsRunThisRound": false,
+      "productBuildRunThisRound": false,
+      "browserOrRealResumeModifiedThisRound": false,
+      "modelCalls": 0,
+      "productVersionBumped": false
+    },
+    "doesNotReplaceCurrentDeliveryChecks": true
+  },
+  "storageMaintenance_2026_12_04": {
+    "productVersion": "0.16.111",
+    "entry": "docs/applygo/STORAGE-MAINTENANCE.md",
+    "evidence": "docs/applygo/evidence/storage-prevention-2026-12-04.json",
+    "homeGitArchived": true,
+    "legacyWorkspaceIsolated": true,
+    "freedGiB": 43.391432747244835,
+    "validObjectsDeleted": false,
+    "productSourceProductionGitUnchanged": true,
+    "guardChecks": "project positive/home negative/isolated legacy workspace passed",
+    "fullProductTestsRun": false,
+    "productBuildRun": false
+  }
+}

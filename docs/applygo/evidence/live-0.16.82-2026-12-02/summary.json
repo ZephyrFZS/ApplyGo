@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-02",
+  "version": "0.16.82",
+  "verdict": "NOT_PASSED",
+  "executionStatus": "THREE_SITE_RUNS_COMPLETED",
+  "profile": "independent pre-existing fictional live-site test profile; no identity/fact/authorization changes",
+  "sites": [
+    {
+      "site": "https://app.mokahr.com/campus_apply/sohu/5682#/candidateHome/resume",
+      "runId": "run-75a763a0-d8ef-4489-b655-00f9a9c9e72f",
+      "baselineSummary": {
+        "ready": 0,
+        "filled": 0,
+        "unchanged": 57,
+        "preserved": 0,
+        "pending": 34,
+        "failed": 0
+      },
+      "finalSummary": {
+        "ready": 0,
+        "filled": 1,
+        "unchanged": 56,
+        "preserved": 0,
+        "pending": 34,
+        "failed": 0
+      },
+      "fields": 91,
+      "adapter": {
+        "adapterId": "moka-campus-resume",
+        "adapterVersion": 3,
+        "truncated": false,
+        "truncationReason": null
+      }
+    },
+    {
+      "site": "https://beisen.zhiye.com/form?fromPage=job&jobAdId=[redacted]",
+      "runId": "run-92d3540b-1e8e-4af7-afca-ebd1cefdc19d",
+      "baselineSummary": {
+        "ready": 0,
+        "filled": 0,
+        "unchanged": 23,
+        "preserved": 1,
+        "pending": 18,
+        "failed": 1
+      },
+      "finalSummary": {
+        "ready": 0,
+        "filled": 1,
+        "unchanged": 22,
+        "preserved": 1,
+        "pending": 18,
+        "failed": 1
+      },
+      "fields": 43,
+      "adapter": {
+        "adapterId": "beisen-zhiye-phoenix",
+        "adapterVersion": 2,
+        "truncated": false,
+        "truncationReason": null
+      }
+    },
+    {
+      "site": "https://xiaopeng.jobs.feishu.cn/campus/resume/edit",
+      "runId": "run-013979f0-ce98-40fe-8c58-e016a3ac0ddd",
+      "baselineSummary": {
+        "ready": 0,
+        "filled": 0,
+        "unchanged": 36,
+        "preserved": 0,
+        "pending": 8,
+        "failed": 0
+      },
+      "finalSummary": {
+        "ready": 0,
+        "filled": 1,
+        "unchanged": 35,
+        "preserved": 0,
+        "pending": 8,
+        "failed": 0
+      },
+      "fields": 44,
+      "adapter": {
+        "adapterId": "feishu-jobs-atsx",
+        "adapterVersion": 15,
+        "truncated": false,
+        "truncationReason": null
+      }
+    }
+  ],
+  "uniqueFields": 178,
+  "finalCounts": {
+    "pending": 60,
+    "unchanged": 113,
+    "filled": 3,
+    "failed": 1,
+    "preserved": 1
+  },
+  "initialFullRunNewWrites": 0,
+  "targetedNewWrites": 3,
+  "targetedIndependentReadbackPasses": 3,
+  "pendingClassifications": {
+    "PAGE_DISABLED": 5,
+    "SENSITIVE_TARGET": 2,
+    "CONFIRMATION_REQUIRED": 3,
+    "EXCESS_EMPTY_RECORD": 15,
+    "AMBIGUOUS_RECORD": 20,
+    "NO_MATCH": 9,
+    "AMBIGUOUS_OPTION": 4,
+    "AMBIGUOUS_FIELD": 1,
+    "UNSUPPORTED_WIDGET": 1
+  },
+  "initialFullRunDomChanges": 0,
+  "submitted": false,
+  "websiteSaveClicked": false,
+  "modelCalls": 0,
+  "productionVersionVerified": true,
+  "productCodeChanged": false,
+  "newAutomatedTestsRun": false,
+  "limitations": [
+    "This is a completed assessment with NOT_PASSED outcome, not a successful release gate.",
+    "Initial forms already contained previous test values; only three ordinary text controls were independently blanked and refilled.",
+    "No full blank-start dropdown/date/repeated-record write acceptance in this round.",
+    "Engine-selected sources and reported unchanged flags are not independent proof of every field or record.",
+    "No page refresh or server persistence acceptance; no save or submit clicked.",
+    "Independent input snapshots omit some custom select display text; selected leaf form-item text supplements this, not a universal binding oracle."
+  ],
+  "evidence": "docs/applygo/evidence/live-0.16.82-2026-12-02/"
+}

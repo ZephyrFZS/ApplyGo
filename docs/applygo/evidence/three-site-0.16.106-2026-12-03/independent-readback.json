@@ -1,0 +1,114 @@
+{
+  "method": "Independent native Chrome AX, plus final Beisen native screenshot viewed without storing it",
+  "beisen": {
+    "fictionalNameMatches": true,
+    "fictionalEmailMatches": true,
+    "genderMaleSelectedVisually": true,
+    "birthDate": "2002-03-12",
+    "workExperience": "1年",
+    "currentCity": "杭州市",
+    "preferredCities": [
+      "杭州市",
+      "上海市",
+      "北京市"
+    ],
+    "education": [
+      {
+        "school": "示例海外理工大学（虚构）",
+        "major": "信息系统",
+        "degree": "硕士研究生",
+        "academicDegree": "硕士",
+        "start": "2025-09",
+        "end": "2027-06"
+      },
+      {
+        "school": "示例工程学院（虚构）",
+        "major": "软件工程",
+        "degree": "本科",
+        "academicDegree": "学士",
+        "start": "2020-09",
+        "end": "2024-06"
+      }
+    ],
+    "work": {
+      "company": "示例产品科技1（虚构）",
+      "title": "产品经理",
+      "start": "2024-07",
+      "end": "2025-08",
+      "descriptionMatchesFictionalSource": true
+    },
+    "language": [
+      "英语",
+      "熟练",
+      "熟练",
+      "熟练"
+    ],
+    "accountPhoneRetained": true,
+    "salaryIndustryOccupationAvailabilityRemainEmpty": true
+  },
+  "moka": {
+    "educationCards": 2,
+    "projectCards": 2,
+    "workCards": 1,
+    "internshipCards": 1,
+    "languageCards": 1,
+    "allRecordNameMajorRoleDateDescriptionAnchorsMatched": true,
+    "awards": "产品创新奖1（虚构）/2023-05",
+    "personal": {
+      "gender": "男",
+      "workExperience": "1年",
+      "currentCity": "杭州",
+      "birthDisplay": "2002-03 (24岁)",
+      "primaryCity": "杭州"
+    },
+    "salaryBothEmpty": true,
+    "manualSelfIntroductionRetained": true,
+    "progressToastRemaining": false
+  },
+  "feishu": {
+    "educationCards": 2,
+    "projectCards": 2,
+    "workCards": 1,
+    "internshipCards": 1,
+    "personalFakeValuesMatched": true,
+    "preferredCities": [
+      "北京",
+      "上海",
+      "杭州"
+    ],
+    "educationAndProject24FieldsStillMatched": true,
+    "internship": [
+      "示例实习科技（虚构）",
+      "产品经理实习生",
+      "2023-06",
+      "2023-09"
+    ],
+    "workFive": {
+      "method": "Chrome native accessibility tree; independent of ApplyGo executor",
+      "recordId": "work-demo-001",
+      "company": "示例产品科技1（虚构）",
+      "title": "产品经理",
+      "startDate": "2024-07",
+      "endDate": "2025-08",
+      "description": "【虚构测试】负责社区产品需求分析、原型设计和上线验收。\n（1）完成用户访谈与需求归类。\n（2）设计关注流程并协同研发交付。\n（3）测试指标：关注转化率10%→12%，样本1000。",
+      "noWorkCheckboxChecked": false,
+      "allFiveMatched": true,
+      "sourceIndependentlyObserved": "V8",
+      "runtimeVersionObserved": "0.16.107"
+    },
+    "awardName": "产品创新奖1（虚构）",
+    "awardYear": "2023",
+    "language": "英语",
+    "proficiencyEmpty": true,
+    "actualProficiencyOptions": [
+      "日常会话",
+      "商务会话",
+      "无障碍沟通",
+      "母语"
+    ],
+    "noOptionSelectedDuringInspection": true
+  },
+  "applicationSavedOrSubmitted": false,
+  "rawAXorScreenshotSaved": false,
+  "accountValuesSaved": false
+}

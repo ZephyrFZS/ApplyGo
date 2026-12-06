@@ -75,6 +75,14 @@ describe('U08 CSV 往返', () => {
     appliedAt: '', nextAction: '', notes: '', ...over,
   });
 
+  it('跟进日期往返，旧版缺日期列仍可读', () => {
+    const csv=toCsv([row({followUpDate:'2026-11-23'})]);
+    expect(parseCsvRows(csv).rows[0]!.followUpDate).toBe('2026-11-23');
+    const legacy=csv.split('\r\n').map(line=>line.replace(/,followUpDate$/, '').replace(/,2026-11-23$/, '')).join('\r\n');
+    expect(parseCsvRows(legacy).errors).toEqual([]);
+    expect(parseCsvRows(legacy).rows[0]!.followUpDate).toBe('');
+  });
+
   it('导出使用 BOM 与 CRLF', () => {
     const csv = toCsv([row({})]);
     expect(csv.startsWith('﻿')).toBe(true);

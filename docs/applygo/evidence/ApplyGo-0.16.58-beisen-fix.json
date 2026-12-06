@@ -1,0 +1,37 @@
+{
+  "version": "0.16.58",
+  "contentMarker": "applygo-semantic-v15",
+  "typecheck": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 37,
+    "files": [
+      "projection.test.ts"
+    ],
+    "fullSuite": false
+  },
+  "browserTests": {
+    "passed": 12,
+    "files": [
+      "10-beisen-adapter.spec.ts",
+      "59-beisen-state-validation.spec.ts"
+    ],
+    "fullSuite": false,
+    "note": "11 passed together after click-opener correction; final input-removal transition passed separately after correcting test setup and preserving the section structure. No product edits after that correction."
+  },
+  "realSiteExtensionAutofillAfterFix": false,
+  "basis": "0.16.57 live diagnostic and sanitized actual Phoenix form DOM; new code tested in isolated browsers",
+  "rollbackArchive": "work/rollback/0.16.57-9adfb7cd-4b93-4288-b66d-53c5b89f6408",
+  "rollbackPreflight": {
+    "version": "0.16.57",
+    "files": 218
+  },
+  "productionFilesCompared": 218,
+  "productionHashMismatches": [],
+  "limitations": [
+    "School candidates, degree semantics, industry/occupation and salary mappings remain pending",
+    "Existing values and authorization protections unchanged",
+    "Single-field synthetic Phoenix form can finish with READY_TO_FILL; separately recorded, not attributed to this fix"
+  ],
+  "evidence": "ApplyGo-0.16.58-beisen-fix.json"
+}

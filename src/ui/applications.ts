@@ -1,9 +1,10 @@
+import { actionDialog } from './dialog';
 import { STATUS_LABELS, BLOCKER_LABELS, exportCsv, csvRowsToRecords } from '../background/applications';
 import { parseCsvRows } from '../shared/csv';
 import { formatTimestamp } from '../shared/dates';
 import { buildCanonicalUrl, extractJobId, sanitizeUrl } from '../shared/urls';
 import type { ApplicationRecord, ApplicationStatus } from '../shared/types';
-import { byId, clear, describeError, downloadFile, el, on, send, toast, type StateView } from './common';
+import { byId, clear, describeError, downloadFile, el, on, send, toast, getState, type StateView } from './common';
 
 /** 投递记录：表格、筛选、新增/修改、重复提示、CSV 导入导出。 */
 
@@ -36,6 +37,7 @@ function recordForm(state: StateView, existing: ApplicationRecord | null, prefil
   const url = el('input', { type: 'text', id: 'app-url', value: existing?.sourceUrl ?? prefill?.get('sourceUrl') ?? '' });
   const jobId = el('input', { type: 'text', id: 'app-jobid', value: existing?.externalJobId ?? prefill?.get('jobId') ?? '' });
   const nextAction = el('input', { type: 'text', id: 'app-next', value: existing?.nextAction ?? '' });
+  const followUp = el('input', { type: 'date', id: 'app-follow-up', value: existing?.followUpDate ?? '' });
   const notes = el('textarea', { id: 'app-notes', rows: 2 });
   notes.value = existing?.notes ?? '';
 
@@ -53,11 +55,12 @@ function recordForm(state: StateView, existing: ApplicationRecord | null, prefil
   const profileSelect = el('select', { id: 'app-profile' });
   profileSelect.append(el('option', { value: '', text: '不关联履历版本' }));
   for (const profile of state.profiles) {
-    profileSelect.append(el('option', { value: profile.profileVersionId, text: `${profile.name}（${profile.profileVersionId}）` }));
+    profileSelect.append(el('option', { value: profile.profileVersionId, text: `${profile.name} · V${state.versionNumbers[profile.profileVersionId] ?? '?'}` }));
   }
-  profileSelect.value = existing?.profileVersionId ?? state.activeProfileVersionId ?? '';
+  if (existing?.profileVersionId && !state.profiles.some((profile) => profile.profileVersionId === existing.profileVersionId)) profileSelect.append(el('option', { value: existing.profileVersionId, text: '关联履历已删除或在回收站（保留历史引用）' }));
+  profileSelect.value = existing?.profileVersionId ?? prefill?.get('profileVersionId') ?? state.activeProfileVersionId ?? '';
 
-  const field = (label: string, control: HTMLElement) => el('div', { class: 'form-field' }, [el('label', { text: label }), control]);
+  const field = (label: string, control: HTMLElement) => el('div', { class: 'form-field' }, [el('label', { for: control.id, text: label }), control]);
   card.append(
     field('公司', company),
     field('岗位', role),
@@ -68,6 +71,7 @@ function recordForm(state: StateView, existing: ApplicationRecord | null, prefil
     field('阻塞原因', blocker),
     field('使用的履历版本', profileSelect),
     field('下一步', nextAction),
+    field('下次跟进日期（留空取消提醒）', followUp),
     field('备注', notes),
   );
 
@@ -78,6 +82,7 @@ function recordForm(state: StateView, existing: ApplicationRecord | null, prefil
   const submit = (allowDuplicate: boolean) => {
     const rawUrl = url.value.trim();
     const cleanUrl = rawUrl ? sanitizeUrl(rawUrl) : null;
+    if (rawUrl && !cleanUrl) { hint.textContent = '岗位链接格式无效，请使用完整的 http／https 链接。'; url.focus(); return; }
     const canonical = rawUrl ? buildCanonicalUrl(rawUrl) : null;
     const payload = {
       record: {
@@ -94,6 +99,7 @@ function recordForm(state: StateView, existing: ApplicationRecord | null, prefil
         // dedupeKey、时间戳、提交证据与 timeline 由后台计算，界面不提交这些字段。
         appliedAt: null,
         nextAction: nextAction.value.trim() || null,
+        followUpDate: followUp.value || null,
         notes: notes.value.trim() || null,
         submissionEvidence: null,
       },
@@ -151,8 +157,18 @@ function recordRow(record: ApplicationRecord, state: StateView, reload: () => vo
       text: `${record.location ?? '地点未填写'} · 更新于 ${formatTimestamp(record.updatedAt, state.settings.timezone)}${record.appliedAt ? ` · 投递于 ${formatTimestamp(record.appliedAt, state.settings.timezone)}` : ''}`,
     }),
   );
-  if (record.nextAction) row.append(el('p', { text: `下一步：${record.nextAction}` }));
+  if (record.profileVersionId) {
+    const profile = state.profiles.find((item) => item.profileVersionId === record.profileVersionId);
+    const trashed = state.trash.some((entry) => entry.versionIds.includes(record.profileVersionId!));
+    const number = state.versionNumbers[record.profileVersionId];
+    row.append(el('p', { class: 'muted', text: profile ? `使用履历：${profile.name} · V${number ?? '?'}` : `${trashed ? '关联履历在回收站' : number ? '关联履历已删除' : '关联历史履历未导入'}${number ? ` · V${number}` : ''}` }));
+  }
+  const suggestions: Record<ApplicationStatus, string> = { planned: '准备资料并打开岗位申请页', filling: '检查填写结果，补齐剩余资料', ready: '核对网站是否已成功提交', applied: '等待实际进展，收到通知后更新状态', assessment: '完成测评并记录下一步安排', interview: '准备面试并记录安排', offer: '核对录用条件与答复期限', rejected: '保留记录并复盘，可修改备注或删除', closed: '保留历史记录，可修改备注或删除' };
+  row.append(el('p', { class: 'application-next', text: record.nextAction ? `下一步：${record.nextAction}` : `建议下一步：${suggestions[record.status]}` }));
+  if (record.notes) row.append(el('p', { class: 'muted', text: `备注：${record.notes}` }));
+  if (record.sourceUrl) row.append(el('a', { href: record.sourceUrl, target: '_blank', rel: 'noopener noreferrer', text: '打开岗位页面' }));
   if (record.blocker !== 'none') row.append(el('p', { class: 'warn', text: `阻塞：${BLOCKER_LABELS[record.blocker]}` }));
+  if (record.followUpDate) row.append(el('p', { class: 'hint', text: `下次跟进日期：${record.followUpDate}（留空日期可取消提醒）` }));
   if (record.submissionEvidence) {
     row.append(
       el('p', {
@@ -199,25 +215,28 @@ function recordRow(record: ApplicationRecord, state: StateView, reload: () => vo
   on(advance, 'change', () => {
     if (!advance.value) return;
     const next = advance.value as ApplicationStatus;
-    const reason = window.prompt('这次状态变更的原因（回退已投递记录时必填）', '') ?? '';
-    void send('SET_APPLICATION_STATUS', {
-      recordId: record.id,
-      status: next,
-      blocker: record.blocker,
-      reason: reason.trim() || null,
-      expectedRevision: state.revision,
-    })
-      .then(() => {
-        toast('状态已更新', 'success');
-        reload();
-      })
-      .catch((error: unknown) => {
-        toast(describeError(error), 'error');
-        advance.value = '';
-      });
+    const reason = el('textarea', { id: 'status-change-reason', rows: 3 });
+    const needsReason = Boolean(record.submissionEvidence && ['planned', 'filling', 'ready'].includes(next));
+    void actionDialog({ title: `更改为“${STATUS_LABELS[next]}”`, description: `${record.company} · ${record.role}`, confirmLabel: '保存状态',
+      body: (host) => { host.append(el('label', { for: reason.id, text: needsReason ? '变更原因（必填）' : '变更原因（选填）' }), reason); },
+      submit: async () => {
+        if (needsReason && !reason.value.trim()) throw new Error('回退已提交记录时，请填写变更原因。');
+        await send('SET_APPLICATION_STATUS', { recordId: record.id, status: next, blocker: record.blocker, reason: reason.value.trim() || null, expectedRevision: state.revision });
+        return true;
+      },
+    }).then((saved) => { advance.value = ''; if (saved) { toast('状态已更新', 'success'); reload(); } });
   });
   buttons.append(advance);
 
+  const remove = el('button', { type: 'button', class: 'tiny ghost', 'data-action': 'delete-application', text: '删除记录', disabled: Boolean(state.unreadable) });
+  on(remove, 'click', () => { void actionDialog({ title: `删除“${record.company} · ${record.role}”？`, description: '仅把这条本地记录移入回收站，可以恢复。不会撤回网站申请、改变填写内容或删除履历。正在填写时请先到结果页停止任务。', danger: true, confirmLabel: '移入记录回收站', submit: async () => {
+    await send('TRASH_APPLICATION', { recordId: record.id, expectedRevision: state.revision }); return true;
+  } }).then((done) => { if (!done) return; reload();
+    const undo = el('button', { type: 'button', text: '撤销删除' }); const notice = el('div', { class: 'toast', role: 'status' }, ['记录已移入回收站', undo]);
+    on(undo, 'click', () => { undo.disabled = true; void getState().then((fresh) => send('RESTORE_APPLICATION', { recordId: record.id, expectedRevision: fresh.revision })).then(() => { notice.remove(); reload(); }).catch((error: unknown) => { toast(describeError(error), 'error'); undo.disabled = false; }); });
+    document.getElementById('toast-host')?.append(notice); setTimeout(() => notice.remove(), 10000);
+  }); }); buttons.append(remove);
+  if (state.unreadable) for (const control of buttons.querySelectorAll<HTMLButtonElement | HTMLSelectElement>('button,select')) control.disabled = true;
   row.append(buttons);
   return row;
 }
@@ -238,13 +257,14 @@ export function renderApplications(state: StateView, reload: () => void): void {
     ]),
   );
 
-  host.append(recordForm(state, editing, params, reload));
+  if (editId && !editing) host.append(el('p',{class:'warn',text:'这条记录不存在或已移入回收站，请在下方回收站查找。'}));
+  else host.append(recordForm(state, editing, params, reload));
 
   const tools = el('section', { class: 'card' }, [el('h3', { text: '筛选与导入导出' })]);
   const searchInput = el('input', { type: 'search', id: 'app-search', placeholder: '搜索公司或岗位', value: search });
   on(searchInput, 'input', () => {
-    search = searchInput.value;
-    renderApplications(state, reload);
+    search = searchInput.value; const position = searchInput.selectionStart;
+    renderApplications(state, reload); const next = document.getElementById('app-search') as HTMLInputElement; next.focus(); if (position !== null) next.setSelectionRange(position,position);
   });
   const statusPicker = el('select', { id: 'app-status-filter' });
   statusPicker.append(el('option', { value: 'all', text: '全部状态' }));
@@ -258,7 +278,7 @@ export function renderApplications(state: StateView, reload: () => void): void {
 
   const exportButton = el('button', { type: 'button', class: 'ghost', id: 'btn-export-csv', text: '导出 CSV' });
   on(exportButton, 'click', () => {
-    downloadFile(`applykit-applications-${Date.now()}.csv`, exportCsv(state.applications), 'text/csv');
+    downloadFile(`applygo-applications-${Date.now()}.csv`, exportCsv(state.applications), 'text/csv');
     toast('已导出 CSV', 'success');
   });
 
@@ -299,8 +319,24 @@ export function renderApplications(state: StateView, reload: () => void): void {
     el('h3', { text: `记录（${filtered.length}/${state.applications.length}）` }),
   ]);
   if (filtered.length === 0) list.append(el('p', { class: 'empty', text: '没有符合条件的记录。' }));
-  for (const record of filtered) list.append(recordRow(record, state, reload));
+  const groups: ApplicationStatus[][] = [['planned','filling','ready'],['applied','assessment','interview','offer'],['rejected','closed']];
+  for (const [index, statuses] of groups.entries()) {
+    const records = filtered.filter((record) => statuses.includes(record.status)).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)); if (!records.length) continue;
+    list.append(el('h4', { text: `${['准备与待确认','已投递及后续','已结束'][index]}（${records.length}）` }));
+    for (const record of records) list.append(recordRow(record, state, reload));
+  }
   host.append(list);
+  const trash = el('details', { class: 'card', id: 'application-trash' }, [el('summary', { text: `记录回收站（${state.applicationTrash.length}）` }), el('p', { class: 'hint', text: '不自动清空。恢复保留原状态和证据，不重启填写；彻底删除仅清除本地记录，履历和网站申请保持不变。CSV 不含回收站，全部数据备份包含。' })]);
+  for (const entry of state.applicationTrash) {
+    const row = el('div', { class: 'record', 'data-deleted-app-id': entry.recordId }, [el('strong', { text: `${entry.record.company} · ${entry.record.role}` }), el('p', { class: 'hint', text: `${STATUS_LABELS[entry.record.status]} · 删除于 ${formatTimestamp(entry.deletedAt, state.settings.timezone)}` })]);
+    const restore = el('button', { type: 'button', text: '恢复记录', disabled: Boolean(state.unreadable) });
+    on(restore, 'click', () => { restore.disabled = true; void send('RESTORE_APPLICATION', { recordId: entry.recordId, expectedRevision: state.revision }).then(() => { toast('记录已恢复，填写任务未重启', 'success'); reload(); }).catch((error: unknown) => { toast(describeError(error), 'error'); restore.disabled = false; }); });
+    const purge = el('button', { type: 'button', class: 'ghost', text: '彻底删除记录', disabled: Boolean(state.unreadable) });
+    on(purge, 'click', () => { void actionDialog({ title: '彻底删除此记录？', description: `${entry.record.company} · ${entry.record.role}。本地记录及其时间线、提交证据将不可恢复；不会撤回网站申请，也不删除关联履历。已导出的备份不受影响。`, danger: true, confirmLabel: '确认彻底删除', submit: async () => { await send('PURGE_APPLICATION', { recordId: entry.recordId, expectedRevision: state.revision }); return true; } }).then((done) => { if (done) reload(); }); });
+    row.append(restore,purge); trash.append(row);
+  }
+  host.append(trash);
+  if (state.unreadable) for (const control of host.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>('input,button,select')) control.disabled = true;
 }
 
 async function importCsv(

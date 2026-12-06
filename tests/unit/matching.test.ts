@@ -1,3 +1,4 @@
+import { profileFileImportSchema } from '../../src/shared/schemas';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { jobCandidateFromHeuristic } from '../../src/content/job-posting';
 import type { ControlKind, FieldDescriptor, FieldOption, ProfileFile, SectionKind } from '../../src/shared/types';
 
 const root = path.resolve(__dirname, '../..');
-const demoProfile = JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8')) as ProfileFile;
+const demoProfile = profileFileImportSchema.parse(JSON.parse(readFileSync(path.join(root, 'fixtures/profile.demo.json'), 'utf8'))) as ProfileFile;
 
 interface DescriptorOptions {
   fieldId?: string;
@@ -160,6 +161,17 @@ describe('U04 多教育、多项目与排序', () => {
     expect(bound.get('b')).toMatchObject({ ok: false, reasonCode: 'AMBIGUOUS_RECORD' });
   });
 
+  it('多条空白记录不能用默认标记抢占第一条，顺序相反也必须待选择', () => {
+    const bound = bindRecords([
+      { recordInstanceId: 'a', degreeHint: null, identityHint: null, order: 0 },
+      { recordInstanceId: 'b', degreeHint: null, identityHint: null, order: 1 },
+    ], educations, { defaultRecordId: 'edu-demo-bachelor' });
+    expect([...bound.values()]).toEqual([
+      expect.objectContaining({ok:false,reasonCode:'AMBIGUOUS_RECORD'}),
+      expect.objectContaining({ok:false,reasonCode:'AMBIGUOUS_RECORD'}),
+    ]);
+  });
+
   it('适配器明确允许按顺序时才使用顺序', () => {
     const bound = bindRecords(
       [
@@ -295,5 +307,77 @@ describe('岗位候选启发式（真实站点回归）', () => {
 
   it('两边都像岗位名时放弃，不猜', () => {
     expect(jobCandidateFromHeuristic(fakeDocument('后端工程师 - 前端工程师', 'https://jobs.example.com/c'))).toBeNull();
+  });
+});
+
+describe('空档案的经历提示', () => {
+  it.each([false, true])('零条来源记录报告缺失，不要求从不存在的候选中选择，顺序回退=%s', (allowOrderFallback) => {
+    const instances = [
+      { recordInstanceId: 'blank', degreeHint: null, identityHint: null, order: 0 },
+      { recordInstanceId: 'degree', degreeHint: 'master' as const, identityHint: null, order: 1 },
+      { recordInstanceId: 'existing', degreeHint: null, identityHint: '网页已有经历', order: 2 },
+    ];
+    const bound = bindRecords(instances, [], { allowOrderFallback });
+    expect(bound.size).toBe(3);
+    for (const value of bound.values()) expect(value).toMatchObject({ ok: false, reasonCode: 'SOURCE_MISSING', message: expect.stringContaining('档案中补充并核对') });
+  });
+});
+
+describe('北森意向区标签（0.16.84）', () => {
+  it('preferences 分区内匹配现／期望月薪（含税前）', () => {
+    expect(matchField(descriptor({ label: '现月薪(税前)', section: 'preferences' }), context())).toMatchObject({
+      kind: 'matched', source: { section: 'preferences', field: 'currentSalary' },
+    });
+    expect(matchField(descriptor({ label: '期望月薪(税前)', section: 'preferences' }), context())).toMatchObject({
+      kind: 'matched', source: { section: 'preferences', field: 'expectedSalary' },
+    });
+  });
+
+  it('意向分区下的现从事行业／城市不靠跨区别名误配；须适配器或人工', () => {
+    expect(matchField(descriptor({ label: '现从事行业', section: 'preferences' }), context())).toMatchObject({
+      kind: 'rejected', reasonCode: 'NO_MATCH',
+    });
+    expect(matchField(descriptor({ label: '现工作城市', section: 'preferences' }), context())).toMatchObject({
+      kind: 'rejected', reasonCode: 'NO_MATCH',
+    });
+    expect(matchField(
+      descriptor({ label: '现从事行业', section: 'preferences', fieldId: 'beisen-industry' }),
+      context({ adapterBindings: new Map([['beisen-industry', { section: 'workExperiences', field: 'industry' }]]) }),
+    )).toMatchObject({ kind: 'matched', source: { section: 'workExperiences', field: 'industry' } });
+  });
+
+  it('期望从事行业／职业与现从事职业不自动猜绑', () => {
+    for (const label of ['期望从事行业', '期望从事职业', '现从事职业']) {
+      expect(matchField(descriptor({ label, section: 'preferences' }), context()).kind).toBe('rejected');
+    }
+  });
+});
+
+describe('腾讯诊断中已证实的别名缺口与联系人误配', () => {
+  it('未知分区的联系电话不猜本人手机号，phone 名称提示也不能绕过', () => {
+    for (const label of ['联系电话*', '联系方式', '证明人联系电话']) {
+      expect(matchField(descriptor({ label, nameHint: 'phone' }), context())).toMatchObject({ kind: 'rejected', reasonCode: 'AMBIGUOUS_FIELD' });
+    }
+    expect(matchField(descriptor({ label: '联系电话', section: 'personal' }), context())).toMatchObject({ kind: 'matched', source: { section: 'personal', field: 'phone' } });
+    expect(matchField(descriptor({ label: '手机号码' }), context())).toMatchObject({ kind: 'matched', source: { section: 'personal', field: 'phone' } });
+  });
+  it('明确的人工选择继续有效', () => {
+    const target = descriptor({ label: '联系电话', fieldId: 'ref-phone' });
+    expect(matchField(target, context({ manualBindings: new Map([['ref-phone', { section: 'personal', field: 'phone' }]]) }))).toMatchObject({ kind: 'matched', reasons: ['manual-binding'] });
+  });
+  it.each([
+    ['GPA-GPA', 'education', 'gpa'],
+    ['GPA-BASE', 'education', 'gpaScale'],
+    ['描述*', 'internships', 'description'],
+    ['描述*', 'projects', 'description'],
+    ['在项目中担任的角色*', 'projects', 'role'],
+  ] as const)('仅在明确分区和经历绑定后匹配 %s / %s', (label, section, field) => {
+    const recordId = demoProfile.data[section][0]!.id;
+    expect(matchField(descriptor({ label, section, recordInstanceId: 'web-record' }), context({ recordBindings: new Map([['web-record', { ok: true, recordId, reason: 'user' }]]) }))).toMatchObject({ kind: 'matched', source: { section, field, recordId } });
+  });
+  it('个人主页链接可确定匹配；未知描述保持歧义；教育别名不绕过经历绑定', () => {
+    expect(matchField(descriptor({ label: '个人主页链接' }), context())).toMatchObject({ kind: 'matched', source: { section: 'personal', field: 'homepage' } });
+    expect(matchField(descriptor({ label: '描述' }), context())).toMatchObject({ kind: 'rejected', reasonCode: 'AMBIGUOUS_FIELD' });
+    expect(matchField(descriptor({ label: 'GPA-GPA' }), context())).toMatchObject({ kind: 'rejected', reasonCode: 'AMBIGUOUS_RECORD' });
   });
 });

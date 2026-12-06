@@ -12,13 +12,13 @@ import type { AdapterContext, SiteAdapter, VerifiedAddAction } from './types';
 const DEMO_ORIGINS = new Set(['http://127.0.0.1:4173', 'http://localhost:4173']);
 
 function demoPageId(document: Document): string | null {
-  const meta = document.querySelector('meta[name="applykit-demo-page"]');
+  const meta = document.querySelector('meta[name="applygo-demo-page"]');
   const value = meta?.getAttribute('content') ?? '';
   return value.length > 0 && value.length < 40 ? value : null;
 }
 
 export const demoAdapter: SiteAdapter = {
-  id: 'applykit-demo',
+  id: 'applygo-demo',
   version: 1,
   matches(context: AdapterContext): boolean {
     if (!DEMO_ORIGINS.has(context.origin)) return false;
@@ -34,7 +34,7 @@ export const demoAdapter: SiteAdapter = {
   },
   getAddRecordAction(section: SectionKind, root: Element): VerifiedAddAction | null {
     if (section !== 'projects') return null;
-    const button = root.querySelector<HTMLButtonElement>('button[data-applykit-add="projects"]');
+    const button = root.querySelector<HTMLButtonElement>('button[data-applygo-add="projects"]');
     if (!button) return null;
     if (button.type !== 'button' || button.disabled || !isVisible(button)) return null;
     const label = normalizeText(button.textContent ?? '');
