@@ -6,7 +6,7 @@ import type { FieldRef } from '../shared/types';
 
 type Evidence = Pick<RunSnapshot, 'diagnosticContext' | 'descriptors'>;
 const sourceSchema = fieldRefSchema.omit({ recordId: true });
-const reasonsSchema = z.array(z.enum(['user-rule', 'site-adapter', 'section-alias', 'placeholder-hint', 'name-hint', 'manual-binding', 'custom-alias'])).max(7);
+const reasonsSchema = z.array(z.enum(['user-rule', 'site-adapter', 'section-alias', 'placeholder-hint', 'name-hint', 'manual-binding', 'custom-alias', 'ai-semantic'])).max(8);
 const candidateSchema = z.object({ source: sourceSchema, score: z.number(), reasons: reasonsSchema }).strict();
 const formItemRootSchema = z.enum(['ud-formily-item', 'atsx-form-item', 'form-item', 'am-list-item', 'none']);
 /** 引擎内固定文案；拒绝任意 DOM/用户自由文本混入会话缓存。 */
@@ -34,7 +34,7 @@ const cachedFieldSchema = fieldDescriptorSchema.pick({
   recordInstanceId: z.literal('archived-group').nullable(),
   evidence: cachedEvidenceSchema.nullable(),
   matchEvidence: z.union([
-    candidateSchema.extend({ kind: z.literal('matched') }),
+    candidateSchema.extend({ kind: z.literal('matched'), score: z.number().nullable() }),
     z.object({
       kind: z.literal('rejected'),
       reasonCode: fieldResultSchema.shape.reasonCode,

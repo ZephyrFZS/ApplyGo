@@ -14,7 +14,7 @@ test('空计划不启动0/0；解释待核对；本人核对保存后真实填�
   const tab=await findDemoTab(app,'empty-fill-fixture.html');const first=await runFill(app,tab.tabId,(await getState(app)).activeProfileVersionId!,'fill');
   expect(first.run.planned).toBe(0);expect(first.run.phase).toBe('completed');expect(first.snapshot.report.fields[0]?.reasonCode).toBe('REQUIRES_USER_ACTION');await expect(page.locator('#name')).toHaveValue('');await expect(page.locator('#applygo-toast')).toHaveCount(0);
   await app.goto(appUrl(fixture.extensionId,`review/${first.run.runId}`));await expect(app.locator('#empty-fill-reason')).toContainText('1 项资料待核对');
-  await app.getByRole('button',{name:'查看并核对',exact:true}).click();await app.locator('#review-standard-facts').check();await app.locator('#btn-save-profile').click();await expect(app.locator('#view-review')).toBeVisible();
+  await app.getByRole('button',{name:'查看并核对',exact:true}).click();await app.locator('#editor-review-options > details > summary').first().click();await app.locator('#review-standard-facts').check();await app.locator('#btn-save-profile').click();await expect(app.locator('#view-review')).toBeVisible();
   const current=(await getState(app)).activeProfileVersionId!;const next=await runFill(app,tab.tabId,current,'fill');expect(next.run.planned).toBe(1);expect(next.snapshot.summary.filled).toBe(1);await expect(page.locator('#name')).toHaveValue('虚构验收姓名');
   // A page without controls must explain zero discovery separately.
   await page.route('**/empty-fill-fixture.html',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><meta charset="utf-8"><title>尚无表单</title><p>没有表单</p>'}));await page.reload();

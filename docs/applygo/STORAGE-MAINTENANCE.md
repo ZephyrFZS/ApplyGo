@@ -32,3 +32,15 @@
 封存Git的原HEAD/config/index与有效对象保留。确需恢复时，先停用主目录Git的所有任务并确认没有新.git，再将封存目录改回原名；这会重新引入主目录仓库，不是正常开发步骤，不自动执行。当前旧会话独立Git同样可另行封存回退，但移除它后不能再让该目录继承用户主目录。
 
 是否彻底删除剩余封存对象，应以后确认无需旧恢复记录后单独决定。本轮不据“空HEAD”就删除全部未引用对象，避免误伤历史恢复资料。证据见[evidence/storage-prevention-2026-12-04.json](evidence/storage-prevention-2026-12-04.json)。
+
+## 扩展内任务限制偏好（0.16.115）
+
+新增`applygo.ai.workflow-limits.v1`，仅version/revision与四个数字，固定一条记录覆盖保存，不累计日志。无Key/地址/模型/履历/授权；本机明文数字，锁定后UI/API不可用，不进入履历/备份。缺省只读默认，损坏需用户核对保存修复；回退114忽略该键。浏览器检查本轮增加约131字节（非恒定承诺），未改变履历或AppState修订；见[交付说明](../ai-engine/M3-CONFIGURATION.md)。
+
+## 任务内AI用途授权元数据（0.16.116）
+
+`applygo.ai.workflow-consent.v1`单条随机配置/授权编号、用途/范围、时间、额度；记住配置时本机local明文，否则session。无Key/地址/模型/履历/响应，不进入备份，锁定后API不可访问。旧Key旁车格式保留，回退115仍可读取Key。撤销删除授权不删Key，存储失败明确报错，不能保证失败后的跨重启撤销；生产入口目前关闭，见[M3B](../ai-engine/M3B-IMPLEMENTATION.md)。
+
+## M4离线评测（2026-12-07）
+
+CLI的编译目录每次mkdtemp、finally删除，默认拒绝覆盖输出；审核HTML/JSON放outputs/ai-eval（已被outputs忽略）。没有新生产构建或回退包。当前仅合成元数据，无真实履历/Key；以后真实样本须另做脱敏及授权，原始诊断不自动纳入Git。

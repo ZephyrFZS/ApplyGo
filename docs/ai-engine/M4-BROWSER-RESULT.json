@@ -1,0 +1,10 @@
+{
+  "asOf": "2026-12-07",
+  "file": "tests/e2e/78-ai-eval-review.spec.ts",
+  "buildE2eBeforeRun": true,
+  "passed": 2,
+  "failed": 0,
+  "durationSeconds": 1.8,
+  "scope": "offline HTML declaration/edit/export/import and heldout blind review; no extension writes/network/model",
+  "fixtureReviewsAreHumanEvidence": false
+}

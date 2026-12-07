@@ -1,5 +1,7 @@
 import { dropdownFeature, setDropdownFeature } from './dropdown-feature';
 import { prepareExtraAi, analyzeExtraAi, aiStatus, configureAi, clearAiSession, forgetAi, clearAiCache, prepareAi, analyzeAi, cancelAi, applyAi } from './ai';
+import { getWorkflowLimits, setWorkflowLimits } from './workflow-settings';
+import { workflowAiStatus, prepareWorkflowConsent, grantWorkflowConsent, revokeWorkflowConsent, applyWorkflowSuggestion } from './ai';
 import { availableApplications, findApplication } from '../shared/application-metadata';
 import { trashApplication, restoreApplication, purgeApplication } from './application-lifecycle';
 import { exportProfile, previewProfileImport } from './profile-exchange';
@@ -199,6 +201,13 @@ async function handleUnlockedUiMessage(message: UiMessage, requestId: string): P
     case 'AI_EXTRA_PREPARE': return ok(requestId,await prepareExtraAi(message.payload.kind,message.payload.text));
     case 'AI_EXTRA_ANALYZE': return ok(requestId,await analyzeExtraAi(message.payload.previewId));
     case 'AI_STATUS': return ok(requestId, await aiStatus());
+    case 'AI_WORKFLOW_LIMITS_GET': return ok(requestId, await getWorkflowLimits());
+    case 'AI_WORKFLOW_LIMITS_SET': return ok(requestId, await setWorkflowLimits(message.payload));
+    case 'AI_WORKFLOW_STATUS': return ok(requestId, await workflowAiStatus());
+    case 'AI_WORKFLOW_CONSENT_PREPARE': return ok(requestId, await prepareWorkflowConsent());
+    case 'AI_WORKFLOW_CONSENT_GRANT': return ok(requestId, await grantWorkflowConsent(message.payload.previewId));
+    case 'AI_WORKFLOW_REVOKE': return ok(requestId, await revokeWorkflowConsent());
+    case 'AI_WORKFLOW_APPLY': return ok(requestId, await applyWorkflowSuggestion(message.payload));
     case 'AI_CONFIGURE': return ok(requestId, await configureAi(message.payload));
     case 'AI_CLEAR': return ok(requestId, await forgetAi());
     case 'AI_CLEAR_CACHE': return ok(requestId, await clearAiCache());

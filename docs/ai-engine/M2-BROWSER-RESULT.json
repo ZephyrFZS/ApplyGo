@@ -1,0 +1,113 @@
+{
+  "scope": "isolated regression; existing local/manual-AI UI and local workflow; no paid model or real website",
+  "stats": {
+    "startTime": "2026-12-06T14:11:48.921Z",
+    "duration": 58962.473,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "file": "02-experience.spec.ts",
+      "title": "E02 两段教育各就各位，年月分开填写，实习与项目正确",
+      "passed": true
+    },
+    {
+      "file": "02-experience.spec.ts",
+      "title": "E02 再次运行不会重复新增经历",
+      "passed": true
+    },
+    {
+      "file": "02-experience.spec.ts",
+      "title": "E07 页面导航后旧计划停止，不会写到别的页面",
+      "passed": true
+    },
+    {
+      "file": "17-one-time-confirmation.spec.ts",
+      "title": "拒绝单次授权不写入、不改长期策略，人工完成可撤回且不冒充已核验",
+      "passed": true
+    },
+    {
+      "file": "17-one-time-confirmation.spec.ts",
+      "title": "真实界面预览后仅执行一次，长期 confirm 策略不改变",
+      "passed": true
+    },
+    {
+      "file": "17-one-time-confirmation.spec.ts",
+      "title": "一次性预览防重复执行，并拒绝节点、值、路由、档案和锁定后的失效上下文",
+      "passed": true
+    },
+    {
+      "file": "17-one-time-confirmation.spec.ts",
+      "title": "预览过期后不得执行，长期 manual 不会因确认入口被绕过",
+      "passed": true
+    },
+    {
+      "file": "32-empty-fill.spec.ts",
+      "title": "空计划不启动0/0；解释待核对；本人核对保存后真实填写姓名",
+      "passed": true
+    },
+    {
+      "file": "33-evidence-cache.spec.ts",
+      "title": "后台停止后诊断证据仍可导出，旧执行计划仍然失效",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "默认关闭；设置只申请所选服务，预览不调用；采用并验证后缓存离线复用",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "AI接受不能代替事实核对，未验证不缓存",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "模型请求期间页面改变，丢弃返回结果，不写入",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "界面可取消请求；没有自动重试或宣称取消不计费",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "国产服务预设带入地址和模型，切换清空密钥且不请求模型",
+      "passed": true
+    },
+    {
+      "file": "35-ai-semantic.spec.ts",
+      "title": "记住密钥跨浏览器重启恢复；保护锁定暂停，解锁恢复；主动删除后不再恢复",
+      "passed": true
+    },
+    {
+      "file": "75-local-workflow.spec.ts",
+      "title": "preparation returns a real runId, is stoppable from the result page, and never writes after cancellation",
+      "passed": true
+    },
+    {
+      "file": "75-local-workflow.spec.ts",
+      "title": "simultaneous starts for the same tab reuse one task and one dispatch",
+      "passed": true
+    },
+    {
+      "file": "75-local-workflow.spec.ts",
+      "title": "local path is independent with no API Key; scan is read-only",
+      "passed": true
+    },
+    {
+      "file": "75-local-workflow.spec.ts",
+      "title": "local path is independent with existing manual AI settings; scan is read-only",
+      "passed": true
+    },
+    {
+      "file": "75-local-workflow.spec.ts",
+      "title": "preparation failure reaches an interrupted terminal report rather than hanging",
+      "passed": true
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { isActiveRun, workflowLabel } from '../shared/workflow';
 import {coverageMessages,authorizationLabels,reasonLabels} from '../shared/user-feedback';
 import { defaultResultFilter, resultState, resultLabels, resultCounts, resultGroup, resultHeadline } from '../shared/result-view';
 import { readFieldValue } from '../shared/field-catalog';
@@ -640,7 +641,10 @@ function renderReviewComfortBar(host: HTMLElement, state: StateView, currentId: 
   host.append(panel);
 }
 
+let reviewPollGeneration = 0;
+
 export async function renderReview(runId: string, state: StateView, reload: () => void): Promise<void> {
+  const generation = ++reviewPollGeneration;
   const host = byId('view-review');
   clear(host);
   const routeParams = new URLSearchParams(location.hash.split('?')[1] ?? '');
@@ -656,6 +660,20 @@ export async function renderReview(runId: string, state: StateView, reload: () =
     return;
   }
 
+  if (isActiveRun(snapshot.report.phase, snapshot.report.finishedAt)) {
+    const route = location.hash;
+    const previous = JSON.stringify([snapshot.report.phase, snapshot.workflow?.stage, snapshot.report.fields]);
+    const current = () => generation === reviewPollGeneration && location.hash === route && !host.hidden;
+    const poll = () => window.setTimeout(() => {
+      if (!current()) return;
+      void send<RunSnapshot>('GET_RUN', { runId }).then(next => {
+        if (!current()) return;
+        if (JSON.stringify([next.report.phase, next.workflow?.stage, next.report.fields]) !== previous) reload();
+        else poll();
+      }).catch(() => undefined);
+    }, 600);
+    poll();
+  }
   filter = defaultResultFilter(snapshot.report.fields, requestedFilter);
 
   const diagnosticButton = el('button', { type: 'button', class: 'ghost', id: 'btn-run-diagnostic', text: '查看匹配诊断 / 导出' });
@@ -698,17 +716,24 @@ export async function renderReview(runId: string, state: StateView, reload: () =
     el('div',{class:'panel-head'},[el('h3',{text:linkedApp?`${linkedApp.company} · ${linkedApp.role}`:candidate?.company&&candidate.role?`${candidate.company} · ${candidate.role}`:report.origin}),tools]),
     el('p',{class:'hint',text:`本轮履历：${original?.name ?? '已删除的历史履历'} · V${state.versionNumbers[report.profileVersionId] ?? '?'} · ${formatTimestamp(report.startedAt,state.settings.timezone)}`}),
     ...(fillSourceText ? [el('p',{class:'hint',id:'review-fill-source',text:fillSourceText})] : []),
-    el('p',{class:'review-phase',id:'review-phase',text:resultHeadline(report.phase,report.fields,needsRescan)}),
+    el('p',{class:'review-phase',id:'review-phase',text:!needsRescan && snapshot.workflow && isActiveRun(report.phase, report.finishedAt) ? workflowLabel(snapshot.workflow) : resultHeadline(report.phase,report.fields,needsRescan)}),
   ]);host.append(context);
   renderReviewComfortBar(host, state, runId);
   renderReviewRunSwitcher(host, state, runId);
   const coverage=el('section',{class:'coverage-notices',id:'review-coverage','aria-label':'本次扫描范围'});for(const message of coverageMessages(snapshot.coverageNotices))coverage.append(el('p',{class:'hint',text:message}));host.append(coverage);
   if(switched)host.append(el('p',{class:'warn',text:'默认填写履历已变化。本页仍显示原版本结果；继续填写前需重新扫描。'}));
   if(report.modelUsage)tools.append(el('p',{class:'hint',text:`本轮AI已知用量：输入 ${report.modelUsage.knownInputTokens}、输出 ${report.modelUsage.knownOutputTokens} token。金额以服务商账单为准。`}));
+  if (snapshot.workflow) {
+    const progress = el('section', { class: 'card', id: 'review-workflow', 'aria-live': 'polite' }, [
+      el('h3', { text: workflowLabel(snapshot.workflow) }),
+      el('p', { class: 'hint', text: '本次使用本地规则与适用的已验证对应关系；未开启自动模型分析。' }),
+    ]);
+    host.append(progress);
+  }
   if ((report.phase==='planned'||report.phase==='completed') && snapshot.planned===0 && counts.verified===0 && counts.confirmed===0 && counts.skipped===0) {
     host.append(el('p',{class:'hint',id:'empty-fill-reason',text:emptyFillMessage(report.fields)}));
   }
-  if (report.phase === 'filling') { const stop=el('button',{type:'button',class:'ghost',id:'btn-stop-review-run',text:'停止本轮填写'});on(stop,'click',()=>{stop.disabled=true;void send('CANCEL_RUN',{runId:report.id}).then(()=>{toast('已请求停止，请等待当前动作结束');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{stop.disabled=false;});});host.append(stop); }
+  if (!needsRescan && isActiveRun(report.phase, report.finishedAt)) { const stop=el('button',{type:'button',class:'ghost',id:'btn-stop-review-run',text:'停止本轮填写'});on(stop,'click',()=>{stop.disabled=true;void send('CANCEL_RUN',{runId:report.id}).then(()=>{toast('已请求停止，请等待当前动作结束');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{stop.disabled=false;});});host.append(stop); }
   const latest=!missingContext && original && (!switched || current?.profileId===original.profileId)?state.profiles.filter((profile)=>profile.profileId===original.profileId).at(-1):null;
   if (needsRescan) {
     const panel = el('section', { class: 'card history-context', id: 'rescan-required' }, [

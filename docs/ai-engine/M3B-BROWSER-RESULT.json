@@ -1,0 +1,20 @@
+{
+  "version": "0.16.116",
+  "buildE2eBeforeRun": true,
+  "finalBatch": {
+    "command": "npx playwright test tests/e2e/35-ai-semantic.spec.ts tests/e2e/75-local-workflow.spec.ts tests/e2e/76-workflow-settings.spec.ts tests/e2e/77-workflow-ai.spec.ts --max-failures=1 --timeout=40000 --reporter=line",
+    "passed": 16,
+    "failed": 0,
+    "durationSeconds": 38.2
+  },
+  "earlierNewWorkflowBatch": {
+    "passed": 4,
+    "durationSeconds": 12.4,
+    "overlapsFinal": true
+  },
+  "initialNewWorkflowFailure": "after manual adoption the next start reused the still-active retry run; test now waits terminal state and asserts a new runId",
+  "productionGateSmoke": "M3B-PRODUCTION-GATE.json",
+  "realModelCalls": 0,
+  "liveWebsiteWrites": 0,
+  "fullSuite": false
+}

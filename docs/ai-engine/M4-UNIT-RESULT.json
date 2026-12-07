@@ -1,0 +1,336 @@
+{
+  "numTotalTests": 77,
+  "numPassedTests": 77,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "success": true,
+  "scope": "M4 offline tools17 + matcher32 + existing AI28; fixture reviewer records are not real human evidence",
+  "testFiles": [
+    {
+      "file": "tests/unit/ai-eval.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "seed generation is deterministic; all32 are synthetic proposals with zero human gold",
+          "status": "passed"
+        },
+        {
+          "title": "rejects cross-split family leakage despite different sample IDs",
+          "status": "passed"
+        },
+        {
+          "title": "rejects cross-split group leakage despite different sample IDs",
+          "status": "passed"
+        },
+        {
+          "title": "rejects cross-split context leakage despite different sample IDs",
+          "status": "passed"
+        },
+        {
+          "title": "rejects duplicate IDs and stale catalog contracts",
+          "status": "passed"
+        },
+        {
+          "title": "a high-risk sample requires two distinct reviewers; disagreement is never gold",
+          "status": "passed"
+        },
+        {
+          "title": "imports only context-bound reviews and retains the superseded audit trail",
+          "status": "passed"
+        },
+        {
+          "title": "pending proposals produce no precision/coverage claims; malformed review actors are rejected",
+          "status": "passed"
+        },
+        {
+          "title": "precision, answerable coverage, abstention and source conflict use independent denominators",
+          "status": "passed"
+        },
+        {
+          "title": "errors do not masquerade as correct abstentions; simulation is explicitly marked",
+          "status": "passed"
+        },
+        {
+          "title": "rejects missing, duplicated, unknown and cross-split predictions and changed data",
+          "status": "passed"
+        },
+        {
+          "title": "holdout requires a fully reviewed immutable freeze and explicit final; changes invalidate it",
+          "status": "passed"
+        },
+        {
+          "title": "E0 runs the current cold matcher and emits only abstract sources, never resume values",
+          "status": "passed"
+        },
+        {
+          "title": "review HTML escapes script-ending metadata and never displays holdout proposals",
+          "status": "passed"
+        },
+        {
+          "title": "CLI validates, refuses frozen holdout shortcuts and will not overwrite an existing output",
+          "status": "passed"
+        },
+        {
+          "title": "E1 only combines eligible recorded predictions and cannot replace reliable local sources",
+          "status": "passed"
+        },
+        {
+          "title": "recorded-model prelabels preserve provenance, never approve, and cannot replace reviewed or holdout answers",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/ai.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "endpoint contract rejects credentials, queries, HTTP, ports and guessed base paths",
+          "status": "passed"
+        },
+        {
+          "title": "AI is off by default, has no network calls or disk credentials",
+          "status": "passed"
+        },
+        {
+          "title": "requires the selected origin permission; saving only uses trusted session storage",
+          "status": "passed"
+        },
+        {
+          "title": "previews exact metadata-only request and does not call the model before acceptance",
+          "status": "passed"
+        },
+        {
+          "title": "endpoint/key changes invalidate old previews; clear removes credentials",
+          "status": "passed"
+        },
+        {
+          "title": "does not spend tokens on readonly, unsupported, nonempty, missing or unreviewed fields",
+          "status": "passed"
+        },
+        {
+          "title": "untrusted output cannot inject unknown targets, IDs, sources, actions or group membership",
+          "status": "passed"
+        },
+        {
+          "title": "third-party/unknown contacts are rejected locally even if the model recommends applicant phone",
+          "status": "passed"
+        },
+        {
+          "title": "HTTP failures never expose provider bodies/keys and never auto-retry",
+          "status": "passed"
+        },
+        {
+          "title": "missing usage remains unknown; oversize and invalid model replies are rejected",
+          "status": "passed"
+        },
+        {
+          "title": "stale run before dispatch prevents calls; stale results are discarded after dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "one in-flight request, cancellation, no silent retry or guarantee of zero cost",
+          "status": "passed"
+        },
+        {
+          "title": "applying a suggestion uses existing retry authorization; caches only after verified success",
+          "status": "passed"
+        },
+        {
+          "title": "verified structural plans replay without inference and fail closed on structure/owner changes",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate field shapes are never cached, and repeated sources do not store record IDs or choose first",
+          "status": "passed"
+        },
+        {
+          "title": "timeouts are counted, abort once, and never imply zero billing",
+          "status": "passed"
+        },
+        {
+          "title": "a changed page after a verified write reports the actual success but never caches stale structure",
+          "status": "passed"
+        },
+        {
+          "title": "clearing credentials invalidates a late response, including a transport that ignores abort",
+          "status": "passed"
+        },
+        {
+          "title": "truncated scans are never analyzed/cached; cached mappings still obey current fact authorization",
+          "status": "passed"
+        },
+        {
+          "title": "official qwen preset previews and sends the exact provider-compatible JSON request",
+          "status": "passed"
+        },
+        {
+          "title": "official deepseek preset previews and sends the exact provider-compatible JSON request",
+          "status": "passed"
+        },
+        {
+          "title": "regional Qwen endpoint is recognized without leaking provider parameters to other hosts or models",
+          "status": "passed"
+        },
+        {
+          "title": "opt-in remembers credentials across session loss; locking clears only memory, explicit close forgets them",
+          "status": "passed"
+        },
+        {
+          "title": "switching from remembered to session-only removes old saved credentials",
+          "status": "passed"
+        },
+        {
+          "title": "connection check is explicit, metadata-only, one request and verifies JSON output",
+          "status": "passed"
+        },
+        {
+          "title": "401 authentication and 402 balance errors are distinct, with no provider body or key leakage",
+          "status": "passed"
+        },
+        {
+          "title": "resume preparation previews source only on demand, validates evidence, and makes no profile mutations",
+          "status": "passed"
+        },
+        {
+          "title": "extra previews expire and configuration changes invalidate them; no retries or oversized source uploads",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/matching.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "U03 分区内同名字段不交叉 站点适配器的明确语义优先于通用同名别名",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 个人姓名、学校与公司名称各归各的分区",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 学校地址、现居地、户籍地不会被合并成同一个字段",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 只有弱提示时不自动填写",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 按页面标注的学历层级绑定",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 两个全空容器在通用模式下不按顺序猜测",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 多条空白记录不能用默认标记抢占第一条，顺序相反也必须待选择",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 适配器明确允许按顺序时才使用顺序",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 页面只有一个槽位时优先使用履历标记的默认记录",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 唯一容器对唯一记录可以绑定",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 页面上两处同名项目进入待处理，不改绑到别的项目",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 ID 绑定与数组位置无关：排序后仍绑定同一条记录",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 履历中有两段同层级学历时报告歧义",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 两个同分候选进入待处理，不按先后顺序消除冲突",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 用户规则优先于别名",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 重复分区缺少记录绑定时报告歧义",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 标题两边都不像岗位名时不给候选",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 某一边像岗位名时按语义而不是按位置切分",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 两边都像岗位名时放弃，不猜",
+          "status": "passed"
+        },
+        {
+          "title": "空档案的经历提示 零条来源记录报告缺失，不要求从不存在的候选中选择，顺序回退=false",
+          "status": "passed"
+        },
+        {
+          "title": "空档案的经历提示 零条来源记录报告缺失，不要求从不存在的候选中选择，顺序回退=true",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） preferences 分区内匹配现／期望月薪（含税前）",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） 意向分区下的现从事行业／城市不靠跨区别名误配；须适配器或人工",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） 期望从事行业／职业与现从事职业不自动猜绑",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 未知分区的联系电话不猜本人手机号，phone 名称提示也不能绕过",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 明确的人工选择继续有效",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 GPA-GPA / education",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 GPA-BASE / education",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 描述* / internships",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 描述* / projects",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 在项目中担任的角色* / projects",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 个人主页链接可确定匹配；未知描述保持歧义；教育别名不绕过经历绑定",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

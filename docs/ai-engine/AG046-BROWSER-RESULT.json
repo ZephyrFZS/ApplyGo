@@ -1,0 +1,28 @@
+{
+  "version": "0.16.117",
+  "buildE2eBeforeRun": true,
+  "uniquePassed": 16,
+  "batches": [
+    {
+      "files": [
+        "79-generic-label-context.spec.ts"
+      ],
+      "passed": 2,
+      "durationSeconds": 8.8
+    },
+    {
+      "files": [
+        "02-experience.spec.ts",
+        "35-ai-semantic.spec.ts",
+        "75-local-workflow.spec.ts"
+      ],
+      "passed": 14,
+      "durationSeconds": 42.1
+    }
+  ],
+  "initialFailure": "test setup used raw legacy profile without current customFields; fixed by official import schema parsing; no production schema relaxation",
+  "scope": "local DOM two generic label structures plus manual source adoption; existing experiences/manual AI/local workflow regressions",
+  "fullSuite": false,
+  "realModelCalls": 0,
+  "liveWebsiteWrites": 0
+}

@@ -1,3 +1,4 @@
+import { isActiveRun, workflowLabel, type WorkflowSnapshot } from '../shared/workflow';
 import { byId, clear, describeError, el, getState, on, RequestError, send, type StateView } from './common';
 import { getVaultStatus } from './vault';
 import { coverageMessages,authorizationLabels, reasonLabels } from '../shared/user-feedback';
@@ -56,6 +57,7 @@ interface PrepareRunOutput {
 }
 
 interface RunSnapshot {
+  workflow?: WorkflowSnapshot;
   coverageNotices?:import('../shared/feedback-detail').CoverageNotice[];
   needsRescan?: boolean;
   report: {
@@ -357,6 +359,8 @@ function renderSummary(snapshot: RunSnapshot): void {
   const profile = state?.profiles.find((entry) => entry.profileVersionId === snapshot.report.profileVersionId);
   host.append(el('p', { class: 'hint', text: profile ? `本轮使用：${profile.name} · V${state?.versionNumbers[profile.profileVersionId] ?? '?'}` : '本轮关联履历已不可用，请重新选择。' }));
 
+  if (snapshot.workflow && isActiveRun(snapshot.report.phase, snapshot.report.finishedAt)) host.append(el('p', { class: 'note', id: 'popup-workflow-stage', text: workflowLabel(snapshot.workflow) }));
+
   if (snapshot.report.phase === 'completed') {
     host.append(el('p', { class: 'note', text: postFillSummary(snapshot.summary, snapshot.report.fields) }));
   }
@@ -403,14 +407,14 @@ async function pollRun(runId: string): Promise<void> {
     lastPhase = snapshot.report.phase;
     lastPlanned = snapshot.planned;
     lastFieldCount = snapshot.report.fields.length;
-    running = lastPhase === 'filling';
+    running = isActiveRun(lastPhase, snapshot.report.finishedAt);
     if (snapshot.report.phase === 'completed' || snapshot.report.phase === 'planned') rememberRound(snapshot);
     if (snapshot.report.phase === 'completed' && userForceRefill) userForceRefill = false;
     render();
     renderSummary(snapshot);
     setStatus(snapshot.report.phase === 'completed' && snapshot.planned === 0 && !snapshot.report.fields.some((field) => field.outcome === 'filled')
       ? readiness().headline
-      : phaseText(snapshot.report.phase));
+      : snapshot.workflow && running ? `${workflowLabel(snapshot.workflow)}…（本地流程，可停止）` : phaseText(snapshot.report.phase));
     if (snapshot.report.finishedAt) {
       currentRunId = null;
       if (pollTimer !== null) window.clearInterval(pollTimer);

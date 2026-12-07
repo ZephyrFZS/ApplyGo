@@ -92,3 +92,15 @@ it('session cache preserves only diagnosis through worker loss, remains bounded,
   saved['applygo.run-evidence.bad']={capturedAt:1,evidence:{profile:{secret:'SECRET'}}};expect(await loadRunEvidence('bad')).toBeUndefined();
  }finally{vi.unstubAllGlobals();}
 });
+
+it('semantic evidence uses a null rule score and survives safe session evidence export',async()=>{
+ const {saveRunEvidence,loadRunEvidence}=await import('../../src/background/run-evidence');
+ const {vi}=await import('vitest');const saved:Record<string,unknown>={};
+ vi.stubGlobal('chrome',{storage:{session:{get:async(key:string|null)=>key?{[key]:saved[key]}:{...saved},set:async(data:Record<string,unknown>)=>Object.assign(saved,data),remove:async(keys:string[])=>{for(const key of keys)delete saved[key];}}}});
+ try{
+  const live=snapshot();live.descriptors[0]!.matchEvidence={kind:'matched',source:{section:'preferences',field:'developmentLanguages',recordId:'PRIVATE_RECORD'},score:null,reasons:['ai-semantic']};
+  await saveRunEvidence('semantic-safe',live);const archived=await loadRunEvidence('semantic-safe');expect(archived?.descriptors[0]?.matchEvidence).toMatchObject({kind:'matched',score:null,reasons:['ai-semantic']});
+  const output=buildRunDiagnostic({...live,descriptors:[],diagnosticContext:null,archivedEvidence:archived},'0.16.113',false);
+  expect(output.fields[0]?.matching?.candidates[0]?.score).toBeNull();expect(JSON.stringify(output)).not.toMatch(/PRIVATE_RECORD|SECRET|private page label/);
+ }finally{vi.unstubAllGlobals();}
+});

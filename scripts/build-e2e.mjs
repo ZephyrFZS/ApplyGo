@@ -10,6 +10,6 @@ const manifest = await copyPublic(outdir, (m) => ({
   name: `${m.name}（测试构建）`,
   host_permissions: ['http://127.0.0.1/*', 'http://localhost/*', 'https://ai.fixture.test/*'],
 }));
-await bundle({ outdir, sourcemap: true });
+await bundle({ outdir, sourcemap: true, workflowPreview: true });
 await verifyManifestReferences(outdir, manifest);
 console.log('[build:e2e] .test-dist/ 完成（仅用于自动化测试，不作为安装交付）');

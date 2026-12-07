@@ -71,6 +71,34 @@ function context(overrides: Partial<MatchContext> = {}): MatchContext {
   };
 }
 
+describe('AG-046 泛标签需要所属分区',()=>{
+  it('未知分区的名称不能因目录中仅论文使用该别名就被自动匹配',()=>{
+    const target=descriptor({label:'名称'});
+    expect(matchField(target,context())).toMatchObject({kind:'rejected',reasonCode:'AMBIGUOUS_FIELD'});
+  });
+  it.each(['名字','标题','内容','描述','说明','Name','Title','Description','Details'])('未知分区的%s留人工，不由字典唯一性推断',label=>{
+    expect(matchField(descriptor({label}),context())).toMatchObject({kind:'rejected',reasonCode:'AMBIGUOUS_FIELD'});
+  });
+  it('明确论文分区及完整论文名称标签仍可按原记录绑定',()=>{
+    const record=demoProfile.data.publications![0]!;
+    const bindings=new Map([['pub-0',{ok:true as const,recordId:record.id,reason:'user' as const}]]);
+    for(const target of [descriptor({label:'名称',section:'publications',recordInstanceId:'pub-0'}),descriptor({label:'论文名称',recordInstanceId:'pub-0'})]){
+      expect(matchField(target,context({recordBindings:bindings}))).toMatchObject({kind:'matched',source:{section:'publications',field:'name',recordId:record.id}});
+    }
+  });
+  it('明确手动选择与适配器对应不被泛标签守卫取消',()=>{
+    const target=descriptor({fieldId:'generic-title',label:'名称'}),record=demoProfile.data.publications![0]!;
+    expect(matchField(target,context({manualBindings:new Map([[target.fieldId,{section:'publications',field:'name',recordId:record.id}]])}))).toMatchObject({kind:'matched',score:100});
+    expect(matchField(target,context({adapterBindings:new Map([[target.fieldId,{section:'publications',field:'name'}]])}))).toMatchObject({kind:'matched',score:95});
+  });
+  it('已按页面范围筛选的用户规则继续优先，弱placeholder不能独立绕过',()=>{
+    const target=descriptor({fieldId:'generic-title',label:'名称',placeholderHint:'论文名称'});
+    expect(matchField(target,context())).toMatchObject({kind:'rejected',reasonCode:'AMBIGUOUS_FIELD'});
+    const time='2026-12-07T00:00:00.000Z';
+    expect(matchField(target,context({rules:[{id:'explicit-rule',origin:'http://127.0.0.1',routeKey:'/form',formFingerprint:'fixture',section:'publications',fieldLabel:'名称',controlKind:'text',fieldFingerprint:target.semanticFingerprint,sourceField:'name',recordSelector:{kind:'single'},createdAt:time,updatedAt:time,lastVerifiedAt:time}]}))).toMatchObject({kind:'matched',score:100,reasons:['user-rule']});
+  });
+});
+
 describe('U03 分区内同名字段不交叉', () => {
   it('站点适配器的明确语义优先于通用同名别名', () => {
     const field = descriptor({ fieldId: 'city-list', label: '意向城市', section: 'preferences', controlKind: 'combobox' });

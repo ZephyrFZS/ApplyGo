@@ -1,0 +1,170 @@
+{
+  "numTotalTests": 37,
+  "numPassedTests": 37,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "success": true,
+  "scope": "targeted units; semantic rerun overlaps the 204-test run",
+  "testFiles": [
+    {
+      "file": "tests/unit/semantic-coordinator.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "production-null provider retains the local plan and zero model requests",
+          "status": "passed"
+        },
+        {
+          "title": "the very first plan includes a fixture-admitted semantic source, without an AI_APPLY or retry pass",
+          "status": "passed"
+        },
+        {
+          "title": "a zero-action local baseline is not completed before semantic analysis can contribute",
+          "status": "passed"
+        },
+        {
+          "title": "unvalidated suggestions remain pending and do not expand the first execution",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by page change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by record change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by profile change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "cancellation aborts preparation and late provider output cannot trigger local fallback or writes",
+          "status": "passed"
+        },
+        {
+          "title": "a failed simulation falls back to the existing local plan, without a second attempt",
+          "status": "passed"
+        },
+        {
+          "title": "read-only scan never obtains or runs a semantic capability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-planning.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "disabled provider preserves the exact local plan and performs no analysis or guards",
+          "status": "passed"
+        },
+        {
+          "title": "no candidates and truncated scans never call a provider",
+          "status": "passed"
+        },
+        {
+          "title": "default policy leaves valid suggestions for review, without filling or automatic memory",
+          "status": "passed"
+        },
+        {
+          "title": "a fixture-only admission policy generates real-source values through Planner, with null rule score",
+          "status": "passed"
+        },
+        {
+          "title": "metadata-only provider input does not contain a resume, values, keys or execution options",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "provider mutations cannot expand the trusted target set; missing output remains unresolved",
+          "status": "passed"
+        },
+        {
+          "title": "simulation is single-call capped at 25 targets; omitted targets are counted, not silently retried",
+          "status": "passed"
+        },
+        {
+          "title": "provider rejection preserves ready local actions, without retries",
+          "status": "passed"
+        },
+        {
+          "title": "timeout aborts the provider signal and ignores late output without retry",
+          "status": "passed"
+        },
+        {
+          "title": "stop aborts an uncooperative provider; cancellation cannot fall through to local dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "stale post-analysis guard rejects the result instead of applying or retrying it",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass unconfirmed source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass manual source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass confirm source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass domain source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass missing source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "record selection stays deterministic; a model cannot choose one of ambiguous education records",
+          "status": "passed"
+        },
+        {
+          "title": "stale bindings and nonempty/third-party controls cannot use the internal semantic channel",
+          "status": "passed"
+        },
+        {
+          "title": "reliable aliases, manual sources and newly available cache entries win over semantic proposals",
+          "status": "passed"
+        },
+        {
+          "title": "remote provider kinds are rejected before analysis while M3 is unavailable",
+          "status": "passed"
+        },
+        {
+          "title": "oversized metadata is rejected before dispatch, without silently truncating its meaning",
+          "status": "passed"
+        },
+        {
+          "title": "web/UI request schemas do not expose internal proposals or a provider injection switch",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

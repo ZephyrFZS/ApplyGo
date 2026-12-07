@@ -1,0 +1,9 @@
+{
+  "version": "0.16.114",
+  "command": "npx playwright test tests/e2e/75-local-workflow.spec.ts --max-failures=1 --timeout=40000 --reporter=line",
+  "buildE2eBeforeRun": true,
+  "passed": 5,
+  "failed": 0,
+  "durationSeconds": 10.7,
+  "scope": "isolated local workflow regressions; no real website/model; not a browser simulation-batching test"
+}

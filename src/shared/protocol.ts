@@ -1,4 +1,5 @@
 import {feedbackDetailSchema,coverageNoticeSchema} from './feedback-detail';
+import { workflowLimitsUpdateSchema } from './ai-workflow';
 import { pageObservationSchema, aiConfigureSchema, aiApplySchema } from './ai';
 import { editorDraftInputSchema } from './schemas';
 import { vaultEnvelopeSchema } from './applygo/vault-format';
@@ -194,6 +195,13 @@ export const uiMessageSchema = z.discriminatedUnion('type', [
   z.object({ type:z.literal('AI_EXTRA_PREPARE'),payload:z.object({kind:z.enum(['connection','resume']),text:z.string().max(20000).optional()}).strict() }).strict(),
   z.object({ type:z.literal('AI_EXTRA_ANALYZE'),payload:z.object({previewId:z.string().max(120)}).strict() }).strict(),
   z.object({ type: z.literal('AI_STATUS'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_LIMITS_GET'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_LIMITS_SET'), payload: workflowLimitsUpdateSchema }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_STATUS'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_CONSENT_PREPARE'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_CONSENT_GRANT'), payload: z.object({previewId:z.string().uuid(),accepted:z.literal(true)}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_REVOKE'), payload: z.object({}).strict() }).strict(),
+  z.object({ type: z.literal('AI_WORKFLOW_APPLY'), payload: z.object({runId:idSchema,targetId:idSchema,recordId:idSchema.optional(),remember:z.boolean().default(false)}).strict() }).strict(),
   z.object({ type: z.literal('AI_CONFIGURE'), payload: aiConfigureSchema }).strict(),
   z.object({ type: z.literal('AI_CLEAR'), payload: z.object({}).strict() }).strict(),
   z.object({ type: z.literal('AI_CLEAR_CACHE'), payload: z.object({}).strict() }).strict(),

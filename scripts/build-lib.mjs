@@ -22,7 +22,7 @@ async function copyDir(from, to) {
 }
 
 /** Bundle entry points. Content script is a single IIFE with no imports. */
-export async function bundle({ outdir, watch = false, sourcemap = false, minify = false }) {
+export async function bundle({ outdir, watch = false, sourcemap = false, minify = false, workflowPreview = false }) {
   const shared = {
     bundle: true,
     target: ['chrome120'],
@@ -30,7 +30,7 @@ export async function bundle({ outdir, watch = false, sourcemap = false, minify 
     legalComments: 'none',
     sourcemap,
     minify,
-    define: { 'process.env.NODE_ENV': '"production"' },
+    define: { 'process.env.NODE_ENV': '"production"', '__APPLYGO_WORKFLOW_PREVIEW__': JSON.stringify(workflowPreview) },
   };
 
   const configs = [

@@ -1,0 +1,17 @@
+{
+  "datasetDigest": "4e5fb3dcbe0c434df09e5c87f78e8c2dfe61149af2e34e714f02942b28643e56",
+  "total": 32,
+  "humanApproved": 0,
+  "statuses": {
+    "pending": 32
+  },
+  "splits": {
+    "development": 16,
+    "validation": 8,
+    "holdout": 8
+  },
+  "provenance": {
+    "synthetic": 32,
+    "redacted-real": 0
+  }
+}

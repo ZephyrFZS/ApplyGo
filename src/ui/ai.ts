@@ -1,3 +1,6 @@
+import { isActiveRun } from '../shared/workflow';
+import { renderWorkflowSettings } from './workflow-settings';
+import { renderWorkflowConsent } from './workflow-consent';
 import { requestExtraAi } from './ai-request';
 import { AI_PROVIDERS, inferAiProvider } from '../shared/ai-providers';
 import type { RunSnapshot } from '../background/coordinator';
@@ -10,7 +13,7 @@ window.addEventListener('applygo-lock',()=>visibleBatches.clear());
 
 function field(label:string,node:HTMLElement){return el('label',{class:'form-field'},[el('span',{text:label}),node]);}
 export async function renderAiSettings(host:HTMLElement){
- const card=el('section',{class:'card',id:'ai-settings'},[el('h3',{text:'AI服务（可选）'}),el('p',{class:'hint',text:'默认关闭。使用你自己的密钥，支持通义千问、DeepSeek，以及OpenAI兼容的Chat Completions接口与JSON模式。可用于网页字段匹配及上传简历整理；两种用途分别预览确认。简历整理会发送提取原文，网页匹配只发送受限页面描述。'})]);host.append(card);
+ const card=el('section',{class:'card',id:'ai-settings'},[el('h3',{text:'AI服务（可选）'}),el('p',{class:'hint',text:'默认关闭。使用你自己的密钥，支持通义千问、DeepSeek，以及OpenAI兼容的Chat Completions接口与JSON模式。可用于网页字段匹配及上传简历整理；任务内网页分析需另行用途授权，简历整理仍逐次预览确认。简历整理会发送提取原文，网页匹配只发送受限页面描述。'})]);host.append(card);
  const provider=el('select',{id:'ai-provider'});for(const item of AI_PROVIDERS)provider.append(el('option',{value:item.id,text:item.label}));
  const providerHint=el('p',{class:'hint',id:'ai-provider-hint'});
  const statusText=el('p',{class:'hint',id:'ai-status',text:'正在读取会话状态…'});
@@ -23,7 +26,7 @@ export async function renderAiSettings(host:HTMLElement){
  const test=el('button',{type:'button',class:'ghost',id:'btn-ai-test',text:'测试已保存配置'});
  const clear=el('button',{type:'button',class:'ghost',id:'btn-ai-clear-cache',text:'清空已验证计划缓存'});
  const status=await send<AiStatus>('AI_STATUS').catch(()=>null);if(!card.isConnected)return;
- function show(value:AiStatus){statusText.textContent=`${value.enabled&&value.hasKey?(value.remembered?'AI已启用，配置已记住':'本次会话已启用'):'AI未启用'}；请求尝试 ${value.attempts} 次；已验证缓存 ${value.cacheEntries} 项。${value.remembered?'重启后自动恢复；开启资料保护时需先解锁，无需重填密钥。':'会话结束或锁定后需重新配置；可勾选记住配置。'}`;}
+ function show(value:AiStatus){card.dispatchEvent(new Event('applygo-workflow-changed'));statusText.textContent=`${value.enabled&&value.hasKey?(value.remembered?'AI已启用，配置已记住':'本次会话已启用'):'AI未启用'}；请求尝试 ${value.attempts} 次；已验证缓存 ${value.cacheEntries} 项。${value.remembered?'重启后自动恢复；开启资料保护时需先解锁，无需重填密钥。':'会话结束或锁定后需重新配置；可勾选记住配置。'}`;}
  if(status){endpoint.value=status.endpoint;model.value=status.model;provider.value=inferAiProvider(status.endpoint);remember.checked=status.remembered;show(status);}else statusText.textContent='AI状态读取失败，请重新打开设置。';
  const updateHint=()=>{providerHint.textContent=AI_PROVIDERS.find(item=>item.id===provider.value)!.hint;};updateHint();
  on(provider,'change',()=>{const preset=AI_PROVIDERS.find(item=>item.id===provider.value)!;endpoint.value=preset.endpoint;model.value=preset.model;key.value='';updateHint();});
@@ -34,15 +37,23 @@ export async function renderAiSettings(host:HTMLElement){
   save.disabled=true;
   // Permission request starts directly in the user's click, before any await.
   const permission=chrome.permissions.request({origins:[address.permission]});
-  void permission.then(async granted=>{if(!granted)throw new Error('未授权该服务，AI保持原配置');const result=await send<AiStatus>('AI_CONFIGURE',{enabled:true,remember:remember.checked,endpoint:address.endpoint,model:model.value.trim(),apiKey:key.value.trim()});key.value='';show(result);toast('AI已启用；分析页面前仍会预览发送内容','success');}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{save.disabled=false;});
+  void permission.then(async granted=>{if(!granted)throw new Error('未授权该服务，AI保持原配置');const result=await send<AiStatus>('AI_CONFIGURE',{enabled:true,remember:remember.checked,endpoint:address.endpoint,model:model.value.trim(),apiKey:key.value.trim()});key.value='';show(result);toast('AI服务已保存；任务内分析仍须另行用途授权','success');}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{save.disabled=false;});
  });
  on(test,'click',()=>{test.disabled=true;void requestExtraAi('connection').then(result=>{if(result)toast('连接成功：密钥、模型与JSON输出可用','success');}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{test.disabled=false;});});
  on(stop,'click',()=>{stop.disabled=true;void send<AiStatus>('AI_CLEAR').then(value=>{key.value='';visibleBatches.clear();show(value);}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{stop.disabled=false;});});
  on(clear,'click',()=>{void actionDialog({title:'清空已验证计划缓存',description:'只清除AI填写成功后记住的抽象对应关系，不影响履历、投递记录及手工保存的规则。',confirmLabel:'清空缓存',submit:()=>send<AiStatus>('AI_CLEAR_CACHE')}).then(value=>{if(value)show(value);});});
+ await renderWorkflowConsent(card);
+ await renderWorkflowSettings(card);
 }
 
 export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state:StateView,reload:()=>void){
- const batch=visibleBatches.get(snapshot.report.id);
+ const workflowItems=snapshot.semanticAnalysis?.items.filter(item=>item.disposition==='review'&&item.source&&snapshot.report.fields.some(field=>field.fieldId===item.fieldId&&['NO_MATCH','AMBIGUOUS_FIELD','AMBIGUOUS_RECORD'].includes(field.reasonCode)))??[];
+ const workflowBatch:AiBatch|undefined=workflowItems.length?{id:'workflow',runId:snapshot.report.id,attempts:snapshot.report.modelCalls,usage:{inputTokens:snapshot.report.modelUsage?.knownInputTokens??null,outputTokens:snapshot.report.modelUsage?.knownOutputTokens??null},items:workflowItems.map(item=>({targetId:item.fieldId,status:'suggested',source:item.source,pageGroupId:item.pageGroupId??null,explanation:'本轮填写前的AI来源建议，请预览本地资料后确认。'}))}:undefined;
+ const batch=visibleBatches.get(snapshot.report.id)??workflowBatch;
+ const workflow=Boolean(batch&&batch===workflowBatch);
+ const usage=snapshot.report.modelUsage,unknownUsage=usage?.unreportedRequests??snapshot.report.modelCalls;
+ host.append(el('p',{id:'workflow-model-usage',class:'hint',text:`本次AI用量：${snapshot.report.modelCalls}次请求；已知输入${usage?.knownInputTokens??0}、输出${usage?.knownOutputTokens??0} Token${unknownUsage?`，另有${unknownUsage}次用量未知`:''}。费用以服务商账单为准。`}));
+ if(snapshot.semanticAnalysis?.status==='failed')host.append(el('p',{class:'hint',text:'本次自动分析未全部完成，已保留本地结果和有效建议；没有自动重试。'}));
  const status=await send<AiStatus>('AI_STATUS').catch(()=>null);
  const hasActiveBatch=Boolean(batch?.items.length);
  // 未使用时收进 details，避免挡在「还需处理」列表前面像主流程。
@@ -53,7 +64,7 @@ export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state
  if(!card.isConnected)return;
  const settings=el('button',{type:'button',class:'ghost',text:'配置我的 AI 服务'});on(settings,'click',()=>{location.hash='settings';});
  if(!status?.enabled||!status.hasKey){card.append(el('p',{class:'hint',text:'默认关闭。用你自己的密钥启用后，才会发送页面字段描述。'}),settings);return;}
- const analyze=el('button',{type:'button',class:'primary',id:'btn-ai-preview',text:'预览本次发送内容',disabled:snapshot.needsRescan||snapshot.report.phase==='filling'});
+ const analyze=el('button',{type:'button',class:'primary',id:'btn-ai-preview',text:'预览本次发送内容',disabled:snapshot.needsRescan||isActiveRun(snapshot.report.phase,snapshot.report.finishedAt)});
  if(snapshot.needsRescan)card.append(el('p',{text:'请先重新扫描，再使用 AI。'}));
  const tech=el('details',{},[el('summary',{text:'服务与用量'}),el('p',{class:'hint',text:`${new URL(status.endpoint).host} · ${status.model} · 本轮已请求 ${snapshot.report.modelCalls} 次`})]);
  card.append(tech,el('div',{class:'actions'},[analyze,settings]));
@@ -67,7 +78,7 @@ export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state
   })().catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{analyze.disabled=false;});
  });
  if(!batch)return;
- card.append(el('p',{class:'hint',text:`本次计费量：输入 ${batch.usage.inputTokens??'未知'} token，输出 ${batch.usage.outputTokens??'未知'} token。以服务商账单为准。建议未经采用不会写入。`}));
+ if(!workflow)card.append(el('p',{class:'hint',text:`本次计费量：输入 ${batch.usage.inputTokens??'未知'} token，输出 ${batch.usage.outputTokens??'未知'} token。以服务商账单为准。建议未经采用不会写入。`}));
  const profile=state.profiles.find(candidate=>candidate.profileVersionId===snapshot.report.profileVersionId);
  for(const item of batch.items){
   const row=el('div',{class:'ai-suggestion','data-target-id':item.targetId});
@@ -84,7 +95,7 @@ export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state
   const remember=el('input',{type:'checkbox','aria-label':'验证成功后记住对应关系'});
   const apply=el('button',{type:'button',class:'primary','data-action':'ai-apply',text:'采用并填写此项',disabled:snapshot.needsRescan});
   row.append(el('label',{},[remember,' 验证成功后记住对应关系']),apply);
-  on(apply,'click',()=>{if(section?.repeated&&!record.value){toast('请先选择对应的真实履历经历','error');return;}apply.disabled=true;void send<{verified:boolean;cached:boolean;outcome:{reasonCode:string}}>('AI_APPLY',{batchId:batch.id,targetId:item.targetId,...(record.value?{recordId:record.value}:{}),remember:remember.checked}).then(result=>{batch.items=batch.items.filter(candidate=>candidate.targetId!==item.targetId);toast(result.verified?`已填写并验证${result.cached?'，已记住对应关系':''}`:'本项仍需处理，请查看最新结果原因',result.verified?'success':'info');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{apply.disabled=false;});});
+  on(apply,'click',()=>{if(section?.repeated&&!record.value){toast('请先选择对应的真实履历经历','error');return;}apply.disabled=true;void send<{verified:boolean;cached:boolean;outcome:{reasonCode:string}}>(workflow?'AI_WORKFLOW_APPLY':'AI_APPLY',{...(workflow?{runId:batch.runId}:{batchId:batch.id}),targetId:item.targetId,...(record.value?{recordId:record.value}:{}),remember:remember.checked}).then(result=>{batch.items=batch.items.filter(candidate=>candidate.targetId!==item.targetId);toast(result.verified?`已填写并验证${result.cached?'，已记住对应关系':''}`:'本项仍需处理，请查看最新结果原因',result.verified?'success':'info');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{apply.disabled=false;});});
   card.append(row);
  }
 }

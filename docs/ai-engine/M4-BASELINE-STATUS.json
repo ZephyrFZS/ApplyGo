@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-12-07",
+  "milestone": "M4",
+  "toolStatus": "SCOPED_DONE",
+  "overallStatus": "IN_PROGRESS_AG046_FIXED_INDEPENDENT_RISK_REVIEW_AND_E1_PENDING",
+  "E0": {
+    "engineExecuted": true,
+    "split": "development",
+    "predictions": 16,
+    "scored": 12,
+    "matches": 8,
+    "correct": 8,
+    "correctAbstentions": 4,
+    "abstentionDenominator": 4,
+    "status": "DEVELOPMENT_COUNTEREXAMPLE_FIXED_NO_GOLD_RELABEL",
+    "report": "outputs/ai-eval/m4-e0-development-ag046-fixed-v7-report.json"
+  },
+  "E1": {
+    "toolReady": true,
+    "realOutputs": 0,
+    "status": "NOT_RUN",
+    "runPlan": "docs/ai-engine/M4-E1-RUN-PLAN.md",
+    "eligibleTargets": {
+      "development": 7,
+      "validation": 0
+    },
+    "evaluationLimit": "当前候选主要用于弃答/错误匹配检查，不能证明新增正确匹配收益；真实请求采集器与授权待落实。"
+  },
+  "releaseGate": "CLOSED",
+  "reviewPages": [
+    "outputs/ai-eval/m4-review-development-readable.html",
+    "outputs/ai-eval/m4-review-validation-readable.html",
+    "outputs/ai-eval/m4-review-holdout-readable.html"
+  ],
+  "reviewUiFollowup": "M4-REVIEW-UX-CHECK.json",
+  "humanReview": {
+    "reviewedDistinctSamples": 32,
+    "historicalRecords": 47,
+    "approvedByContract": 24,
+    "secondReviewRequired": 8,
+    "needsEvidence": 0,
+    "rejected": 0,
+    "reviewers": 1
+  },
+  "currentDataset": "outputs/ai-eval/m4-reviewed-all-v6.json",
+  "nextReviewPage": null,
+  "E0Validation": {
+    "engineExecuted": true,
+    "predictions": 8,
+    "scored": 8,
+    "matches": 7,
+    "correct": 7,
+    "status": "SCORED_SEMANTIC_ONLY_WITH_CONTROL_LIMITS",
+    "report": "outputs/ai-eval/m4-e0-validation-ag046-fixed-v7-report.json"
+  },
+  "nextAction": "另一实际审核者独立复核8条高风险；评测模型输出需另行用途/费用授权；不重复要求重审现有32条。",
+  "E0Holdout": {
+    "engineExecuted": false,
+    "status": "NOT_RUN_DATASET_NOT_FROZEN"
+  },
+  "knownFindings": [],
+  "independentReviewPages": [
+    "outputs/ai-eval/m4-independent-review-development-v6.html",
+    "outputs/ai-eval/m4-independent-review-holdout-v6.html"
+  ],
+  "productVersion": "0.16.117",
+  "fixedFindings": [
+    "AG-046"
+  ]
+}

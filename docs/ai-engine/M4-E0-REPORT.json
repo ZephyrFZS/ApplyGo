@@ -1,0 +1,143 @@
+{
+  "kind": "applygo-ai-eval-report",
+  "version": 1,
+  "predictionDigest": "139ca97e5fe4948be1fbf379bd60b247faf869aa24af2efdc109181a2ea9aee8",
+  "datasetDigest": "4e5fb3dcbe0c434df09e5c87f78e8c2dfe61149af2e34e714f02942b28643e56",
+  "catalogDigest": "7bcdf20c3506a2482c7fe5481475a3a4fc182f42d4fd305a17577a0fc82d0acf",
+  "experiment": "E0-cold-semantic",
+  "split": "development",
+  "runner": {
+    "kind": "local",
+    "name": "current matchField; cold cache; fictional context; abstract source only",
+    "promptDigest": null,
+    "at": "2026-12-07T03:04:01.889Z"
+  },
+  "status": "NO_HUMAN_GOLD",
+  "total": 16,
+  "excludedNonGold": 16,
+  "reviewStatuses": {
+    "pending": 16
+  },
+  "metrics": {
+    "samples": 0,
+    "matches": 0,
+    "correct": 0,
+    "errors": 0,
+    "sourceConflicts": 0,
+    "precision": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "correctMatchCoverage": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "correctAbstention": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "byProvenance": {
+    "synthetic": {
+      "samples": 0,
+      "matches": 0,
+      "correct": 0,
+      "errors": 0,
+      "sourceConflicts": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctMatchCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "redacted-real": {
+      "samples": 0,
+      "matches": 0,
+      "correct": 0,
+      "errors": 0,
+      "sourceConflicts": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctMatchCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    }
+  },
+  "byFamily": {},
+  "byRisk": {
+    "normal": {
+      "samples": 0,
+      "matches": 0,
+      "correct": 0,
+      "errors": 0,
+      "sourceConflicts": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctMatchCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "high": {
+      "samples": 0,
+      "matches": 0,
+      "correct": 0,
+      "errors": 0,
+      "sourceConflicts": 0,
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctMatchCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    }
+  },
+  "endToEndCoverage": null,
+  "releaseDecision": "NOT_EVALUATED",
+  "notes": [
+    "Only abstract-source semantics; no browser writes, record/value correctness or user benefit measured.",
+    "Human reviewer identity is a local declaration, not authentication.",
+    "Unreviewed/model proposals never count as gold. Zero denominators are null. Source conflicts are predictions, not observed unsafe writes."
+  ]
+}

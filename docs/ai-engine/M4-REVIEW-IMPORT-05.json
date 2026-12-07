@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-07",
+  "incomingSha256": "c83f302124d2dd202971161c4caa199b3c70034f10e788b87da1c5b104bac1fe",
+  "inputEntries": 8,
+  "contextHashVerified": true,
+  "reviewedDistinctSamples": 32,
+  "historicalRecords": 35,
+  "reviewers": 1,
+  "currentDataset": "outputs/ai-eval/m4-reviewed-all-v5.json",
+  "datasetDigest": "27f03bdc3ecf1387db0ddb2964f2a98883d6857decee3b671303d1c03d84ef2f",
+  "statuses": {
+    "approved": 19,
+    "needs-evidence": 11,
+    "second-review-required": 1,
+    "rejected": 1
+  },
+  "humanDecisionsPreserved": true,
+  "proposedLabelsNotHumanGold": 12,
+  "proposalFile": "outputs/ai-eval/m4-pending-label-proposals-v5.json",
+  "nextChecklist": "outputs/ai-eval/M4-remaining-review-checklist.md",
+  "holdoutScoring": "NOT_RUN_UNFROZEN_PENDING_EVIDENCE_AND_INDEPENDENT_REVIEW",
+  "formalS0Passed": false,
+  "E1RealOutputs": 0,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218,
+  "testsRunThisImport": false
+}

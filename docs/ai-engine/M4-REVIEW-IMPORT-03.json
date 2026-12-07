@@ -1,0 +1,66 @@
+{
+  "asOf": "2026-12-07",
+  "incomingSha256": "813198a99d69cc530c0e63cf7d1641ca8b2536ff95aff95e4970cafc4d17b70a",
+  "inputEntries": 8,
+  "contextHashVerified": true,
+  "reviewedDistinctSamples": 24,
+  "historicalReviewRecords": 26,
+  "reviewers": 1,
+  "humanDecisionsPreserved": true,
+  "currentDataset": "outputs/ai-eval/m4-reviewed-validation-v3.json",
+  "datasetDigest": "3c7146581d8df96293f16f2851a2ea1a31cf6bc6552564447e739976cb0d532d",
+  "statuses": {
+    "approved": 16,
+    "needs-evidence": 7,
+    "second-review-required": 1,
+    "pending": 8
+  },
+  "validationLabelsApprovedByContract": 8,
+  "validationLabelsUncontested": 7,
+  "qualityFlags": [
+    {
+      "id": "m4-5-1",
+      "label": "Full name",
+      "userSource": "personal.englishName",
+      "catalogSource": "personal.fullName",
+      "evidence": "src/shared/field-catalog.ts:88-89; full name vs english name",
+      "status": "ASKED_USER_SINGLE_ITEM_CLARIFICATION",
+      "humanDecisionAltered": false
+    }
+  ],
+  "E0ValidationProvisional": {
+    "metrics": {
+      "samples": 8,
+      "matches": 7,
+      "correct": 6,
+      "errors": 0,
+      "sourceConflicts": 3,
+      "precision": {
+        "numerator": 6,
+        "denominator": 7,
+        "value": 0.8571428571428571
+      },
+      "correctMatchCoverage": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "scope": "current matchField semantics in a fixed fictional context, no Planner/DOM writes",
+    "cautions": [
+      "Full name user label pending clarification; not reliable release-grade score",
+      "unsupported school is intentionally left unresolved by matchField; label/handling distinctions preserved",
+      "3 sourceAllowedForTarget guard conflicts stem from readOnly/disabled/invisible descriptors, not observed unsafe writes"
+    ]
+  },
+  "next": "wait for Full name clarification, then generate holdout review against latest dataset digest",
+  "formalS0Passed": false,
+  "E1RealOutputs": 0,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218
+}

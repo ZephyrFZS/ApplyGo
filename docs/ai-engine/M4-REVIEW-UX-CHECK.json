@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-07",
+  "change": "Chinese question/context/source cards; technical JSON collapsed by default; no auto-approval",
+  "unitPassed": 17,
+  "browserPassed": 2,
+  "typecheck": "passed",
+  "humanApprovedSamples": 0,
+  "existingOpenUserPageRefreshed": false,
+  "datasetChanged": false,
+  "productVersion": "0.16.116",
+  "productionBuildRun": false,
+  "reviewPageSourceSha256": "a5282e177b05d8943211b4eeb3c4c1f4559671742dad5e37e69f5d17eb795dfd",
+  "readablePages": [
+    "outputs/ai-eval/m4-review-development-readable.html",
+    "outputs/ai-eval/m4-review-validation-readable.html",
+    "outputs/ai-eval/m4-review-holdout-readable.html"
+  ],
+  "productionUnchangedFiles": 218
+}

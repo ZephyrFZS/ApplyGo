@@ -1,0 +1,11 @@
+{
+  "version": "0.16.116",
+  "actualProductionPackage": true,
+  "isolatedBrowser": true,
+  "previewAvailable": false,
+  "active": false,
+  "prepareRejected": "AI_NOT_RELEASED",
+  "modelFetchCalls": 0,
+  "userChromeInspected": false,
+  "realModelCalls": 0
+}

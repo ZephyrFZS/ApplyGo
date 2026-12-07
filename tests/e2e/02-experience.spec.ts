@@ -38,7 +38,8 @@ test('E02 两段教育各就各位，年月分开填写，实习与项目正确'
   const elapsed = Date.now() - started;
 
   expect(snapshot.report.phase).toBe('completed');
-  expect(run.notes.join(' ')).toContain('新增了 1 条');
+  // PREPARE_RUN now returns before page mutation; final execution notes live in GET_RUN.
+  expect(snapshot.notes.join(' ')).toContain('新增了 1 条');
 
   // 硕士段与本科段不串位。
   await expect(demoPage.locator('#edu-master-school')).toHaveValue('示例理工大学');

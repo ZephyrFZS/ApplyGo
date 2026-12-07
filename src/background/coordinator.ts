@@ -1,4 +1,10 @@
-import { cachedPlanRun, structureSignature } from './semantic-cache';
+import { planWithSemantic } from './semantic-planning';
+import { getWorkflowLimits } from './workflow-settings';
+import { workflowSemanticProvider, type SemanticProvider } from './semantic-provider';
+import type { SemanticAnalysis } from '../shared/semantic-plan';
+import { LocalWorkflow } from './workflow';
+import type { WorkflowSnapshot } from '../shared/workflow';
+import { cachedPlanRun, structureSignature, digest } from './semantic-cache';
 import { saveRunEvidence, loadRunEvidence } from './run-evidence';
 import { emptyFillMessage } from '../shared/run-feedback';
 import { findApplication } from '../shared/application-metadata';
@@ -27,6 +33,9 @@ export class RunError extends Error {
 }
 
 interface RunContext {
+  workflow: LocalWorkflow;
+  semanticProvider: SemanticProvider | null;
+  semanticAnalysis?: SemanticAnalysis;
   questionScopeKey?: string;
   questionPageUrl?: string;
   needsRescan?: boolean;
@@ -134,6 +143,7 @@ async function sendToContent<T>(tabId: number, type: string, payload: unknown): 
   const context = runId ? runs.get(runId) : undefined;
   if (type === 'EXECUTE_PLAN' || type === 'ADD_RECORDS') {
     if (getUnreadable()) throw new RunError('STATE_UNREADABLE', '本地资料处于只读恢复保护，不能继续填写。');
+    if (context?.workflow.ended && (type === 'EXECUTE_PLAN' || ((payload as {requests?: unknown[]}).requests?.length ?? 0) > 0)) throw new RunError('RUN_ENDED', '本次任务已停止或结束，请重新扫描。');
     if (!context || context.nonce !== (payload as { nonce?: string }).nonce) throw new RunError('RUN_NOT_FOUND', '运行已失效，请重新扫描');
     assertVaultSession(context.vaultSession);
     const current = await getState(); assertWritableRun(context, current);
@@ -283,7 +293,16 @@ export function invalidateProfilePlans(ids: string[]): void {
 }
 export function targetRun(tabId: number): string | null { return [...runs.values()].filter((run) => run.tabId === tabId).at(-1)?.runId ?? null; }
 export function hasTaskSince(at: string): boolean { return [...runs.values()].some((run) => Date.parse(run.report.startedAt) >= Date.parse(at)); }
+const preparations = new Map<number, Promise<PrepareRunOutput>>();
 export async function prepareRun(input: PrepareRunInput): Promise<PrepareRunOutput> {
+  const pending = preparations.get(input.targetTabId);
+  if (pending) return { ...await pending, reused: true };
+  const task = prepareRunScoped(input);
+  preparations.set(input.targetTabId, task);
+  try { return await task; }
+  finally { if (preparations.get(input.targetTabId) === task) preparations.delete(input.targetTabId); }
+}
+async function prepareRunScoped(input: PrepareRunInput): Promise<PrepareRunOutput> {
   if (profileDeletionLocks.has(input.profileVersionId)) throw new RunError('PROFILE_BUSY', '正在处理这份履历，请稍后重新扫描。');
   preparingVersions.set(input.profileVersionId, (preparingVersions.get(input.profileVersionId) ?? 0) + 1);
   if (input.applicationId && applicationDeletionLocks.has(input.applicationId)) { preparingVersions.set(input.profileVersionId, preparingVersions.get(input.profileVersionId)! - 1); if (!preparingVersions.get(input.profileVersionId)) preparingVersions.delete(input.profileVersionId); throw new RunError('APPLICATION_DELETED', '正在删除关联记录。'); }
@@ -360,13 +379,15 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
     applicationId: input.applicationId,
     origin: scan.origin,
     routeKey: scan.routeKey,
-    phase: input.mode === 'scan' ? 'planned' : 'filling',
+    phase: input.mode === 'scan' ? 'planned' : 'scanning',
   });
   if (applicationKey) report.homePageKey = applicationKey;
 
 
 
   const context: RunContext = {
+    workflow: new LocalWorkflow(),
+    semanticProvider: input.mode === 'fill' ? await workflowSemanticProvider(runId) : null,
     questionScopeKey, questionPageUrl:tab.url,
     runId,
     vaultSession: session,
@@ -395,6 +416,7 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
     report.phase = 'planned';
     report.finishedAt = new Date().toISOString();
     context.finished = true;
+    context.workflow.advance('completed');
     runs.set(runId, context);
     runsByDocument.set(documentKey(input.targetTabId, null), runId);
     await persistReport(report);
@@ -409,16 +431,77 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
     };
   }
 
-  if (plan.actions.length || plan.addRequests.length) {
-    await activateExecutionTab(input.targetTabId);
-    assertVaultSession(session);
-  }
-  // Register the run BEFORE any webpage mutation, including dynamic record creation.
+  report.fields = reportFieldsForPlan(scan, plan);
   runs.set(runId, context);
   runsByDocument.set(documentKey(input.targetTabId, null), runId);
+  if (!plan.actions.length && !plan.addRequests.length && !context.semanticProvider) {
+    const message = emptyFillMessage(report.fields);
+    plan.recordBindingNotes.push(message);
+    await endPreparation(context, 'completed');
+    return { runId, phase: 'completed', scan: summarizeScan(scan), planned: 0, pending: plan.results.length, reused: false, notes: [...notes, message] };
+  }
+  // Return the real scanned plan and runId BEFORE record creation or other page mutations.
+  await persistReport(report);
+  assertPreparing(context);
+  await upsertActiveRun({ runId, tabId: context.tabId, documentId: context.documentId ?? '', nonce,
+    lastSeq: 0, lastSeenAt: new Date().toISOString(), planRevision: context.planRevision });
+  assertPreparing(context);
+  schedulePreparationWatchdog(context);
+  setTimeout(() => {
+    void executePreparedRun(context, state, notes).catch(async () => {
+      if (runs.get(runId) !== context || context.finished) return;
+      await endPreparation(context, 'interrupted');
+      await sendToContent(context.tabId, 'CANCEL_EXECUTION', { runId, nonce }).catch(() => undefined);
+    }).catch(() => undefined);
+  }, 0);
+  return { runId, phase: 'scanning', scan: summarizeScan(scan), planned: plan.actions.length,
+    pending: plan.results.length, reused: false, notes };
+}
 
+function assertPreparing(context: RunContext): void {
+  if (runs.get(context.runId) !== context || context.finished || context.workflow.ended) throw new RunError('RUN_ENDED', '任务已结束');
+  assertVaultSession(context.vaultSession);
+  assertWritableRun(context);
+}
+
+async function endPreparation(context: RunContext, phase: 'completed' | 'interrupted' | 'cancelled'): Promise<void> {
+  clearWatchdog(context.runId);
+  context.workflow.advance(phase);
+  context.report.phase = context.workflow.cancelled ? 'cancelled' : phase;
+  context.report.finishedAt = new Date().toISOString();
+  context.finished = true;
+  if (phase !== 'completed') context.report.fields = context.report.fields.map(field => field.outcome === 'ready'
+    ? { ...field, outcome: 'pending' as const, reasonCode: phase === 'cancelled' ? 'USER_CANCELLED' as const : 'STALE_PAGE' as const }
+    : field);
+  try { await persistReport(context.report); }
+  finally { await removeActiveRun(context.runId); }
+}
+
+function schedulePreparationWatchdog(context: RunContext, durationMs = 30_000): void {
+  clearWatchdog(context.runId);
+  watchdogs.set(context.runId, setTimeout(() => {
+    if (context.finished || context.report.phase !== 'scanning') return;
+    void endPreparation(context, 'interrupted').then(() => sendToContent(context.tabId, 'CANCEL_EXECUTION', {
+      runId: context.runId, nonce: context.nonce,
+    })).catch(() => undefined);
+  }, durationMs));
+}
+
+async function executePreparedRun(context: RunContext, state: AppState, notes: string[]): Promise<void> {
+  const { runId, nonce, report } = context;
+  const input = { targetTabId: context.tabId, applicationId: context.applicationId };
+  const profile = findProfile(state, context.profileVersionId);
+  if (!profile) throw new RunError('PROFILE_NOT_FOUND', '履历已失效');
+  const scopeKeys = await questionKeysForRun(context);
+  let scan = context.scan, plan = context.plan;
+  let rules = applicableRules(state, { origin: scan.origin, routeKey: scan.routeKey, formFingerprint: scan.formFingerprint }, scan.descriptors);
+  assertPreparing(context);
+  await activateExecutionTab(context.tabId);
+  assertPreparing(context);
   // 需要新增经历时先新增、重新扫描并重新绑定，再生成最终动作。
   for (let addPass = 0; addPass < 2 && plan.addRequests.length > 0; addPass += 1) {
+    assertPreparing(context);
+    context.workflow.advance('preparing-records');
     // Only an initially empty language section gets a discovery pass. After one
     // slot exposes its fields, refine once; never repeat a failed Add operation.
     const languageProbe = plan.languageProbe === true;
@@ -432,6 +515,7 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
         'ADD_RECORDS',
         { runId, nonce, requests },
       );
+      assertPreparing(context);
       notes.push(...added.notes);
       const rescanned = scanResultSchema.safeParse(added.scan);
       if (rescanned.success) {
@@ -443,6 +527,7 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
         };
         rules = applicableRules(state, newScope, scan.descriptors);
         plan = await cachedPlanRun({ scan, profile, rules, scopeKeys });
+        assertPreparing(context);
         context.scan = scan;
         context.plan = plan;
         context.planRevision += 1;
@@ -451,58 +536,79 @@ async function prepareRunImpl(input: PrepareRunInput): Promise<PrepareRunOutput>
           scan.recordInstances.filter(i => i.section === 'languages').length <= languageCount ||
           !scan.descriptors.some(d => d.section === 'languages')) break;
     } catch (error) {
+      assertPreparing(context);
       notes.push(`新增经历失败：${(error as Error).message}`);
       break;
     }
   }
 
-  assertVaultSession(session);
+  assertPreparing(context);
+  const current = await getState();
+  assertPreparing(context); assertWritableRun(context, current);
+  const tab = await chrome.tabs.get(context.tabId);
+  assertPreparing(context);
+  if (!tab.url || new URL(tab.url).origin !== context.origin || buildRouteKey(tab.url) !== context.routeKey ||
+      !findProfile(current, context.profileVersionId) || (current.activeProfileVersionId && current.activeProfileVersionId !== context.profileVersionId)) {
+    throw new RunError('STALE_PAGE', '页面或履历已变化，请重新扫描');
+  }
+  // Optional semantic planning happens once, before the first field EXECUTE_PLAN.
+  // M3 capability requires separate purpose consent; old manual AI settings alone cannot activate it.
+  if (context.semanticProvider) {
+    const revision = context.planRevision, dataRevision = current.revision;
+    const key = async (value: ScanResult) => digest([await structureSignature(value), value.recordInstances,
+      value.descriptors.map(field => [field.fieldId, field.recordInstanceId, field.semanticFingerprint, field.empty])]);
+    const stamp = await key(scan);
+    const assertCurrent = async (stage: 'preflight' | 'result' | 'commit') => {
+      assertPreparing(context);
+      const latest = await getState();
+      assertPreparing(context); assertWritableRun(context, latest);
+      const target = await chrome.tabs.get(context.tabId);
+      if (context.planRevision !== revision || latest.revision !== dataRevision || target.url !== context.questionPageUrl ||
+          latest.activeProfileVersionId !== context.profileVersionId || !findProfile(latest, context.profileVersionId)) {
+        throw new RunError('STALE_PAGE', '分析期间页面、资料或计划已变化，请重新扫描');
+      }
+      if (stage === 'result') {
+        const fresh = await sendToContent<{scan: unknown}>(context.tabId, 'ADD_RECORDS', {runId, nonce, requests: []});
+        const result = scanResultSchema.parse(fresh.scan);
+        if (await key(result) !== stamp) throw new RunError('STALE_PAGE', '分析期间字段或经历归属已变化，请重新扫描');
+      }
+      assertPreparing(context);
+    };
+    const preferences = await getWorkflowLimits();
+    const semantic = await planWithSemantic({ options: {scan,profile,rules,scopeKeys,userRecordBindings:context.userRecordBindings},
+      baseline:plan, provider:context.semanticProvider, signal:context.workflow.signal, assertCurrent,
+      simulationLimits: preferences.limits,
+      onStart: () => {
+        context.workflow.advance('semantic-analysis');
+        schedulePreparationWatchdog(context,(context.semanticProvider?.limits?.totalMs??preferences.limits.totalMs)+10_000);
+      } });
+    assertPreparing(context);
+    plan = semantic.plan;
+    context.plan = plan;
+    context.semanticAnalysis = semantic.analysis;
+    context.planRevision += 1;
+    schedulePreparationWatchdog(context);
+  }
+  plan.recordBindingNotes.push(...notes.filter(note => !plan.recordBindingNotes.includes(note)));
   report.fields = reportFieldsForPlan(scan, plan);
-  runs.set(runId, context);
-  runsByDocument.set(documentKey(input.targetTabId, null), runId);
   if (plan.actions.length === 0) {
-    const message = emptyFillMessage(report.fields);
-    plan.recordBindingNotes.push(message);
-    report.phase = 'completed';
-    report.finishedAt = new Date().toISOString();
-    context.finished = true;
-    await persistReport(report);
-    return { runId, phase: 'completed', scan: summarizeScan(scan), planned: 0, pending: plan.results.length, reused: false, notes: [...notes, message] };
+    plan.recordBindingNotes.push(emptyFillMessage(report.fields));
+    await endPreparation(context, 'completed');
+    return;
   }
+  clearWatchdog(runId);
+  context.workflow.advance('executing');
+  report.phase = 'filling';
   await persistReport(report);
-  await upsertActiveRun({
-    runId,
-    tabId: input.targetTabId,
-    documentId: context.documentId ?? '',
-    nonce,
-    lastSeq: 0,
-    lastSeenAt: new Date().toISOString(),
-    planRevision: context.planRevision,
-  });
-
-  await sendToContent(input.targetTabId, 'EXECUTE_PLAN', {
-    runId,
-    nonce,
-    planRevision: context.planRevision,
-    actions: plan.actions,
-    addRecordActions: [],
-    budgetMs: 90_000,
-  });
+  assertPreparing(context);
+  await upsertActiveRun({ runId, tabId: context.tabId, documentId: context.documentId ?? '', nonce,
+    lastSeq: 0, lastSeenAt: new Date().toISOString(), planRevision: context.planRevision });
+  assertPreparing(context);
+  await sendToContent(context.tabId, 'EXECUTE_PLAN', { runId, nonce, planRevision: context.planRevision,
+    actions: plan.actions, addRecordActions: [], budgetMs: 90_000 });
+  if (context.finished) return;
   scheduleWatchdog(context);
-
-  if (input.applicationId) {
-    await markApplicationFilling(input.applicationId);
-  }
-
-  return {
-    runId,
-    phase: 'filling',
-    scan: summarizeScan(scan),
-    planned: plan.actions.length,
-    pending: plan.results.length,
-    reused: false,
-    notes,
-  };
+  if (input.applicationId) await markApplicationFilling(input.applicationId);
 }
 
 function summarizeScan(scan: ScanResult): PrepareRunOutput['scan'] {
@@ -611,6 +717,7 @@ const AUTOMATIC_RETRY_REASONS = new Set<FieldResult['reasonCode']>([
  * 补扫后仅填写新出现的空字段，并把暂态失败项额外重试一次。
  */
 async function continueWithRevealedFields(context: RunContext): Promise<boolean> {
+  assertPreparing(context);
   if (context.executionPass >= MAX_EXECUTION_PASSES) return false;
 
   const state = await getState(); assertWritableRun(context, state);
@@ -622,6 +729,7 @@ async function continueWithRevealedFields(context: RunContext): Promise<boolean>
     'ADD_RECORDS',
     { runId: context.runId, nonce: context.nonce, requests: [] },
   );
+  assertPreparing(context);
   const parsed = scanResultSchema.safeParse(rescannedReply.scan);
   if (!parsed.success) return false;
 
@@ -639,6 +747,7 @@ async function continueWithRevealedFields(context: RunContext): Promise<boolean>
     userRecordBindings: context.userRecordBindings,
   });
 
+  assertPreparing(context);
   const previousScan = context.scan;
   const previousFields = uniquePreviousFields(previousScan, context.report);
   const previousKeys = new Set(previousScan.descriptors.map(descriptorIdentity));
@@ -655,17 +764,29 @@ async function continueWithRevealedFields(context: RunContext): Promise<boolean>
     return true;
   });
 
+  for (const descriptor of nextScan.descriptors) {
+    const previous = previousFields.get(descriptorIdentity(descriptor));
+    if (!previous || !['filled','unchanged'].includes(previous.outcome) ||
+        nextScan.descriptors.filter(field => descriptorIdentity(field) === descriptorIdentity(descriptor)).length !== 1) continue;
+    const decision = context.plan.matchEvidence[previous.fieldId];
+    if (decision?.kind === 'matched' && decision.reasons.includes('ai-semantic') &&
+        JSON.stringify(decision.source) === JSON.stringify(previous.source)) nextPlan.matchEvidence[descriptor.fieldId] = decision;
+  }
+  nextPlan.recordBindingNotes.push(...context.plan.recordBindingNotes.filter(note => !nextPlan.recordBindingNotes.includes(note)));
   context.report.fields = remapReportFields(previousScan, context.report, nextScan, nextPlan);
   context.scan = nextScan;
   context.plan = nextPlan;
   if (actions.length === 0) return false;
 
+  assertPreparing(context);
+  context.workflow.advance('executing');
   context.executionPass += 1;
   context.planRevision += 1;
   context.report.phase = 'filling';
   context.report.finishedAt = null;
   context.finished = false;
   await persistReport(context.report);
+  if (context.finished) return false;
   await upsertActiveRun({
     runId: context.runId,
     tabId: context.tabId,
@@ -722,12 +843,14 @@ export async function handleProgress(payload: {
     mergeOutcome(context.report, context.scan, payload.outcome);
   }
 
+  if (context.finished) { await persistReport(context.report); return; }
   scheduleWatchdog(context);
   const now = Date.now();
   if (now - (lastPersist.get(payload.runId) ?? 0) > PROGRESS_PERSIST_MS) {
     lastPersist.set(payload.runId, now);
     await persistReport(context.report);
   }
+  if (context.finished) return;
   await upsertActiveRun({
     runId: context.runId,
     tabId: context.tabId,
@@ -755,6 +878,8 @@ export async function handleFinished(payload: {
   for (const outcome of payload.outcomes) mergeOutcome(context.report, context.scan, outcome);
   clearWatchdog(payload.runId);
 
+  if (context.finished) { await persistReport(context.report); return; }
+  context.workflow.advance('settling');
   const skipAutomaticContinuation = context.skipNextAutomaticContinuation;
   context.skipNextAutomaticContinuation = false;
   if (payload.phase === 'completed' && !skipAutomaticContinuation) {
@@ -765,6 +890,8 @@ export async function handleFinished(payload: {
     }
   }
 
+  if (context.finished) { await persistReport(context.report); return; }
+  context.workflow.advance(payload.phase);
   context.report.phase = payload.phase;
   context.report.finishedAt = new Date().toISOString();
   context.finished = true;
@@ -796,10 +923,12 @@ function scheduleWatchdog(context: RunContext): void {
       } catch {
         alive = false;
       }
+      if (context.finished) return;
       if (alive) {
         scheduleWatchdog(context);
         return;
       }
+      context.workflow.advance('interrupted');
       context.report.phase = 'interrupted';
       context.report.finishedAt = new Date().toISOString();
       context.report.fields = context.report.fields.map((field) =>
@@ -817,6 +946,8 @@ function scheduleWatchdog(context: RunContext): void {
 }
 
 export interface RunSnapshot {
+  semanticAnalysis?: SemanticAnalysis;
+  workflow?: WorkflowSnapshot;
   questionScopeKey?: string;
   coverageNotices?: import('../shared/feedback-detail').CoverageNotice[];
   /** 仅用于历史诊断，不能用于定位、绑定或执行；浏览器会话结束即清除。 */
@@ -891,6 +1022,8 @@ export async function getRun(runId: string): Promise<RunSnapshot> {
   const context = runs.get(runId);
   if (context) {
     return {
+      semanticAnalysis: context.semanticAnalysis,
+      workflow: context.workflow.snapshot(),
       questionScopeKey: context.questionScopeKey,
       needsRescan: Boolean(context.needsRescan), report: context.report,
       coverageNotices: context.scan.coverageNotices ?? [],
@@ -919,6 +1052,8 @@ export async function getRun(runId: string): Promise<RunSnapshot> {
       excessEmptyRecordInstanceIds: context.plan.excessEmptyRecordInstanceIds,
     };
   }
+  // Orphaned preparation/execution cannot resume from an alive content script alone.
+  await reconcileActiveRuns();
   // worker 重启后从持久化报告恢复摘要；动作不从磁盘重放。
   const state = await getState();
   const report = state.recentRuns.find((entry) => entry.id === runId);
@@ -945,15 +1080,11 @@ export function summarizeResults(fields: FieldResult[]): Record<string, number> 
 export async function cancelRun(runId: string): Promise<void> {
   const context = runs.get(runId);
   if (!context) throw new RunError('RUN_NOT_FOUND', '找不到这一轮运行');
-  try {
-    await sendToContent(context.tabId, 'CANCEL_EXECUTION', { runId, nonce: context.nonce });
-  } catch (error) {
-    context.report.phase = 'interrupted';
-    context.finished = true;
-    await persistReport(context.report);
-    await removeActiveRun(runId);
-    throw new RunError('CANCEL_FAILED', `已在本地标记为中断：${(error as Error).message}`);
-  }
+  if (context.finished) return;
+  // Set the local terminal state before any await: a preparing continuation cannot dispatch.
+  context.workflow.stop();
+  const ending = endPreparation(context, 'cancelled');
+  await Promise.allSettled([ending, sendToContent(context.tabId, 'CANCEL_EXECUTION', { runId, nonce: context.nonce })]);
 }
 
 export async function locateField(runId: string, fieldId: string): Promise<void> {
@@ -1095,11 +1226,14 @@ async function beginManualExecution(context: RunContext, actions: FillAction[]):
       ? { ...field,detail:undefined,stage:'execute' as const, source: action.source, outcome: 'pending' as const, reasonCode: 'TIMEOUT' as const, elapsedMs: 0 }
       : field;
   });
+  context.workflow = new LocalWorkflow();
+  context.workflow.advance('executing');
   context.report.phase = 'filling';
   context.report.finishedAt = null;
   context.finished = false;
   context.skipNextAutomaticContinuation = true;
   await persistReport(context.report);
+  if (context.finished) return;
   await upsertActiveRun({
     runId: context.runId,
     tabId: context.tabId,
@@ -1113,7 +1247,9 @@ async function beginManualExecution(context: RunContext, actions: FillAction[]):
 
 async function failManualExecution(context: RunContext): Promise<void> {
   context.skipNextAutomaticContinuation = false;
+  if (context.workflow.cancelled) return;
   context.finished = true;
+  context.workflow.advance('failed');
   context.report.phase = 'failed';
   context.report.finishedAt = new Date().toISOString();
   await persistReport(context.report);
@@ -1253,22 +1389,12 @@ export function fieldResultOf(runId: string, fieldId: string): FieldResult | nul
   return context.report.fields.find((field) => field.fieldId === fieldId) ?? null;
 }
 
-/** 后台重启后检查失联的运行；超过 10 秒没有进度则查询一次，仍失联标为中断。 */
+/** Lost runtime ownership after worker restart: stop orphaned content work and require a rescan. */
 export async function reconcileActiveRuns(): Promise<void> {
   const metas = await getActiveRuns();
   for (const meta of metas) {
     if (runs.has(meta.runId)) continue;
-    let alive = false;
-    try {
-      const reply = await sendToContent<{ alive: boolean }>(meta.tabId, 'PING_RUN', {
-        runId: meta.runId,
-        nonce: meta.nonce,
-      });
-      alive = reply.alive;
-    } catch {
-      alive = false;
-    }
-    if (alive) continue;
+    await sendToContent(meta.tabId, 'CANCEL_EXECUTION', { runId: meta.runId, nonce: meta.nonce }).catch(() => undefined);
     await mutate({ requestId: `interrupt-${meta.runId}`, bumpRevision: false }, ({ state }) => {
       const report = state.recentRuns.find((entry) => entry.id === meta.runId);
       if (!report || report.finishedAt) return { state, data: null };
@@ -1277,8 +1403,8 @@ export async function reconcileActiveRuns(): Promise<void> {
         phase: 'interrupted',
         finishedAt: new Date().toISOString(),
         fields: report.fields.map((field) =>
-          field.outcome === 'pending' && field.reasonCode === 'TIMEOUT'
-            ? { ...field,detail:undefined,stage:'execute' as const, reasonCode: 'STALE_PAGE' as const }
+          (field.outcome === 'ready' || (field.outcome === 'pending' && field.reasonCode === 'TIMEOUT'))
+            ? { ...field, outcome: 'pending' as const, detail:undefined, stage:field.outcome==='ready'?'plan' as const:'execute' as const, reasonCode: 'STALE_PAGE' as const }
             : field,
         ),
       };

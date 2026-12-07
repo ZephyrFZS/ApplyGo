@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-12-07",
+  "entryMethod": "user explicitly confirmed the12-item displayed checklist in chat; assistant transcription, not a second reviewer",
+  "confirmationFile": "outputs/ai-eval/m4-checklist-chat-confirmation-v6.json",
+  "confirmationSha256": "9d110a1f05be98a7056b9fb928d00fa010f70b3aa2d1540a8fc531f1e563ef87",
+  "currentDataset": "outputs/ai-eval/m4-reviewed-all-v6.json",
+  "datasetDigest": "b79e951579efc71ef79dd930e7014d020537e78b66f18e493bd3d76d978dcbbd",
+  "reviewedDistinctSamples": 32,
+  "historicalRecords": 47,
+  "reviewers": 1,
+  "statuses": {
+    "approved": 24,
+    "second-review-required": 8
+  },
+  "E0Development": {
+    "samples": 12,
+    "matches": 9,
+    "correct": 8,
+    "errors": 0,
+    "sourceConflicts": 0,
+    "precision": {
+      "numerator": 8,
+      "denominator": 9,
+      "value": 0.8888888888888888
+    },
+    "correctMatchCoverage": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctAbstention": {
+      "numerator": 3,
+      "denominator": 4,
+      "value": 0.75
+    }
+  },
+  "E0Validation": {
+    "samples": 8,
+    "matches": 7,
+    "correct": 7,
+    "errors": 0,
+    "sourceConflicts": 3,
+    "precision": {
+      "numerator": 7,
+      "denominator": 7,
+      "value": 1
+    },
+    "correctMatchCoverage": {
+      "numerator": 7,
+      "denominator": 8,
+      "value": 0.875
+    },
+    "correctAbstention": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "E0ProposedHoldout": "NOT_RUN_DATASET_NOT_FROZEN",
+  "knownFinding": "AG-046",
+  "independentReviewPages": [
+    "outputs/ai-eval/m4-independent-review-development-v6.html",
+    "outputs/ai-eval/m4-independent-review-holdout-v6.html"
+  ],
+  "independentReviewImportNote": "both pages share v6 digest; collect both files together and combine their disjoint entries before one apply-reviews, or regenerate after first import",
+  "formalS0Passed": false,
+  "E1RealOutputs": 0,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218
+}

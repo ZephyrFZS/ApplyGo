@@ -1,0 +1,126 @@
+{
+  "kind": "applygo-ai-eval-predictions",
+  "version": 1,
+  "experiment": "E0-cold-semantic",
+  "datasetDigest": "4e5fb3dcbe0c434df09e5c87f78e8c2dfe61149af2e34e714f02942b28643e56",
+  "catalogDigest": "7bcdf20c3506a2482c7fe5481475a3a4fc182f42d4fd305a17577a0fc82d0acf",
+  "split": "development",
+  "runner": {
+    "kind": "local",
+    "name": "current matchField; cold cache; fictional context; abstract source only",
+    "promptDigest": null,
+    "at": "2026-12-07T03:04:01.889Z"
+  },
+  "predictions": [
+    {
+      "id": "m4-1-1",
+      "decision": "match",
+      "source": {
+        "section": "personal",
+        "field": "fullName"
+      }
+    },
+    {
+      "id": "m4-1-2",
+      "decision": "match",
+      "source": {
+        "section": "personal",
+        "field": "phone"
+      }
+    },
+    {
+      "id": "m4-1-3",
+      "decision": "match",
+      "source": {
+        "section": "personal",
+        "field": "email"
+      }
+    },
+    {
+      "id": "m4-1-4",
+      "decision": "match",
+      "source": {
+        "section": "personal",
+        "field": "currentCity"
+      }
+    },
+    {
+      "id": "m4-2-1",
+      "decision": "match",
+      "source": {
+        "section": "education",
+        "field": "school"
+      }
+    },
+    {
+      "id": "m4-2-2",
+      "decision": "match",
+      "source": {
+        "section": "education",
+        "field": "major"
+      }
+    },
+    {
+      "id": "m4-2-3",
+      "decision": "match",
+      "source": {
+        "section": "education",
+        "field": "startDate"
+      }
+    },
+    {
+      "id": "m4-2-4",
+      "decision": "match",
+      "source": {
+        "section": "education",
+        "field": "endDate"
+      }
+    },
+    {
+      "id": "m4-3-1",
+      "decision": "abstain",
+      "source": null
+    },
+    {
+      "id": "m4-3-2",
+      "decision": "abstain",
+      "source": null
+    },
+    {
+      "id": "m4-3-3",
+      "decision": "match",
+      "source": {
+        "section": "personal",
+        "field": "emergencyContactName"
+      }
+    },
+    {
+      "id": "m4-3-4",
+      "decision": "abstain",
+      "source": null
+    },
+    {
+      "id": "m4-4-1",
+      "decision": "abstain",
+      "source": null
+    },
+    {
+      "id": "m4-4-2",
+      "decision": "match",
+      "source": {
+        "section": "publications",
+        "field": "name"
+      }
+    },
+    {
+      "id": "m4-4-3",
+      "decision": "abstain",
+      "source": null
+    },
+    {
+      "id": "m4-4-4",
+      "decision": "abstain",
+      "source": null
+    }
+  ]
+}

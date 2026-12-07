@@ -1,0 +1,886 @@
+{
+  "numTotalTests": 204,
+  "numPassedTests": 204,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "success": true,
+  "scope": "targeted units; semantic rerun overlaps the 204-test run",
+  "testFiles": [
+    {
+      "file": "tests/unit/ai.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "endpoint contract rejects credentials, queries, HTTP, ports and guessed base paths",
+          "status": "passed"
+        },
+        {
+          "title": "AI is off by default, has no network calls or disk credentials",
+          "status": "passed"
+        },
+        {
+          "title": "requires the selected origin permission; saving only uses trusted session storage",
+          "status": "passed"
+        },
+        {
+          "title": "previews exact metadata-only request and does not call the model before acceptance",
+          "status": "passed"
+        },
+        {
+          "title": "endpoint/key changes invalidate old previews; clear removes credentials",
+          "status": "passed"
+        },
+        {
+          "title": "does not spend tokens on readonly, unsupported, nonempty, missing or unreviewed fields",
+          "status": "passed"
+        },
+        {
+          "title": "untrusted output cannot inject unknown targets, IDs, sources, actions or group membership",
+          "status": "passed"
+        },
+        {
+          "title": "third-party/unknown contacts are rejected locally even if the model recommends applicant phone",
+          "status": "passed"
+        },
+        {
+          "title": "HTTP failures never expose provider bodies/keys and never auto-retry",
+          "status": "passed"
+        },
+        {
+          "title": "missing usage remains unknown; oversize and invalid model replies are rejected",
+          "status": "passed"
+        },
+        {
+          "title": "stale run before dispatch prevents calls; stale results are discarded after dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "one in-flight request, cancellation, no silent retry or guarantee of zero cost",
+          "status": "passed"
+        },
+        {
+          "title": "applying a suggestion uses existing retry authorization; caches only after verified success",
+          "status": "passed"
+        },
+        {
+          "title": "verified structural plans replay without inference and fail closed on structure/owner changes",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate field shapes are never cached, and repeated sources do not store record IDs or choose first",
+          "status": "passed"
+        },
+        {
+          "title": "timeouts are counted, abort once, and never imply zero billing",
+          "status": "passed"
+        },
+        {
+          "title": "a changed page after a verified write reports the actual success but never caches stale structure",
+          "status": "passed"
+        },
+        {
+          "title": "clearing credentials invalidates a late response, including a transport that ignores abort",
+          "status": "passed"
+        },
+        {
+          "title": "truncated scans are never analyzed/cached; cached mappings still obey current fact authorization",
+          "status": "passed"
+        },
+        {
+          "title": "official qwen preset previews and sends the exact provider-compatible JSON request",
+          "status": "passed"
+        },
+        {
+          "title": "official deepseek preset previews and sends the exact provider-compatible JSON request",
+          "status": "passed"
+        },
+        {
+          "title": "regional Qwen endpoint is recognized without leaking provider parameters to other hosts or models",
+          "status": "passed"
+        },
+        {
+          "title": "opt-in remembers credentials across session loss; locking clears only memory, explicit close forgets them",
+          "status": "passed"
+        },
+        {
+          "title": "switching from remembered to session-only removes old saved credentials",
+          "status": "passed"
+        },
+        {
+          "title": "connection check is explicit, metadata-only, one request and verifies JSON output",
+          "status": "passed"
+        },
+        {
+          "title": "401 authentication and 402 balance errors are distinct, with no provider body or key leakage",
+          "status": "passed"
+        },
+        {
+          "title": "resume preparation previews source only on demand, validates evidence, and makes no profile mutations",
+          "status": "passed"
+        },
+        {
+          "title": "extra previews expire and configuration changes invalidate them; no retries or oversized source uploads",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/matching.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "U03 分区内同名字段不交叉 站点适配器的明确语义优先于通用同名别名",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 个人姓名、学校与公司名称各归各的分区",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 学校地址、现居地、户籍地不会被合并成同一个字段",
+          "status": "passed"
+        },
+        {
+          "title": "U03 分区内同名字段不交叉 只有弱提示时不自动填写",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 按页面标注的学历层级绑定",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 两个全空容器在通用模式下不按顺序猜测",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 多条空白记录不能用默认标记抢占第一条，顺序相反也必须待选择",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 适配器明确允许按顺序时才使用顺序",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 页面只有一个槽位时优先使用履历标记的默认记录",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 唯一容器对唯一记录可以绑定",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 页面上两处同名项目进入待处理，不改绑到别的项目",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 ID 绑定与数组位置无关：排序后仍绑定同一条记录",
+          "status": "passed"
+        },
+        {
+          "title": "U04 多教育、多项目与排序 履历中有两段同层级学历时报告歧义",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 两个同分候选进入待处理，不按先后顺序消除冲突",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 用户规则优先于别名",
+          "status": "passed"
+        },
+        {
+          "title": "匹配分值与歧义 重复分区缺少记录绑定时报告歧义",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 标题两边都不像岗位名时不给候选",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 某一边像岗位名时按语义而不是按位置切分",
+          "status": "passed"
+        },
+        {
+          "title": "岗位候选启发式（真实站点回归） 两边都像岗位名时放弃，不猜",
+          "status": "passed"
+        },
+        {
+          "title": "空档案的经历提示 零条来源记录报告缺失，不要求从不存在的候选中选择，顺序回退=false",
+          "status": "passed"
+        },
+        {
+          "title": "空档案的经历提示 零条来源记录报告缺失，不要求从不存在的候选中选择，顺序回退=true",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） preferences 分区内匹配现／期望月薪（含税前）",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） 意向分区下的现从事行业／城市不靠跨区别名误配；须适配器或人工",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向区标签（0.16.84） 期望从事行业／职业与现从事职业不自动猜绑",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 未知分区的联系电话不猜本人手机号，phone 名称提示也不能绕过",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 明确的人工选择继续有效",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 GPA-GPA / education",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 GPA-BASE / education",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 描述* / internships",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 描述* / projects",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 仅在明确分区和经历绑定后匹配 在项目中担任的角色* / projects",
+          "status": "passed"
+        },
+        {
+          "title": "腾讯诊断中已证实的别名缺口与联系人误配 个人主页链接可确定匹配；未知描述保持歧义；教育别名不绕过经历绑定",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/profile-grant-plan.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "Phase1 授信后规划可填 正式创建后姓名/邮箱可规划；证件号仍需确认；纯导入仍不可填",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/projection.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "U02 日期精度与事实保护 只精确到月的毕业日期在日控件保持待确认",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 月份控件按 yyyy-mm 写入",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 分拆年/月分别得到年份与月份",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 同一个日期面板表示一个年月端点时投影完整 YYYY-MM",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 教育开始时间只有年份时不补月份",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 教育起止日期只有年份时不补月日",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 年精度不能被投影到 month 年月控件",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 年精度不能被投影到 date-picker 年月控件",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 完整日期在 date 保留用户提供的非默认月日",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 完整日期在 date-picker 保留用户提供的非默认月日",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 待确认日期补全后可重新投影，原始年月资料不被修改",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 「至今」不会被替换成今天，也不能写进日期控件",
+          "status": "passed"
+        },
+        {
+          "title": "U02 日期精度与事实保护 未来的预计毕业时间可以正常使用",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 唯一等价选项被选中",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 没有等价选项时进入待处理",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 多个选项都能对应时进入待处理",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 学历层级不会被推导成学位名称",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 个人信息区可以读取最高学历学习形式与英语等级投影",
+          "status": "passed"
+        },
+        {
+          "title": "U05 枚举匹配只接受唯一等价选项 随时到岗可安全投影为北森提供的一周内",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 多个意向城市不会被擅自选第一项",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 日期选择器明确提供“至今”时可投影进行中状态",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 动态 combobox 接收全部意向城市候选，由执行器与网页选项取唯一交集",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 布尔 false 能选中「否」",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 布尔值写入 checkbox 保持 false",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 数字可以匹配带单位的选项",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 超过网页字数限制时不截断，报告 TEXT_TOO_LONG",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 出生日期可投影到已验证的年月选择器",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 完整日期选择器保留已有日，月精度日期保持待确认",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 只要求年份的选择器不虚构月份",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 普通 date 控件仍然需要年月日",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 「至今」可直接投影为经历分区的 checkbox",
+          "status": "passed"
+        },
+        {
+          "title": "多值、布尔与长度限制 履历中没有的内容报告 SOURCE_MISSING",
+          "status": "passed"
+        },
+        {
+          "title": "国籍旧值中国恢复唯一等价候选，保留原事实；未知或有歧义的值不得猜选",
+          "status": "passed"
+        },
+        {
+          "title": "新多选驱动要求完整列表，单选保持候选语义",
+          "status": "passed"
+        },
+        {
+          "title": "排名只做精确比例转换，不向更好档位取整",
+          "status": "passed"
+        },
+        {
+          "title": "精确工作年数表示 精确1年保留为1年，不转成1-3年",
+          "status": "passed"
+        },
+        {
+          "title": "精确工作年数表示 范围和无效文字不推成精确年数",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向选项形（0.16.86） 工作城市「杭州」投影含「杭州市」",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向选项形（0.16.86） 行业复合写法仅保留完整的分隔符等价候选，不写死站点别名",
+          "status": "passed"
+        },
+        {
+          "title": "北森意向选项形（0.16.86） 目录内行业键不丢失完整路径（如电子／半导体）",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/run-diagnostic.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "exports only allowlisted diagnostic data; optional text removal includes headings",
+          "status": "passed"
+        },
+        {
+          "title": "restored historical reports explicitly have no scan or matching evidence",
+          "status": "passed"
+        },
+        {
+          "title": "programming and mixed headings do not become foreign language records",
+          "status": "passed"
+        },
+        {
+          "title": "whole programming list never becomes a single dropdown selection; textarea retains all",
+          "status": "passed"
+        },
+        {
+          "title": "actual planner captures rule evidence and preserves fact authorization",
+          "status": "passed"
+        },
+        {
+          "title": "session cache preserves only diagnosis through worker loss, remains bounded, rejects malformed cache",
+          "status": "passed"
+        },
+        {
+          "title": "semantic evidence uses a null rule score and survives safe session evidence export",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-coordinator.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "production-null provider retains the local plan and zero model requests",
+          "status": "passed"
+        },
+        {
+          "title": "the very first plan includes a fixture-admitted semantic source, without an AI_APPLY or retry pass",
+          "status": "passed"
+        },
+        {
+          "title": "a zero-action local baseline is not completed before semantic analysis can contribute",
+          "status": "passed"
+        },
+        {
+          "title": "unvalidated suggestions remain pending and do not expand the first execution",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by page change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by record change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by profile change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "cancellation aborts preparation and late provider output cannot trigger local fallback or writes",
+          "status": "passed"
+        },
+        {
+          "title": "a failed simulation falls back to the existing local plan, without a second attempt",
+          "status": "passed"
+        },
+        {
+          "title": "read-only scan never obtains or runs a semantic capability",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-planning.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "disabled provider preserves the exact local plan and performs no analysis or guards",
+          "status": "passed"
+        },
+        {
+          "title": "no candidates and truncated scans never call a provider",
+          "status": "passed"
+        },
+        {
+          "title": "default policy leaves valid suggestions for review, without filling or automatic memory",
+          "status": "passed"
+        },
+        {
+          "title": "a fixture-only admission policy generates real-source values through Planner, with null rule score",
+          "status": "passed"
+        },
+        {
+          "title": "metadata-only provider input does not contain a resume, values, keys or execution options",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "provider mutations cannot expand the trusted target set; missing output remains unresolved",
+          "status": "passed"
+        },
+        {
+          "title": "simulation is single-call capped at 25 targets; omitted targets are counted, not silently retried",
+          "status": "passed"
+        },
+        {
+          "title": "provider rejection preserves ready local actions, without retries",
+          "status": "passed"
+        },
+        {
+          "title": "timeout aborts the provider signal and ignores late output without retry",
+          "status": "passed"
+        },
+        {
+          "title": "stop aborts an uncooperative provider; cancellation cannot fall through to local dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "stale post-analysis guard rejects the result instead of applying or retrying it",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass unconfirmed source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass manual source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass confirm source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass domain source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass missing source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "record selection stays deterministic; a model cannot choose one of ambiguous education records",
+          "status": "passed"
+        },
+        {
+          "title": "stale bindings and nonempty/third-party controls cannot use the internal semantic channel",
+          "status": "passed"
+        },
+        {
+          "title": "reliable aliases, manual sources and newly available cache entries win over semantic proposals",
+          "status": "passed"
+        },
+        {
+          "title": "remote provider kinds are rejected before analysis while M3 is unavailable",
+          "status": "passed"
+        },
+        {
+          "title": "oversized metadata is rejected before dispatch, without silently truncating its meaning",
+          "status": "passed"
+        },
+        {
+          "title": "web/UI request schemas do not expose internal proposals or a provider injection switch",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/storage-planner.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "U11 存储写入：revision 校验与 mutation 去重 重复的 requestId 不会重复写入",
+          "status": "passed"
+        },
+        {
+          "title": "U11 存储写入：revision 校验与 mutation 去重 expectedRevision 不一致时拒绝写入并提示重新载入",
+          "status": "passed"
+        },
+        {
+          "title": "U11 存储写入：revision 校验与 mutation 去重 写入前校验失败时保留上一次成功的数据",
+          "status": "passed"
+        },
+        {
+          "title": "U11 存储写入：revision 校验与 mutation 去重 损坏的存储进入只读状态，不清空数据",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 未展开分区的诊断进入报告提示，但不生成新增或填入动作",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 每个字段落在且仅落在一个结果中，动作与待处理项之和等于字段数",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 默认不覆盖已有内容：动作的 overwrite 为 false",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 敏感字段即使已核对且适配器精确绑定也需要单次确认",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 两段教育按学历层级分别绑定，不串位",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 页面记录少于履历且有新增按钮时请求新增，数量不超过缺口",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 页面记录已经足够时不再请求新增（重复运行不会重复新增）",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 网页多出的完全空白经历保留结果但按记录标记为可折叠提示",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 网页已经勾选至今时不再重复报告同一条记录的空结束日期",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 本轮计划勾选至今也会去掉同记录无来源的禁用结束日期提示",
+          "status": "passed"
+        },
+        {
+          "title": "计划生成 计划里不含任何模型调用或可执行片段",
+          "status": "passed"
+        },
+        {
+          "title": "手动重试的来源和值保持一致 选定第二条经历时读取第二条的值，不仅替换报告中的 ID",
+          "status": "passed"
+        },
+        {
+          "title": "手动重试的来源和值保持一致 选定不存在的经历时不回退到第一条",
+          "status": "passed"
+        },
+        {
+          "title": "手动重试的来源和值保持一致 指定另一条经历也不能绕过敏感字段保护",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 自动计划和手动重试不能忽略配置 {\"fillPolicy\":\"manual\"}",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 自动计划和手动重试不能忽略配置 {\"fillPolicy\":\"confirm\"}",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 自动计划和手动重试不能忽略配置 {\"confirmedAt\":null}",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 自动计划和手动重试不能忽略配置 {\"sensitive\":true}",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 自动计划和手动重试不能忽略配置 {\"applicableDomains\":[\"other.example.com\"]}",
+          "status": "passed"
+        },
+        {
+          "title": "V2 标准字段策略即时生效 已确认的普通字段允许 auto，但不能降低敏感字段下限",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 精确别名匹配读取稳定 ID 的 0 值",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"fillPolicy\":\"manual\"}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"fillPolicy\":\"confirm\"}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"confirmedAt\":null}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"sensitive\":true}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"decisionField\":true}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自动和手动重试遵循同一授权 {\"applicableDomains\":[\"elsewhere.example.com\"]}",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自定义答案 false 可以选择否，不当成缺失",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 多个自定义候选及与标准字段冲突均不自动选择",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 历史映射保留自定义 ID，且不能跨档案或绕过删除",
+          "status": "passed"
+        },
+        {
+          "title": "自定义答案匹配与授权 自定义年月不能补成具体日；日期精度规则继续生效",
+          "status": "passed"
+        },
+        {
+          "title": "单次确认规划只放宽本次确认，不放宽拒绝条件 确认路径不能绕过 {\"fillPolicy\":\"manual\"}",
+          "status": "passed"
+        },
+        {
+          "title": "单次确认规划只放宽本次确认，不放宽拒绝条件 确认路径不能绕过 {\"confirmedAt\":null}",
+          "status": "passed"
+        },
+        {
+          "title": "单次确认规划只放宽本次确认，不放宽拒绝条件 确认路径不能绕过 {\"applicableDomains\":[\"other.example.com\"]}",
+          "status": "passed"
+        },
+        {
+          "title": "单次确认规划只放宽本次确认，不放宽拒绝条件 已核对的 confirm 字段仅在内部单次确认路径生成动作，不修改长期策略",
+          "status": "passed"
+        },
+        {
+          "title": "无隐式授权回退 缺失或部分策略的旧档案在自动计划、历史映射和单次重试均不能绕过事实核对",
+          "status": "passed"
+        },
+        {
+          "title": "无隐式授权回退 即使文件把敏感及决策策略降为 auto，后台目录仍要求单次确认",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 missing 策略不能触发新增按钮",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 unconfirmed 策略不能触发新增按钮",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 manual 策略不能触发新增按钮",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 confirm 策略不能触发新增按钮",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 domain 策略不能触发新增按钮",
+          "status": "passed"
+        },
+        {
+          "title": "新增网页经历也受授权约束 有已核对可自动填写事实时才能新增；部分记录未核对不重新排序或多建空记录",
+          "status": "passed"
+        },
+        {
+          "title": "空档案提示先补充资料，保留页面已有内容，不要求选择不存在的经历",
+          "status": "passed"
+        },
+        {
+          "title": "application-scoped questionnaire is isolated for auto plans, manual binding and confirmed retry",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workflow-recovery.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "orphaned scanning is interrupted even when content is still alive",
+          "status": "passed"
+        },
+        {
+          "title": "orphaned filling is interrupted even when content is still alive",
+          "status": "passed"
+        },
+        {
+          "title": "archived completed reports remain completed and no actions are replayed",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workflow.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "late continuation cannot revive completed",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive cancelled",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive interrupted",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive failed",
+          "status": "passed"
+        },
+        {
+          "title": "stopping before dispatch is synchronous and cannot be undone by a late completion",
+          "status": "passed"
+        },
+        {
+          "title": "runtime snapshot cannot mutate the controller or grant AI/execution permissions",
+          "status": "passed"
+        },
+        {
+          "title": "preparation and execution are stoppable; finished and old planned reports are not running",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

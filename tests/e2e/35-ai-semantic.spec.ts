@@ -9,7 +9,12 @@ const html='<!doctype html><meta charset="utf-8"><title>通用语义表单</titl
 async function setup(reviewed=true,delayed=false){
  const f=await launchExtension(mkdtempSync(path.join(tmpdir(),'applygo-ai-semantic-')));
  const app=await f.context.newPage();await app.goto(appUrl(f.extensionId));const data=createProfileDraft();data.personal.fullName='虚构AI验收';data.personal.phone='00000000000';
- await callBackground(app,'CREATE_PROFILE',{name:'虚构AI档案',data,reviewedSources:reviewed?[{section:'personal',field:'phone'}]:[],expectedRevision:(await getState(app)).revision});
+ if(reviewed)await callBackground(app,'CREATE_PROFILE',{name:'虚构AI档案',data,reviewedSources:[{section:'personal',field:'phone'}],expectedRevision:(await getState(app)).revision});
+ else {
+  // Formal creation grants non-sensitive facts. Import is the actual unreviewed-source path.
+  await callBackground(app,'IMPORT_PROFILE',{file:{kind:'applygo-profile',schemaVersion:2,profileId:'ai-unreviewed-profile',profileVersionId:'ai-unreviewed-v1',name:'未核对AI导入资料',createdAt:new Date().toISOString(),source:{type:'manual',status:'user-reviewed',note:null},data},reviewedSources:[],onConflict:'reject',expectedRevision:(await getState(app)).revision});
+  expect((await getState(app)).profiles.at(-1)!.data.fieldAuthorizations.find(p=>p.source.section==='personal'&&p.source.field==='phone')?.confirmedAt).toBeNull();
+ }
  const page=await f.context.newPage();await page.route('**/ai-semantic.html',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}));await page.goto(`${DEMO_ORIGIN}/ai-semantic.html`);
  await f.worker.evaluate(({endpoint,delayed})=>{
   const scope=self as any,realFetch=globalThis.fetch;scope.mockAiCalls=0;
@@ -25,7 +30,7 @@ async function setup(reviewed=true,delayed=false){
 }
 async function configure(app:Page){await callBackground(app,'AI_CONFIGURE',{enabled:true,endpoint,model:'fixture-model',apiKey:key});}
 async function scan(app:Page,f:ExtensionFixture){const tab=await findDemoTab(app,'ai-semantic.html');const run=await runFill(app,tab.tabId,(await getState(app)).activeProfileVersionId!,'scan');await app.goto(appUrl(f.extensionId,`review/${run.run.runId}`));return{...run,tab};}
-async function preview(app:Page){await app.locator('#btn-ai-preview').click();await expect(app.locator('#action-dialog')).toBeVisible();await expect(app.locator('#ai-payload-preview')).not.toHaveValue(/00000000000|虚构AI验收|fictional-private-ai-key/);}
+async function preview(app:Page){const card=app.locator('#ai-review');if(await card.evaluate(node=>node instanceof HTMLDetailsElement&&!node.open))await card.locator(':scope > summary').click();await app.locator('#btn-ai-preview').click();await expect(app.locator('#action-dialog')).toBeVisible();await expect(app.locator('#ai-payload-preview')).not.toHaveValue(/00000000000|虚构AI验收|fictional-private-ai-key/);}
 async function analyze(app:Page){await preview(app);await app.locator('#dialog-confirm').click();await expect(app.locator('#action-dialog')).toHaveCount(0);await expect(app.locator('.ai-suggestion')).toHaveCount(2);}
 
 test('默认关闭；设置只申请所选服务，预览不调用；采用并验证后缓存离线复用',async()=>{
@@ -40,7 +45,7 @@ test('默认关闭；设置只申请所选服务，预览不调用；采用并�
  }finally{await f.context.close();}
 });
 test('AI接受不能代替事实核对，未验证不缓存',async()=>{
- const {f,app,page}=await setup(false);try{await configure(app);await scan(app,f);await analyze(app);await app.locator('.ai-suggestion').filter({hasText:'联系手机'}).locator('[data-action="ai-apply"]').click();await expect(app.locator('#view-review')).toContainText('资料尚未核对');await expect(page.locator('#contact')).toHaveValue('');expect(await callBackground(app,'AI_STATUS')).toMatchObject({cacheEntries:0});}finally{await f.context.close();}
+ const {f,app,page}=await setup(false);try{await configure(app);const round=await scan(app,f);await analyze(app);await app.locator('.ai-suggestion').filter({hasText:'联系手机'}).locator('[data-action="ai-apply"]').click();await expect.poll(async()=>(await callBackground<any>(app,'GET_RUN',{runId:round.run.runId})).report.fields.find((field:any)=>field.label==='联系手机')?.authorizationReason).toBe('UNCONFIRMED');await expect(page.locator('#contact')).toHaveValue('');expect(await callBackground(app,'AI_STATUS')).toMatchObject({cacheEntries:0});}finally{await f.context.close();}
 });
 test('模型请求期间页面改变，丢弃返回结果，不写入',async()=>{
  const {f,app,page}=await setup(true,true);try{await configure(app);await scan(app,f);await preview(app);await app.locator('#dialog-confirm').click();await expect.poll(()=>f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(1);await page.locator('label[for="contact"]').evaluate(node=>{node.textContent='证明人联系电话';});await f.worker.evaluate(()=>(self as any).releaseMockAi());await expect(app.locator('#dialog-error')).toContainText('重新扫描');await expect(page.locator('#contact')).toHaveValue('');expect(await callBackground(app,'AI_STATUS')).toMatchObject({cacheEntries:0});}finally{await f.context.close();}

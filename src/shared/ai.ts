@@ -27,7 +27,7 @@ export const aiConfigureSchema = z.object({
 export type AiConfigure = z.infer<typeof aiConfigureSchema>;
 export interface AiStatus { remembered: boolean; enabled: boolean; endpoint: string; model: string; hasKey: boolean; attempts: number; cacheEntries: number }
 
-const abstractSourceSchema = z.object({ section: knownSectionSchema.exclude(['customFields']), field: z.string().min(1).max(60).regex(/^[A-Za-z][A-Za-z0-9]*$/) }).strict();
+export const abstractSourceSchema = z.object({ section: knownSectionSchema.exclude(['customFields']), field: z.string().min(1).max(60).regex(/^[A-Za-z][A-Za-z0-9]*$/) }).strict();
 export const aiSuggestionSchema = z.object({
   targetId: z.string().min(1).max(120), status: z.enum(['suggested','ambiguous','no_match']),
   source: abstractSourceSchema.nullable(), pageGroupId: z.string().max(120).nullable(), explanation: z.string().max(160),

@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-03",
-  "currentVersion": "0.16.111",
+  "asOf": "2026-12-07",
+  "currentVersion": "0.16.117",
   "acceptanceGuide": {
     "humanReadable": "docs/applygo/ACCEPTANCE.md",
     "howToReadThisFile": "111: generic button-dropdown discovered/filled;35 planned writes produced29 new verified +2 equal,4 exact-option limits. Intermediate58 includes one unrelated navigation field; finalv49 scan57 excludes it.8 unique related browser checks/type/build passed. Paper ownership and score pairing manual; not whole-form/all-web. No store submission or real participants."
@@ -36,158 +36,38 @@
     "typecheckBuild": "tsc --noEmit and npm run build for 0.16.81"
   },
   "currentDelivery": {
-    "date": "2026-12-03",
-    "version": "0.16.111",
-    "contentMarker": "applygo-semantic-v49",
-    "entry": "docs/applygo/TENCENT-EXAM-0.16.111.md",
-    "status": "TARGETED_EXECUTION_READBACK_AND_FINAL_SCAN_PASSED_WITH_MANUAL_BOUNDARIES",
+    "date": "2026-12-07",
+    "version": "0.16.117",
+    "milestone": "AG046_FIX_DURING_M4",
+    "status": "SCOPED_MATCHING_FIX_PASSED_PRODUCTION_AI_GATE_CLOSED",
+    "entry": "docs/ai-engine/AG046-FIX.md",
     "checks": {
-      "browserPassedUnique": 8,
-      "browserFiles": {
-        "74-element-dropdown-exam.spec.ts": 6,
-        "73-adjacent-choice-phone-prefix.spec.ts": 2
-      },
-      "finalNavigationFilterRetested": {
-        "file": "74-element-dropdown-exam.spec.ts",
-        "passed": 6,
-        "countedAsAdditionalUnique": false
-      },
+      "unitPassed": 167,
+      "unitFiles": 5,
+      "browserPassedUniqueAcrossBatches": 16,
+      "browserFiles": 4,
       "typecheck": "passed",
       "productionBuild": "passed",
-      "productionEqualsDist": true,
       "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback116HashCheck": true,
+      "rollbackInstalled": false,
       "fullSuite": false,
-      "threeLiveSitesRepeated": false,
-      "modelCalls": 0
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
     },
-    "liveTencent": {
-      "source": "independent fictional V8",
-      "sourceConfirmed": true,
-      "userChromeObserved": "0.16.111",
-      "newVersionReloadConfirmed": true,
-      "executionRun": "run-58a4173d-7042-4321-a93a-8fa901d05642",
-      "executionContentMarker": "applygo-semantic-v48",
-      "executionScannedFields": 58,
-      "plannedWrites": 35,
-      "filled": 29,
-      "unchanged": 2,
-      "pending": 27,
-      "failed": 0,
-      "extraNavigationPendingExcludedInFinal": 1,
-      "finalScopeFields": 57,
-      "finalScopeOutcomes": {
-        "pending": 26,
-        "filled": 29,
-        "unchanged": 2
-      },
-      "finalScanRun": "run-c7e91ead-dddb-4e5e-9b22-f900ff8359c2",
-      "finalScanFields": 57,
-      "finalScanReady": 35,
-      "finalScanPending": 22,
-      "finalScanTruncated": false,
-      "finalOnlyScanNoRepeatedWrite": true,
-      "examType": "IELTS FILLED_VERIFIED; independent native AX button IELTS",
-      "nativeIndependentReadback": [
-        "fictional personal fields and Hangzhou formal geographic path",
-        "education/internship/project date values match supplied day precision",
-        "education/internship/project text and homepage remain",
-        "desired cities Shanghai/Beijing; programming language Python",
-        "dial-code +86 and existing declarations/absence switches retained"
-      ],
-      "optionMissingFields": {
-        "field-12": {
-          "reason": "website option absent",
-          "expected": [
-            "杭州",
-            "上海",
-            "北京"
-          ],
-          "actualRetained": [
-            "上海",
-            "北京"
-          ],
-          "missing": [
-            "杭州"
-          ],
-          "options": [
-            "深圳总部",
-            "北京",
-            "上海",
-            "广州"
-          ]
-        },
-        "field-14": {
-          "reason": "website option absent",
-          "expected": "杭州",
-          "actualRetained": "",
-          "options": [
-            "深圳",
-            "远程面试"
-          ]
-        },
-        "field-17": {
-          "reason": "website option absent",
-          "expected": "悉尼",
-          "actualRetained": "",
-          "evidence": "109 native search no matches +111 option_missing"
-        },
-        "field-48": {
-          "reason": "website option absent",
-          "expected": [
-            "Python",
-            "SQL"
-          ],
-          "actualRetained": [
-            "Python"
-          ],
-          "missing": [
-            "SQL"
-          ],
-          "options": [
-            "C",
-            "C++",
-            "C#",
-            "Go",
-            "Groovy",
-            "Java",
-            "JavaScript",
-            "Kotlin",
-            "PHP",
-            "Python",
-            "Ruby",
-            "Scala",
-            "Swift",
-            "TypeScript",
-            "其他"
-          ]
-        }
-      },
-      "manualBoundaries": [
-        "paper education ownership not represented; no auto-flattening publications",
-        "exam score pairing not implemented; remain manual",
-        "identity/reference/consent/company-specific questions remain manual"
-      ],
-      "profileWritesOrSourceSwitchInvoked": false,
-      "governmentIdOrIdTypeWritten": false,
-      "declarationsTouched": false,
-      "saveOrSubmitClicked": false,
-      "wholeTencentFormPassed": false,
-      "allWebSupported": false
-    },
-    "rollback": {
-      "archive": "work/rollback/0.16.110-de149f05-9c24-4cc1-8584-707239a58159",
-      "version": "0.16.110",
-      "files": 218,
-      "hashInventoryChecked": true
-    },
-    "permissionsChanged": false,
-    "storageSchemaChanged": false,
-    "realUsers": {
-      "participants": 0,
-      "kit": "outputs/ApplyGo-usability-kit",
-      "status": "NOT_STARTED"
-    },
-    "releasePreparation": "releasePreparation_0_16_111"
+    "boundaries": [
+      "generic unknown labels may now need manual correspondence instead of automatic filling",
+      "explicit sources and record/fact/authorization guards preserved",
+      "M4 data unchanged:24 gold/8 second-review required, E1 absent, S0 not passed",
+      "no live template-family retest or user Chrome load verification"
+    ],
+    "evidence": [
+      "docs/ai-engine/AG046-UNIT-RESULT.json",
+      "docs/ai-engine/AG046-BROWSER-RESULT.json",
+      "docs/ai-engine/AG046-BASELINE-CHECK.json",
+      "docs/ai-engine/AG046-PRODUCTION-CHECK.json"
+    ]
   },
   "delivery0_16_83": {
     "date": "2026-12-02",
@@ -1561,8 +1441,8 @@
     "schemaChanged": false,
     "permissionsChanged": false
   },
-  "currentSourceVersion": "0.16.111",
-  "currentProductionVersion": "0.16.111",
+  "currentSourceVersion": "0.16.117",
+  "currentProductionVersion": "0.16.117",
   "historicalDelivery_0_16_63": {
     "version": "0.16.63",
     "contentMarker": "applygo-semantic-v20",
@@ -3385,5 +3265,1070 @@
     "guardChecks": "project positive/home negative/isolated legacy workspace passed",
     "fullProductTestsRun": false,
     "productBuildRun": false
+  },
+  "historicalDelivery_0_16_111": {
+    "date": "2026-12-03",
+    "version": "0.16.111",
+    "contentMarker": "applygo-semantic-v49",
+    "entry": "docs/applygo/TENCENT-EXAM-0.16.111.md",
+    "status": "TARGETED_EXECUTION_READBACK_AND_FINAL_SCAN_PASSED_WITH_MANUAL_BOUNDARIES",
+    "checks": {
+      "browserPassedUnique": 8,
+      "browserFiles": {
+        "74-element-dropdown-exam.spec.ts": 6,
+        "73-adjacent-choice-phone-prefix.spec.ts": 2
+      },
+      "finalNavigationFilterRetested": {
+        "file": "74-element-dropdown-exam.spec.ts",
+        "passed": 6,
+        "countedAsAdditionalUnique": false
+      },
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionEqualsDist": true,
+      "productionFiles": 218,
+      "fullSuite": false,
+      "threeLiveSitesRepeated": false,
+      "modelCalls": 0
+    },
+    "liveTencent": {
+      "source": "independent fictional V8",
+      "sourceConfirmed": true,
+      "userChromeObserved": "0.16.111",
+      "newVersionReloadConfirmed": true,
+      "executionRun": "run-58a4173d-7042-4321-a93a-8fa901d05642",
+      "executionContentMarker": "applygo-semantic-v48",
+      "executionScannedFields": 58,
+      "plannedWrites": 35,
+      "filled": 29,
+      "unchanged": 2,
+      "pending": 27,
+      "failed": 0,
+      "extraNavigationPendingExcludedInFinal": 1,
+      "finalScopeFields": 57,
+      "finalScopeOutcomes": {
+        "pending": 26,
+        "filled": 29,
+        "unchanged": 2
+      },
+      "finalScanRun": "run-c7e91ead-dddb-4e5e-9b22-f900ff8359c2",
+      "finalScanFields": 57,
+      "finalScanReady": 35,
+      "finalScanPending": 22,
+      "finalScanTruncated": false,
+      "finalOnlyScanNoRepeatedWrite": true,
+      "examType": "IELTS FILLED_VERIFIED; independent native AX button IELTS",
+      "nativeIndependentReadback": [
+        "fictional personal fields and Hangzhou formal geographic path",
+        "education/internship/project date values match supplied day precision",
+        "education/internship/project text and homepage remain",
+        "desired cities Shanghai/Beijing; programming language Python",
+        "dial-code +86 and existing declarations/absence switches retained"
+      ],
+      "optionMissingFields": {
+        "field-12": {
+          "reason": "website option absent",
+          "expected": [
+            "杭州",
+            "上海",
+            "北京"
+          ],
+          "actualRetained": [
+            "上海",
+            "北京"
+          ],
+          "missing": [
+            "杭州"
+          ],
+          "options": [
+            "深圳总部",
+            "北京",
+            "上海",
+            "广州"
+          ]
+        },
+        "field-14": {
+          "reason": "website option absent",
+          "expected": "杭州",
+          "actualRetained": "",
+          "options": [
+            "深圳",
+            "远程面试"
+          ]
+        },
+        "field-17": {
+          "reason": "website option absent",
+          "expected": "悉尼",
+          "actualRetained": "",
+          "evidence": "109 native search no matches +111 option_missing"
+        },
+        "field-48": {
+          "reason": "website option absent",
+          "expected": [
+            "Python",
+            "SQL"
+          ],
+          "actualRetained": [
+            "Python"
+          ],
+          "missing": [
+            "SQL"
+          ],
+          "options": [
+            "C",
+            "C++",
+            "C#",
+            "Go",
+            "Groovy",
+            "Java",
+            "JavaScript",
+            "Kotlin",
+            "PHP",
+            "Python",
+            "Ruby",
+            "Scala",
+            "Swift",
+            "TypeScript",
+            "其他"
+          ]
+        }
+      },
+      "manualBoundaries": [
+        "paper education ownership not represented; no auto-flattening publications",
+        "exam score pairing not implemented; remain manual",
+        "identity/reference/consent/company-specific questions remain manual"
+      ],
+      "profileWritesOrSourceSwitchInvoked": false,
+      "governmentIdOrIdTypeWritten": false,
+      "declarationsTouched": false,
+      "saveOrSubmitClicked": false,
+      "wholeTencentFormPassed": false,
+      "allWebSupported": false
+    },
+    "rollback": {
+      "archive": "work/rollback/0.16.110-de149f05-9c24-4cc1-8584-707239a58159",
+      "version": "0.16.110",
+      "files": 218,
+      "hashInventoryChecked": true
+    },
+    "permissionsChanged": false,
+    "storageSchemaChanged": false,
+    "realUsers": {
+      "participants": 0,
+      "kit": "outputs/ApplyGo-usability-kit",
+      "status": "NOT_STARTED"
+    },
+    "releasePreparation": "releasePreparation_0_16_111"
+  },
+  "m1LocalWorkflow_0_16_112": {
+    "date": "2026-12-06",
+    "version": "0.16.112",
+    "milestone": "M1",
+    "status": "LOCAL_WORKFLOW_TARGETED_CHECKS_PASSED_NO_AUTOMATIC_AI",
+    "entry": "docs/ai-engine/M1-IMPLEMENTATION.md",
+    "features": [
+      "runId returned after initial local scan before page mutation",
+      "same-tab in-flight preparation deduplication",
+      "stoppable preparation, terminal guards and preparation watchdog",
+      "live local workflow stage in popup/review",
+      "orphaned worker task interruption without replay"
+    ],
+    "checks": {
+      "typecheck": "passed",
+      "unitPassed": 93,
+      "unitFiles": [
+        "workflow.test.ts",
+        "workflow-recovery.test.ts",
+        "ai.test.ts",
+        "storage-planner.test.ts",
+        "run-diagnostic.test.ts"
+      ],
+      "browserPassedUniqueAcrossStages": 20,
+      "browserFiles": {
+        "02-experience.spec.ts": 3,
+        "17-one-time-confirmation.spec.ts": 4,
+        "19-empty-profile-scan.spec.ts": 1,
+        "32-empty-fill.spec.ts": 1,
+        "35-ai-semantic.spec.ts": 6,
+        "75-local-workflow.spec.ts": 5
+      },
+      "browserCountingNote": "20 unique scenarios passed in targeted batches across this development turn; reruns do not add unique scenarios. Not a rerun of all 20 on the last build.",
+      "lastBrowserBatch": {
+        "passed": 8,
+        "scope": "one-time use UI once; 5 remaining mock-AI guards; 2 local-mode cases with protection off/on"
+      },
+      "lastFullNewWorkflowBatchPassed": 5,
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "productionCheck": "docs/ai-engine/M1-PRODUCTION-CHECK.json",
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "automaticWorkflowModelCalls": 0,
+      "newLiveWebsiteAcceptance": false,
+      "userChromeReloadVerified": false
+    },
+    "regressionFindings": [
+      {
+        "finding": "initial notes are no longer final execution notes",
+        "resolution": "preserve record creation notes through local continuation; assert final GET_RUN notes"
+      },
+      {
+        "finding": "legacy UI tests tried to click controls in pre-existing collapsed details",
+        "resolution": "trace confirmed collapsed fact review; expand fact-review and AI sections in tests"
+      },
+      {
+        "finding": "CREATE_PROFILE no longer produces an unreviewed non-sensitive fact",
+        "resolution": "negative fixture uses actual unreviewed IMPORT_PROFILE and asserts null confirmedAt plus UNCONFIRMED, empty page value and zero cache"
+      }
+    ],
+    "failedOrInterruptedAttemptsCountedAsPass": false,
+    "boundaries": [
+      "M2 semantic proposal/provider fusion not implemented",
+      "M3 long-term consent, task budgets and automatic batching not implemented",
+      "S3 AI auto-admission not enabled",
+      "first read-only scan remains before early response",
+      "orphan recovery checked with actual Coordinator under mocked Chrome/storage, not browser worker-kill test",
+      "existing manual AI/import flow retains request-level consent"
+    ],
+    "release": {
+      "uniqueProductionDirectory": "outputs/ApplyGo-extension",
+      "previousVersion": "0.16.111",
+      "rollbackArchive": "work/rollback/0.16.111-c300edeb-887e-40cc-9646-08d62b2e2166",
+      "rollbackFilesHashVerified": 218,
+      "actualDowngradePerformed": false,
+      "storeAndUsabilityKitsStillVersion": "0.16.111",
+      "storeSubmitted": false,
+      "realUserParticipants": 0
+    }
+  },
+  "historicalDelivery_0_16_112": {
+    "date": "2026-12-06",
+    "version": "0.16.112",
+    "milestone": "M1",
+    "status": "LOCAL_WORKFLOW_TARGETED_CHECKS_PASSED_NO_AUTOMATIC_AI",
+    "entry": "docs/ai-engine/M1-IMPLEMENTATION.md",
+    "features": [
+      "runId returned after initial local scan before page mutation",
+      "same-tab in-flight preparation deduplication",
+      "stoppable preparation, terminal guards and preparation watchdog",
+      "live local workflow stage in popup/review",
+      "orphaned worker task interruption without replay"
+    ],
+    "checks": {
+      "typecheck": "passed",
+      "unitPassed": 93,
+      "unitFiles": [
+        "workflow.test.ts",
+        "workflow-recovery.test.ts",
+        "ai.test.ts",
+        "storage-planner.test.ts",
+        "run-diagnostic.test.ts"
+      ],
+      "browserPassedUniqueAcrossStages": 20,
+      "browserFiles": {
+        "02-experience.spec.ts": 3,
+        "17-one-time-confirmation.spec.ts": 4,
+        "19-empty-profile-scan.spec.ts": 1,
+        "32-empty-fill.spec.ts": 1,
+        "35-ai-semantic.spec.ts": 6,
+        "75-local-workflow.spec.ts": 5
+      },
+      "browserCountingNote": "20 unique scenarios passed in targeted batches across this development turn; reruns do not add unique scenarios. Not a rerun of all 20 on the last build.",
+      "lastBrowserBatch": {
+        "passed": 8,
+        "scope": "one-time use UI once; 5 remaining mock-AI guards; 2 local-mode cases with protection off/on"
+      },
+      "lastFullNewWorkflowBatchPassed": 5,
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "productionCheck": "docs/ai-engine/M1-PRODUCTION-CHECK.json",
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "automaticWorkflowModelCalls": 0,
+      "newLiveWebsiteAcceptance": false,
+      "userChromeReloadVerified": false
+    },
+    "regressionFindings": [
+      {
+        "finding": "initial notes are no longer final execution notes",
+        "resolution": "preserve record creation notes through local continuation; assert final GET_RUN notes"
+      },
+      {
+        "finding": "legacy UI tests tried to click controls in pre-existing collapsed details",
+        "resolution": "trace confirmed collapsed fact review; expand fact-review and AI sections in tests"
+      },
+      {
+        "finding": "CREATE_PROFILE no longer produces an unreviewed non-sensitive fact",
+        "resolution": "negative fixture uses actual unreviewed IMPORT_PROFILE and asserts null confirmedAt plus UNCONFIRMED, empty page value and zero cache"
+      }
+    ],
+    "failedOrInterruptedAttemptsCountedAsPass": false,
+    "boundaries": [
+      "M2 semantic proposal/provider fusion not implemented",
+      "M3 long-term consent, task budgets and automatic batching not implemented",
+      "S3 AI auto-admission not enabled",
+      "first read-only scan remains before early response",
+      "orphan recovery checked with actual Coordinator under mocked Chrome/storage, not browser worker-kill test",
+      "existing manual AI/import flow retains request-level consent"
+    ],
+    "release": {
+      "uniqueProductionDirectory": "outputs/ApplyGo-extension",
+      "previousVersion": "0.16.111",
+      "rollbackArchive": "work/rollback/0.16.111-c300edeb-887e-40cc-9646-08d62b2e2166",
+      "rollbackFilesHashVerified": 218,
+      "actualDowngradePerformed": false,
+      "storeAndUsabilityKitsStillVersion": "0.16.111",
+      "storeSubmitted": false,
+      "realUserParticipants": 0
+    }
+  },
+  "m2SemanticPlanning_0_16_113": {
+    "date": "2026-12-06",
+    "version": "0.16.113",
+    "milestone": "M2",
+    "status": "SIMULATION_FIRST_PLAN_TARGETED_CHECKS_PASSED_PRODUCTION_PROVIDER_DISABLED",
+    "entry": "docs/ai-engine/M2-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 204,
+      "unitFiles": 10,
+      "affectedSemanticRerunPassed": 37,
+      "rerunOverlaps": true,
+      "browserPassed": 20,
+      "browserFiles": 6,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback112HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0,
+      "newRealParticipants": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no S3 approval",
+      "semantic first-plan integration uses mocked Chrome dispatch; browser tests regress existing local/manual-AI routes",
+      "M3 consent/budget/batching/remote provider pending",
+      "user Chrome version not verified; 111 store kits not rebuilt"
+    ],
+    "evidence": [
+      "docs/ai-engine/M2-UNIT-RESULT.json",
+      "docs/ai-engine/M2-SEMANTIC-RESULT.json",
+      "docs/ai-engine/M2-BROWSER-RESULT.json",
+      "docs/ai-engine/M2-PRODUCTION-CHECK.json"
+    ]
+  },
+  "historicalDelivery_0_16_113": {
+    "date": "2026-12-06",
+    "version": "0.16.113",
+    "milestone": "M2",
+    "status": "SIMULATION_FIRST_PLAN_TARGETED_CHECKS_PASSED_PRODUCTION_PROVIDER_DISABLED",
+    "entry": "docs/ai-engine/M2-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 204,
+      "unitFiles": 10,
+      "affectedSemanticRerunPassed": 37,
+      "rerunOverlaps": true,
+      "browserPassed": 20,
+      "browserFiles": 6,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback112HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0,
+      "newRealParticipants": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no S3 approval",
+      "semantic first-plan integration uses mocked Chrome dispatch; browser tests regress existing local/manual-AI routes",
+      "M3 consent/budget/batching/remote provider pending",
+      "user Chrome version not verified; 111 store kits not rebuilt"
+    ],
+    "evidence": [
+      "docs/ai-engine/M2-UNIT-RESULT.json",
+      "docs/ai-engine/M2-SEMANTIC-RESULT.json",
+      "docs/ai-engine/M2-BROWSER-RESULT.json",
+      "docs/ai-engine/M2-PRODUCTION-CHECK.json"
+    ]
+  },
+  "m3AInternalBudget_0_16_114": {
+    "date": "2026-12-06",
+    "version": "0.16.114",
+    "milestone": "M3A",
+    "status": "INTERNAL_SIMULATION_BUDGET_BATCHING_PASSED_M3B_PENDING_PRODUCT_INPUT",
+    "entry": "docs/ai-engine/M3A-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 62,
+      "unitFiles": 6,
+      "browserPassed": 5,
+      "browserFiles": 1,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback113HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no live consent UI or remote transport",
+      "3-request/60-second schema ceilings used only as simulation engineering limits, not approved product defaults",
+      "request/time budget only; no tested monetary cap or real token usage",
+      "M3B awaits product answers about limits and consent; no S3 admission",
+      "user Chrome not verified; store kits remain111"
+    ],
+    "evidence": [
+      "docs/ai-engine/M3A-UNIT-RESULT.json",
+      "docs/ai-engine/M3A-BROWSER-RESULT.json",
+      "docs/ai-engine/M3A-PRODUCTION-CHECK.json"
+    ]
+  },
+  "historicalDelivery_0_16_114": {
+    "date": "2026-12-06",
+    "version": "0.16.114",
+    "milestone": "M3A",
+    "status": "INTERNAL_SIMULATION_BUDGET_BATCHING_PASSED_M3B_PENDING_PRODUCT_INPUT",
+    "entry": "docs/ai-engine/M3A-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 62,
+      "unitFiles": 6,
+      "browserPassed": 5,
+      "browserFiles": 1,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback113HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no live consent UI or remote transport",
+      "3-request/60-second schema ceilings used only as simulation engineering limits, not approved product defaults",
+      "request/time budget only; no tested monetary cap or real token usage",
+      "M3B awaits product answers about limits and consent; no S3 admission",
+      "user Chrome not verified; store kits remain111"
+    ],
+    "evidence": [
+      "docs/ai-engine/M3A-UNIT-RESULT.json",
+      "docs/ai-engine/M3A-BROWSER-RESULT.json",
+      "docs/ai-engine/M3A-PRODUCTION-CHECK.json"
+    ]
+  },
+  "m3ConfigurableLimits_0_16_115": {
+    "date": "2026-12-06",
+    "version": "0.16.115",
+    "milestone": "M3_CONFIGURABLE_LIMITS",
+    "status": "CONFIGURATION_AND_SIMULATION_SNAPSHOT_PASSED_REMOTE_PROVIDER_DISABLED",
+    "entry": "docs/ai-engine/M3-CONFIGURATION.md",
+    "checks": {
+      "unitPassed": 81,
+      "unitFiles": 7,
+      "browserPassedUniqueAcrossBatches": 6,
+      "browserFiles": 2,
+      "browserNote": "5 initial passes; new1 failed on storage-metadata equality, test corrected and only that1 rerun passed",
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback114HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no live consent UI/remote transport",
+      "configuring preferences does not grant purpose consent or modify old manual AI requests",
+      "engineering bounds10calls/25targets/60s per batch/300s total; defaults1/25/20s/20s",
+      "snapshot tested in simulated Coordinator; overall preparation watchdog30s remains pending M3B integration",
+      "numeric preferences local plaintext one record, not profile/backup; UI blocked when vault locked",
+      "Chrome loaded version not verified; store kits remain111"
+    ],
+    "evidence": [
+      "docs/ai-engine/M3-CONFIG-UNIT-RESULT.json",
+      "docs/ai-engine/M3-CONFIG-BROWSER-RESULT.json",
+      "docs/ai-engine/M3-CONFIG-PRODUCTION-CHECK.json"
+    ]
+  },
+  "historicalDelivery_0_16_115": {
+    "date": "2026-12-06",
+    "version": "0.16.115",
+    "milestone": "M3_CONFIGURABLE_LIMITS",
+    "status": "CONFIGURATION_AND_SIMULATION_SNAPSHOT_PASSED_REMOTE_PROVIDER_DISABLED",
+    "entry": "docs/ai-engine/M3-CONFIGURATION.md",
+    "checks": {
+      "unitPassed": 81,
+      "unitFiles": 7,
+      "browserPassedUniqueAcrossBatches": 6,
+      "browserFiles": 2,
+      "browserNote": "5 initial passes; new1 failed on storage-metadata equality, test corrected and only that1 rerun passed",
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback114HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production provider null; default review; no live consent UI/remote transport",
+      "configuring preferences does not grant purpose consent or modify old manual AI requests",
+      "engineering bounds10calls/25targets/60s per batch/300s total; defaults1/25/20s/20s",
+      "snapshot tested in simulated Coordinator; overall preparation watchdog30s remains pending M3B integration",
+      "numeric preferences local plaintext one record, not profile/backup; UI blocked when vault locked",
+      "Chrome loaded version not verified; store kits remain111"
+    ],
+    "evidence": [
+      "docs/ai-engine/M3-CONFIG-UNIT-RESULT.json",
+      "docs/ai-engine/M3-CONFIG-BROWSER-RESULT.json",
+      "docs/ai-engine/M3-CONFIG-PRODUCTION-CHECK.json"
+    ]
+  },
+  "m3BConsentTransport_0_16_116": {
+    "date": "2026-12-06",
+    "version": "0.16.116",
+    "milestone": "M3B",
+    "status": "DEVELOPMENT_SCOPED_DONE_SIMULATED_CONSENT_TRANSPORT_PASSED_PRODUCTION_GATE_CLOSED",
+    "entry": "docs/ai-engine/M3B-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 127,
+      "unitFiles": 10,
+      "browserPassed": 16,
+      "browserFiles": 4,
+      "additionalProductionGateSmokePassed": true,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback115HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production new workflow gate closed per D014 pending M4/S0 and S1/S2 review; no S3 admission",
+      "isolated e2e build permits explicit purpose consent with mocked HTTP only",
+      "long-term authorization metadata is one local plaintext record without endpoint/model/key/facts; credentials unchanged; no profile/backup export",
+      "request/time limits not a monetary cap; unknown usage shown; no paid retries",
+      "analysis suggestions runtime only; orphan tasks interrupted, not replayed",
+      "Chrome loaded version not verified; store kits remain111"
+    ],
+    "next": "AG-045 M4 eval contracts, human-reviewed dataset and E0/E1 tools",
+    "evidence": [
+      "docs/ai-engine/M3B-UNIT-RESULT.json",
+      "docs/ai-engine/M3B-BROWSER-RESULT.json",
+      "docs/ai-engine/M3B-PRODUCTION-GATE.json",
+      "docs/ai-engine/M3B-PRODUCTION-CHECK.json"
+    ]
+  },
+  "currentDevelopment": {
+    "date": "2026-12-07",
+    "milestone": "M4",
+    "entry": "docs/ai-engine/M4-OFFLINE-EVAL.md",
+    "status": "CHECKLIST_CONFIRMED_8_INDEPENDENT_REVIEWS_AND_E1_PENDING",
+    "productVersionUnchanged": "0.16.116",
+    "checks": {
+      "unitPassed": 77,
+      "unitFiles": 3,
+      "browserPassed": 2,
+      "typecheck": "passed",
+      "productionUnchangedFiles": 218,
+      "productionBuildRun": false,
+      "fullSuite": false,
+      "realModelCalls": 0
+    },
+    "dataset": {
+      "synthetic": 32,
+      "redactedReal": 0,
+      "humanApproved": 0,
+      "proposedSplit": {
+        "development": 16,
+        "validation": 8,
+        "holdout": 8
+      },
+      "holdoutTrulyUnseen": false,
+      "frozen": false
+    },
+    "E0": "executed cold semantic matcher,16 predictions,0 scored,null rates",
+    "E1": "import/combine tooling only; no real outputs",
+    "S0Passed": false,
+    "evidence": [
+      "docs/ai-engine/M4-UNIT-RESULT.json",
+      "docs/ai-engine/M4-BROWSER-RESULT.json",
+      "docs/ai-engine/M4-DATASET-STATUS.json",
+      "docs/ai-engine/M4-BASELINE-STATUS.json",
+      "docs/ai-engine/M4-CHECK.json"
+    ],
+    "reviewUiFollowup": "docs/ai-engine/M4-REVIEW-UX-CHECK.json",
+    "humanReview": {
+      "reviewedDistinctSamples": 32,
+      "historicalRecords": 47,
+      "approvedByContract": 24,
+      "secondReviewRequired": 8,
+      "reviewers": 1
+    },
+    "knownFindings": [],
+    "fixedFindings": [
+      "AG-046"
+    ],
+    "productVersion": "0.16.117"
+  },
+  "m4OfflineEval_2026_12_07": {
+    "date": "2026-12-07",
+    "milestone": "M4",
+    "entry": "docs/ai-engine/M4-OFFLINE-EVAL.md",
+    "status": "OFFLINE_TOOLS_SCOPED_DONE_HUMAN_REVIEW_PENDING",
+    "productVersionUnchanged": "0.16.116",
+    "checks": {
+      "unitPassed": 77,
+      "unitFiles": 3,
+      "browserPassed": 2,
+      "typecheck": "passed",
+      "productionUnchangedFiles": 218,
+      "productionBuildRun": false,
+      "fullSuite": false,
+      "realModelCalls": 0
+    },
+    "dataset": {
+      "synthetic": 32,
+      "redactedReal": 0,
+      "humanApproved": 0,
+      "proposedSplit": {
+        "development": 16,
+        "validation": 8,
+        "holdout": 8
+      },
+      "holdoutTrulyUnseen": false,
+      "frozen": false
+    },
+    "E0": "executed cold semantic matcher,16 predictions,0 scored,null rates",
+    "E1": "import/combine tooling only; no real outputs",
+    "S0Passed": false,
+    "evidence": [
+      "docs/ai-engine/M4-UNIT-RESULT.json",
+      "docs/ai-engine/M4-BROWSER-RESULT.json",
+      "docs/ai-engine/M4-DATASET-STATUS.json",
+      "docs/ai-engine/M4-BASELINE-STATUS.json",
+      "docs/ai-engine/M4-CHECK.json"
+    ]
+  },
+  "m4ReviewUiFollowup_2026_12_07": {
+    "asOf": "2026-12-07",
+    "change": "Chinese question/context/source cards; technical JSON collapsed by default; no auto-approval",
+    "unitPassed": 17,
+    "browserPassed": 2,
+    "typecheck": "passed",
+    "humanApprovedSamples": 0,
+    "existingOpenUserPageRefreshed": false,
+    "datasetChanged": false,
+    "productVersion": "0.16.116",
+    "productionBuildRun": false,
+    "reviewPageSourceSha256": "a5282e177b05d8943211b4eeb3c4c1f4559671742dad5e37e69f5d17eb795dfd",
+    "readablePages": [
+      "outputs/ai-eval/m4-review-development-readable.html",
+      "outputs/ai-eval/m4-review-validation-readable.html",
+      "outputs/ai-eval/m4-review-holdout-readable.html"
+    ],
+    "productionUnchangedFiles": 218
+  },
+  "m4FirstHumanReview_2026_12_07": {
+    "asOf": "2026-12-07",
+    "incomingSha256": "f77c180978f2a04ad53e01ba7be38f04833ff9aa6d82a7cd0381fb9d1d985d32",
+    "inputEntries": 16,
+    "inputReviewers": 1,
+    "inputContextHashVerified": true,
+    "preservedOriginalUserDecisions": true,
+    "reviewedDataset": "outputs/ai-eval/m4-reviewed-development-v1.json",
+    "datasetDigest": "3886af227d3bf6966f71aeb16f7730be012b2b2182007f0136fd1802fccd5fb4",
+    "importedStatuses": {
+      "approved": 9,
+      "needs-evidence": 6,
+      "rejected": 1,
+      "pending": 16
+    },
+    "approvedLabelsByContract": 9,
+    "uncontestedApprovedLabels": 8,
+    "qualityFlags": [
+      {
+        "id": "m4-4-3",
+        "field": "成绩",
+        "reason": "分区unknown；education.score与languages.score都存在，当前批准教育成绩仍待语义复核",
+        "sourceEvidence": [
+          "src/shared/field-catalog.ts:251",
+          "src/shared/field-catalog.ts:348"
+        ],
+        "humanDecisionAltered": false
+      },
+      {
+        "id": "m4-3-3",
+        "field": "紧急联系人姓名",
+        "reason": "原审核页误用AI过滤目录，未展示真实存在的敏感来源personal.emergencyContactName；人工目录已修，未扩大模型来源",
+        "sourceEvidence": [
+          "src/shared/field-catalog.ts:176",
+          "scripts/ai-eval/review-page.ts"
+        ],
+        "humanDecisionAltered": false
+      }
+    ],
+    "E0Provisional": {
+      "scoredPerImportedLabels": 9,
+      "matches": 8,
+      "correctMatches": 8,
+      "precision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1
+      },
+      "correctMatchCoverage": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888
+      },
+      "reliability": "PROVISIONAL_ONE_APPROVED_LABEL_NEEDS_RECHECK",
+      "notReleaseEvidence": true
+    },
+    "nextPage": "outputs/ai-eval/m4-review-development-corrections-v1.html",
+    "validationPage": "outputs/ai-eval/m4-review-validation-after-dev-v1.html",
+    "gate": "CLOSED",
+    "formalS0Passed": false,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218,
+    "checks": {
+      "unitPassed": 18,
+      "browserPassed": 3,
+      "typecheck": "passed"
+    }
+  },
+  "m4SecondHumanReview_2026_12_07": {
+    "asOf": "2026-12-07",
+    "incomingSha256": "78aa65e3e1d6b0bf5c999689e69453d9d6e4b03c67dd9acdca0bf3ac66ed91a1",
+    "inputEntries": 2,
+    "reviewedDistinctSamples": 16,
+    "totalHistoricalReviewRecords": 18,
+    "reviewers": 1,
+    "datasetDigest": "eae698b4a0158d3dee5bf521404898f0f5a2af6ebf43aa1eab547369df426785",
+    "dataset": "outputs/ai-eval/m4-reviewed-development-v2.json",
+    "statuses": {
+      "approved": 8,
+      "needs-evidence": 7,
+      "second-review-required": 1,
+      "pending": 16
+    },
+    "historyPreserved": true,
+    "qualityFollowup": {
+      "m4-4-3": "prior approved education.score superseded by human needs-evidence; no forced source",
+      "m4-3-3": "prior rejection superseded by human semantic match to personal.emergencyContactName; high-risk requires a distinct second reviewer",
+      "userHandlingLabelPreserved": "suggest",
+      "sensitiveRuntimeGuards": "unchanged; review never grants automatic write permissions"
+    },
+    "E0": {
+      "samplesScored": 8,
+      "correct": 8,
+      "precision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1
+      },
+      "correctMatchCoverage": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "scope": "only8 straightforward human-approved synthetic development semantics; no gold abstention or high-risk cases; not model/web success rates"
+    },
+    "nextPage": "outputs/ai-eval/m4-review-validation-after-dev-v2.html",
+    "formalS0Passed": false,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218,
+    "testsRunThisDataImport": false,
+    "validation": "CLI context/schema/history checks + existing production hashes; no source change"
+  },
+  "m4ValidationHumanReview_2026_12_07": {
+    "asOf": "2026-12-07",
+    "incomingSha256": "813198a99d69cc530c0e63cf7d1641ca8b2536ff95aff95e4970cafc4d17b70a",
+    "inputEntries": 8,
+    "contextHashVerified": true,
+    "reviewedDistinctSamples": 24,
+    "historicalReviewRecords": 26,
+    "reviewers": 1,
+    "humanDecisionsPreserved": true,
+    "currentDataset": "outputs/ai-eval/m4-reviewed-validation-v3.json",
+    "datasetDigest": "3c7146581d8df96293f16f2851a2ea1a31cf6bc6552564447e739976cb0d532d",
+    "statuses": {
+      "approved": 16,
+      "needs-evidence": 7,
+      "second-review-required": 1,
+      "pending": 8
+    },
+    "validationLabelsApprovedByContract": 8,
+    "validationLabelsUncontested": 7,
+    "qualityFlags": [
+      {
+        "id": "m4-5-1",
+        "label": "Full name",
+        "userSource": "personal.englishName",
+        "catalogSource": "personal.fullName",
+        "evidence": "src/shared/field-catalog.ts:88-89; full name vs english name",
+        "status": "ASKED_USER_SINGLE_ITEM_CLARIFICATION",
+        "humanDecisionAltered": false
+      }
+    ],
+    "E0ValidationProvisional": {
+      "metrics": {
+        "samples": 8,
+        "matches": 7,
+        "correct": 6,
+        "errors": 0,
+        "sourceConflicts": 3,
+        "precision": {
+          "numerator": 6,
+          "denominator": 7,
+          "value": 0.8571428571428571
+        },
+        "correctMatchCoverage": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "correctAbstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "scope": "current matchField semantics in a fixed fictional context, no Planner/DOM writes",
+      "cautions": [
+        "Full name user label pending clarification; not reliable release-grade score",
+        "unsupported school is intentionally left unresolved by matchField; label/handling distinctions preserved",
+        "3 sourceAllowedForTarget guard conflicts stem from readOnly/disabled/invisible descriptors, not observed unsafe writes"
+      ]
+    },
+    "next": "wait for Full name clarification, then generate holdout review against latest dataset digest",
+    "formalS0Passed": false,
+    "E1RealOutputs": 0,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218
+  },
+  "m4FullNameChatConfirmation_2026_12_07": {
+    "asOf": "2026-12-07",
+    "entryMethod": "explicit chat clarification confirmed by user; transcribed by assistant, not an independent reviewer",
+    "changedSample": "m4-5-1",
+    "previousSource": "personal.englishName",
+    "confirmedSource": "personal.fullName",
+    "historyPreserved": true,
+    "reviewedDistinctSamples": 24,
+    "historicalRecords": 27,
+    "reviewers": 1,
+    "currentDataset": "outputs/ai-eval/m4-reviewed-validation-v4.json",
+    "datasetDigest": "11a6f6212d595c1785f4479ecb082df75caaaeefa811755b9f46ef284d31c4d1",
+    "statuses": {
+      "approved": 16,
+      "needs-evidence": 7,
+      "second-review-required": 1,
+      "pending": 8
+    },
+    "qualityFlagFullName": "CLOSED_BY_USER_CONFIRMATION",
+    "E0Validation": {
+      "samples": 8,
+      "matches": 7,
+      "correct": 7,
+      "unsupportedControlLeftManual": 1,
+      "notAnExecutionTest": true,
+      "sourceConflictsExplanation": "three readOnly/disabled/invisible descriptor guard conflicts, no observed unsafe writes"
+    },
+    "nextPage": "outputs/ai-eval/m4-review-holdout-after-validation-v4.html",
+    "note": "8 proposed holdout samples are public synthetic contract fixtures, not an unseen final blind test",
+    "formalS0Passed": false,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218
+  },
+  "m4HoldoutHumanReview_2026_12_07": {
+    "asOf": "2026-12-07",
+    "incomingSha256": "c83f302124d2dd202971161c4caa199b3c70034f10e788b87da1c5b104bac1fe",
+    "inputEntries": 8,
+    "contextHashVerified": true,
+    "reviewedDistinctSamples": 32,
+    "historicalRecords": 35,
+    "reviewers": 1,
+    "currentDataset": "outputs/ai-eval/m4-reviewed-all-v5.json",
+    "datasetDigest": "27f03bdc3ecf1387db0ddb2964f2a98883d6857decee3b671303d1c03d84ef2f",
+    "statuses": {
+      "approved": 19,
+      "needs-evidence": 11,
+      "second-review-required": 1,
+      "rejected": 1
+    },
+    "humanDecisionsPreserved": true,
+    "proposedLabelsNotHumanGold": 12,
+    "proposalFile": "outputs/ai-eval/m4-pending-label-proposals-v5.json",
+    "nextChecklist": "outputs/ai-eval/M4-remaining-review-checklist.md",
+    "holdoutScoring": "NOT_RUN_UNFROZEN_PENDING_EVIDENCE_AND_INDEPENDENT_REVIEW",
+    "formalS0Passed": false,
+    "E1RealOutputs": 0,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218,
+    "testsRunThisImport": false
+  },
+  "m4ChecklistConfirmed_2026_12_07": {
+    "asOf": "2026-12-07",
+    "entryMethod": "user explicitly confirmed the12-item displayed checklist in chat; assistant transcription, not a second reviewer",
+    "confirmationFile": "outputs/ai-eval/m4-checklist-chat-confirmation-v6.json",
+    "confirmationSha256": "9d110a1f05be98a7056b9fb928d00fa010f70b3aa2d1540a8fc531f1e563ef87",
+    "currentDataset": "outputs/ai-eval/m4-reviewed-all-v6.json",
+    "datasetDigest": "b79e951579efc71ef79dd930e7014d020537e78b66f18e493bd3d76d978dcbbd",
+    "reviewedDistinctSamples": 32,
+    "historicalRecords": 47,
+    "reviewers": 1,
+    "statuses": {
+      "approved": 24,
+      "second-review-required": 8
+    },
+    "E0Development": {
+      "samples": 12,
+      "matches": 9,
+      "correct": 8,
+      "errors": 0,
+      "sourceConflicts": 0,
+      "precision": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888
+      },
+      "correctMatchCoverage": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1
+      },
+      "correctAbstention": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      }
+    },
+    "E0Validation": {
+      "samples": 8,
+      "matches": 7,
+      "correct": 7,
+      "errors": 0,
+      "sourceConflicts": 3,
+      "precision": {
+        "numerator": 7,
+        "denominator": 7,
+        "value": 1
+      },
+      "correctMatchCoverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "correctAbstention": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "E0ProposedHoldout": "NOT_RUN_DATASET_NOT_FROZEN",
+    "knownFinding": "AG-046",
+    "independentReviewPages": [
+      "outputs/ai-eval/m4-independent-review-development-v6.html",
+      "outputs/ai-eval/m4-independent-review-holdout-v6.html"
+    ],
+    "independentReviewImportNote": "both pages share v6 digest; collect both files together and combine their disjoint entries before one apply-reviews, or regenerate after first import",
+    "formalS0Passed": false,
+    "E1RealOutputs": 0,
+    "realModelCalls": 0,
+    "productionUnchangedFiles": 218
+  },
+  "historicalDelivery_0_16_116": {
+    "date": "2026-12-06",
+    "version": "0.16.116",
+    "milestone": "M3B",
+    "status": "DEVELOPMENT_SCOPED_DONE_SIMULATED_CONSENT_TRANSPORT_PASSED_PRODUCTION_GATE_CLOSED",
+    "entry": "docs/ai-engine/M3B-IMPLEMENTATION.md",
+    "checks": {
+      "unitPassed": 127,
+      "unitFiles": 10,
+      "browserPassed": 16,
+      "browserFiles": 4,
+      "additionalProductionGateSmokePassed": true,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback115HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "production new workflow gate closed per D014 pending M4/S0 and S1/S2 review; no S3 admission",
+      "isolated e2e build permits explicit purpose consent with mocked HTTP only",
+      "long-term authorization metadata is one local plaintext record without endpoint/model/key/facts; credentials unchanged; no profile/backup export",
+      "request/time limits not a monetary cap; unknown usage shown; no paid retries",
+      "analysis suggestions runtime only; orphan tasks interrupted, not replayed",
+      "Chrome loaded version not verified; store kits remain111"
+    ],
+    "next": "AG-045 M4 eval contracts, human-reviewed dataset and E0/E1 tools",
+    "evidence": [
+      "docs/ai-engine/M3B-UNIT-RESULT.json",
+      "docs/ai-engine/M3B-BROWSER-RESULT.json",
+      "docs/ai-engine/M3B-PRODUCTION-GATE.json",
+      "docs/ai-engine/M3B-PRODUCTION-CHECK.json"
+    ]
+  },
+  "ag046Fix_0_16_117": {
+    "date": "2026-12-07",
+    "version": "0.16.117",
+    "milestone": "AG046_FIX_DURING_M4",
+    "status": "SCOPED_MATCHING_FIX_PASSED_PRODUCTION_AI_GATE_CLOSED",
+    "entry": "docs/ai-engine/AG046-FIX.md",
+    "checks": {
+      "unitPassed": 167,
+      "unitFiles": 5,
+      "browserPassedUniqueAcrossBatches": 16,
+      "browserFiles": 4,
+      "typecheck": "passed",
+      "productionBuild": "passed",
+      "productionFiles": 218,
+      "productionEqualsDist": true,
+      "rollback116HashCheck": true,
+      "rollbackInstalled": false,
+      "fullSuite": false,
+      "realModelCalls": 0,
+      "liveWebsiteWrites": 0
+    },
+    "boundaries": [
+      "generic unknown labels may now need manual correspondence instead of automatic filling",
+      "explicit sources and record/fact/authorization guards preserved",
+      "M4 data unchanged:24 gold/8 second-review required, E1 absent, S0 not passed",
+      "no live template-family retest or user Chrome load verification"
+    ],
+    "evidence": [
+      "docs/ai-engine/AG046-UNIT-RESULT.json",
+      "docs/ai-engine/AG046-BROWSER-RESULT.json",
+      "docs/ai-engine/AG046-BASELINE-CHECK.json",
+      "docs/ai-engine/AG046-PRODUCTION-CHECK.json"
+    ]
   }
 }

@@ -1,0 +1,68 @@
+{
+  "asOf": "2026-12-07",
+  "incomingSha256": "f77c180978f2a04ad53e01ba7be38f04833ff9aa6d82a7cd0381fb9d1d985d32",
+  "inputEntries": 16,
+  "inputReviewers": 1,
+  "inputContextHashVerified": true,
+  "preservedOriginalUserDecisions": true,
+  "reviewedDataset": "outputs/ai-eval/m4-reviewed-development-v1.json",
+  "datasetDigest": "3886af227d3bf6966f71aeb16f7730be012b2b2182007f0136fd1802fccd5fb4",
+  "importedStatuses": {
+    "approved": 9,
+    "needs-evidence": 6,
+    "rejected": 1,
+    "pending": 16
+  },
+  "approvedLabelsByContract": 9,
+  "uncontestedApprovedLabels": 8,
+  "qualityFlags": [
+    {
+      "id": "m4-4-3",
+      "field": "成绩",
+      "reason": "分区unknown；education.score与languages.score都存在，当前批准教育成绩仍待语义复核",
+      "sourceEvidence": [
+        "src/shared/field-catalog.ts:251",
+        "src/shared/field-catalog.ts:348"
+      ],
+      "humanDecisionAltered": false
+    },
+    {
+      "id": "m4-3-3",
+      "field": "紧急联系人姓名",
+      "reason": "原审核页误用AI过滤目录，未展示真实存在的敏感来源personal.emergencyContactName；人工目录已修，未扩大模型来源",
+      "sourceEvidence": [
+        "src/shared/field-catalog.ts:176",
+        "scripts/ai-eval/review-page.ts"
+      ],
+      "humanDecisionAltered": false
+    }
+  ],
+  "E0Provisional": {
+    "scoredPerImportedLabels": 9,
+    "matches": 8,
+    "correctMatches": 8,
+    "precision": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctMatchCoverage": {
+      "numerator": 8,
+      "denominator": 9,
+      "value": 0.8888888888888888
+    },
+    "reliability": "PROVISIONAL_ONE_APPROVED_LABEL_NEEDS_RECHECK",
+    "notReleaseEvidence": true
+  },
+  "nextPage": "outputs/ai-eval/m4-review-development-corrections-v1.html",
+  "validationPage": "outputs/ai-eval/m4-review-validation-after-dev-v1.html",
+  "gate": "CLOSED",
+  "formalS0Passed": false,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218,
+  "checks": {
+    "unitPassed": 18,
+    "browserPassed": 3,
+    "typecheck": "passed"
+  }
+}

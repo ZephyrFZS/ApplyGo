@@ -1,10 +1,11 @@
+import type { SemanticBinding } from '../shared/semantic-plan';
 import { questionScopeAllowed } from '../shared/question-scope';
 import { languageRecordProjection } from './language-record-projection';
 import {academicScore} from '../shared/resume/grades';
 import { derivationVersionFor, isDerivedFact } from '../shared/fact-resolution';
 import { authorizeFill } from '../shared/applygo/authorization';
 import { getCatalogField, getSection, isRepeatedSection, readFieldValue, getSourceField } from '../shared/field-catalog';
-import { bindRecords, matchField, type MatchContext, type RecordInstance, type RecordSummary } from '../shared/matching';
+import { bindRecords, matchField, matchSemanticField, type MatchContext, type RecordInstance, type RecordSummary } from '../shared/matching';
 import { projectValue } from '../shared/projection';
 import type { ScanResult } from '../shared/protocol';
 import type {
@@ -21,6 +22,8 @@ export interface PlanOptions {
   rules: SavedMapping[];
   /** 用户本轮手动绑定：fieldId -> 用户明确选定的完整 FieldRef。 */
   manualBindings?: Map<string, FieldRef>;
+  /** Internal, validated source proposals; never model values/record IDs or user authorization. */
+  semanticBindings?: Map<string, SemanticBinding>;
   /** 允许覆盖已有不同值的字段（必须由用户针对该项发起）。 */
   overwriteFieldIds?: Set<string>;
   /** 只为这些 fieldId 生成动作；为空表示全部。 */
@@ -222,7 +225,9 @@ export function planRun(options: PlanOptions): PlanResult {
       continue;
     }
 
-    const decision = matchField(descriptor, context);
+    let decision = matchField(descriptor, context);
+    const semantic = !scan.truncated && options.semanticBindings?.get(descriptor.fieldId);
+    if (semantic) decision = matchSemanticField(descriptor, context, decision, semantic);
     matchEvidence[descriptor.fieldId] = decision;
     if (decision.kind === 'rejected') {
       results.push({...resultFor(descriptor, 'pending', decision.reasonCode),...(decision.reasonCode==='SOURCE_MISSING'?{detail:{code:'source_unavailable' as const,stage:'plan' as const}}:{})});

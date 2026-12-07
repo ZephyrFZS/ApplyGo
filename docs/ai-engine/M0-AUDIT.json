@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-06",
+  "phase": "M0",
+  "status": "ANALYSIS_DELIVERED_PENDING_PRODUCT_REVIEW",
+  "baselineCommit": "dd682d135d35bffba1db7f65bbe1d51361e9672e",
+  "productVersion": "0.16.111",
+  "contentMarker": "applygo-semantic-v49",
+  "productionFileCount": 218,
+  "productPlan": {
+    "version": "0.13",
+    "source": "User attachment ApplyGo-AI-PRODUCT-PLAN.md",
+    "repositoryPath": "docs/ai-engine/PRODUCT-PLAN.md",
+    "sha256": "b73f032fa925f40b8aaec20beff1feefc0ffd716ff127300a3acca8ee99fe323",
+    "exactCopy": true,
+    "confirmedDecisionIds": [
+      "D-001",
+      "D-002",
+      "D-003",
+      "D-004",
+      "D-005",
+      "D-006",
+      "D-007",
+      "D-008",
+      "D-009",
+      "D-010",
+      "D-011",
+      "D-012",
+      "D-013",
+      "D-014",
+      "D-015"
+    ]
+  },
+  "method": "Static source, documentation and test-assertion review; no runtime validation of proposed workflow",
+  "inventory": {
+    "topLevelUnitTestFiles": 78,
+    "topLevelBrowserTestFiles": 74,
+    "testFixtureFiles": 26,
+    "rootFixtureFiles": 14,
+    "aiUnitDirectItDeclarations": 26,
+    "aiBrowserDirectTestDeclarations": 6,
+    "countsAreNotPassedTestOrGoldenSampleCounts": true
+  },
+  "sourceAndAssetsIntegrity": {
+    "comparedFiles": 390,
+    "changedFiles": [],
+    "scope": [
+      "src",
+      "public",
+      "scripts",
+      "tests",
+      "fixtures",
+      "demo",
+      "package.json",
+      "package-lock.json",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "AGENTS.md"
+    ],
+    "aggregateBaselineSha256": "36c7e9dac92cd3d2bbdb3b3cff72c9dd55f34fcb1140815f95c79fe0ae091003"
+  },
+  "actions": {
+    "productionCodeModified": false,
+    "productVersionChanged": false,
+    "testsRun": false,
+    "buildRun": false,
+    "liveWebsiteInteraction": false,
+    "realModelCalls": 0,
+    "embeddingOrRagOrAgentIntroduced": false,
+    "permissionsChanged": false,
+    "gitCommitCreated": false,
+    "gitPushPerformed": false
+  },
+  "deliverables": [
+    "docs/ai-engine/PRODUCT-PLAN.md",
+    "docs/ai-engine/M0-TECHNICAL-ANALYSIS.md",
+    "docs/ai-engine/M0-AUDIT.json"
+  ],
+  "sourceFunctionReferences": [
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "prepareRun",
+      "line": 286
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "prepareRunImpl",
+      "line": 294
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "fillFromRun",
+      "line": 104
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "aiRunContext",
+      "line": 1372
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "retryField",
+      "line": 981
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "continueWithRevealedFields",
+      "line": 613
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "cancelRun",
+      "line": 945
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "getRun",
+      "line": 890
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "handleFinished",
+      "line": 742
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "recordAiAttempt",
+      "line": 1390
+    },
+    {
+      "path": "src/background/coordinator.ts",
+      "function": "recordAiUsage",
+      "line": 1396
+    },
+    {
+      "path": "src/background/planner.ts",
+      "function": "planRun",
+      "line": 107
+    },
+    {
+      "path": "src/background/planner.ts",
+      "function": "planFieldRetry",
+      "line": 358
+    },
+    {
+      "path": "src/background/planner.ts",
+      "function": "authorizeSource",
+      "line": 52
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "prepareAi",
+      "line": 40
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "analyzeAi",
+      "line": 57
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "completeAi",
+      "line": 71
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "applyAi",
+      "line": 104
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "resolveSource",
+      "line": 94
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "cancelAi",
+      "line": 93
+    },
+    {
+      "path": "src/background/ai.ts",
+      "function": "prepareExtraAi",
+      "line": 129
+    },
+    {
+      "path": "src/background/semantic-cache.ts",
+      "function": "cachedPlanRun",
+      "line": 30
+    },
+    {
+      "path": "src/background/semantic-cache.ts",
+      "function": "structureSignature",
+      "line": 16
+    },
+    {
+      "path": "src/background/semantic-cache.ts",
+      "function": "saveVerifiedSemantic",
+      "line": 21
+    },
+    {
+      "path": "src/shared/ai.ts",
+      "function": "eligibleAiFields",
+      "line": 42
+    },
+    {
+      "path": "src/shared/ai.ts",
+      "function": "validateAiResult",
+      "line": 54
+    },
+    {
+      "path": "src/shared/ai.ts",
+      "function": "sourceAllowedForTarget",
+      "line": 73
+    },
+    {
+      "path": "src/shared/matching.ts",
+      "function": "matchField",
+      "line": 314
+    },
+    {
+      "path": "src/shared/matching.ts",
+      "function": "bindRecords",
+      "line": 62
+    },
+    {
+      "path": "src/shared/projection.ts",
+      "function": "projectValue",
+      "line": 178
+    },
+    {
+      "path": "src/content/executor.ts",
+      "function": "executePlan",
+      "line": 278
+    },
+    {
+      "path": "src/content/executor.ts",
+      "function": "executeActions",
+      "line": 296
+    },
+    {
+      "path": "src/content/executor.ts",
+      "function": "runAddRequests",
+      "line": 238
+    },
+    {
+      "path": "src/content/executor.ts",
+      "function": "settleAsyncValidation",
+      "line": 453
+    },
+    {
+      "path": "src/content/verify.ts",
+      "function": "verifyWrite",
+      "line": 115
+    },
+    {
+      "path": "src/content/verify.ts",
+      "function": "revalidateTarget",
+      "line": 73
+    },
+    {
+      "path": "src/ui/popup.ts",
+      "function": "startRun",
+      "line": 438
+    },
+    {
+      "path": "src/ui/ai.ts",
+      "function": "renderAiReview",
+      "line": 44
+    },
+    {
+      "path": "src/background/run-evidence.ts",
+      "function": "saveRunEvidence",
+      "line": 87
+    },
+    {
+      "path": "src/shared/run-diagnostic.ts",
+      "function": "buildRunDiagnostic",
+      "line": 5
+    }
+  ],
+  "limitations": [
+    "No new runtime, model quality, latency, cost or real-user evidence",
+    "No S3 auto-admission subset approved",
+    "Request limits, long-term consent details and release thresholds remain product decisions",
+    "Repository lacked the requested product-plan path at audit start; attachment was preserved unchanged"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-06",
+  "status": "PROTOTYPE_CHECKS_PASSED",
+  "checks": [
+    {
+      "name": "42 fields = 32 verified + 2 user-confirmed + 8 pending",
+      "status": "passed"
+    },
+    {
+      "name": "7 surfaces fit at 1100px, 360px and 320px",
+      "status": "passed"
+    },
+    {
+      "name": "consent initially unchecked and required",
+      "status": "passed"
+    },
+    {
+      "name": "configuration and purpose consent are distinct",
+      "status": "passed"
+    },
+    {
+      "name": "whole-task stop leads to stopped state",
+      "status": "passed"
+    },
+    {
+      "name": "skip AI continues local task and differs from task stop",
+      "status": "passed"
+    },
+    {
+      "name": "AI suggestion requires source preview and explicit adoption",
+      "status": "passed"
+    },
+    {
+      "name": "ambiguous record is not preselected",
+      "status": "passed"
+    },
+    {
+      "name": "overwrite uses separate impact confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "one-time field use is separate from model consent",
+      "status": "passed"
+    },
+    {
+      "name": "local mode has zero model usage and no fresh AI suggestion",
+      "status": "passed"
+    },
+    {
+      "name": "5 distinct error and recovery states",
+      "status": "passed"
+    },
+    {
+      "name": "zero browser page errors and zero external requests",
+      "status": "passed"
+    }
+  ],
+  "consoleErrors": [],
+  "externalRequests": 0,
+  "productionTestsRun": false,
+  "extensionBuildRun": false,
+  "productionCodeChanged": false,
+  "realModelCalls": 0,
+  "realWebsiteWrites": 0,
+  "realUserParticipants": 0,
+  "cursorCanvasRuntimeInspected": false,
+  "canvasTsxSyntaxChecked": true,
+  "scope": "Standalone fictional prototype only; not product acceptance",
+  "visualInspection": {
+    "desktopResults": "inspected",
+    "narrowPopup": "inspected after fixing clipped grid track",
+    "narrowWidthsChecked": [
+      320,
+      360
+    ],
+    "internalClippingChecked": true
+  },
+  "productionIntegrity": {
+    "baselineFilesCompared": 390,
+    "changedFiles": []
+  }
+}

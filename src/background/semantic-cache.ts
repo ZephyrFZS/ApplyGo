@@ -28,11 +28,12 @@ export async function saveVerifiedSemantic(scan:ScanResult,targetId:string,sourc
  await queue;return true;
 }
 export async function cachedPlanRun(options:PlanOptions){
- const baseline=planRun(options);if(options.scan.truncated)return baseline;
- const entries=await read();if(entries.length===0)return baseline;
- const eligible=eligibleAiFields(options.scan.descriptors,baseline.results,false);if(!eligible.length)return baseline;
+ const baseline=planRun({...options,semanticBindings:undefined});if(options.scan.truncated)return baseline;
+ const finish=()=>options.semanticBindings?.size?planRun(options):baseline;
+ const entries=await read();if(entries.length===0)return finish();
+ const eligible=eligibleAiFields(options.scan.descriptors,baseline.results,false);if(!eligible.length)return finish();
  const ids=await keys(options.scan),bindings=new Map(options.manualBindings??[]);
  for(const field of eligible){const target=ids.targets.get(field.fieldId);if(!target||bindings.has(field.fieldId))continue;const matches=entries.filter(entry=>entry.scope===ids.scope&&entry.target===target);if(matches.length!==1)continue;const source=matches[0]!.source;if(!getCatalogField(source.section,source.field)||!sourceAllowedForTarget(field,source))continue;bindings.set(field.fieldId,source);}
- if(bindings.size===(options.manualBindings?.size??0))return baseline;
+ if(bindings.size===(options.manualBindings?.size??0))return finish();
  const plan=planRun({...options,manualBindings:bindings});plan.recordBindingNotes.push(`复用 ${bindings.size-(options.manualBindings?.size??0)} 项已验证对应关系；资料、经历归属及授权仍需通过检查。`);return plan;
 }

@@ -1,0 +1,96 @@
+{
+  "version": "0.16.117",
+  "datasetUnchanged": true,
+  "catalogUnchanged": true,
+  "datasetDigest": "b79e951579efc71ef79dd930e7014d020537e78b66f18e493bd3d76d978dcbbd",
+  "developmentPredictionChanges": [
+    {
+      "id": "m4-4-2",
+      "before": {
+        "id": "m4-4-2",
+        "decision": "match",
+        "source": {
+          "section": "publications",
+          "field": "name"
+        }
+      },
+      "after": {
+        "id": "m4-4-2",
+        "decision": "abstain",
+        "source": null
+      }
+    }
+  ],
+  "validationPredictionChanges": 0,
+  "developmentBefore": {
+    "samples": 12,
+    "matches": 9,
+    "correct": 8,
+    "errors": 0,
+    "sourceConflicts": 0,
+    "precision": {
+      "numerator": 8,
+      "denominator": 9,
+      "value": 0.8888888888888888
+    },
+    "correctMatchCoverage": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctAbstention": {
+      "numerator": 3,
+      "denominator": 4,
+      "value": 0.75
+    }
+  },
+  "developmentAfter": {
+    "samples": 12,
+    "matches": 8,
+    "correct": 8,
+    "errors": 0,
+    "sourceConflicts": 0,
+    "precision": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctMatchCoverage": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctAbstention": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1
+    }
+  },
+  "validationAfter": {
+    "samples": 8,
+    "matches": 7,
+    "correct": 7,
+    "errors": 0,
+    "sourceConflicts": 3,
+    "precision": {
+      "numerator": 7,
+      "denominator": 7,
+      "value": 1
+    },
+    "correctMatchCoverage": {
+      "numerator": 7,
+      "denominator": 8,
+      "value": 0.875
+    },
+    "correctAbstention": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "sourceSha256": "884e3323c86eb08607e406683f5d4a9758c3fa8bb23ac9cce6eb9e3038b2ea68",
+  "officialS0Passed": false,
+  "proposedHoldoutRun": false,
+  "realModelOutputs": 0,
+  "riskReviewsStillRequired": 8
+}

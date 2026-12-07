@@ -402,7 +402,8 @@ export type MatchReason =
   | 'placeholder-hint'
   | 'name-hint'
   | 'manual-binding'
-  | 'custom-alias';
+  | 'custom-alias'
+  | 'ai-semantic';
 
 export interface MatchCandidate {
   source: FieldRef;

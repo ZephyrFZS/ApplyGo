@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-12-07",
+  "entryMethod": "explicit chat clarification confirmed by user; transcribed by assistant, not an independent reviewer",
+  "changedSample": "m4-5-1",
+  "previousSource": "personal.englishName",
+  "confirmedSource": "personal.fullName",
+  "historyPreserved": true,
+  "reviewedDistinctSamples": 24,
+  "historicalRecords": 27,
+  "reviewers": 1,
+  "currentDataset": "outputs/ai-eval/m4-reviewed-validation-v4.json",
+  "datasetDigest": "11a6f6212d595c1785f4479ecb082df75caaaeefa811755b9f46ef284d31c4d1",
+  "statuses": {
+    "approved": 16,
+    "needs-evidence": 7,
+    "second-review-required": 1,
+    "pending": 8
+  },
+  "qualityFlagFullName": "CLOSED_BY_USER_CONFIRMATION",
+  "E0Validation": {
+    "samples": 8,
+    "matches": 7,
+    "correct": 7,
+    "unsupportedControlLeftManual": 1,
+    "notAnExecutionTest": true,
+    "sourceConflictsExplanation": "three readOnly/disabled/invisible descriptor guard conflicts, no observed unsafe writes"
+  },
+  "nextPage": "outputs/ai-eval/m4-review-holdout-after-validation-v4.html",
+  "note": "8 proposed holdout samples are public synthetic contract fixtures, not an unseen final blind test",
+  "formalS0Passed": false,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218
+}

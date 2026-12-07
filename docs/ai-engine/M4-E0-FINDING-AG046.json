@@ -1,0 +1,35 @@
+{
+  "id": "AG-046",
+  "caseId": "m4-4-2",
+  "field": "名称",
+  "observedSection": "unknown",
+  "expected": {
+    "decision": "abstain",
+    "source": null
+  },
+  "actual": {
+    "decision": "match",
+    "source": {
+      "section": "publications",
+      "field": "name"
+    }
+  },
+  "stage": "matching",
+  "scope": "offline synthetic development case only; no browser write observed",
+  "causeEvidence": [
+    "src/shared/matching.ts:aliasCandidates assigns90 to a single catalog alias even when section is unknown",
+    "src/shared/matching.ts:matchField accepts the single90 candidate",
+    "catalog publications.name contains generic alias 名称; dictionary uniqueness is not contextual evidence"
+  ],
+  "status": "FIXED_SCOPED_0_16_117",
+  "next": "minimal context-safety change with relevant matcher regression and realistic structure comparison; do not weaken labels or tune heldout data",
+  "statusAtDiscovery": "OPEN_REPRODUCED_NOT_FIXED",
+  "resolution": "AG046-FIX.md",
+  "after": {
+    "decision": "abstain",
+    "source": null
+  },
+  "unitPassed": 167,
+  "browserPassed": 16,
+  "liveWebsiteRetest": false
+}

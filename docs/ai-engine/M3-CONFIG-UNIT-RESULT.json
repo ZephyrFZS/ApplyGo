@@ -1,0 +1,376 @@
+{
+  "numTotalTests": 81,
+  "numPassedTests": 81,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "success": true,
+  "scope": "targeted configurable limits, budget/batching, coordinator and local recovery; no real model",
+  "testFiles": [
+    {
+      "file": "tests/unit/semantic-batching.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "partitions disjoint targets, stops at the explicit cap and merges once into the same plan",
+          "status": "passed"
+        },
+        {
+          "title": "a later failure keeps earlier validated candidates and never retries or starts the third batch",
+          "status": "passed"
+        },
+        {
+          "title": "a response cannot refer to a target belonging to another batch",
+          "status": "passed"
+        },
+        {
+          "title": "stale state between batches discards the entire preparation, including earlier candidates",
+          "status": "passed"
+        },
+        {
+          "title": "cancellation in batch two aborts its signal and cannot start a third batch",
+          "status": "passed"
+        },
+        {
+          "title": "the total deadline shortens a later batch and retains valid earlier suggestions",
+          "status": "passed"
+        },
+        {
+          "title": "review policy never grants automatic writes even when multiple batches are valid",
+          "status": "passed"
+        },
+        {
+          "title": "custom batch size/request cap drive real splitting rather than the old fixed 25/3 values",
+          "status": "passed"
+        },
+        {
+          "title": "a shorter configurable per-batch timeout aborts before the task deadline",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-budget.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "reserves synchronously and never releases charged attempts, including failures",
+          "status": "passed"
+        },
+        {
+          "title": "counts known tokens once; missing usage is unknown, not free",
+          "status": "passed"
+        },
+        {
+          "title": "a deadline blocks new calls independently of remaining request count",
+          "status": "passed"
+        },
+        {
+          "title": "failed stops all subsequent reservations without resetting history",
+          "status": "passed"
+        },
+        {
+          "title": "cancelled stops all subsequent reservations without resetting history",
+          "status": "passed"
+        },
+        {
+          "title": "revoked stops all subsequent reservations without resetting history",
+          "status": "passed"
+        },
+        {
+          "title": "unknown or invalid token values never become negative or NaN totals",
+          "status": "passed"
+        },
+        {
+          "title": "rejects bypasses of the engineering ceilings and purpose/data-scope contract",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-coordinator.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "production-null provider retains the local plan and zero model requests",
+          "status": "passed"
+        },
+        {
+          "title": "the very first plan includes a fixture-admitted semantic source, without an AI_APPLY or retry pass",
+          "status": "passed"
+        },
+        {
+          "title": "a zero-action local baseline is not completed before semantic analysis can contribute",
+          "status": "passed"
+        },
+        {
+          "title": "unvalidated suggestions remain pending and do not expand the first execution",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by page change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by record change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "analysis invalidated by profile change cannot dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "cancellation aborts preparation and late provider output cannot trigger local fallback or writes",
+          "status": "passed"
+        },
+        {
+          "title": "a failed simulation falls back to the existing local plan, without a second attempt",
+          "status": "passed"
+        },
+        {
+          "title": "read-only scan never obtains or runs a semantic capability",
+          "status": "passed"
+        },
+        {
+          "title": "a simulation task snapshots saved limits and uses them for the whole analysis",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/semantic-planning.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "disabled provider preserves the exact local plan and performs no analysis or guards",
+          "status": "passed"
+        },
+        {
+          "title": "no candidates and truncated scans never call a provider",
+          "status": "passed"
+        },
+        {
+          "title": "default policy leaves valid suggestions for review, without filling or automatic memory",
+          "status": "passed"
+        },
+        {
+          "title": "a fixture-only admission policy generates real-source values through Planner, with null rule score",
+          "status": "passed"
+        },
+        {
+          "title": "metadata-only provider input does not contain a resume, values, keys or execution options",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "invalid target/source/group/action falls back to the local plan",
+          "status": "passed"
+        },
+        {
+          "title": "provider mutations cannot expand the trusted target set; missing output remains unresolved",
+          "status": "passed"
+        },
+        {
+          "title": "simulation is single-call capped at 25 targets; omitted targets are counted, not silently retried",
+          "status": "passed"
+        },
+        {
+          "title": "provider rejection preserves ready local actions, without retries",
+          "status": "passed"
+        },
+        {
+          "title": "timeout aborts the provider signal and ignores late output without retry",
+          "status": "passed"
+        },
+        {
+          "title": "stop aborts an uncooperative provider; cancellation cannot fall through to local dispatch",
+          "status": "passed"
+        },
+        {
+          "title": "stale post-analysis guard rejects the result instead of applying or retrying it",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass unconfirmed source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass manual source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass confirm source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass domain source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "semantic sources do not bypass missing source authorization",
+          "status": "passed"
+        },
+        {
+          "title": "record selection stays deterministic; a model cannot choose one of ambiguous education records",
+          "status": "passed"
+        },
+        {
+          "title": "stale bindings and nonempty/third-party controls cannot use the internal semantic channel",
+          "status": "passed"
+        },
+        {
+          "title": "reliable aliases, manual sources and newly available cache entries win over semantic proposals",
+          "status": "passed"
+        },
+        {
+          "title": "remote provider kinds are rejected before analysis while M3 is unavailable",
+          "status": "passed"
+        },
+        {
+          "title": "oversized metadata is rejected before dispatch, without silently truncating its meaning",
+          "status": "passed"
+        },
+        {
+          "title": "web/UI request schemas do not expose internal proposals or a provider injection switch",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workflow-recovery.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "orphaned scanning is interrupted even when content is still alive",
+          "status": "passed"
+        },
+        {
+          "title": "orphaned filling is interrupted even when content is still alive",
+          "status": "passed"
+        },
+        {
+          "title": "archived completed reports remain completed and no actions are replayed",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workflow-settings.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "old installs receive conservative defaults without writing or requiring an API Key",
+          "status": "passed"
+        },
+        {
+          "title": "custom values persist across module restart in one bounded preferences record",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent/stale saves cannot overwrite an accepted edit",
+          "status": "passed"
+        },
+        {
+          "title": "a failed write preserves old limits and does not poison later saves",
+          "status": "passed"
+        },
+        {
+          "title": "corrupt settings expose repair state and never inherit excessive limits",
+          "status": "passed"
+        },
+        {
+          "title": "lock/session rotation blocks queued edits before storage writes",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"maxRequests\":0}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"maxRequests\":11}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"batchSize\":26}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"batchSize\":1.5}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"timeoutMs\":0}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"timeoutMs\":60001}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"totalMs\":301000}",
+          "status": "passed"
+        },
+        {
+          "title": "rejects invalid or inconsistent limits {\"totalMs\":4000}",
+          "status": "passed"
+        },
+        {
+          "title": "only the strict UI configuration message accepts limits, without enable/consent or model injection",
+          "status": "passed"
+        },
+        {
+          "title": "unchanged or reduced budgets are covered; raising any dimension or changing config invalidates coverage",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workflow.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "title": "late continuation cannot revive completed",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive cancelled",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive interrupted",
+          "status": "passed"
+        },
+        {
+          "title": "late continuation cannot revive failed",
+          "status": "passed"
+        },
+        {
+          "title": "stopping before dispatch is synchronous and cannot be undone by a late completion",
+          "status": "passed"
+        },
+        {
+          "title": "runtime snapshot cannot mutate the controller or grant AI/execution permissions",
+          "status": "passed"
+        },
+        {
+          "title": "preparation and execution are stoppable; finished and old planned reports are not running",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

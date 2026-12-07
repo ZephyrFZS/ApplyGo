@@ -1,3 +1,4 @@
+import { allowedSemanticBinding, type SemanticBinding } from './semantic-plan';
 import { questionScopeAllowed } from './question-scope';
 import { requiresAllItems } from './control-semantics';
 import { domainAllowed } from './applygo/authorization';
@@ -226,7 +227,7 @@ export interface MatchContext {
 }
 
 export type MatchDecision =
-  | { kind: 'matched'; source: FieldRef; score: number; reasons: MatchReason[] }
+  | { kind: 'matched'; source: FieldRef; score: number | null; reasons: MatchReason[] }
   | { kind: 'rejected'; reasonCode: ReasonCode; message: string; candidates: MatchCandidate[] };
 
 const refKey = (ref: FieldRef) => `${ref.section}.${ref.field}.${ref.recordId ?? ''}`;
@@ -346,6 +347,11 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
       else {
         // “联系电话”也可能属于证明人等第三方。未知分区不凭唯一别名或 phone 提示认定为本人。
         const label = descriptor.normalizedLabel;
+        // Dictionary uniqueness does not supply a subject for generic labels.
+        // Explicit manual/rule/adapter/custom bindings above keep their existing guards.
+        if (descriptor.section === 'unknown' && /^(名称|名字|标题|内容|描述|说明|name|title|description|details)$/i.test(label)) {
+          return { kind: 'rejected', reasonCode: 'AMBIGUOUS_FIELD', message: '这个标签没有说明具体对象，请确认所属分区或手动选择资料来源', candidates: [] };
+        }
         const uncertainContact = descriptor.section === 'unknown' && /^(联系电话|联系方式)$/.test(label);
         const thirdPartyContact = /(证明人|推荐人|紧急联系人|联系人).*(电话|手机|联系方式)/.test(label);
         if (uncertainContact || thirdPartyContact) {
@@ -393,16 +399,31 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
     };
   }
 
-  const section = best.source.section as KnownSection;
-  if (!getSection(section) || !getCatalogField(section, best.source.field)) {
+  return resolveMatchedSource(descriptor, context, best.source, best.score, best.reasons, ranked, manual);
+}
+
+/** AI changes only unresolved field meaning; it cannot supply a record ID or confirmation. */
+export function matchSemanticField(descriptor: FieldDescriptor, context: MatchContext, local: MatchDecision, raw: SemanticBinding): MatchDecision {
+  if (local.kind !== 'rejected' || !['NO_MATCH','AMBIGUOUS_FIELD'].includes(local.reasonCode) ||
+      context.manualBindings?.has(descriptor.fieldId) || context.adapterBindings?.has(descriptor.fieldId) ||
+      context.rules.some(rule => rule.fieldFingerprint === descriptor.semanticFingerprint)) return local;
+  const binding = allowedSemanticBinding(descriptor, raw);
+  if (!binding) return local;
+  return resolveMatchedSource(descriptor, context, binding.source, null, ['ai-semantic'], []);
+}
+
+function resolveMatchedSource(descriptor: FieldDescriptor, context: MatchContext, source: FieldRef,
+  score: number | null, reasons: MatchReason[], ranked: MatchCandidate[], manual?: FieldRef): MatchDecision {
+  const section = source.section as KnownSection;
+  if (!getSection(section) || !getCatalogField(section, source.field)) {
     return { kind: 'rejected', reasonCode: 'NO_MATCH', message: '候选字段不在白名单中', candidates: ranked };
   }
 
   if (section === 'customFields') {
-    if (!context.data.customFields.some((field) => field.id === best.source.recordId) || best.source.field !== 'value') {
+    if (!context.data.customFields.some((field) => field.id === source.recordId) || source.field !== 'value') {
       return { kind: 'rejected', reasonCode: 'SOURCE_MISSING', message: '自定义答案不存在', candidates: ranked };
     }
-    return { kind: 'matched', source: { ...best.source }, score: best.score, reasons: best.reasons };
+    return { kind: 'matched', source: { ...source }, score, reasons };
   }
   if (isRepeatedSection(section)) {
     // Explicit source selection must determine the value before projection, never merely relabel an action.
@@ -411,7 +432,7 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
       if (!Array.isArray(records) || !records.some((record: { id?: unknown }) => record.id === manual.recordId)) {
         return { kind: 'rejected', reasonCode: 'SOURCE_MISSING', message: '用户选定的经历不存在', candidates: ranked };
       }
-      return { kind: 'matched', source: { ...manual }, score: best.score, reasons: best.reasons };
+      return { kind: 'matched', source: { ...manual }, score, reasons };
     }
     if (!descriptor.recordInstanceId) {
       // 意向区「现从事行业」等挂在 preferences 槽、无经历卡 instance：仅当履历该分区恰好一条时采用。
@@ -419,9 +440,9 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
       if (Array.isArray(alone) && alone.length === 1 && alone[0] && typeof alone[0] === 'object' && alone[0] !== null && 'id' in alone[0] && typeof (alone[0] as { id: unknown }).id === 'string') {
         return {
           kind: 'matched',
-          source: { section, recordId: (alone[0] as { id: string }).id, field: best.source.field },
-          score: best.score,
-          reasons: best.reasons,
+          source: { section, recordId: (alone[0] as { id: string }).id, field: source.field },
+          score,
+          reasons,
         };
       }
       return {
@@ -445,11 +466,11 @@ export function matchField(descriptor: FieldDescriptor, context: MatchContext): 
     }
     return {
       kind: 'matched',
-      source: { section, recordId: binding.recordId, field: best.source.field },
-      score: best.score,
-      reasons: best.reasons,
+      source: { section, recordId: binding.recordId, field: source.field },
+      score,
+      reasons,
     };
   }
 
-  return { kind: 'matched', source: { section, field: best.source.field }, score: best.score, reasons: best.reasons };
+  return { kind: 'matched', source: { section, field: source.field }, score, reasons };
 }

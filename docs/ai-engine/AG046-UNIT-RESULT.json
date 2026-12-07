@@ -1,0 +1,34 @@
+{
+  "numTotalTests": 167,
+  "numPassedTests": 167,
+  "numFailedTests": 0,
+  "success": true,
+  "scope": "targeted matching/eval/semantic planner/source authorization/manual AI; not full suite",
+  "testFiles": [
+    {
+      "file": "tests/unit/ai-eval.test.ts",
+      "status": "passed",
+      "count": 18
+    },
+    {
+      "file": "tests/unit/ai.test.ts",
+      "status": "passed",
+      "count": 28
+    },
+    {
+      "file": "tests/unit/matching.test.ts",
+      "status": "passed",
+      "count": 45
+    },
+    {
+      "file": "tests/unit/semantic-planning.test.ts",
+      "status": "passed",
+      "count": 27
+    },
+    {
+      "file": "tests/unit/storage-planner.test.ts",
+      "status": "passed",
+      "count": 49
+    }
+  ]
+}

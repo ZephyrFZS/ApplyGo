@@ -1,0 +1,36 @@
+{
+  "asOf": "2026-12-07",
+  "productVersion": "0.16.116",
+  "productionFiles": 218,
+  "productionEqualsM3B": true,
+  "productionEqualsDist": true,
+  "productionBuildThisRound": false,
+  "newRollbackArchivesThisRound": 0,
+  "productionAIReleaseGate": "unchanged closed",
+  "realModelCalls": 0,
+  "realSamples": 0,
+  "humanApprovedSamples": 0,
+  "seedSamples": 32,
+  "sourceSha256": {
+    "scripts/ai-eval.mjs": "64c05bfefd65fa8a6c5a52d145809dc0c3243e1ca6c94669187caf9425f88fd9",
+    "scripts/ai-eval/core.ts": "367adb1561bbdb098809cf5044ccb6b3053fe36f599a73b430942b75bf377e74",
+    "scripts/ai-eval/review-page.ts": "8e5ba454d46e1becce4edbbd283f00507e559fbeada3125d11110371c31d8c7f",
+    "scripts/ai-eval/seed.ts": "71517d56e17eac3187981267436e5fa698e8b28ddd26d7b05cf139950ad71e6d",
+    "fixtures/ai-eval/m4-seed.json": "614a04507c9d418f38f298dbfc73ed846c130419d5a80f3942431c10f7d4edba",
+    "fixtures/profile.demo.json": "76b3b361846770530f69611a537701f9d39b898d4cfd0f18ab5f1a10d4ba59dc",
+    "src/shared/matching.ts": "386b5ec1327b4d59a9574070ad200af376f081bfd216df037784e48e73c6f78e",
+    "src/shared/field-catalog.ts": "1ecb3281259c52014f2060171ca487fe891a35699f86281f6758bf9b0a177441",
+    "src/shared/normalize.ts": "a9c6b2daea3952682e6220be39cf4480f90a6929dfdc6011a9bdea8c324dc579",
+    "src/shared/ai.ts": "7aaa1fdddd35a463e754d476928b56edd56ad82307dedf602f67c2d16460e892",
+    "src/shared/semantic-plan.ts": "0c1e99ccb097404db8640a7ae48dea30df6845698717fb80b4519619f3fb07ce"
+  },
+  "artifactSha256": {
+    "outputs/ai-eval/m4-e0-development.json": "266407c03264da7c2e616adf1de191b54c8a9de2fc566cd991c5fcfc6e031b5f",
+    "outputs/ai-eval/m4-e0-report.json": "34445c19f96d1ae4aa08f6d5afd8c14e2328210e451c15e7654a6e819af97896",
+    "outputs/ai-eval/m4-e1-requests-development.json": "666d838d21d08ad3e79cffc37156cef82bfb59fb03bcc951d1ffa167b01dffbc",
+    "outputs/ai-eval/m4-review-development.html": "c34f8aa7e50093562e832bbc0d3d003976928a47205bc75fd18bf7456a76ddff",
+    "outputs/ai-eval/m4-review-holdout.html": "5087699383b0b81612e35d594ba733e857f69d8d0003c4f419c4b634202bef9f",
+    "outputs/ai-eval/m4-review-validation.html": "ef3ff45b998074e0dc118e45fb12dbd17a362778942bc3dec28c099d547a21fa"
+  },
+  "formalS0Passed": false
+}

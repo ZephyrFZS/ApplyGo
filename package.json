@@ -1,6 +1,6 @@
 {
   "name": "applygo",
-  "version": "0.16.111",
+  "version": "0.16.117",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -28,7 +28,8 @@
     "diagnose": "node scripts/build-diagnose.mjs && node scripts/diagnose-server.mjs",
     "test:e2e": "node scripts/build-e2e.mjs && playwright test",
     "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e",
-    "test:production": "node scripts/validate-production.mjs"
+    "test:production": "node scripts/validate-production.mjs",
+    "ai:eval": "node scripts/ai-eval.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",

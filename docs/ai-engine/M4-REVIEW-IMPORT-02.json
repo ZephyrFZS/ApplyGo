@@ -1,0 +1,49 @@
+{
+  "asOf": "2026-12-07",
+  "incomingSha256": "78aa65e3e1d6b0bf5c999689e69453d9d6e4b03c67dd9acdca0bf3ac66ed91a1",
+  "inputEntries": 2,
+  "reviewedDistinctSamples": 16,
+  "totalHistoricalReviewRecords": 18,
+  "reviewers": 1,
+  "datasetDigest": "eae698b4a0158d3dee5bf521404898f0f5a2af6ebf43aa1eab547369df426785",
+  "dataset": "outputs/ai-eval/m4-reviewed-development-v2.json",
+  "statuses": {
+    "approved": 8,
+    "needs-evidence": 7,
+    "second-review-required": 1,
+    "pending": 16
+  },
+  "historyPreserved": true,
+  "qualityFollowup": {
+    "m4-4-3": "prior approved education.score superseded by human needs-evidence; no forced source",
+    "m4-3-3": "prior rejection superseded by human semantic match to personal.emergencyContactName; high-risk requires a distinct second reviewer",
+    "userHandlingLabelPreserved": "suggest",
+    "sensitiveRuntimeGuards": "unchanged; review never grants automatic write permissions"
+  },
+  "E0": {
+    "samplesScored": 8,
+    "correct": 8,
+    "precision": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctMatchCoverage": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1
+    },
+    "correctAbstention": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "scope": "only8 straightforward human-approved synthetic development semantics; no gold abstention or high-risk cases; not model/web success rates"
+  },
+  "nextPage": "outputs/ai-eval/m4-review-validation-after-dev-v2.html",
+  "formalS0Passed": false,
+  "realModelCalls": 0,
+  "productionUnchangedFiles": 218,
+  "testsRunThisDataImport": false,
+  "validation": "CLI context/schema/history checks + existing production hashes; no source change"
+}

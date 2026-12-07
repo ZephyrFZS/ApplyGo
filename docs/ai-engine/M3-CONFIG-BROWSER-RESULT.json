@@ -1,0 +1,25 @@
+{
+  "version": "0.16.115",
+  "buildE2eBeforeRun": true,
+  "uniquePassedAcrossBatches": 6,
+  "initialBatch": {
+    "files": [
+      "75-local-workflow.spec.ts",
+      "76-workflow-settings.spec.ts"
+    ],
+    "passed": 5,
+    "failed": 1,
+    "durationSeconds": 14.9,
+    "failure": "test asserted GET_STATE.usageBytes unchanged; new non-secret settings legitimately used131 bytes; profile/state content unchanged"
+  },
+  "rerun": {
+    "file": "76-workflow-settings.spec.ts",
+    "passed": 1,
+    "failed": 0,
+    "durationSeconds": 3.2,
+    "change": "test compares state excluding usageBytes and separately checks positive bounded storage growth; no production code changed"
+  },
+  "realModels": 0,
+  "realWebsites": 0,
+  "fullSuite": false
+}
