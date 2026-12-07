@@ -1,0 +1,39 @@
+{
+  "asOf": "2026-12-07",
+  "productVersion": "0.16.118",
+  "dataset": "fixtures/ai-eval/m4-increment-v1.json",
+  "synthetic": 16,
+  "redactedReal": 0,
+  "humanApproved": 0,
+  "proposalCounts": {
+    "suggest": 12,
+    "manual": 2,
+    "blocked": 2
+  },
+  "holdout": 0,
+  "unitTests": {
+    "passed": 21,
+    "new": 3,
+    "existing": 18
+  },
+  "typecheck": true,
+  "realModelCalls": 0,
+  "productionChangedThisBatch": false,
+  "releaseGate": "CLOSED_UNCHANGED",
+  "localBaselines": {
+    "development": {
+      "samples": 8,
+      "matches": 0,
+      "aiCandidates": 6,
+      "baselineSha256": "20dbe0ecc3b6097fab32ca980f30a043b9768cd1734342b3bd05a6ef11b13637",
+      "scored": 0
+    },
+    "validation": {
+      "samples": 8,
+      "matches": 0,
+      "aiCandidates": 8,
+      "baselineSha256": "bc8e1d0d30503f5d1d8aeafd58093fbd2535f82f8d8e96c5566efbccecfa1255",
+      "scored": 0
+    }
+  }
+}

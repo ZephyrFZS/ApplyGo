@@ -1,3 +1,4 @@
+import { pollRunProgress } from './run-poll';
 import { isActiveRun, workflowLabel } from '../shared/workflow';
 import {coverageMessages,authorizationLabels,reasonLabels} from '../shared/user-feedback';
 import { defaultResultFilter, resultState, resultLabels, resultCounts, resultGroup, resultHeadline } from '../shared/result-view';
@@ -664,15 +665,15 @@ export async function renderReview(runId: string, state: StateView, reload: () =
     const route = location.hash;
     const previous = JSON.stringify([snapshot.report.phase, snapshot.workflow?.stage, snapshot.report.fields]);
     const current = () => generation === reviewPollGeneration && location.hash === route && !host.hidden;
-    const poll = () => window.setTimeout(() => {
-      if (!current()) return;
-      void send<RunSnapshot>('GET_RUN', { runId }).then(next => {
-        if (!current()) return;
-        if (JSON.stringify([next.report.phase, next.workflow?.stage, next.report.fields]) !== previous) reload();
-        else poll();
-      }).catch(() => undefined);
-    }, 600);
-    poll();
+    const warning=el('div',{id:'review-progress-read-error',role:'status',hidden:true});
+    const message=el('p',{class:'hint'});
+    const refresh=el('button',{type:'button',text:'重新读取进度'});
+    on(refresh,'click',()=>{if(current())reload();});warning.append(message,refresh);host.append(warning);
+    pollRunProgress({current,read:()=>send<RunSnapshot>('GET_RUN',{runId}),
+      changed:next=>JSON.stringify([next.report.phase,next.workflow?.stage,next.report.fields])!==previous,
+      reload,notice:(failed,exhausted)=>{warning.hidden=!failed;refresh.hidden=!exhausted;
+        message.textContent=exhausted?'暂时无法读取进度，已暂停自动刷新。任务状态尚未确认，请重新读取；这不会重新开始填写。':'暂时无法读取进度，正在重新连接；任务状态尚未确认。';},
+    });
   }
   filter = defaultResultFilter(snapshot.report.fields, requestedFilter);
 

@@ -1,3 +1,4 @@
+import { eligibleAiFields } from '../shared/ai';
 import { planWithSemantic } from './semantic-planning';
 import { getWorkflowLimits } from './workflow-settings';
 import { workflowSemanticProvider, type SemanticProvider } from './semantic-provider';
@@ -946,6 +947,8 @@ function scheduleWatchdog(context: RunContext): void {
 }
 
 export interface RunSnapshot {
+  /** Read-only UI hint; prepareAi still validates current page and eligibility. */
+  aiEligibleCount?: number;
   semanticAnalysis?: SemanticAnalysis;
   workflow?: WorkflowSnapshot;
   questionScopeKey?: string;
@@ -1022,6 +1025,7 @@ export async function getRun(runId: string): Promise<RunSnapshot> {
   const context = runs.get(runId);
   if (context) {
     return {
+      aiEligibleCount: context.needsRescan || context.scan.truncated ? 0 : eligibleAiFields(context.scan.descriptors, context.report.fields).length,
       semanticAnalysis: context.semanticAnalysis,
       workflow: context.workflow.snapshot(),
       questionScopeKey: context.questionScopeKey,

@@ -21,12 +21,12 @@ export async function renderAiSettings(host:HTMLElement){
  const model=el('input',{type:'text',id:'ai-model',placeholder:'服务商提供的模型ID',autocomplete:'off'});
  const key=el('input',{type:'password',id:'ai-key',autocomplete:'off',spellcheck:false});
  const remember=el('input',{type:'checkbox',id:'ai-remember'});
- const save=el('button',{type:'button',class:'primary',id:'btn-ai-configure',text:'授权此服务并启用AI'});
+ const save=el('button',{type:'button',class:'primary',id:'btn-ai-configure',text:'保存并授权服务'});
  const stop=el('button',{type:'button',class:'ghost',id:'btn-ai-clear',text:'关闭AI并删除已保存密钥'});
  const test=el('button',{type:'button',class:'ghost',id:'btn-ai-test',text:'测试已保存配置'});
  const clear=el('button',{type:'button',class:'ghost',id:'btn-ai-clear-cache',text:'清空已验证计划缓存'});
  const status=await send<AiStatus>('AI_STATUS').catch(()=>null);if(!card.isConnected)return;
- function show(value:AiStatus){card.dispatchEvent(new Event('applygo-workflow-changed'));statusText.textContent=`${value.enabled&&value.hasKey?(value.remembered?'AI已启用，配置已记住':'本次会话已启用'):'AI未启用'}；请求尝试 ${value.attempts} 次；已验证缓存 ${value.cacheEntries} 项。${value.remembered?'重启后自动恢复；开启资料保护时需先解锁，无需重填密钥。':'会话结束或锁定后需重新配置；可勾选记住配置。'}`;}
+ function show(value:AiStatus){card.dispatchEvent(new Event('applygo-workflow-changed'));statusText.textContent=`${value.enabled&&value.hasKey?(value.remembered?'AI服务已配置，配置已记住':'AI服务已配置，仅本次会话有效'):'AI服务未配置'}；手动分析需逐次确认，任务内AI状态见下方；请求尝试 ${value.attempts} 次；已验证缓存 ${value.cacheEntries} 项。${value.remembered?'重启后自动恢复；开启资料保护时需先解锁，无需重填密钥。':'会话结束或锁定后需重新配置；可勾选记住配置。'}`;}
  if(status){endpoint.value=status.endpoint;model.value=status.model;provider.value=inferAiProvider(status.endpoint);remember.checked=status.remembered;show(status);}else statusText.textContent='AI状态读取失败，请重新打开设置。';
  const updateHint=()=>{providerHint.textContent=AI_PROVIDERS.find(item=>item.id===provider.value)!.hint;};updateHint();
  on(provider,'change',()=>{const preset=AI_PROVIDERS.find(item=>item.id===provider.value)!;endpoint.value=preset.endpoint;model.value=preset.model;key.value='';updateHint();});
@@ -64,7 +64,9 @@ export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state
  if(!card.isConnected)return;
  const settings=el('button',{type:'button',class:'ghost',text:'配置我的 AI 服务'});on(settings,'click',()=>{location.hash='settings';});
  if(!status?.enabled||!status.hasKey){card.append(el('p',{class:'hint',text:'默认关闭。用你自己的密钥启用后，才会发送页面字段描述。'}),settings);return;}
- const analyze=el('button',{type:'button',class:'primary',id:'btn-ai-preview',text:'预览本次发送内容',disabled:snapshot.needsRescan||isActiveRun(snapshot.report.phase,snapshot.report.finishedAt)});
+ const eligibleCount=snapshot.aiEligibleCount??0;
+ const analyze=el('button',{type:'button',class:'primary',id:'btn-ai-preview',text:eligibleCount?`预览分析这 ${Math.min(eligibleCount,25)} 项`:'当前没有适合AI分析的字段',disabled:!eligibleCount||snapshot.needsRescan||isActiveRun(snapshot.report.phase,snapshot.report.finishedAt)});
+ if(!eligibleCount&&!snapshot.needsRescan)card.append(el('p',{class:'hint',text:'剩余问题请按待办提示补充资料、确认经历或在网页处理控件；本次不会发送模型请求。'}));
  if(snapshot.needsRescan)card.append(el('p',{text:'请先重新扫描，再使用 AI。'}));
  const tech=el('details',{},[el('summary',{text:'服务与用量'}),el('p',{class:'hint',text:`${new URL(status.endpoint).host} · ${status.model} · 本轮已请求 ${snapshot.report.modelCalls} 次`})]);
  card.append(tech,el('div',{class:'actions'},[analyze,settings]));
@@ -89,13 +91,26 @@ export async function renderAiReview(host:HTMLElement,snapshot:RunSnapshot,state
   row.append(el('p',{text:`建议来源：${section?.label??source.section} / ${catalog?.label??source.field}`}));
   const record=el('select',{'aria-label':'选择对应履历经历'});
   if(section?.repeated&&profile){record.append(el('option',{value:'',text:'请选择对应经历…'}));const entries=profile.data[source.section as keyof typeof profile.data] as Array<{id:string;school?:string;company?:string;name?:string}>;for(const entry of entries??[])record.append(el('option',{value:entry.id,text:entry.school??entry.company??entry.name??entry.id}));if(entries?.length===1)record.value=entries[0]!.id;row.append(record);}
-  const localPreview=el('p',{class:'hint'});
-  const showLocalValue=()=>{if(!profile)return;const value=readFieldValue(profile.data,{...source,...(record.value?{recordId:record.value}:{})});localPreview.textContent=value.kind==='missing'?'履历暂缺此项内容，不会自动编造。':`将填内容（仅本地预览）：${(typeof value.value==='string'?value.value:JSON.stringify(value.value)).slice(0,1200)}`;};
-  on(record,'change',showLocalValue);showLocalValue();row.append(el('details',{},[el('summary',{text:'预览将填写的履历内容'}),localPreview]));
+  const localPreview=el('p',{class:'hint','data-ai-value-preview':''});
+  const longPreview=el('details',{},[el('summary',{text:'查看完整拟填内容'})]);
+  const fullValue=el('p',{class:'hint'});longPreview.append(fullValue);longPreview.hidden=true;
   const remember=el('input',{type:'checkbox','aria-label':'验证成功后记住对应关系'});
-  const apply=el('button',{type:'button',class:'primary','data-action':'ai-apply',text:'采用并填写此项',disabled:snapshot.needsRescan});
+  const apply=el('button',{type:'button',class:'primary','data-action':'ai-apply',text:'采用并填写此项'});
+  const showLocalValue=()=>{
+   let text='',ready=false;
+   if(!profile)text='本轮履历已不可用，请重新扫描。';
+   else if(section?.repeated&&!record.value)text='请先选择对应经历，再查看将填内容。';
+   else {const value=readFieldValue(profile.data,{...source,...(record.value?{recordId:record.value}:{})});
+    if(value.kind==='missing')text='履历暂缺此项内容，请在“我的履历”补充保存后重新扫描。';
+    else {text=typeof value.value==='string'?value.value:JSON.stringify(value.value);ready=true;}
+   }
+   localPreview.textContent=ready?`将填内容（仅本地预览）：${text.slice(0,240)}${text.length>240?'…':''}`:text;
+   fullValue.textContent=text;longPreview.hidden=!ready||text.length<=240;
+   apply.disabled=snapshot.needsRescan||isActiveRun(snapshot.report.phase,snapshot.report.finishedAt)||!ready;
+  };
+  on(record,'change',showLocalValue);showLocalValue();row.append(localPreview,longPreview);
   row.append(el('label',{},[remember,' 验证成功后记住对应关系']),apply);
-  on(apply,'click',()=>{if(section?.repeated&&!record.value){toast('请先选择对应的真实履历经历','error');return;}apply.disabled=true;void send<{verified:boolean;cached:boolean;outcome:{reasonCode:string}}>(workflow?'AI_WORKFLOW_APPLY':'AI_APPLY',{...(workflow?{runId:batch.runId}:{batchId:batch.id}),targetId:item.targetId,...(record.value?{recordId:record.value}:{}),remember:remember.checked}).then(result=>{batch.items=batch.items.filter(candidate=>candidate.targetId!==item.targetId);toast(result.verified?`已填写并验证${result.cached?'，已记住对应关系':''}`:'本项仍需处理，请查看最新结果原因',result.verified?'success':'info');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(()=>{apply.disabled=false;});});
+  on(apply,'click',()=>{if(section?.repeated&&!record.value){toast('请先选择对应的真实履历经历','error');return;}apply.disabled=true;void send<{verified:boolean;cached:boolean;outcome:{reasonCode:string}}>(workflow?'AI_WORKFLOW_APPLY':'AI_APPLY',{...(workflow?{runId:batch.runId}:{batchId:batch.id}),targetId:item.targetId,...(record.value?{recordId:record.value}:{}),remember:remember.checked}).then(result=>{batch.items=batch.items.filter(candidate=>candidate.targetId!==item.targetId);toast(result.verified?`已填写并验证${result.cached?'，已记住对应关系':''}`:'本项仍需处理，请查看最新结果原因',result.verified?'success':'info');reload();}).catch((error:unknown)=>toast(describeError(error),'error')).finally(showLocalValue);});
   card.append(row);
  }
 }

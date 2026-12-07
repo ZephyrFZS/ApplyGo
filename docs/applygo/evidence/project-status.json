@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-07",
-  "productVersion": "0.16.117",
+  "productVersion": "0.16.118",
   "phase": "M4_AG046_FIXED_INDEPENDENT_REVIEW_AND_E1_PENDING",
   "sourceOfTruth": "docs/applygo/PROJECT-MANAGEMENT.md",
   "realParticipantCount": 0,
@@ -196,5 +196,49 @@
       "dependencyOrCurrentScope": "167单元/16浏览器分批与原标签冷基线通过；未实站重验",
       "evidence": "../ai-engine/AG046-FIX.md"
     }
-  ]
+  ],
+  "interaction118": {
+    "asOf": "2026-12-07",
+    "version": "0.16.118",
+    "scope": [
+      "UX-01",
+      "UX-02",
+      "UX-03",
+      "UX-04"
+    ],
+    "unitTests": {
+      "passed": 32,
+      "files": [
+        "tests/unit/run-poll.test.ts",
+        "tests/unit/ai.test.ts"
+      ]
+    },
+    "browserTests": {
+      "passed": 13,
+      "files": [
+        "tests/e2e/35-ai-semantic.spec.ts",
+        "tests/e2e/75-local-workflow.spec.ts"
+      ],
+      "durationSeconds": 30.2,
+      "isolated": true,
+      "mockedModelsOnly": true
+    },
+    "typecheck": true,
+    "buildE2eBeforeBrowser": true,
+    "productionBuild": true,
+    "productionFiles": 218,
+    "productionEqualsDist": true,
+    "rollbackPath": "work/rollback/0.16.117-5ffe8293-14b3-4e8e-aa88-096cf02a2084",
+    "rollbackVersion": "0.16.117",
+    "rollbackFiles": 218,
+    "rollbackHashCheck": true,
+    "rollbackActuallyInstalled": false,
+    "contentJsUnchanged": true,
+    "permissionsUnchanged": true,
+    "workflowReleaseGate": "CLOSED_UNCHANGED",
+    "realModelCalls": 0,
+    "liveWebsiteWrites": 0,
+    "userChromeVersionVerified": false,
+    "fullSuiteRun": false
+  }
 }

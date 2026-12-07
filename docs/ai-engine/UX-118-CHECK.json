@@ -1,0 +1,44 @@
+{
+  "asOf": "2026-12-07",
+  "version": "0.16.118",
+  "scope": [
+    "UX-01",
+    "UX-02",
+    "UX-03",
+    "UX-04"
+  ],
+  "unitTests": {
+    "passed": 32,
+    "files": [
+      "tests/unit/run-poll.test.ts",
+      "tests/unit/ai.test.ts"
+    ]
+  },
+  "browserTests": {
+    "passed": 13,
+    "files": [
+      "tests/e2e/35-ai-semantic.spec.ts",
+      "tests/e2e/75-local-workflow.spec.ts"
+    ],
+    "durationSeconds": 30.2,
+    "isolated": true,
+    "mockedModelsOnly": true
+  },
+  "typecheck": true,
+  "buildE2eBeforeBrowser": true,
+  "productionBuild": true,
+  "productionFiles": 218,
+  "productionEqualsDist": true,
+  "rollbackPath": "work/rollback/0.16.117-5ffe8293-14b3-4e8e-aa88-096cf02a2084",
+  "rollbackVersion": "0.16.117",
+  "rollbackFiles": 218,
+  "rollbackHashCheck": true,
+  "rollbackActuallyInstalled": false,
+  "contentJsUnchanged": true,
+  "permissionsUnchanged": true,
+  "workflowReleaseGate": "CLOSED_UNCHANGED",
+  "realModelCalls": 0,
+  "liveWebsiteWrites": 0,
+  "userChromeVersionVerified": false,
+  "fullSuiteRun": false
+}

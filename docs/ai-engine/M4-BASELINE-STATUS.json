@@ -63,8 +63,17 @@
     "outputs/ai-eval/m4-independent-review-development-v6.html",
     "outputs/ai-eval/m4-independent-review-holdout-v6.html"
   ],
-  "productVersion": "0.16.117",
+  "productVersion": "0.16.118",
   "fixedFindings": [
     "AG-046"
-  ]
+  ],
+  "interactionPatch": "docs/ai-engine/UX-118-IMPLEMENTATION.md",
+  "supplementalDataset": {
+    "path": "fixtures/ai-eval/m4-increment-v1.json",
+    "status": "PENDING_HUMAN_REVIEW",
+    "samples": 16,
+    "humanApproved": 0,
+    "separateFromReviewedV6": true,
+    "check": "docs/ai-engine/M4-INCREMENT-CHECK.json"
+  }
 }

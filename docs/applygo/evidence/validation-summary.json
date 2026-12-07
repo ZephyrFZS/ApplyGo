@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-07",
-  "currentVersion": "0.16.117",
+  "currentVersion": "0.16.118",
   "acceptanceGuide": {
     "humanReadable": "docs/applygo/ACCEPTANCE.md",
     "howToReadThisFile": "111: generic button-dropdown discovered/filled;35 planned writes produced29 new verified +2 equal,4 exact-option limits. Intermediate58 includes one unrelated navigation field; finalv49 scan57 excludes it.8 unique related browser checks/type/build passed. Paper ownership and score pairing manual; not whole-form/all-web. No store submission or real participants."
@@ -4330,5 +4330,88 @@
       "docs/ai-engine/AG046-BASELINE-CHECK.json",
       "docs/ai-engine/AG046-PRODUCTION-CHECK.json"
     ]
+  },
+  "interaction118": {
+    "asOf": "2026-12-07",
+    "version": "0.16.118",
+    "scope": [
+      "UX-01",
+      "UX-02",
+      "UX-03",
+      "UX-04"
+    ],
+    "unitTests": {
+      "passed": 32,
+      "files": [
+        "tests/unit/run-poll.test.ts",
+        "tests/unit/ai.test.ts"
+      ]
+    },
+    "browserTests": {
+      "passed": 13,
+      "files": [
+        "tests/e2e/35-ai-semantic.spec.ts",
+        "tests/e2e/75-local-workflow.spec.ts"
+      ],
+      "durationSeconds": 30.2,
+      "isolated": true,
+      "mockedModelsOnly": true
+    },
+    "typecheck": true,
+    "buildE2eBeforeBrowser": true,
+    "productionBuild": true,
+    "productionFiles": 218,
+    "productionEqualsDist": true,
+    "rollbackPath": "work/rollback/0.16.117-5ffe8293-14b3-4e8e-aa88-096cf02a2084",
+    "rollbackVersion": "0.16.117",
+    "rollbackFiles": 218,
+    "rollbackHashCheck": true,
+    "rollbackActuallyInstalled": false,
+    "contentJsUnchanged": true,
+    "permissionsUnchanged": true,
+    "workflowReleaseGate": "CLOSED_UNCHANGED",
+    "realModelCalls": 0,
+    "liveWebsiteWrites": 0,
+    "userChromeVersionVerified": false,
+    "fullSuiteRun": false
+  },
+  "m4IncrementSamples": {
+    "asOf": "2026-12-07",
+    "productVersion": "0.16.118",
+    "dataset": "fixtures/ai-eval/m4-increment-v1.json",
+    "synthetic": 16,
+    "redactedReal": 0,
+    "humanApproved": 0,
+    "proposalCounts": {
+      "suggest": 12,
+      "manual": 2,
+      "blocked": 2
+    },
+    "holdout": 0,
+    "unitTests": {
+      "passed": 21,
+      "new": 3,
+      "existing": 18
+    },
+    "typecheck": true,
+    "realModelCalls": 0,
+    "productionChangedThisBatch": false,
+    "releaseGate": "CLOSED_UNCHANGED",
+    "localBaselines": {
+      "development": {
+        "samples": 8,
+        "matches": 0,
+        "aiCandidates": 6,
+        "baselineSha256": "20dbe0ecc3b6097fab32ca980f30a043b9768cd1734342b3bd05a6ef11b13637",
+        "scored": 0
+      },
+      "validation": {
+        "samples": 8,
+        "matches": 0,
+        "aiCandidates": 8,
+        "baselineSha256": "bc8e1d0d30503f5d1d8aeafd58093fbd2535f82f8d8e96c5566efbccecfa1255",
+        "scored": 0
+      }
+    }
   }
 }

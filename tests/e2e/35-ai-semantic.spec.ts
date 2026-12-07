@@ -35,9 +35,9 @@ async function analyze(app:Page){await preview(app);await app.locator('#dialog-c
 
 test('默认关闭；设置只申请所选服务，预览不调用；采用并验证后缓存离线复用',async()=>{
  const {f,app,page}=await setup();try{
-  expect(await callBackground(app,'AI_STATUS')).toMatchObject({enabled:false,hasKey:false});await app.goto(appUrl(f.extensionId,'settings'));await app.locator('#ai-endpoint').fill(endpoint);await app.locator('#ai-model').fill('fixture-model');await app.locator('#ai-key').fill(key);await app.locator('#btn-ai-configure').click();await expect(app.locator('#ai-status')).toContainText('本次会话已启用');await expect(app.locator('#ai-key')).toHaveValue('');expect(await f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(0);
+  expect(await callBackground(app,'AI_STATUS')).toMatchObject({enabled:false,hasKey:false});await app.goto(appUrl(f.extensionId,'settings'));await app.locator('#ai-endpoint').fill(endpoint);await app.locator('#ai-model').fill('fixture-model');await app.locator('#ai-key').fill(key);await app.locator('#btn-ai-configure').click();await expect(app.locator('#ai-status')).toContainText('AI服务已配置，仅本次会话有效');await expect(app.locator('#ai-key')).toHaveValue('');expect(await f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(0);
   const first=await scan(app,f);await preview(app);expect(await f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(0);const payload=JSON.parse(await app.locator('#ai-payload-preview').inputValue());expect(JSON.parse(payload.messages[1].content).targets[0].observation.inputType).toBe('tel');await app.locator('#dialog-confirm').click();await expect(app.locator('.ai-suggestion')).toHaveCount(2);await expect(page.locator('#contact')).toHaveValue('');
-  const row=app.locator('.ai-suggestion').filter({hasText:'联系手机'});await row.getByLabel('验证成功后记住对应关系').check();await row.locator('[data-action="ai-apply"]').click();await expect(page.locator('#contact')).toHaveValue('00000000000');expect(await page.evaluate(()=>(window as any).model.phone)).toBe('00000000000');await expect.poll(async()=>(await callBackground<any>(app,'AI_STATUS')).cacheEntries).toBe(1);
+  const row=app.locator('.ai-suggestion').filter({hasText:'联系手机'});await expect(row.locator('[data-ai-value-preview]')).toBeVisible();await expect(row.locator('[data-ai-value-preview]')).toContainText('00000000000');await row.getByLabel('验证成功后记住对应关系').check();await row.locator('[data-action="ai-apply"]').click();await expect(page.locator('#contact')).toHaveValue('00000000000');expect(await page.evaluate(()=>(window as any).model.phone)).toBe('00000000000');await expect.poll(async()=>(await callBackground<any>(app,'AI_STATUS')).cacheEntries).toBe(1);
   expect(JSON.stringify(await getState(app))).not.toContain(key);const report=(await callBackground<any>(app,'GET_RUN',{runId:first.run.runId})).report;expect(report.modelCalls).toBe(1);expect(report.modelUsage).toEqual({knownInputTokens:420,knownOutputTokens:90,unreportedRequests:0});
   await callBackground(app,'AI_CLEAR');await page.reload();const cached=await runFill(app,first.tab.tabId,(await getState(app)).activeProfileVersionId!,'fill');await expect(page.locator('#contact')).toHaveValue('00000000000');expect(cached.snapshot.report.modelCalls).toBe(0);expect(cached.snapshot.notes.join(' ')).toContain('已验证对应关系');expect(await f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(1);
   const repeat=await runFill(app,first.tab.tabId,(await getState(app)).activeProfileVersionId!,'fill');expect(repeat.snapshot.report.fields.find(field=>field.label==='联系手机')?.outcome).toBe('unchanged');
@@ -90,5 +90,26 @@ test('记住密钥跨浏览器重启恢复；保护锁定暂停，解锁恢复�
   await callBackground(app,'LOCK_VAULT');await expect(callBackground(app,'AI_STATUS')).rejects.toThrow();
   await callBackground(app,'UNLOCK_VAULT',{passphrase:pass});expect(await callBackground(app,'AI_STATUS')).toMatchObject({enabled:true,remembered:true,hasKey:true});
   await callBackground(app,'AI_CLEAR');await f.worker.evaluate(()=>chrome.storage.session.clear());expect(await callBackground(app,'AI_STATUS')).toMatchObject({enabled:false,remembered:false,hasKey:false});
+ }finally{await f.context.close();}
+});
+
+test('没有AI候选时直接显示原因，不允许无效分析',async()=>{
+ const {f,app,page}=await setup();try{
+  await configure(app);await page.evaluate(()=>{document.body.innerHTML='<section><h2>基本信息</h2><label>姓名<input id="name"></label></section>';});
+  await scan(app,f);const card=app.locator('#ai-review');await card.locator(':scope > summary').click();
+  await expect(app.locator('#btn-ai-preview')).toBeDisabled();await expect(card).toContainText('剩余问题请按待办提示');
+  expect(await f.worker.evaluate(()=>(self as any).mockAiCalls)).toBe(0);
+ }finally{await f.context.close();}
+});
+test('建议来源缺资料时常显提示并禁用填写，不发出网页写入',async()=>{
+ const {f,app,page}=await setup();try{
+  await configure(app);await f.worker.evaluate(()=>{
+   globalThis.fetch=async(_input:any,init:any)=>{
+    const targets=JSON.parse(JSON.parse(init.body).messages[1].content).targets;
+    return new Response(JSON.stringify({choices:[{message:{content:JSON.stringify({suggestions:targets.map((t:any)=>({targetId:t.targetId,status:'suggested',source:{section:'personal',field:'email'},pageGroupId:t.pageGroupId,explanation:'模拟缺资料建议'}))})},finish_reason:'stop'}]}),{status:200});
+   };
+  });
+  await scan(app,f);await analyze(app);const row=app.locator('.ai-suggestion').filter({hasText:'联系手机'});
+  await expect(row.locator('[data-ai-value-preview]')).toBeVisible();await expect(row.locator('[data-ai-value-preview]')).toContainText('履历暂缺此项内容');await expect(row.locator('[data-action="ai-apply"]')).toBeDisabled();await expect(page.locator('#contact')).toHaveValue('');
  }finally{await f.context.close();}
 });
