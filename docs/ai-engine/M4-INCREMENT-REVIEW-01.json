@@ -1,0 +1,74 @@
+{
+  "asOf": "2026-12-07",
+  "entryMethod": "Explicit user checklist confirmation in chat; assistant transcription only, not an independent reviewer",
+  "reviewedDataset": "outputs/ai-eval/m4-increment-reviewed-v2.json",
+  "reviewedDatasetSha256": "1ad5d468d40fd946159a9430594e6bbecc6665a4432f0afa0ed4fe7ce923a339",
+  "confirmationSha256": "ade9eb3507a8b07e0458c8ac80980f04dd2326d1bd33de7c1312e16bdc2ab7ee",
+  "samples": 16,
+  "approved": 16,
+  "reviewers": 1,
+  "original32Unchanged": true,
+  "originalHighRiskSecondReviewPending": 8,
+  "localBaselines": {
+    "development": {
+      "metrics": {
+        "samples": 8,
+        "matches": 0,
+        "correct": 0,
+        "errors": 0,
+        "sourceConflicts": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correctMatchCoverage": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0
+        },
+        "correctAbstention": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "predictionUnchangedAfterReview": true,
+      "aiCandidates": 6,
+      "report": "outputs/ai-eval/m4-increment-v2-development-report.json"
+    },
+    "validation": {
+      "metrics": {
+        "samples": 8,
+        "matches": 0,
+        "correct": 0,
+        "errors": 0,
+        "sourceConflicts": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correctMatchCoverage": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "correctAbstention": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        }
+      },
+      "predictionUnchangedAfterReview": true,
+      "aiCandidates": 8,
+      "report": "outputs/ai-eval/m4-increment-v2-validation-report.json"
+    }
+  },
+  "realModelCalls": 0,
+  "releaseGate": "CLOSED_UNCHANGED",
+  "productionVersion": "0.16.118",
+  "productionChanged": false,
+  "testsRerun": false,
+  "reasonNoTests": "Only confirmed-label import and existing offline evaluation; no source changes."
+}

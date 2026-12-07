@@ -69,11 +69,12 @@
   ],
   "interactionPatch": "docs/ai-engine/UX-118-IMPLEMENTATION.md",
   "supplementalDataset": {
-    "path": "fixtures/ai-eval/m4-increment-v1.json",
-    "status": "PENDING_HUMAN_REVIEW",
+    "path": "outputs/ai-eval/m4-increment-reviewed-v2.json",
+    "status": "APPROVED_SEMANTIC_BASELINE_SCORED_E1_PENDING",
     "samples": 16,
-    "humanApproved": 0,
+    "humanApproved": 16,
     "separateFromReviewedV6": true,
-    "check": "docs/ai-engine/M4-INCREMENT-CHECK.json"
+    "check": "docs/ai-engine/M4-INCREMENT-CHECK.json",
+    "reviewRecord": "docs/ai-engine/M4-INCREMENT-REVIEW-01.json"
   }
 }
