@@ -34,7 +34,7 @@
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",
     "@tesseract.js-data/eng": "1.0.0",
-    "@zip.js/zip.js": "2.25.0",
+    "@zip.js/zip.js": "2.27.0",
     "pdfjs-dist": "6.5.438",
     "tesseract.js": "7.0.0",
     "zod": "^4.6.7"
